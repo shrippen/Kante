@@ -146,6 +146,26 @@ TestCase {
         compare(String(t[1].color), String(KanteStyle.readable(KanteStyle.namedColor("muted"), KanteStyle.backgroundColor)))
     }
 
+    // An unknown label reads in the text colour; every colour follows a change of the look.
+    function test_colourFollowsTheLook() {
+        const c = make([{ kind: "circle", points: [5, 5], radius: 1, label: "red", text: "A" },
+                        { kind: "circle", points: [9, 5], radius: 1, label: "nonsense", text: "B" },
+                        { kind: "circle", points: [12, 5], radius: 1, label: "accent", text: "C" }])
+        const t = texts(c)
+        const expected = function (name) {
+            return String(KanteStyle.readable(KanteStyle.namedColor(name), KanteStyle.backgroundColor))
+        }
+        compare(String(t[1].color), expected("text"))
+        const before = String(t[1].color)
+
+        KanteStyle.kind = KanteStyle.Kind.KanteLight
+        wait(20)
+        compare(String(t[0].color), expected("red"))
+        compare(String(t[1].color), expected("text"))
+        compare(String(t[2].color), expected("accent"))
+        verify(String(t[1].color) !== before, "the colour changed with the ground")
+    }
+
     function test_opacityFadesCaption() {
         const c = make([{ kind: "circle", points: [5, 5], radius: 1, label: "red", text: "A", opacity: 0.4 },
                         { kind: "circle", points: [9, 5], radius: 1, label: "red", text: "B" }])
