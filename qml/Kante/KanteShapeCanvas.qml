@@ -482,6 +482,15 @@ FocusScope {
         }
         _usedRows = n
     }
+    // The caption colour of every label name, made readable on the ground: worked out once per
+    // look here, not by each of the 270 captions. A name that is none of these reads as "text".
+    readonly property var _inks: {
+        const out = {}
+        for (const name of [...KanteStyle.labels, "text", "muted", "accent", "focus", "warning", "ground"]) {
+            out[name] = KanteStyle.readable(KanteStyle.namedColor(name), KanteStyle.backgroundColor)
+        }
+        return out
+    }
     readonly property real _fontPx: KanteStyle.fontPixels(KanteStyle.smallFont)
 
     // The theme and the font repaint the canvas.
@@ -772,7 +781,7 @@ FocusScope {
                     textFormat: Text.PlainText
                     style: root.captionHalo ? Text.Outline : Text.Normal
                     styleColor: KanteStyle.backgroundColor
-                    color: KanteStyle.readable(KanteStyle.namedColor(spot.label), KanteStyle.backgroundColor)
+                    color: root._inks[spot.label] ?? root._inks.text
                     font: spot.sized ? Qt.font({ family: KanteStyle.smallFont.family, pixelSize: spot.dp }) : KanteStyle.smallFont
                     lineHeight: spot.lineH
                     lineHeightMode: Text.FixedHeight
