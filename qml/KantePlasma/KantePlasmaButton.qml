@@ -207,7 +207,8 @@ PlasmaComponents3.Button {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
             sourceComponent: PlasmaComponents3.Label {
-                text: control.text
+                text: KanteStyle.caps(control.text, font)
+                Accessible.name: control.text
                 font: control.font
                 color: control.kanteInk
                 elide: Text.ElideRight
