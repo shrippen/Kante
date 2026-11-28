@@ -73,7 +73,7 @@ import "."
  * (the word of its level in `legendLabels`, else the number) to screen readers. The number takes the ink that reads best on
  * its fill (inkOf); where none reaches 4.5:1 (the middle of the scale), it sits on a small
  * plate of the ground. The cells are drawn in one Canvas, not an item each (a grid of 1000
- * cells is 178 items, not 7197): one item holds the focus, the ring and its tooltip (`cellAt`),
+ * cells is 178 items, not 7197): one item holds the focus, the ring and its tooltip,
  * one the hover tooltip, one per row speaks to screen readers. The focus ring is two lines: the focus colour outside the cell, against
  * the ground, and the ink of the fill inside its edge, so it shows on every level, the full
  * focus colour of level 4 included.
@@ -189,6 +189,21 @@ FocusScope {
         }
         return false
     }
+    /**
+     * The text of every cell, by row and column. Worked out in a binding, so that what the
+     * formatter reads outside the grid (a language, a unit) is tracked: a change draws the cells anew.
+     */
+    readonly property var _texts: {
+        const out = []
+        for (let r = 0; r < rowCount; r++) {
+            const row = []
+            for (let c = 0; c < columnCount; c++) {
+                row.push(textOf(r, c))
+            }
+            out.push(row)
+        }
+        return out
+    }
     /** All values alike on the scale: one level (0). */
     readonly property bool flat: scaleMax - scaleMin <= 0
 
@@ -217,7 +232,7 @@ FocusScope {
         return out
     }
     // Whatever the canvas draws from: a change repaints it.
-    readonly property var _paintDeps: [cells, _looks, showValues, showEmpty, emptyText, formatter, unit, scaleMin,
+    readonly property var _paintDeps: [cells, _texts, _looks, showValues, showEmpty, emptyText, formatter, unit, scaleMin,
         scaleMax, cellWidth, cellSide, spacing, valueFont, _rtl, ringRoom, headerHeight, view.contentX,
         view.contentY, canvas.width, canvas.height]
     on_PaintDepsChanged: canvas.requestPaint()
@@ -239,7 +254,7 @@ FocusScope {
         let w = cellSize
         for (let r = 0; showValues && r < rowCount; r++) {
             for (let c = 0; c < columnCount; c++) {
-                w = Math.max(w, valueMetrics.advanceWidth(textOf(r, c)) + KanteStyle.unit(8))
+                w = Math.max(w, valueMetrics.advanceWidth(_texts[r][c]) + KanteStyle.unit(8))
             }
         }
         if (columnLabelsVertical) {
@@ -568,7 +583,7 @@ FocusScope {
             ctx.lineWidth = b
             ctx.strokeRect(x + b / 2, y + b / 2, cellWidth - b, cellSide - b)
         }
-        const text = textOf(r, c)
+        const text = _texts[r][c]
         if (!showValues || text === "") {
             return
         }

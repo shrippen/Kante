@@ -399,6 +399,44 @@ TestCase {
         }
     }
 
+    // A formatter reads what lives outside the grid (a language, a unit): when that changes,
+    // the numbers are drawn anew.
+    property bool noNumbers: false
+    Component {
+        id: formatterComponent
+        Rectangle {
+            property alias grid: formatterGrid
+            width: 200
+            height: 80
+            color: KanteStyle.backgroundColor
+            KanteHeatGrid {
+                id: formatterGrid
+                x: 10
+                y: 10
+                width: 180
+                legend: false
+                minValue: 0
+                maxValue: 4
+                formatter: v => tc.noNumbers ? "" : "88"
+                cells: [[1, 2]]
+            }
+        }
+    }
+    function test_formatterDependenciesRepaint() {
+        noNumbers = false
+        const o = createTemporaryObject(formatterComponent, tc.Window.contentItem)
+        const g = o.grid
+        waitForRendering(o)
+        const box = g.cellRect(0, 0)
+        const area = { x: g.x + box.x, y: g.y + box.y, width: box.width, height: box.height }
+        const look = g.lookOf(0, 0)
+        const base = look.plate ? g.fillOf(-1) : g.fillOf(look.level)
+        tryVerify(() => inked(grabImage(o), area, look.ink, base) >= 4, 2000, "numbers drawn")
+        noNumbers = true
+        tryVerify(() => inked(grabImage(o), area, look.ink, base) === 0, 2000, "numbers gone with the formatter's input")
+        noNumbers = false
+    }
+
     // Apps hang things on a cell (Mitori parents a marker ring to the tapped one) and read its
     // state: cellAt gives every cell an item that lies over it, follows the scroll and the data.
     Component {
