@@ -7,7 +7,23 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ## [Unreleased]
 
+### English
+
+Captions on a plan that stay readable over what lies beneath.
+
+#### New
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
+
+All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
+
+### Deutsch
+
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben.
+
+#### Neu
+- `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
+
+Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
 
 ## [1.85.0] — 2026-11-27
 

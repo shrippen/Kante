@@ -20,6 +20,8 @@ TestCase {
     }
     function cleanup() {
         KanteStyle.kind = kindBefore
+        KanteStyle.preferDark = false
+        KanteStyle.preferLight = false
     }
 
     Component {
@@ -70,7 +72,9 @@ TestCase {
     function test_onOutlinesEveryCaptionInTheGround() {
         const c = make()
         c.captionHalo = true
-        for (const text of texts(c)) {
+        const t = texts(c)
+        compare(t.length, 2)
+        for (const text of t) {
             compare(text.style, Text.Outline)
             compare(text.styleColor, KanteStyle.backgroundColor)
         }
@@ -89,7 +93,6 @@ TestCase {
         wait(20)
         const light = texts(c)[0].styleColor.toString()
         compare(light, KanteStyle.backgroundColor.toString())
-        KanteStyle.preferLight = false
         verify(light !== dark)
     }
 }
