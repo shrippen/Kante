@@ -77,4 +77,27 @@ TestCase {
         g.iconSource = ""
         verify(g.implicitHeight < withIcon)
     }
+
+    // A set height: the symbol over the name, centred as one group; too short, the name is cut.
+    function test_tallStripCentresTheGroup() {
+        const g = createTemporaryObject(gripComponent, tc, { height: 400 })
+        const icon = g.children.find(c => c instanceof KanteIcon)
+        const turned = labelOf(g).parent
+        const top = icon.y
+        const bottom = turned.y + turned.height
+        verify(top > g.pad + 1, "icon is not pushed to the top: " + top)
+        verify(Math.abs(top - (g.height - bottom)) <= 1, "group centred: " + top + " / " + (g.height - bottom))
+        verify(turned.y >= icon.y + icon.height, "name under the icon")
+        compare(labelOf(g).truncated, false)
+    }
+
+    function test_shortStripElidesTheName() {
+        const g = createTemporaryObject(gripComponent, tc, { height: 60, title: "Ein sehr langer Name der Spalte" })
+        const icon = g.children.find(c => c instanceof KanteIcon)
+        const turned = labelOf(g).parent
+        verify(labelOf(g).truncated, "name is elided")
+        verify(turned.y >= icon.y + icon.height - 0.5, "name does not run over the icon")
+        verify(turned.y + turned.height <= g.height - g.pad + 0.5, "name ends inside the strip")
+        verify(icon.y >= g.pad - 0.5, "icon inside the strip")
+    }
 }

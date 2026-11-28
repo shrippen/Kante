@@ -41,6 +41,7 @@ Item {
         }
         return best
     }
+    readonly property int maxDecimals: 6
     readonly property real barWidth: length * pixelsPerUnit
     readonly property string label: {
         if (length <= 0) {
@@ -49,12 +50,19 @@ Item {
         if (formatter) {
             return formatter(length, unit)
         }
-        // Two decimals, then the trailing zeros and a bare separator go: 0.5 -> "0,5", 1 -> "1".
-        const n = Number(length).toLocaleString(locale, "f", 2).replace(/([.,]\d*?)0+$/, "$1").replace(/[.,]$/, "")
+        // As many decimals as the length needs, so no trailing zeros appear in any locale:
+        // 0.5 -> "0,5", 1 -> "1", 0.125 -> "0,125".
+        let decimals = 0
+        while (decimals < maxDecimals && Math.abs(Number(length.toFixed(decimals)) - length) > 1e-9) {
+            decimals++
+        }
+        const n = Number(length).toLocaleString(locale, "f", decimals)
         return n + " " + unit
     }
 
     visible: length > 0
+    Accessible.role: Accessible.StaticText
+    Accessible.name: label
     implicitWidth: Math.max(barWidth, text.implicitWidth)
     implicitHeight: text.implicitHeight + KanteStyle.unit(4) + tickHeight
 

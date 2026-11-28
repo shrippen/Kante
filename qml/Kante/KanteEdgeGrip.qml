@@ -19,7 +19,8 @@ import "."
  *   expandText, collapseText   the app's words for the tooltip and the screen reader's description
  *
  * Keyboard: Tab focuses it (a frame shows), Enter, Return and Space send `toggled`. The strip is
- * `KanteStyle.heightMedium` wide and as high as its symbol and name need.
+ * `KanteStyle.heightMedium` wide and, unless the app sets a height, as high as its symbol and name
+ * need. A set height centres symbol and name as one group; the name is elided when it does not fit.
  */
 Item {
     id: grip
@@ -36,6 +37,13 @@ Item {
     readonly property real iconSize: KanteStyle.unit(16)
     readonly property bool hasIcon: String(iconSource) !== ""
     readonly property color ink: expanded || hover.hovered || activeFocus ? KanteStyle.focusColor : KanteStyle.mutedTextColor
+
+    // Symbol and name stand as one group, centred in the strip; the name gives way (is elided)
+    // when the strip is shorter than the two need.
+    readonly property real iconPart: hasIcon ? iconSize + KanteStyle.unit(8) : 0
+    readonly property real nameRoom: Math.max(0, height - 2 * pad - iconPart)
+    readonly property real nameLength: Math.min(label.implicitWidth, nameRoom)
+    readonly property real groupTop: (height - iconPart - nameLength) / 2
 
     implicitWidth: KanteStyle.heightMedium
     implicitHeight: 2 * pad + (hasIcon ? iconSize + KanteStyle.unit(8) : 0) + label.implicitWidth
@@ -69,7 +77,7 @@ Item {
     KanteIcon {
         visible: grip.hasIcon
         anchors.horizontalCenter: parent.horizontalCenter
-        y: grip.pad
+        y: grip.groupTop
         width: grip.iconSize
         height: grip.iconSize
         iconSource: grip.iconSource
@@ -81,16 +89,17 @@ Item {
     Item {
         id: turned
         anchors.horizontalCenter: parent.horizontalCenter
-        y: grip.height - grip.pad - height
+        y: grip.groupTop + grip.iconPart
         width: label.implicitHeight
-        height: label.implicitWidth
+        height: grip.nameLength
 
         KanteSectionLabel {
             id: label
             anchors.centerIn: parent
+            width: grip.nameLength
             text: grip.title
             color: grip.ink
-            elide: Text.ElideNone
+            elide: Text.ElideRight
             rotation: grip.edge === Qt.LeftEdge ? -90 : 90
         }
     }

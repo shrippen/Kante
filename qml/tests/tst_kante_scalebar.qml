@@ -66,4 +66,26 @@ TestCase {
         const b = createTemporaryObject(barComponent, tc, { pixelsPerUnit: 250, locale: Qt.locale("en_US") })
         compare(b.label, "0.2 m")
     }
+
+    // Digits and separator of the locale; no "٫٠٠" tail, no rounding of 0.125 to 0.13.
+    function test_arabicLocaleHasNoTrailingZeros() {
+        const b = createTemporaryObject(barComponent, tc, { pixelsPerUnit: 87, locale: Qt.locale("ar_EG") })
+        compare(b.label, Number(1).toLocaleString(b.locale, "f", 0) + " m")
+        verify(b.label.indexOf(b.locale.decimalPoint) < 0, b.label)
+    }
+
+    function test_fineLengthsKeepTheirDecimals() {
+        const b = createTemporaryObject(barComponent, tc, { pixelsPerUnit: 800, lengths: [0.125, 0.25], locale: Qt.locale("en_US") })
+        compare(b.length, 0.125)
+        compare(b.label, "0.125 m")
+        b.pixelsPerUnit = 400
+        compare(b.length, 0.25)
+        compare(b.label, "0.25 m")
+    }
+
+    function test_accessibleNameIsTheLabel() {
+        const b = createTemporaryObject(barComponent, tc, { pixelsPerUnit: 250 })
+        compare(b.Accessible.role, Accessible.StaticText)
+        compare(b.Accessible.name, "0,2 m")
+    }
 }
