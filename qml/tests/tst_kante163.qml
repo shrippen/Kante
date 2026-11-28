@@ -146,51 +146,67 @@ TestCase {
         return findAll(item, c => c.objectName === name)
     }
 
+    // The cells are drawn, not items: where a cell stands comes from cellRect, what it is from
+    // the grid's functions. `cellBox` is a stand-in with an item's geometry.
+    function cellBox(g, r, c) {
+        return {
+            get width() { return g.cellRect(r, c).width },
+            get height() { return g.cellRect(r, c).height },
+            mapToItem: (to, x, y) => g.mapToItem(to, g.cellRect(r, c).x + x, g.cellRect(r, c).y + y)
+        }
+    }
+    function focused(g, r, c) {
+        return g.currentRow === r && g.currentColumn === c && named(g, "kanteHeatCell")[0].activeFocus
+    }
+    function clickCell(g, r, c, dx, dy) {
+        const p = g.cellRect(r, c)
+        mouseClick(g, p.x + (dx === undefined ? p.width / 2 : dx), p.y + (dy === undefined ? p.height / 2 : dy))
+    }
+
     function test_labelsAndCells() {
         const g = make()
         compare(g.rowCount, 4)
         compare(g.columnCount, 4)
         compare(named(g, "kanteHeatRowLabel").map(t => t.text), ["G", "D", "A", "E"])
         compare(named(g, "kanteHeatColumnLabel").map(t => t.text), ["0", "1", "2", "3"])
-        compare(named(g, "kanteHeatCell").length, 16)
+        compare(named(g, "kanteHeatCell").length, 1, "one focus item, not an item per cell")
         // Column labels stand over their cells, row labels left of them.
         const col = named(g, "kanteHeatColumnLabel")[2]
-        const cell = g.cellAt(0, 2)
+        const cell = cellBox(g, 0, 2)
         fuzzyCompare(col.mapToItem(g, col.width / 2, 0).x, cell.mapToItem(g, cell.width / 2, 0).x, 1)
         const label = named(g, "kanteHeatRowLabel")[1]
-        verify(label.mapToItem(g, label.width, 0).x <= g.cellAt(1, 0).mapToItem(g, 0, 0).x)
+        verify(label.mapToItem(g, label.width, 0).x <= cellBox(g, 1, 0).mapToItem(g, 0, 0).x)
     }
 
     function test_numbersInCells() {
         const g = make()
-        compare(g.cellAt(0, 0).text, "100 %")
-        compare(g.cellAt(0, 2).text, "–", "no data")
-        compare(g.cellAt(2, 2).text, "40!", "label replaces the number")
+        compare(g.textOf(0, 0), "100 %")
+        compare(g.textOf(0, 2), "–", "no data")
+        compare(g.textOf(2, 2), "40!", "label replaces the number")
         g.formatter = v => Math.round(v) + "/100"
-        compare(g.cellAt(0, 1).text, "75/100")
+        compare(g.textOf(0, 1), "75/100")
         // The number is drawn in the cell, unless showValues is off.
-        const t = named(g.cellAt(0, 1), "kanteHeatValue")[0]
-        compare(t.text, "75/100")
-        verify(t.visible)
+        compare(g.lookOf(0, 1).text, "75/100")
+        verify(g.lookOf(0, 1).numbered)
         g.showValues = false
-        verify(!t.visible)
+        verify(!g.lookOf(0, 1).numbered)
     }
 
     function test_levels() {
         const g = make()
         compare(g.scaleMin, 0)
         compare(g.scaleMax, 100)
-        compare(g.cellAt(0, 0).level, 4)
-        compare(g.cellAt(0, 3).level, 0)
-        compare(g.cellAt(1, 1).level, 1)
-        compare(g.cellAt(1, 0).level, 2)
-        compare(g.cellAt(0, 2).level, -1, "no data")
+        compare(g.levelAt(0, 0), 4)
+        compare(g.levelAt(0, 3), 0)
+        compare(g.levelAt(1, 1), 1)
+        compare(g.levelAt(1, 0), 2)
+        compare(g.levelAt(0, 2), -1, "no data")
         // Fixed ends: values outside clamp.
         g.minValue = 50
         g.maxValue = 90
-        compare(g.cellAt(0, 0).level, 4)
-        compare(g.cellAt(0, 3).level, 0)
-        compare(g.cellAt(1, 2).level, 3)
+        compare(g.levelAt(0, 0), 4)
+        compare(g.levelAt(0, 3), 0)
+        compare(g.levelAt(1, 2), 3)
     }
 
     function test_legend() {
@@ -209,13 +225,16 @@ TestCase {
 
     function test_accessibleNamesAndTips() {
         const g = make()
-        const plain = g.cellAt(0, 1)
-        compare(plain.Accessible.role, Accessible.Cell)
-        compare(plain.Accessible.name, "G, 1: 75 %")
-        compare(plain.QQC2.ToolTip.text, "G, 1: 75 %", "tooltip defaults to the name")
-        compare(g.cellAt(1, 1).QQC2.ToolTip.text, "D, Bund 1: 1 von 4")
-        compare(g.cellAt(3, 3).Accessible.name, "E, Bund 3: 90 Prozent")
-        compare(g.cellAt(0, 2).Accessible.name, "G, 2: –")
+        // The focus item names the current cell.
+        g.moveTo(0, 1)
+        const focus = named(g, "kanteHeatCell")[0]
+        compare(focus.Accessible.role, Accessible.Cell)
+        compare(focus.Accessible.name, "G, 1: 75 %")
+        compare(focus.QQC2.ToolTip.text, "G, 1: 75 %", "tooltip defaults to the name")
+        compare(g.rowSummary(0), "G, 0: 100 %; G, 1: 75 %; G, 2: –; G, 3: 0 %", "a screen reader hears a row at a time")
+        compare(g.tipOf(1, 1), "D, Bund 1: 1 von 4")
+        compare(g.nameOf(3, 3), "E, Bund 3: 90 Prozent")
+        compare(g.nameOf(0, 2), "G, 2: –")
     }
 
     function test_keyboard() {
@@ -225,21 +244,21 @@ TestCase {
         waitForRendering(chain)
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000, "Tab focuses the current cell")
-        verify(g.cellAt(0, 0).QQC2.ToolTip.visible, "focus shows the tooltip")
+        tryVerify(() => focused(g, 0, 0), 1000, "Tab focuses the current cell")
+        verify(named(g, "kanteHeatCell")[0].QQC2.ToolTip.visible, "focus shows the tooltip")
         keyClick(Qt.Key_Right)
-        verify(g.cellAt(0, 1).activeFocus)
+        verify(focused(g, 0, 1))
         keyClick(Qt.Key_Down)
-        verify(g.cellAt(1, 1).activeFocus)
+        verify(focused(g, 1, 1))
         compare([g.currentRow, g.currentColumn], [1, 1])
         keyClick(Qt.Key_End)
-        verify(g.cellAt(1, 3).activeFocus)
+        verify(focused(g, 1, 3))
         keyClick(Qt.Key_Home, Qt.ControlModifier)
-        verify(g.cellAt(0, 0).activeFocus)
+        verify(focused(g, 0, 0))
         keyClick(Qt.Key_Up)
-        verify(g.cellAt(0, 0).activeFocus, "stays at the edge")
+        verify(focused(g, 0, 0), "stays at the edge")
         keyClick(Qt.Key_End, Qt.ControlModifier)
-        verify(g.cellAt(3, 3).activeFocus)
+        verify(focused(g, 3, 3))
         keyClick(Qt.Key_Return)
         compare(activations, 1)
         compare([lastRow, lastColumn], [3, 3])
@@ -247,34 +266,67 @@ TestCase {
         keyClick(Qt.Key_Tab)
         verify(chain.after.activeFocus, "Tab leaves")
         keyClick(Qt.Key_Backtab)
-        tryVerify(() => g.cellAt(3, 3).activeFocus, 1000, "back at the current cell")
+        tryVerify(() => focused(g, 3, 3), 1000, "back at the current cell")
     }
 
     function test_click() {
         const g = make()
-        const cell = g.cellAt(2, 1)
-        mouseClick(cell, cell.width / 2, cell.height / 2)
+        clickCell(g, 2, 1)
         compare(activations, 1)
         compare([lastRow, lastColumn], [2, 1])
-        verify(cell.activeFocus)
+        verify(focused(g, 2, 1))
         g.interactive = false
-        mouseClick(cell, cell.width / 2, cell.height / 2)
+        clickCell(g, 2, 1)
         compare(activations, 1, "not interactive: no activation")
         verify(!g.activeFocusOnTab)
+    }
+
+    // The pointer over a cell shows that cell's tooltip, after the delay; off the cells, none.
+    function test_hoverTooltip() {
+        const g = make()
+        const tip = named(g, "kanteHeatHover")[0]
+        verify(!tip.QQC2.ToolTip.visible)
+        const p = g.cellRect(1, 1)
+        mouseMove(g, p.x + p.width / 2, p.y + p.height / 2)
+        tryVerify(() => tip.QQC2.ToolTip.visible, 2000, "tooltip on hover")
+        compare(tip.QQC2.ToolTip.text, "D, Bund 1: 1 von 4")
+        const q = g.cellRect(3, 3)
+        mouseMove(g, q.x + q.width / 2, q.y + q.height / 2)
+        tryCompare(tip.QQC2.ToolTip, "text", "E, Bund 3: 90 Prozent")
+        // The gap between two cells is no cell.
+        mouseMove(g, q.x - g.spacing / 2, q.y + q.height / 2)
+        tryVerify(() => !tip.QQC2.ToolTip.visible, 2000, "none between cells")
+    }
+
+    // A click on the middle of any cell lands on that cell, and none between two cells.
+    function test_clickFindsEveryCell() {
+        const g = make()
+        for (let r = 0; r < g.rowCount; r++) {
+            for (let c = 0; c < g.columnCount; c++) {
+                activations = 0
+                clickCell(g, r, c)
+                compare(activations, 1)
+                compare([lastRow, lastColumn], [r, c])
+            }
+        }
+        activations = 0
+        const p = g.cellRect(0, 0)
+        mouseClick(g, p.x + p.width + g.spacing / 2, p.y + p.height / 2)
+        compare(activations, 0, "between two cells")
     }
 
     // Gapped column labels (only every third fret written): the name says the real fret.
     function test_gappedLabelsKeepTheRealName() {
         const g = make()
         g.columnLabels = ["0", "", "", "3"]
-        compare(g.cellAt(0, 1).Accessible.name, "G: 75 %", "no invented index")
-        compare(g.cellAt(0, 1).QQC2.ToolTip.text, "G: 75 %")
+        compare(g.nameOf(0, 1), "G: 75 %", "no invented index")
+        compare(g.tipOf(0, 1), "G: 75 %")
         g.columnNames = ["Bund 0", "Bund 1", "Bund 2", "Bund 3"]
-        compare(g.cellAt(0, 1).Accessible.name, "G, Bund 1: 75 %")
-        compare(g.cellAt(0, 3).Accessible.name, "G, Bund 3: 0 %")
+        compare(g.nameOf(0, 1), "G, Bund 1: 75 %")
+        compare(g.nameOf(0, 3), "G, Bund 3: 0 %")
         g.rowNames = ["G-Saite"]
-        compare(g.cellAt(0, 1).Accessible.name, "G-Saite, Bund 1: 75 %")
-        compare(g.cellAt(1, 1).Accessible.name, "D, Bund 1: 25 %", "label where no name")
+        compare(g.nameOf(0, 1), "G-Saite, Bund 1: 75 %")
+        compare(g.nameOf(1, 1), "D, Bund 1: 25 %", "label where no name")
     }
 
     // Cells shrink while the focus sat on a cell that goes away: Tab still lands on a cell.
@@ -296,16 +348,16 @@ TestCase {
         waitForRendering(chain)
         compare([g.currentRow, g.currentColumn], [1, 2], "clamped")
         keyClick(Qt.Key_Backtab)
-        tryVerify(() => g.cellAt(1, 2) && g.cellAt(1, 2).activeFocus, 1000, "focus on a valid cell")
+        tryVerify(() => focused(g, 1, 2), 1000, "focus on a valid cell")
         keyClick(Qt.Key_Left)
-        verify(g.cellAt(1, 1).activeFocus, "arrows work")
+        verify(focused(g, 1, 1), "arrows work")
         // Shrink while a cell that goes away holds the focus: it moves on, arrows still work.
         keyClick(Qt.Key_End)
-        verify(g.cellAt(1, 2).activeFocus)
+        verify(focused(g, 1, 2))
         g.cells = [[1, 2], [1, 2]]
-        tryVerify(() => g.cellAt(1, 1) && g.cellAt(1, 1).activeFocus, 1000, "focus moves to a valid cell")
+        tryVerify(() => focused(g, 1, 1), 1000, "focus moves to a valid cell")
         keyClick(Qt.Key_Up)
-        verify(g.cellAt(0, 1).activeFocus)
+        verify(focused(g, 0, 1))
     }
 
     // Row title and column labels share one baseline.
@@ -324,13 +376,13 @@ TestCase {
                 skip("the platform theme is dark: no Leinen here")
             }
             const g = make()
-            const cells = named(g, "kanteHeatCell")
-            for (const cell of cells) {
-                const plate = named(cell, "kanteHeatPlate")[0]
-                const text = named(cell, "kanteHeatValue")[0]
-                const bg = plate.needed ? g.fillOf(-1) : g.fillOf(cell.level)
-                const ratio = KanteStyle.contrastOf(g.over(text.color, bg), bg)
-                verify(ratio >= 4.5, (dark ? "dark" : "light") + " level " + cell.level + ": " + ratio)
+            for (let r = 0; r < g.rowCount; r++) {
+                for (let c = 0; c < g.columnCount; c++) {
+                    const look = g.lookOf(r, c)
+                    const bg = look.plate ? g.fillOf(-1) : g.fillOf(look.level)
+                    const ratio = KanteStyle.contrastOf(g.over(look.ink, bg), bg)
+                    verify(ratio >= 4.5, (dark ? "dark" : "light") + " level " + look.level + ": " + ratio)
+                }
             }
         }
     }
@@ -364,20 +416,17 @@ TestCase {
         for (let r = 0; r < 4; r++) {
             for (let c = 0; c < 24; c++) {
                 const want = (r + c) % 6
-                const cell = g.cellAt(r, c)
                 if (want === 5) {
-                    compare(cell.level, -1)
+                    compare(g.levelAt(r, c), -1)
                     continue
                 }
-                compare(cell.level, want, "value " + want + " is level " + want)
-                const fill = named(cell, "kanteHeatFill")[0]
-                compare(String(fill.color), String(KanteStyle.levelColor(want, 4)))
-                compare(cell.text, want > 0 ? String(want) : "", "level 0 without a number")
+                compare(g.levelAt(r, c), want, "value " + want + " is level " + want)
+                compare(String(g.lookOf(r, c).color), String(KanteStyle.levelColor(want, 4)))
+                compare(g.textOf(r, c), want > 0 ? String(want) : "", "level 0 without a number")
             }
         }
-        const zero = g.cellAt(0, 0)
-        verify(!named(zero, "kanteHeatPlate")[0].visible, "no plate for an empty label")
-        compare(zero.Accessible.name, "Ikkyo (Ude-osae), Shomen-uchi · 1: 0", "a blank cell still says its value")
+        verify(!g.lookOf(0, 0).numbered, "no number for an empty label")
+        compare(g.nameOf(0, 0), "Ikkyo (Ude-osae), Shomen-uchi · 1: 0", "a blank cell still says its value")
         // The legend: the levels asked for with their words, then the blank places.
         compare(g.legendModel.map(e => e.text), ["1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif", "keine Kombination"])
         compare(String(g.legendModel[3].color), String(KanteStyle.levelColor(4, 4)))
@@ -387,13 +436,11 @@ TestCase {
     function test_blankGaps() {
         const m = makeMap()
         const g = m.grid
-        const gap = g.cellAt(0, 5)
-        verify(!gap.shown)
-        verify(gap.Accessible.ignored)
-        verify(!named(gap, "kanteHeatFill")[0].visible)
+        verify(!g.lookOf(0, 5).shown)
+        verify(!g.rowSummary(0).includes(g.nameOf(0, 5)), "screen readers skip the gap")
         m.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         keyClick(Qt.Key_End)
         compare([g.currentRow, g.currentColumn], [0, 22], "End: the last drawn cell of the row")
         keyClick(Qt.Key_Right)
@@ -416,7 +463,7 @@ TestCase {
         compare([g.currentRow, g.currentColumn], [3, 3], "the gap at (2, 3) is skipped")
         // A tap on a gap does nothing.
         const before = activations
-        mouseClick(g.cellAt(1, 4), 3, 3)
+        clickCell(g, 1, 4, 3, 3)
         compare(activations, before)
         // Cells change so that the current cell becomes a gap: it moves to a drawn one.
         g.currentRow = 0
@@ -437,7 +484,7 @@ TestCase {
         verify(view.width <= g.width - g.labelWidth)
         const label = named(g, "kanteHeatRowLabel")[2]
         const xBefore = label.mapToItem(g, 0, 0).x
-        const cell = g.cellAt(2, 0)
+        const cell = cellBox(g, 2, 0)
         const cellBefore = cell.mapToItem(g, 0, 0).x
         view.contentX = 200
         waitForRendering(g)
@@ -456,13 +503,13 @@ TestCase {
         const g = m.grid
         const view = named(g, "kanteHeatView")[0]
         function inView(r, c) {
-            const cell = g.cellAt(r, c)
+            const cell = cellBox(g, r, c)
             const x = cell.mapToItem(view, 0, 0).x
             return x - g.ringRoom >= -0.5 && x + cell.width + g.ringRoom <= view.width + 0.5
         }
         m.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         compare(view.contentX, 0)
         for (let i = 0; i < 12; i++) {
             keyClick(Qt.Key_Right)
@@ -485,7 +532,7 @@ TestCase {
         waitForRendering(g)
         const labels = named(g, "kanteHeatColumnLabel")
         compare(labels.length, 24)
-        const first = g.cellAt(0, 0).mapToItem(g, 0, 0).y
+        const first = cellBox(g, 0, 0).mapToItem(g, 0, 0).y
         const starts = []
         for (let i = 0; i < labels.length; i++) {
             const t = labels[i]
@@ -495,7 +542,7 @@ TestCase {
             const box = boxIn(t, g)
             verify(box[1] >= -0.5, "label " + i + " not above the grid")
             verify(box[3] <= first + 0.5, "label " + i + " ends above the cells")
-            const cell = g.cellAt(0, i)
+            const cell = cellBox(g, 0, i)
             const cx = cell.mapToItem(g, cell.width / 2, 0).x
             verify(box[0] >= cx - cell.width / 2 - 0.5 && box[2] <= cx + cell.width / 2 + 0.5, "label " + i + " over its column")
             starts.push(box[3])
@@ -526,7 +573,7 @@ TestCase {
         compare(label.width, 90)
         verify(label.truncated)
         compare(label.QQC2.ToolTip.text, "Shiho-nage omote und ura")
-        verify(g.cellAt(2, 0).mapToItem(g, 0, 0).x >= label.mapToItem(g, label.width, 0).x)
+        verify(cellBox(g, 2, 0).mapToItem(g, 0, 0).x >= label.mapToItem(g, label.width, 0).x)
         verify(!named(g, "kanteHeatRowLabel")[1].truncated, "a short name stays whole")
         g.rowLabelWidth = 0
         compare(g.labelWidth, g.naturalLabelWidth)
@@ -545,10 +592,10 @@ TestCase {
             const g = m.grid
             const ground = g.fillOf(-1)
             for (let l = 0; l <= 4; l++) {
-                const cell = g.cellAt(0, l)
-                compare(cell.level, l)
+                compare(g.levelAt(0, l), l)
                 g.moveTo(0, l)
-                verify(cell.activeFocus)
+                verify(focused(g, 0, l))
+                const cell = named(g, "kanteHeatCell")[0]
                 const ring = named(cell, "kanteHeatRing")[0]
                 const inner = named(cell, "kanteHeatRingInner")[0]
                 verify(ring.visible)
@@ -586,11 +633,17 @@ TestCase {
         verify(g.scrolling)
         const view = named(g, "kanteHeatView")[0]
         tryVerify(() => Math.abs(view.contentX - (view.contentWidth - view.width)) < 1, 1000, "at the right end")
-        const cell = g.cellAt(0, 0)
+        const cell = cellBox(g, 0, 0)
         const x = cell.mapToItem(view, 0, 0).x
         verify(x >= 0 && x + cell.width <= view.width + 0.5, "first column in view")
         const label = named(g, "kanteHeatRowLabel")[0]
         verify(label.mapToItem(o, 0, 0).x > view.mapToItem(o, 0, 0).x, "row labels on the right")
+        // A click lands on the cell standing there: the first column is on the right.
+        g.activated.connect(onActivated)
+        activations = 0
+        clickCell(g, 1, 0)
+        compare(activations, 1)
+        compare([lastRow, lastColumn], [1, 0])
     }
 
     // showEmpty false and no cell drawn: no Tab stop that shows nothing.
@@ -628,17 +681,16 @@ TestCase {
         verify(g.focusable(g.currentRow, g.currentColumn))
         // moveTo onto a gap does not take the focus there either.
         g.moveTo(1, 2)
-        verify(!g.cellAt(1, 2).activeFocus)
+        verify(!focused(g, 1, 2))
         verify(g.focusable(g.currentRow, g.currentColumn))
     }
 
     // Level 0 stands apart from a gap: a rule frame; a gap is not framed, nor its legend key.
     function test_levelZeroApartFromAGap() {
         const g = makeMap().grid
-        const zero = g.cellAt(0, 0)
-        compare(zero.level, 0)
-        verify(named(zero, "kanteHeatFill")[0].border.width > 0, "level 0 framed")
-        verify(named(g.cellAt(0, 1), "kanteHeatFill")[0].border.width === 0, "level 1 not")
+        compare(g.levelAt(0, 0), 0)
+        verify(g.lookOf(0, 0).framed, "level 0 framed")
+        verify(!g.lookOf(0, 1).framed, "level 1 not")
         const gapEntry = g.legendModel[g.legendModel.length - 1]
         compare(gapEntry.text, "keine Kombination")
         compare(gapEntry.frame, false)
@@ -654,10 +706,10 @@ TestCase {
     function test_flatScale() {
         const g = make()
         g.cells = [[0, 0, 0], [0, 0, 0]]
-        compare(g.cellAt(0, 0).level, 0)
+        compare(g.levelAt(0, 0), 0)
         compare(g.legendModel.map(e => e.text), ["0 %", "– Keine Daten"])
         g.cells = [[5, 5], [5, 5]]
-        compare(g.cellAt(1, 1).level, 0)
+        compare(g.levelAt(1, 1), 0)
         compare(g.legendModel.map(e => e.text), ["5 %", "– Keine Daten"])
     }
 
@@ -670,7 +722,7 @@ TestCase {
         waitForRendering(chain)
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         g.currentColumn = 1
         tryVerify(() => named(g, "kanteHeatCell").some(c => c.activeFocus), 1000, "a cell has the focus again")
         const cell = named(g, "kanteHeatCell").filter(c => c.activeFocus)[0]
@@ -680,7 +732,7 @@ TestCase {
         // 1.64: the nearest drawn cell of the row, the one further on.
         compare([g.currentRow, g.currentColumn], [0, 2])
         keyClick(Qt.Key_Right)
-        verify(g.cellAt(0, 3).activeFocus, "the next key moves on")
+        verify(focused(g, 0, 3), "the next key moves on")
     }
 
     // Focus moves to a cell whose row with the old column would be a gap: it stays there.
@@ -693,19 +745,19 @@ TestCase {
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
         g.moveTo(0, 2)
-        verify(g.cellAt(0, 2).activeFocus)
+        verify(focused(g, 0, 2))
         // Row 1 with column 2 is a gap on the way to (1, 1).
-        g.cellAt(1, 1).forceActiveFocus(Qt.TabFocusReason)
+        g.currentRow = 1
+        g.currentColumn = 1
         wait(50)
-        verify(g.cellAt(1, 1).activeFocus, "focused cell keeps the focus")
+        verify(focused(g, 1, 1), "focused cell keeps the focus")
         compare([g.currentRow, g.currentColumn], [1, 1])
         // The same by a click.
         g.moveTo(0, 2)
-        verify(g.cellAt(0, 2).activeFocus)
-        const target = g.cellAt(1, 1)
-        mouseClick(target, target.width / 2, target.height / 2)
+        verify(focused(g, 0, 2))
+        clickCell(g, 1, 1)
         wait(50)
-        verify(target.activeFocus, "clicked cell keeps the focus")
+        verify(focused(g, 1, 1), "clicked cell keeps the focus")
         compare([g.currentRow, g.currentColumn], [1, 1])
     }
 }

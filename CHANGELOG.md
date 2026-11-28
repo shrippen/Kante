@@ -9,7 +9,7 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column and a scale bar for a plan.
+Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan and a heat grid that opens and updates in a fraction of the time.
 
 #### New
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
@@ -17,6 +17,7 @@ Captions on a plan that stay readable over what lies beneath, an edge grip for a
 - `KanteScaleBar`: a bar with end ticks and its length ("0,5 m") for a plan. It takes the pixels per metre, picks the longest round length that fits a target width and writes it in the locale's decimal separator.
 
 #### Improved
+- `KanteHeatGrid` draws its cells in one canvas instead of about seven items per cell, and keeps one item for the focus and one for the hover tooltip; screen readers hear a row at a time (an item per row with the role `Row`, named with its cells), as in `KanteCalendarHeatmap`, plus the focused cell. A grid of 25 rows and 40 columns has 178 items instead of 7197, takes about 43 ms to create instead of 300 and about 9 ms for new `cells` instead of 80 (measured on a loaded machine). Look, keys, tooltips, clicks and accessible names stay. `cellAt` still gives every cell an item to hang a mark on; `cellRect`, `levelAt`, `lookOf` and `rowSummary` are new.
 - `KanteShapeCanvas` draws and updates faster with the same picture. The grid draws only the lines in view, and a new plan reuses the caption items instead of building them again. With 610 shapes and 272 captions a frame takes 9 ms instead of 15 ms while panning, 12 ms instead of 18 ms while zooming, 15 ms instead of 22 ms while a plan plays and 14 ms instead of 52 ms for a new plan. A caption item that has no caption is hidden and kept for the next plan.
 
 #### Fixed
@@ -26,7 +27,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte und eine Maßstabsleiste für einen Plan.
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
@@ -34,6 +35,7 @@ Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, e
 - `KanteScaleBar`: eine Leiste mit Endstrichen und ihrer Länge („0,5 m“) für einen Plan. Sie nimmt die Pixel je Meter, wählt die längste runde Länge, die in eine Zielbreite passt, und schreibt sie mit dem Dezimaltrennzeichen der Sprache.
 
 #### Verbessert
+- `KanteHeatGrid` zeichnet seine Zellen in einem Canvas statt in rund sieben Items je Zelle und hält ein Item für den Fokus und eines für den Hover-Tooltip; Screenreader hören eine Zeile nach der anderen (ein Item je Zeile mit der Rolle `Row`, benannt mit den Namen ihrer Zellen), wie bei `KanteCalendarHeatmap`, dazu die fokussierte Zelle. Ein Raster aus 25 Zeilen und 40 Spalten hat 178 statt 7197 Items, braucht zum Anlegen etwa 43 statt 300 ms und für neue `cells` etwa 9 statt 80 ms (auf einem ausgelasteten Rechner gemessen). Aussehen, Tasten, Tooltips, Klicks und zugängliche Namen bleiben. `cellAt` liefert weiter für jede Zelle ein Item, an das sich eine Markierung hängen lässt; `cellRect`, `levelAt`, `lookOf` und `rowSummary` sind neu.
 - `KanteShapeCanvas` zeichnet und aktualisiert schneller, mit demselben Bild. Das Gitter zeichnet nur die Linien im Sichtbereich, und ein neuer Plan nimmt die Beschriftungs-Items wieder, statt sie neu zu bauen. Mit 610 Formen und 272 Beschriftungen braucht ein Frame beim Verschieben 9 ms statt 15 ms, beim Zoomen 12 ms statt 18 ms, während ein Plan abgespielt wird 15 ms statt 22 ms und für einen neuen Plan 14 ms statt 52 ms. Ein Beschriftungs-Item ohne Beschriftung wird versteckt und für den nächsten Plan behalten.
 
 #### Behoben

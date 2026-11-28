@@ -44,8 +44,8 @@ TestCase {
     }
 
     function origin(grid) {
-        const cell = grid.cellAt(0, 0)
-        return cell.mapToItem(grid, 0, 0)
+        const cell = grid.cellRect(0, 0)
+        return Qt.point(cell.x, cell.y)
     }
 
     function test_cells_stay() {
