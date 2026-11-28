@@ -303,4 +303,10 @@ TestCase {
         list.push({ kind: "line", points: [0, 3, 20, 12], width: 0.4, label: "green", key: "g1" })
         check("runs", { contentWidth: 20, contentHeight: 15, gridStep: 1, zoom: 19, panX: 10, panY: 10 }, list)
     }
+
+    // A circle whose centre lies left of the view but whose rim reaches in: it is drawn.
+    function test_circleRimReachesIn() {
+        const list = [{ kind: "circle", points: [-1, 7], radius: 3, label: "red", fill: "none", width: 0.1, key: "rim" }]
+        check("rim", { contentWidth: 20, contentHeight: 15, gridStep: 0, zoom: 19, panX: 0, panY: 10 }, list)
+    }
 }
