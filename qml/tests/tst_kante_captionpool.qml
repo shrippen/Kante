@@ -153,4 +153,46 @@ TestCase {
         compare(shown(c)[1].parent.x, before + 2 * c.zoom)
         compare(shown(c)[1].text, "T1")
     }
+
+    // Pooled items without a caption read no view property: a pan after a big plan costs what it
+    // does on a fresh canvas. Compared as a ratio (same pans, runs interleaved, medians), so
+    // machine load cancels out.
+    function msPans(c) {
+        const t0 = Date.now()
+        for (let i = 0; i < pans; i++) {
+            c.panX += 1
+            c.zoom *= 1.001
+        }
+        return Date.now() - t0
+    }
+
+    function median(list) {
+        list.sort(function (a, b) { return a - b })
+        return list[Math.floor(list.length / 2)]
+    }
+
+    readonly property int pans: 100
+    readonly property real maxPoolRatio: 3
+
+    function test_pooledItemsCostNothingOnPan() {
+        const fresh = createTemporaryObject(canvasComponent, tc.Window.contentItem)
+        const pooled = createTemporaryObject(canvasComponent, tc.Window.contentItem)
+        fresh.shapes = captioned(10)
+        pooled.shapes = captioned(300)
+        wait(20)
+        pooled.shapes = captioned(10)
+        wait(20)
+        msPans(fresh)
+        msPans(pooled)
+
+        const a = []
+        const b = []
+        for (let r = 0; r < 7; r++) {
+            a.push(msPans(fresh))
+            b.push(msPans(pooled))
+        }
+        const ratio = median(b) / Math.max(1, median(a))
+        console.log("pans ms: fresh " + median(a) + ", pooled " + median(b))
+        verify(ratio <= maxPoolRatio, "pan after a big plan " + ratio.toFixed(1) + "x a fresh canvas (max " + maxPoolRatio + "x)")
+    }
 }

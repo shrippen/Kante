@@ -758,26 +758,28 @@ FocusScope {
                 required property bool center
                 readonly property bool sized: size > 0
                 // Font size on screen; 0 when too small to read.
-                readonly property real px: !sized ? root._fontPx : (size * root.zoom < root._minCaptionPx ? 0 : size * root.zoom)
+                readonly property real px: !used ? 0 : !sized ? root._fontPx : (size * root.zoom < root._minCaptionPx ? 0 : size * root.zoom)
                 readonly property real dp: sized ? Math.max(1, Math.round(px)) : px
-                readonly property real k: px / dp
+                readonly property real k: dp > 0 ? px / dp : 1
                 readonly property real gap: sized ? px * root._captionGapEm : KanteStyle.unit(4)
                 readonly property real lineH: dp * root._lineSpacing
                 readonly property int rows: text.split("\n").length - 1
+                // A pooled row without a caption (`used` false) reads no view property, so a pan or zoom
+                // costs it nothing.
                 // Anchor in view pixels, then where the first line's middle lies from it.
-                readonly property real vx: root.panX + root.zoom * (mx + r) + gx * gap
-                readonly property real vy: root.panY + root.zoom * my + gy * gap
+                readonly property real vx: !used ? 0 : root.panX + root.zoom * (mx + r) + gx * gap
+                readonly property real vy: !used ? 0 : root.panY + root.zoom * my + gy * gap
                 readonly property real first: topLeft ? gap + px / 2 : -rows * px * root._lineSpacing / 2
                 readonly property real reach: text.length * root._emsPerChar * px
                 readonly property real turnReach: reach + rows * px * root._lineSpacing + gap + 2 * px
-                readonly property bool out: rot
+                readonly property bool out: !used ? false : rot
                     ? vx + turnReach < 0 || vx - turnReach > root.width || vy + turnReach < 0 || vy - turnReach > root.height
                     : vx + (topLeft ? gap : 0) + reach < 0 || vx + (topLeft ? gap : 0) - reach > root.width
                       || vy + first + rows * px * root._lineSpacing + px < 0 || vy + first - px > root.height
 
                 visible: used && px > 0 && !out
-                x: root.zoom * (mx + r) + gx * gap
-                y: root.zoom * my + gy * gap
+                x: !used ? 0 : root.zoom * (mx + r) + gx * gap
+                y: !used ? 0 : root.zoom * my + gy * gap
                 rotation: rot
                 scale: k
                 transformOrigin: Item.TopLeft
