@@ -192,6 +192,7 @@ FocusScope {
     /** All values alike on the scale: one level (0). */
     readonly property bool flat: scaleMax - scaleMin <= 0
 
+    property var _cellItems: ({})
     /** Right to left: the first column stands on the right. */
     readonly property bool _rtl: header.effectiveLayoutDirection === Qt.RightToLeft
     /**
@@ -448,9 +449,30 @@ FocusScope {
     function ringInnerOf(level) {
         return KanteStyle.inkOn(fillOf(level))
     }
-    /** The focus item if it stands on row r, column c, else null (the cells are drawn, not items). */
+    /**
+     * An item lying over the cell at row r, column c (null outside the grid), with `row`, `column`,
+     * `value`, `level`, `text`, `shown` and `current`. The cells are drawn, not items, so it is made
+     * when asked for and kept; an app may hang something on it (a mark that follows the scroll).
+     */
     function cellAt(r, c) {
-        return r === currentRow && c === currentColumn && focusable(r, c) ? cursor : null
+        if (r < 0 || r >= rowCount || c < 0 || c >= columnCount) {
+            return null
+        }
+        const key = r + "," + c
+        if (!_cellItems[key]) {
+            _cellItems[key] = cellComponent.createObject(cellArea, { row: r, column: c })
+        }
+        return _cellItems[key]
+    }
+    /** Takes away the items of cells that are gone. */
+    function _prune() {
+        for (const key of Object.keys(_cellItems)) {
+            const item = _cellItems[key]
+            if (item.row >= rowCount || item.column >= columnCount) {
+                item.destroy()
+                delete _cellItems[key]
+            }
+        }
     }
     /** Level 0 to 4 of a cell, -1 for no data. */
     function levelAt(r, c) {
@@ -569,10 +591,7 @@ FocusScope {
         }
         currentRow = rr
         currentColumn = cc
-        const cell = cellAt(currentRow, currentColumn)
-        if (cell) {
-            cell.forceActiveFocus(Qt.TabFocusReason)
-        }
+        cursor.forceActiveFocus(Qt.TabFocusReason)
     }
     /** Moves the focus from (r, c) by (dr, dc) to the next focusable cell; stays at the edge. */
     function step(r, c, dr, dc) {
@@ -641,6 +660,7 @@ FocusScope {
      * the nearest drawn cell, so the focus stays where it was and the view does not jump.
      */
     function clampCurrent() {
+        _prune()
         const r = Math.max(0, Math.min(rowCount - 1, currentRow))
         const c = Math.max(0, Math.min(columnCount - 1, currentColumn))
         const to = nearestOf(r, c) || [r, c]
@@ -674,18 +694,16 @@ FocusScope {
     function focusCurrent() {
         // The app may have set the current cell onto a gap: move it onto a drawn cell first.
         clampCurrent()
-        const cell = focusable(currentRow, currentColumn) ? cellAt(currentRow, currentColumn) : null
-        if (activeFocus && cell && !cell.activeFocus) {
-            cell.forceActiveFocus(Qt.TabFocusReason)
+        if (activeFocus && focusable(currentRow, currentColumn) && !cursor.activeFocus) {
+            cursor.forceActiveFocus(Qt.TabFocusReason)
         }
     }
     Keys.onPressed: function (event) {
         clampCurrent()
-        const cell = focusable(currentRow, currentColumn) ? cellAt(currentRow, currentColumn) : null
-        if (!interactive || !cell || cell.activeFocus) {
+        if (!interactive || !focusable(currentRow, currentColumn) || cursor.activeFocus) {
             return
         }
-        cell.forceActiveFocus(Qt.TabFocusReason)
+        cursor.forceActiveFocus(Qt.TabFocusReason)
         event.accepted = true
     }
 
@@ -705,9 +723,8 @@ FocusScope {
     }
     /** After a size change: the focused cell stays in view, else the first column shows (right to left the right end). */
     function keepInView() {
-        const cell = cellAt(currentRow, currentColumn)
-        if (cell && cell.activeFocus) {
-            reveal(cell)
+        if (cursor.activeFocus && focusable(currentRow, currentColumn)) {
+            reveal(cursor)
         } else {
             view.contentX = header.effectiveLayoutDirection === Qt.RightToLeft ? Math.max(0, view.contentWidth - view.width) : 0
         }
@@ -725,6 +742,24 @@ FocusScope {
     Accessible.role: Accessible.Table
     Accessible.name: accessibleName
 
+    // What cellAt gives: an item over a cell, with the state the cell's delegate once had.
+    Component {
+        id: cellComponent
+        Item {
+            required property int row
+            required property int column
+            objectName: "kanteHeatCellItem"
+            readonly property real value: grid.valueOf(row, column)
+            readonly property int level: grid.levelOf(value)
+            readonly property string text: grid.textOf(row, column)
+            readonly property bool shown: grid.showEmpty || !grid.isEmpty(row, column)
+            readonly property bool current: grid.currentRow === row && grid.currentColumn === column
+            x: grid._cellX(column)
+            y: grid._cellY(row)
+            width: grid.cellWidth
+            height: grid.cellSide
+        }
+    }
     FontMetrics {
         id: labelMetrics
         font: grid.labelFont

@@ -315,6 +315,77 @@ TestCase {
         compare(activations, 0, "between two cells")
     }
 
+    // Apps hang things on a cell (Mitori parents a marker ring to the tapped one) and read its
+    // state: cellAt gives every cell an item that lies over it, follows the scroll and the data.
+    Component {
+        id: markComponent
+        Rectangle {
+            objectName: "mark"
+            anchors.fill: parent
+            color: "transparent"
+        }
+    }
+    function test_cellAtGivesEveryCellAnItem() {
+        const m = makeMap()
+        const g = m.grid
+        verify(g.cellAt(-1, 0) === null)
+        verify(g.cellAt(0, 24) === null)
+        verify(g.cellAt(4, 0) === null)
+        // A gap is an item too, not drawn.
+        const gap = g.cellAt(0, 5)
+        verify(gap)
+        verify(!gap.shown)
+        compare([gap.row, gap.column], [0, 5])
+        const cell = g.cellAt(1, 3)
+        verify(cell.shown)
+        compare(cell.level, g.levelAt(1, 3))
+        compare(cell.value, g.valueOf(1, 3))
+        compare(cell.text, g.textOf(1, 3))
+        compare(g.cellAt(1, 3), cell, "the same item each time")
+        // Exactly over its cell, and after a scroll.
+        const view = named(g, "kanteHeatView")[0]
+        function same() {
+            const p = g.cellRect(1, 3)
+            const q = cell.mapToItem(g, 0, 0)
+            fuzzyCompare(q.x, p.x, 0.5)
+            fuzzyCompare(q.y, p.y, 0.5)
+            fuzzyCompare(cell.width, p.width, 0.5)
+            fuzzyCompare(cell.height, p.height, 0.5)
+        }
+        same()
+        view.contentX = 120
+        same()
+        // A mark on a cell stays there while the focus moves.
+        const mark = markComponent.createObject(cell)
+        g.moveTo(0, 0)
+        g.moveTo(2, 1)
+        compare(mark.parent, cell)
+        fuzzyCompare(mark.mapToItem(g, 0, 0).x, g.cellRect(1, 3).x, 0.5)
+        // The state follows the data.
+        const cells = g.cells.map(row => row.slice())
+        cells[1][3] = { value: 4, label: "4" }
+        g.cells = cells
+        tryCompare(cell, "level", 4)
+        compare(cell.text, "4")
+        // A tap on the item lands on the cell.
+        activations = 0
+        view.contentX = 0
+        // The focus tooltip of the cell moved to would lie over it: take the focus away first.
+        m.before.forceActiveFocus()
+        wait(50)
+        mouseClick(cell)
+        compare(activations, 1)
+        compare([lastRow, lastColumn], [1, 3])
+        verify(cell.current)
+        verify(focused(g, 1, 3))
+        verify(!g.cellAt(0, 0).current)
+        // Fewer columns: the item of a cell that is gone goes with it.
+        g.columnLabels = []
+        g.cells = cells.map(row => row.slice(0, 4))
+        verify(g.cellAt(1, 3))
+        verify(g.cellAt(1, 4) === null)
+    }
+
     // Gapped column labels (only every third fret written): the name says the real fret.
     function test_gappedLabelsKeepTheRealName() {
         const g = make()
