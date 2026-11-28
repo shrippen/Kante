@@ -757,15 +757,13 @@ FocusScope {
                 required property bool topLeft
                 required property bool center
                 readonly property bool sized: size > 0
-                // Font size on screen; 0 when too small to read.
+                // Font size on screen; 0 when too small to read. A row not `used` reads no view property.
                 readonly property real px: !used ? 0 : !sized ? root._fontPx : (size * root.zoom < root._minCaptionPx ? 0 : size * root.zoom)
                 readonly property real dp: sized ? Math.max(1, Math.round(px)) : px
                 readonly property real k: dp > 0 ? px / dp : 1
                 readonly property real gap: sized ? px * root._captionGapEm : KanteStyle.unit(4)
                 readonly property real lineH: dp * root._lineSpacing
                 readonly property int rows: text.split("\n").length - 1
-                // A pooled row without a caption (`used` false) reads no view property, so a pan or zoom
-                // costs it nothing.
                 // Anchor in view pixels, then where the first line's middle lies from it.
                 readonly property real vx: !used ? 0 : root.panX + root.zoom * (mx + r) + gx * gap
                 readonly property real vy: !used ? 0 : root.panY + root.zoom * my + gy * gap
