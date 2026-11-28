@@ -773,6 +773,13 @@ FocusScope {
             y: grid._cellY(row)
             width: grid.cellWidth
             height: grid.cellSide
+            // An app may focus a cell's item: the cell becomes current and the focus item takes over,
+            // so the next key moves from this cell.
+            onActiveFocusChanged: {
+                if (activeFocus) {
+                    grid.moveTo(row, column)
+                }
+            }
         }
     }
     FontMetrics {

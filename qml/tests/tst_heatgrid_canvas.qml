@@ -241,6 +241,26 @@ TestCase {
         waitForRendering(g)
     }
 
+    // Mitori's keys test: the item of a cell takes the focus, the next key moves from that cell.
+    function test_focusOnACellItem() {
+        activations = 0
+        const m = createTemporaryObject(mapComponent, tc.Window.contentItem)
+        waitForRendering(m)
+        const g = m.grid
+        const cell = g.cellAt(1, 2)
+        cell.forceActiveFocus(Qt.TabFocusReason)
+        compare([g.currentRow, g.currentColumn], [1, 2])
+        verify(focused(g, 1, 2), "the focus item stands on it")
+        keyClick(Qt.Key_Right)
+        compare([g.currentRow, g.currentColumn], [1, 3])
+        keyClick(Qt.Key_Return)
+        compare(activations, 1)
+        compare([lastRow, lastColumn], [1, 3])
+        // A gap takes no focus.
+        g.cellAt(0, 5).forceActiveFocus(Qt.TabFocusReason)
+        compare(g.currentColumn, 3)
+    }
+
     // Apps hang things on a cell (Mitori parents a marker ring to the tapped one) and read its
     // state: cellAt gives every cell an item that lies over it, follows the scroll and the data.
     Component {
