@@ -398,6 +398,30 @@ FocusScope {
         c.my = c.rot ? pts[1] : Math.min(...ys)
         return c
     }
+    // The box of each shape in model units, [x0, y0, x1, y1] one after the other: worked out when the
+    // shapes change, not at every paint. A circle's box holds its radius.
+    function _bounds(list) {
+        const out = new Array(4 * list.length)
+        for (let n = 0; n < list.length; n++) {
+            const s = list[n]
+            const pts = s.points || []
+            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+            for (let i = 0; i + 1 < pts.length; i += 2) {
+                x0 = Math.min(x0, pts[i])
+                x1 = Math.max(x1, pts[i])
+                y0 = Math.min(y0, pts[i + 1])
+                y1 = Math.max(y1, pts[i + 1])
+            }
+            const r = s.kind === "circle" ? s.radius || 0 : 0
+            out[4 * n] = x0 - r
+            out[4 * n + 1] = y0 - r
+            out[4 * n + 2] = x1 + r
+            out[4 * n + 3] = y1 + r
+        }
+        return out
+    }
+    readonly property var _boxes: _bounds(shapes)
+
     readonly property var _captions: _spots(shapes)
     on_CaptionsChanged: _fitCaptionRows()
 
@@ -489,22 +513,13 @@ FocusScope {
             return c
         }
 
-        // Does shape s, stroked `lineW` wide in view pixels, reach into the view.
-        function _onScreen(s, lineW) {
-            const pts = s.points || []
-            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
-            for (let i = 0; i + 1 < pts.length; i += 2) {
-                x0 = Math.min(x0, pts[i])
-                x1 = Math.max(x1, pts[i])
-                y0 = Math.min(y0, pts[i + 1])
-                y1 = Math.max(y1, pts[i + 1])
-            }
-            const r = s.kind === "circle" ? s.radius || 0 : 0
-            const reach = lineW / 2 + KanteStyle.unit(2) + 1
-            return root.panX + (x1 + r) * root.zoom + reach >= 0
-                && root.panX + (x0 - r) * root.zoom - reach <= width
-                && root.panY + (y1 + r) * root.zoom + reach >= 0
-                && root.panY + (y0 - r) * root.zoom - reach <= height
+        // Does shape n, with `reach` view pixels of stroke around its box, reach into the view.
+        function _onScreen(n, reach) {
+            const b = root._boxes
+            return root.panX + b[4 * n + 2] * root.zoom + reach >= 0
+                && root.panX + b[4 * n] * root.zoom - reach <= width
+                && root.panY + b[4 * n + 3] * root.zoom + reach >= 0
+                && root.panY + b[4 * n + 1] * root.zoom - reach <= height
         }
         onImageLoaded: requestPaint()
 
@@ -646,7 +661,9 @@ FocusScope {
             _dashKey = "solid"
 
             const frame = KanteStyle.unit(2)
-            for (const s of root.shapes) {
+            const list = root.shapes
+            for (let n = 0; n < list.length; n++) {
+                const s = list[n]
                 if (s.kind === "image") {
                     _image(ctx, s)
                     continue
@@ -654,7 +671,8 @@ FocusScope {
 
                 const color = _color(s.label)
                 const lineW = Math.max(1, (s.width || 0) * root.zoom)
-                if (!_onScreen(s, s.selected === true ? lineW + 2 * frame : lineW) || !_trace(ctx, s)) {
+                const reach = (s.selected === true ? lineW + 2 * frame : lineW) / 2 + frame + 1
+                if (!_onScreen(n, reach) || !_trace(ctx, s)) {
                     continue
                 }
 
