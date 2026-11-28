@@ -315,6 +315,90 @@ TestCase {
         compare(activations, 0, "between two cells")
     }
 
+    // The picture: per level the fill, the frame (level 0 and no data only) and the number are
+    // in the pixels. The grid is on the ground so that a fill with alpha reads as it is shown.
+    Component {
+        id: pictureComponent
+        Rectangle {
+            property alias grid: pictureGrid
+            width: 400
+            height: 120
+            color: KanteStyle.backgroundColor
+            KanteHeatGrid {
+                id: pictureGrid
+                x: 10
+                y: 10
+                width: 380
+                legend: false
+                minValue: 0
+                maxValue: 4
+                formatter: v => "88"
+                emptyText: "88"
+                cells: [[0, 1, 2, 3, 4, null]]
+            }
+        }
+    }
+    function near(a, b, tolerance) {
+        return Math.abs(a.r - b.r) <= tolerance && Math.abs(a.g - b.g) <= tolerance && Math.abs(a.b - b.b) <= tolerance
+    }
+    function dist(a, b) {
+        return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b)
+    }
+    // Pixels of the cell's inner part nearer to `ink` than halfway from `base`.
+    function inked(img, box, ink, base) {
+        const half = dist(ink, base) / 2
+        let n = 0
+        for (let y = box.y + 3; y < box.y + box.height - 3; y++) {
+            for (let x = box.x + 3; x < box.x + box.width - 3; x++) {
+                if (dist(img.pixel(x, y), ink) < half) {
+                    n++
+                }
+            }
+        }
+        return n
+    }
+    function test_pictureOfEveryLevel() {
+        for (const dark of [true, false]) {
+            KanteStyle.preferDark = dark
+            if (!dark && !KanteStyle.light) {
+                skip("the platform theme is dark: no Leinen here")
+            }
+            const o = createTemporaryObject(pictureComponent, tc.Window.contentItem)
+            const g = o.grid
+            waitForRendering(o)
+            const ground = g.fillOf(-1)
+            // The canvas paints with the next frame: wait for the last level's fill.
+            const last = g.cellRect(0, 4)
+            tryVerify(() => !near(grabImage(o).pixel(g.x + last.x + 6, g.y + last.y + last.height / 2), ground, 0.03), 2000, "painted")
+            const img = grabImage(o)
+            for (let c = 0; c < 6; c++) {
+                const level = g.levelAt(0, c)
+                const look = g.lookOf(0, c)
+                const where = (dark ? "dark" : "light") + " level " + level + ": "
+                const box = g.cellRect(0, c)
+                const px = (dx, dy) => img.pixel(g.x + box.x + dx, g.y + box.y + dy)
+                const fill = level < 0 ? ground : g.fillOf(level)
+                // Fill, between the frame and the number.
+                verify(near(px(6, box.height / 2), fill, 0.03), where + "fill " + px(6, box.height / 2) + " want " + fill)
+                // The frame lies on the ground, on the very edge; no other level has one.
+                const edge = look.framed ? g.over(KanteStyle.frameColor, ground) : fill
+                verify(near(px(0, box.height / 2), edge, 0.03), where + "edge " + px(0, box.height / 2) + " want " + edge)
+                // The number, in its ink, on its plate where it needs one.
+                const base = look.plate ? ground : fill
+                const area = { x: g.x + box.x, y: g.y + box.y, width: box.width, height: box.height }
+                verify(inked(img, area, look.ink, base) >= 4, where + "number")
+            }
+            // Without numbers no ink.
+            g.showValues = false
+            wait(100)
+            const bare = grabImage(o)
+            const look = g.lookOf(0, 1)
+            const box = g.cellRect(0, 1)
+            compare(inked(bare, { x: g.x + box.x, y: g.y + box.y, width: box.width, height: box.height },
+                          look.ink, look.plate ? ground : g.fillOf(1)), 0, "no number without showValues")
+        }
+    }
+
     // Apps hang things on a cell (Mitori parents a marker ring to the tapped one) and read its
     // state: cellAt gives every cell an item that lies over it, follows the scroll and the data.
     Component {
