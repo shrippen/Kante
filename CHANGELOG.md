@@ -9,9 +9,10 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-An edge grip for a folded column and a scale bar for a plan.
+Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column and a scale bar for a plan.
 
 #### New
+- `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
 - `KanteEdgeGrip`: an upright strip at the edge of a window that stands for a folded column, with a symbol over the name turned along the strip. A click, Enter or Space asks to open the column; the app owns the state. It has a focus frame, a tooltip and a screen-reader description.
 - `KanteScaleBar`: a bar with end ticks and its length ("0,5 m") for a plan. It takes the pixels per metre, picks the longest round length that fits a target width and writes it in the locale's decimal separator.
 
@@ -19,9 +20,10 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Ein Randgriff für eine eingeklappte Spalte und eine Maßstabsleiste für einen Plan.
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte und eine Maßstabsleiste für einen Plan.
 
 #### Neu
+- `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
 - `KanteEdgeGrip`: ein senkrechter Streifen am Fensterrand, der für eine eingeklappte Spalte steht, mit einem Symbol über dem Namen, der entlang des Streifens gedreht ist. Ein Klick, Enter oder Leertaste bittet darum, die Spalte zu öffnen; den Zustand führt die App. Er hat einen Fokusrahmen, einen Tooltip und eine Beschreibung für Screenreader.
 - `KanteScaleBar`: eine Leiste mit Endstrichen und ihrer Länge („0,5 m“) für einen Plan. Sie nimmt die Pixel je Meter, wählt die längste runde Länge, die in eine Zielbreite passt, und schreibt sie mit dem Dezimaltrennzeichen der Sprache.
 

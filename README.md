@@ -792,10 +792,11 @@ The keyboard view for Kontra's bass over MIDI (persona P5 Aylin, a keyboarder wh
 
 ### Added in Kante 1.86
 
-From Klappe: an edge grip for a folded column and a scale bar for a plan.
+From Klappe: a caption halo for plans, an edge grip for a folded column and a scale bar for a plan.
 
 | Element | Web | QML |
 |---|---|---|
+| Shape canvas: caption halo | – | `KanteShapeCanvas.captionHalo` (from Klappe: names and measures on a floor plan crossed by view cones and walls; default `false`): draws every caption with `Text.Outline` in `KanteStyle.backgroundColor`, the theme's ground, so it reads over tinted shapes and lines in light and dark. Nothing else changes; with `false` the captions are as before. Test `qml/tests/tst_kante_captionhalo.qml` |
 | Edge grip | – | `KanteEdgeGrip`: an upright strip (`heightMedium` wide) at the edge of a window or view that stands for a folded column: symbol (`iconSource`) over the name (`title`) turned along the strip, bottom to top at `edge: Qt.LeftEdge`, top to bottom at `Qt.RightEdge`. Click, Enter, Return and Space send `toggled()`; the app owns the column and `expanded` (open: frame and ink in the focus colour). Its height is that of symbol and name unless the app sets one; then both stand as one group in the middle and the name is elided when it does not fit. Tab focus with a frame, tooltip and screen-reader description from `expandText`/`collapseText`, role button named `title`. Test `qml/tests/tst_kante_edgegrip.qml`; gallery section "randgriff" |
 | Scale bar | – | `KanteScaleBar`: `pixelsPerUnit` (px per metre) in, the longest round length of `lengths` (default 0.1 to 50) not wider than `targetWidth` (default `unit(120)`) out as `length`; draws a bar with end ticks and the label, in the locale's decimal separator ("0,5 m"; `unit`, `locale`, or `formatter(length, unit)` for another wording). Hidden when `pixelsPerUnit` is 0. Test `qml/tests/tst_kante_scalebar.qml`; gallery section "maßstabsleiste" |
 
