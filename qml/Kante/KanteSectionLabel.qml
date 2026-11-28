@@ -19,13 +19,23 @@ Item {
     property alias color: shown.color
     property alias elide: shown.elide
     property alias horizontalAlignment: shown.horizontalAlignment
+    property alias verticalAlignment: shown.verticalAlignment
+    property alias wrapMode: shown.wrapMode
+    property alias maximumLineCount: shown.maximumLineCount
+    property alias lineHeight: shown.lineHeight
+    property alias textFormat: shown.textFormat
     property alias contentWidth: shown.contentWidth
     property alias contentHeight: shown.contentHeight
     property alias truncated: shown.truncated
-    property real bottomPadding: rule ? KanteStyle.unit(6) : 0
+    property alias padding: shown.padding
+    property alias topPadding: shown.topPadding
+    property alias leftPadding: shown.leftPadding
+    property alias rightPadding: shown.rightPadding
+    property alias bottomPadding: shown.bottomPadding
 
     implicitWidth: shown.implicitWidth
-    implicitHeight: shown.implicitHeight + bottomPadding
+    implicitHeight: shown.implicitHeight
+    baselineOffset: shown.baselineOffset
     opacity: KanteStyle.active ? 1 : 0.85
 
     Accessible.role: Accessible.StaticText
@@ -33,13 +43,13 @@ Item {
 
     QQC2.Label {
         id: shown
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
+        anchors.fill: parent
+        Accessible.ignored: true
         text: KanteStyle.caps(label.text, font)
         font: KanteStyle.active ? KanteStyle.labelFont() : Qt.font({ family: KanteStyle.smallFont.family, pointSize: KanteStyle.smallFont.pointSize, bold: true })
         color: KanteStyle.active ? KanteStyle.mutedTextColor : Kirigami.Theme.textColor
         elide: Text.ElideRight
+        bottomPadding: label.rule ? KanteStyle.unit(6) : 0
     }
 
     Rectangle {

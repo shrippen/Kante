@@ -44,6 +44,7 @@ ColumnLayout {
                 visible: day.d.entries.length === 0
                 Layout.topMargin: KanteStyle.unit(6)
                 text: KanteStyle.caps(agenda.emptyText, font)
+                Accessible.name: agenda.emptyText
                 color: KanteStyle.disabledTextColor
                 font: KanteStyle.labelFont()
             }
@@ -83,6 +84,7 @@ ColumnLayout {
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         text: KanteStyle.caps(entry.e.title, font)
+                        Accessible.name: entry.e.title
                         color: KanteStyle.textColor
                         font: KanteStyle.labelFont()
                     }

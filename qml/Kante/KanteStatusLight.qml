@@ -43,6 +43,7 @@ Item {
         spacing: KanteStyle.unit(4)
         Text {
             text: KanteStyle.caps(light.name, font)
+            Accessible.name: light.name
             color: KanteStyle.strongTextColor
             font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize * 1.05)
         }

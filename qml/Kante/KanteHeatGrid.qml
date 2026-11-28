@@ -925,7 +925,7 @@ FocusScope {
             Text {
                 id: legendTitleText
                 visible: grid.legendTitle !== ""
-                text: KanteStyle.caps(grid.legendTitle, font)
+                text: KanteStyle.caps(grid.legendTitle, font); Accessible.name: grid.legendTitle
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }

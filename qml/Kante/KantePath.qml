@@ -111,6 +111,7 @@ Column {
                 Text {
                     width: parent.width
                     text: KanteStyle.caps(node.modelData.title || "", font)
+                    Accessible.name: node.modelData.title || ""
                     color: KanteStyle.strongTextColor
                     font: KanteStyle.titleFont(KanteStyle.defaultFont.pointSize)
                     elide: Text.ElideRight
@@ -118,6 +119,7 @@ Column {
                 Text {
                     width: parent.width
                     text: KanteStyle.caps([node.modelData.meta || "", node.locked ? path.lockedText : ""].filter(s => s.length > 0).join(" · "), font)
+                    Accessible.name: [node.modelData.meta || "", node.locked ? path.lockedText : ""].filter(s => s.length > 0).join(" · ")
                     visible: text.length > 0
                     color: KanteStyle.mutedTextColor
                     font: KanteStyle.labelFont()

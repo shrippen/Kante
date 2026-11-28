@@ -345,6 +345,7 @@ FocusScope {
                     bottomPadding: KanteStyle.unit(3)
                     elide: Text.ElideRight
                     text: KanteStyle.caps(visible ? root.sectionAt(row.modelIndex) : "", font)
+                    Accessible.name: visible ? root.sectionAt(row.modelIndex) : ""
                     color: KanteStyle.mutedTextColor
                     font: KanteStyle.labelFont()
                 }

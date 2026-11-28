@@ -334,6 +334,7 @@ FocusScope {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: KanteStyle.caps(bar.speedText, font)
+                Accessible.name: bar.speedText
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }

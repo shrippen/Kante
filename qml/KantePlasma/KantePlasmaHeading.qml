@@ -31,6 +31,7 @@ PlasmaExtras.Heading {
         anchors.verticalCenterOffset: (control.topPadding - control.bottomPadding) / 2
         width: Math.min(implicitWidth, control.width)
         text: KanteStyle.caps(control.text, font)
+        Accessible.name: control.text
         font: control.sectionLabel ? KanteStyle.labelFont()
                                    : KanteStyle.titleFont(KanteStyle.defaultFont.pointSize * (control.level <= 2 ? 1.6 : 1.3))
         color: control.sectionLabel ? KanteStyle.mutedTextColor : KanteStyle.strongTextColor

@@ -206,6 +206,7 @@ QQC2.Button {
             Layout.alignment: Qt.AlignVCenter
             sourceComponent: QQC2.Label {
                 text: KanteStyle.caps(control.text, font)
+                Accessible.name: control.text
                 font: control.font
                 color: control.kanteInk
                 elide: Text.ElideRight

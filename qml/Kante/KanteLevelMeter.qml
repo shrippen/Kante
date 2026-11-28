@@ -60,6 +60,7 @@ Item {
         Text {
             id: titleText
             text: KanteStyle.caps(meter.title, font)
+            Accessible.name: meter.title
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }
@@ -135,6 +136,7 @@ Item {
             }
             Text {
                 text: KanteStyle.caps(meter.clipText, font)
+                Accessible.name: meter.clipText
                 color: meter.clipped ? KanteStyle.onStateColor : KanteStyle.disabledTextColor
                 font: KanteStyle.labelFont()
             }

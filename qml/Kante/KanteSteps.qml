@@ -189,6 +189,7 @@ Item {
                     x: KanteStyle.unit(10)
                     y: sign.y + sign.height + KanteStyle.unit(2)
                     text: KanteStyle.caps(step.modelData, font)
+                    Accessible.name: step.modelData
                     color: step.failed ? KanteStyle.negativeTextColor : step.now ? KanteStyle.strongTextColor : KanteStyle.mutedTextColor
                     font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize)
                 }

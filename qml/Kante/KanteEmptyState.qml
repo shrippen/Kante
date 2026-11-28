@@ -39,6 +39,7 @@ Item {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             text: KanteStyle.caps(empty.title, font)
+            Accessible.name: empty.title
             color: KanteStyle.strongTextColor
             font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize * 1.3)
             wrapMode: Text.WordWrap

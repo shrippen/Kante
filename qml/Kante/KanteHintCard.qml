@@ -116,6 +116,7 @@ Item {
             Text {
                 visible: card.tierText.length > 0
                 text: KanteStyle.caps(card.tierText, font)
+                Accessible.name: card.tierText
                 color: card.toneText
                 font: KanteStyle.labelFont()
             }
@@ -123,6 +124,7 @@ Item {
             Text {
                 visible: card.meta.length > 0
                 text: KanteStyle.caps(card.meta, font)
+                Accessible.name: card.meta
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }
@@ -188,6 +190,7 @@ Item {
             Text {
                 visible: card.meta.length > 0 || card.tierText.length > 0
                 text: KanteStyle.caps([card.meta, card.tierText].filter(s => s.length > 0).join(" · "), font)
+                Accessible.name: [card.meta, card.tierText].filter(s => s.length > 0).join(" · ")
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }

@@ -213,6 +213,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: text !== ""
             text: KanteStyle.caps(tuner.shownHint, font)
+            Accessible.name: tuner.shownHint
             color: tuner.inTune ? KanteStyle.positiveTextColor : KanteStyle.textColor
             font: KanteStyle.labelFont()
         }

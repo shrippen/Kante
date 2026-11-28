@@ -40,6 +40,7 @@ Item {
         }
         Text {
             text: KanteStyle.caps(bar.countLabel, font)
+            Accessible.name: bar.countLabel
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }

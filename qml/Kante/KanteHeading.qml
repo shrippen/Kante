@@ -44,6 +44,7 @@ Kirigami.Heading {
         maximumLineCount: wraps ? control.maximumLineCount : 1
         horizontalAlignment: control.horizontalAlignment
         text: KanteStyle.caps(control.text, font)
+        Accessible.name: control.text
         font: control.sectionLabel ? KanteStyle.labelFont()
                                    : KanteStyle.titleFont(KanteStyle.defaultFont.pointSize * (control.level <= 2 ? 1.6 : 1.3))
         color: control.sectionLabel ? KanteStyle.mutedTextColor : KanteStyle.strongTextColor

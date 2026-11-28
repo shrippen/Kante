@@ -110,6 +110,7 @@ Item {
                 visible: toast.title.length > 0
                 Layout.fillWidth: true
                 text: KanteStyle.caps(toast.title, font)
+                Accessible.name: toast.title
                 color: KanteStyle.strongTextColor
                 font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize)
                 elide: Text.ElideRight

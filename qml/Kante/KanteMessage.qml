@@ -83,6 +83,7 @@ Item {
                 Text {
                     visible: msg.author.length > 0
                     text: KanteStyle.caps(msg.author, font)
+                    Accessible.name: msg.author
                     color: KanteStyle.mutedTextColor
                     font: KanteStyle.labelFont()
                 }

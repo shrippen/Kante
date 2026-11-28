@@ -68,6 +68,7 @@ Item {
         spacing: KanteStyle.unit(10)
         Text {
             text: KanteStyle.caps(row.section, font)
+            Accessible.name: row.section
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }

@@ -69,6 +69,7 @@ QtObject {
     readonly property Item kanteHeader: QQC2.Label {
         visible: !!skin.dialog && skin.dialog.title.length > 0
         text: KanteStyle.caps(skin.dialog ? skin.dialog.title : "", font)
+        Accessible.name: skin.dialog ? skin.dialog.title : ""
         font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize * 1.2)
         color: KanteStyle.strongTextColor
         // No elide: the dialog takes its width from the title (implicitHeaderWidth), and an

@@ -256,6 +256,7 @@ FocusScope {
                         Text {
                             visible: String(tab.modelData).length > 0
                             text: KanteStyle.caps(tab.modelData, font)
+                            Accessible.name: tab.modelData
                             font: KanteStyle.labelFont()
                             color: tab.ink
                             Behavior on color { ColorAnimation { duration: KanteStyle.duration } }

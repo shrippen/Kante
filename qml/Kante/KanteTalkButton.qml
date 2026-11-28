@@ -188,12 +188,14 @@ Item {
             spacing: 0
             Text {
                 text: KanteStyle.caps(talk.title, font)
+                Accessible.name: talk.title
                 color: talk.ink
                 font: KanteStyle.titleFont(KanteStyle.defaultFont.pointSize * 1.1)
             }
             Text {
                 visible: text.length > 0
                 text: KanteStyle.caps(talk.hintText, font)
+                Accessible.name: talk.hintText
                 color: talk.ink
                 opacity: 0.8
                 font: KanteStyle.labelFont()
