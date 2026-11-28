@@ -5,6 +5,26 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the 
 per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+An edge grip for a folded column.
+
+#### New
+- `KanteEdgeGrip`: an upright strip at the edge of a window that stands for a folded column, with a symbol over the name turned along the strip. A click, Enter or Space asks to open the column; the app owns the state. It has a focus frame, a tooltip and a screen-reader description.
+
+All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
+
+### Deutsch
+
+Ein Randgriff für eine eingeklappte Spalte.
+
+#### Neu
+- `KanteEdgeGrip`: ein senkrechter Streifen am Fensterrand, der für eine eingeklappte Spalte steht, mit einem Symbol über dem Namen, der entlang des Streifens gedreht ist. Ein Klick, Enter oder Leertaste bittet darum, die Spalte zu öffnen; den Zustand führt die App. Er hat einen Fokusrahmen, einen Tooltip und eine Beschreibung für Screenreader.
+
+Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
+
 ## [1.85.0] — 2026-11-27
 
 ### English

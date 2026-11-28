@@ -31,6 +31,7 @@ KanteDialog 1.0 KanteDialog.qml
 KanteDialogSkin 1.0 KanteDialogSkin.qml
 KanteDiffText 1.0 KanteDiffText.qml
 KanteDropZone 1.0 KanteDropZone.qml
+KanteEdgeGrip 1.0 KanteEdgeGrip.qml
 KanteEmptyState 1.0 KanteEmptyState.qml
 KanteFieldSkin 1.0 KanteFieldSkin.qml
 KanteFileDrop 1.0 KanteFileDrop.qml

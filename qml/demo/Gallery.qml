@@ -1761,6 +1761,15 @@ Rectangle {
                     }
                 }
             }
+
+            Section {
+                title: "1.86 · randgriff"
+                RowLayout {
+                    spacing: KanteStyle.unit(16)
+                    KanteEdgeGrip { edge: Qt.LeftEdge; iconSource: "view-list-text"; title: "Drehbuch" }
+                    KanteEdgeGrip { edge: Qt.RightEdge; iconSource: "camera-video"; title: "Shots"; expanded: true }
+                }
+            }
         }
     }
 }
