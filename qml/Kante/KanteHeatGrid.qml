@@ -254,7 +254,7 @@ FocusScope {
         let w = cellSize
         for (let r = 0; showValues && r < rowCount; r++) {
             for (let c = 0; c < columnCount; c++) {
-                w = Math.max(w, valueMetrics.advanceWidth(_texts[r][c]) + KanteStyle.unit(8))
+                w = Math.max(w, valueMetrics.advanceWidth(textOf(r, c)) + KanteStyle.unit(8))
             }
         }
         if (columnLabelsVertical) {

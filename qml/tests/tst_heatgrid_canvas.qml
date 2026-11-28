@@ -217,6 +217,30 @@ TestCase {
         noNumbers = false
     }
 
+    // New cells that are more than the old ones: no binding reads a row that is not there yet.
+    Component {
+        id: plainComponent
+        KanteHeatGrid {
+            width: 300
+            cells: [[1, 2], [3, 4]]
+        }
+    }
+    function test_cellsGrow() {
+        failOnWarning(/TypeError/)
+        const g = createTemporaryObject(plainComponent, tc.Window.contentItem)
+        const big = []
+        for (let r = 0; r < 6; r++) {
+            big.push([1, 2, 3, 4, 5, 6])
+        }
+        g.cells = big
+        compare([g.rowCount, g.columnCount], [6, 6])
+        compare(g.textOf(5, 5), "6")
+        g.cells = [[1, 2, 3, 4], [1, 2, 3, 4]]
+        g.cells = [[1, 2, 3, 4, 5]]
+        compare([g.rowCount, g.columnCount], [1, 5])
+        waitForRendering(g)
+    }
+
     // Apps hang things on a cell (Mitori parents a marker ring to the tapped one) and read its
     // state: cellAt gives every cell an item that lies over it, follows the scroll and the data.
     Component {
