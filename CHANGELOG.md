@@ -9,12 +9,15 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column and a scale bar for a plan.
+Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan and a heat grid that opens and updates in a fraction of the time.
 
 #### New
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
 - `KanteEdgeGrip`: an upright strip at the edge of a window that stands for a folded column, with a symbol over the name turned along the strip. A click, Enter or Space asks to open the column; the app owns the state. It has a focus frame, a tooltip and a screen-reader description.
 - `KanteScaleBar`: a bar with end ticks and its length ("0,5 m") for a plan. It takes the pixels per metre, picks the longest round length that fits a target width and writes it in the locale's decimal separator.
+
+#### Improved
+- `KanteHeatGrid` draws its cells in one canvas instead of about seven items per cell, and keeps one item for the focus, one for the hover tooltip and one per row for screen readers. A grid of 25 rows and 40 columns has 178 items instead of 7197, takes about 43 ms to create instead of 300 and about 9 ms for new `cells` instead of 80 (measured on a loaded machine). Look, keys, tooltips, clicks and accessible names stay. The cells are no items any more: `cellAt` returns the focus item for the current cell only; `cellRect`, `levelAt`, `lookOf` and `rowSummary` replace looking at a cell's item.
 
 #### Fixed
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
@@ -23,12 +26,15 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte und eine Maßstabsleiste für einen Plan.
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
 - `KanteEdgeGrip`: ein senkrechter Streifen am Fensterrand, der für eine eingeklappte Spalte steht, mit einem Symbol über dem Namen, der entlang des Streifens gedreht ist. Ein Klick, Enter oder Leertaste bittet darum, die Spalte zu öffnen; den Zustand führt die App. Er hat einen Fokusrahmen, einen Tooltip und eine Beschreibung für Screenreader.
 - `KanteScaleBar`: eine Leiste mit Endstrichen und ihrer Länge („0,5 m“) für einen Plan. Sie nimmt die Pixel je Meter, wählt die längste runde Länge, die in eine Zielbreite passt, und schreibt sie mit dem Dezimaltrennzeichen der Sprache.
+
+#### Verbessert
+- `KanteHeatGrid` zeichnet seine Zellen in einem Canvas statt in rund sieben Items je Zelle und hält ein Item für den Fokus, eines für den Hover-Tooltip und eines je Zeile für Screenreader. Ein Raster aus 25 Zeilen und 40 Spalten hat 178 statt 7197 Items, braucht zum Anlegen etwa 43 statt 300 ms und für neue `cells` etwa 9 statt 80 ms (auf einem ausgelasteten Rechner gemessen). Aussehen, Tasten, Tooltips, Klicks und zugängliche Namen bleiben. Die Zellen sind keine Items mehr: `cellAt` liefert das Fokus-Item nur für die aktuelle Zelle; `cellRect`, `levelAt`, `lookOf` und `rowSummary` ersetzen den Blick auf das Item einer Zelle.
 
 #### Behoben
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.

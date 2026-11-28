@@ -58,6 +58,18 @@ TestCase {
         waitForRendering(chain)
         return chain
     }
+    // The cells are drawn, not items: where a cell stands comes from cellRect, what it is from
+    // the grid's functions. `cellBox` is a stand-in with an item's geometry.
+    function cellBox(g, r, c) {
+        return {
+            get width() { return g.cellRect(r, c).width },
+            get height() { return g.cellRect(r, c).height },
+            mapToItem: (to, x, y) => g.mapToItem(to, g.cellRect(r, c).x + x, g.cellRect(r, c).y + y)
+        }
+    }
+    function focused(g, r, c) {
+        return g.currentRow === r && g.currentColumn === c && named(g, "kanteHeatCell")[0].activeFocus
+    }
     function focusedCell(g) {
         return named(g, "kanteHeatCell").filter(c => c.activeFocus)[0] || null
     }
@@ -85,7 +97,7 @@ TestCase {
         const g = chain.grid
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         g.cells = [[null, null], [null, null]]
         wait(50)
         verify(!focusedCell(g), "no gap holds the focus")
@@ -106,7 +118,7 @@ TestCase {
         const g = chain.grid
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         g.showEmpty = true
         g.cells = [[null, null], [null, null]]
         g.showEmpty = false
@@ -123,9 +135,9 @@ TestCase {
         const g = chain.grid
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         keyClick(Qt.Key_End, Qt.ControlModifier)
-        verify(g.cellAt(3, 3).activeFocus)
+        verify(focused(g, 3, 3))
         g.rowLabels = ["A"]
         g.cells = [[null]]
         wait(50)
@@ -178,9 +190,9 @@ TestCase {
         wideCells = g.cells
         o.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(0, 0).activeFocus, 1000)
+        tryVerify(() => focused(g, 0, 0), 1000)
         g.moveTo(1, 15)
-        verify(g.cellAt(1, 15).activeFocus)
+        verify(focused(g, 1, 15))
         const x = view.contentX
         verify(x > 0)
         // Same row: the next drawn cell beside it.
@@ -188,12 +200,12 @@ TestCase {
         tryVerify(() => !!focusedCell(g), 1000)
         compare(g.currentRow, 1, "same row")
         verify(Math.abs(g.currentColumn - 15) === 1, "next to it: " + g.currentColumn)
-        verify(focusedCell(g).row === 1)
+        verify(g.currentRow === 1)
         verify(view.contentX > 0, "the view stays where it was")
         // A row of gaps only: same column, nearest row.
         g.cells = withGaps(g, [])
         g.moveTo(1, 15)
-        verify(g.cellAt(1, 15).activeFocus)
+        verify(focused(g, 1, 15))
         const gaps = []
         for (let c = 0; c < 24; c++) {
             gaps.push([1, c])
@@ -238,7 +250,7 @@ TestCase {
         // With the focus in the grid it still settles onto a drawn cell.
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => g.cellAt(1, 2).activeFocus, 1000)
+        tryVerify(() => focused(g, 1, 2), 1000)
         g.currentColumn = 0
         tryVerify(() => !!focusedCell(g) && focusedCell(g).shown, 1000)
         verify(g.focusable(g.currentRow, g.currentColumn))
@@ -258,12 +270,9 @@ TestCase {
             g.showEmpty = true
             g.cells = [[0, 1, null], [2, 3, 4]]
             const ground = g.fillOf(-1)
-            for (const cell of [g.cellAt(0, 0), g.cellAt(0, 2)]) {
-                const fill = named(cell, "kanteHeatFill")[0]
-                verify(fill.border.width > 0)
-                compare(String(fill.border.color), String(KanteStyle.frameColor), "the frame colour")
-            }
-            compare(named(g.cellAt(0, 1), "kanteHeatFill")[0].border.width, 0, "level 1 not framed")
+            verify(g.lookOf(0, 0).framed)
+            verify(g.lookOf(0, 2).framed)
+            verify(!g.lookOf(0, 1).framed, "level 1 not framed")
             const frame = g.over(KanteStyle.frameColor, ground)
             const rule = g.over(KanteStyle.ruleColor, ground)
             const onGround = KanteStyle.contrastOf(frame, ground)
@@ -288,7 +297,7 @@ TestCase {
         g.legendLabels = ["0 neu", "1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif"]
         g.cells = [[{ value: 0, label: "" }, 1], [null, 4]]
         compare(g.legendModel.map(e => e.text), ["0 neu", "1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif", "Keine Daten"])
-        compare(g.cellAt(0, 0).Accessible.name, "A: 0 neu", "the blank cell says the word of level 0")
+        compare(g.nameOf(0, 0), "A: 0 neu", "the blank cell says the word of level 0")
     }
 
     // 5. The row labels take their own font; the default is the label font as before.
@@ -334,8 +343,8 @@ TestCase {
         const g = o.grid
         waitForRendering(o)
         compare(g.columnCount, 8)
-        const first = g.cellAt(0, 0)
-        const last = g.cellAt(0, 7)
+        const first = cellBox(g, 0, 0)
+        const last = cellBox(g, 0, 7)
         const right = last.mapToItem(g, last.width, 0).x
         verify(right <= g.width + 0.5, "inside the width: " + right)
         verify(g.width - right - g.ringRoom < 8 + 1, "fills it, short of a pixel per column: " + right)
@@ -346,25 +355,25 @@ TestCase {
         o.width = 600
         g.cells = [[1, 2, 3, 4, 0, 1, 2, 3, 4, 1, 2]]
         waitForRendering(o)
-        const c = g.cellAt(0, 10)
+        const c = cellBox(g, 0, 10)
         verify(c.mapToItem(g, c.width, 0).x <= g.width + 0.5)
         verify(g.width - c.mapToItem(g, c.width, 0).x - g.ringRoom < 11 + 1)
         // Too narrow: cellSize at least; then the cells scroll if they may.
         o.width = 100
-        compare(g.cellAt(0, 0).width, g.cellSize)
+        compare(cellBox(g, 0, 0).width, g.cellSize)
         g.scrollable = true
         verify(g.scrolling)
         // Row labels take their room first.
         o.width = 360
         g.rowLabels = ["Formen"]
         waitForRendering(o)
-        const l = g.cellAt(0, 10)
+        const l = cellBox(g, 0, 10)
         verify(l.mapToItem(g, l.width, 0).x <= g.width + 0.5)
-        verify(g.cellAt(0, 0).mapToItem(g, 0, 0).x >= g.labelWidth)
-        compare(named(g, "kanteHeatRowLabel")[0].height, g.cellAt(0, 0).height)
+        verify(cellBox(g, 0, 0).mapToItem(g, 0, 0).x >= g.labelWidth)
+        compare(named(g, "kanteHeatRowLabel")[0].height, cellBox(g, 0, 0).height)
         // Without fillWidth the cells keep cellSize.
         g.fillWidth = false
-        compare(g.cellAt(0, 0).height, g.cellSize)
+        compare(cellBox(g, 0, 0).height, g.cellSize)
     }
 
     // 7, 8. KanteBarChart with a floor (Mitori's exam mode: the average per round, 1 to 4) and a
