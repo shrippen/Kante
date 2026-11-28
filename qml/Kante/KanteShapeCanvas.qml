@@ -67,6 +67,15 @@ import "."
  * loaded machine; qml/perf/tst_shapecanvas_perf.qml). A caption sized in model units is a whole
  * pixel size scaled to the exact one; glyphs are the Text item's, so their edges differ a little
  * from the canvas' own.
+ *
+ * Speed: the grid draws only the lines in view, each a one pixel rectangle; the caption items are
+ * a pool (a new plan reuses them, a row is written only where its value changed); the shapes'
+ * boxes and the caption colours are worked out once, not per paint or per caption. GUI thread per
+ * frame, 610 shapes and 272 captions, 900x600, Xvfb with Mesa software GL, load 7 to 27, medians
+ * of three runs, before -> after (setting the property + polish): pan 15 -> 9 ms, zoom 18 -> 12,
+ * playing plan (same keys, points moved) 22 -> 15, new plan (empty, then 610 shapes) 52 -> 14.
+ * What is left is the Context2D flush (about 7 ms, shapes and grid). Shapes of one style are not
+ * stroked as one path: no gain measured, and where they overlap the edges blend differently.
  */
 FocusScope {
     id: root
