@@ -115,14 +115,14 @@ Item {
             Sign {}
             Text {
                 visible: card.tierText.length > 0
-                text: card.tierText
+                text: KanteStyle.caps(card.tierText, font)
                 color: card.toneText
                 font: KanteStyle.labelFont()
             }
             Item { Layout.fillWidth: true }
             Text {
                 visible: card.meta.length > 0
-                text: card.meta
+                text: KanteStyle.caps(card.meta, font)
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }
@@ -187,7 +187,7 @@ Item {
             }
             Text {
                 visible: card.meta.length > 0 || card.tierText.length > 0
-                text: [card.meta, card.tierText].filter(s => s.length > 0).join(" · ")
+                text: KanteStyle.caps([card.meta, card.tierText].filter(s => s.length > 0).join(" · "), font)
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }

@@ -92,7 +92,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: pill.text
+            text: KanteStyle.caps(pill.text, font)
             color: pill.tone
             font: KanteStyle.labelFont()
         }

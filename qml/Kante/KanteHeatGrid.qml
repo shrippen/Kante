@@ -606,7 +606,7 @@ FocusScope {
     Text {
         id: rowTitleProbe
         visible: false
-        text: grid.rowTitle
+        text: KanteStyle.caps(grid.rowTitle, font)
         font: KanteStyle.labelFont()
     }
 
@@ -624,7 +624,7 @@ FocusScope {
                 height: 1
             }
             Text {
-                text: grid.columnTitle
+                text: KanteStyle.caps(grid.columnTitle, font)
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
                 Accessible.ignored: true
@@ -644,7 +644,7 @@ FocusScope {
                         objectName: "kanteHeatRowTitle"
                         width: parent.width
                         y: grid.headerBaseline - titleMetrics.ascent
-                        text: grid.rowTitle
+                        text: KanteStyle.caps(grid.rowTitle, font)
                         elide: Text.ElideRight
                         color: KanteStyle.mutedTextColor
                         font: KanteStyle.labelFont()
@@ -925,7 +925,7 @@ FocusScope {
             Text {
                 id: legendTitleText
                 visible: grid.legendTitle !== ""
-                text: grid.legendTitle
+                text: KanteStyle.caps(grid.legendTitle, font)
                 color: KanteStyle.mutedTextColor
                 font: KanteStyle.labelFont()
             }

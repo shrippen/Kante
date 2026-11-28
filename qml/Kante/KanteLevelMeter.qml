@@ -50,7 +50,7 @@ Item {
     TextMetrics {
         id: clipMetrics
         font: KanteStyle.labelFont()
-        text: meter.clipText
+        text: KanteStyle.caps(meter.clipText, font)
     }
 
     Item {
@@ -59,7 +59,7 @@ Item {
         height: Math.max(titleText.height, valueText.height)
         Text {
             id: titleText
-            text: meter.title
+            text: KanteStyle.caps(meter.title, font)
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }
@@ -134,7 +134,7 @@ Item {
                 color: KanteStyle.onStateColor
             }
             Text {
-                text: meter.clipText
+                text: KanteStyle.caps(meter.clipText, font)
                 color: meter.clipped ? KanteStyle.onStateColor : KanteStyle.disabledTextColor
                 font: KanteStyle.labelFont()
             }

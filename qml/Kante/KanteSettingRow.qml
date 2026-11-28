@@ -67,7 +67,7 @@ Item {
         width: parent.width
         spacing: KanteStyle.unit(10)
         Text {
-            text: row.section
+            text: KanteStyle.caps(row.section, font)
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }

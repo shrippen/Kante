@@ -82,7 +82,7 @@ Item {
                 layoutDirection: msg.own ? Qt.RightToLeft : Qt.LeftToRight
                 Text {
                     visible: msg.author.length > 0
-                    text: msg.author
+                    text: KanteStyle.caps(msg.author, font)
                     color: KanteStyle.mutedTextColor
                     font: KanteStyle.labelFont()
                 }

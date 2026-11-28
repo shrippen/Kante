@@ -38,7 +38,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: empty.title
+            text: KanteStyle.caps(empty.title, font)
             color: KanteStyle.strongTextColor
             font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize * 1.3)
             wrapMode: Text.WordWrap

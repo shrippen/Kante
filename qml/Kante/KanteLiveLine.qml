@@ -67,7 +67,7 @@ Item {
         Text {
             id: age
             anchors.centerIn: parent
-            text: line.staleText
+            text: KanteStyle.caps(line.staleText, font)
             color: KanteStyle.warningColor
             font: KanteStyle.labelFont()
         }

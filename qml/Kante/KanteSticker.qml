@@ -37,7 +37,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: sticker.text
+            text: KanteStyle.caps(sticker.text, font)
             color: sticker.ink
             font: KanteStyle.labelFont()
         }

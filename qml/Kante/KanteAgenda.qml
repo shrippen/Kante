@@ -43,7 +43,7 @@ ColumnLayout {
             Text {
                 visible: day.d.entries.length === 0
                 Layout.topMargin: KanteStyle.unit(6)
-                text: agenda.emptyText
+                text: KanteStyle.caps(agenda.emptyText, font)
                 color: KanteStyle.disabledTextColor
                 font: KanteStyle.labelFont()
             }
@@ -82,7 +82,7 @@ ColumnLayout {
                         width: parent.width - x
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
-                        text: entry.e.title
+                        text: KanteStyle.caps(entry.e.title, font)
                         color: KanteStyle.textColor
                         font: KanteStyle.labelFont()
                     }

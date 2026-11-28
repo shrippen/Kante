@@ -212,7 +212,7 @@ Item {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: text !== ""
-            text: tuner.shownHint
+            text: KanteStyle.caps(tuner.shownHint, font)
             color: tuner.inTune ? KanteStyle.positiveTextColor : KanteStyle.textColor
             font: KanteStyle.labelFont()
         }

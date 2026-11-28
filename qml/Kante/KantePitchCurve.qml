@@ -168,19 +168,19 @@ Item {
                 spacing: 2
                 Repeater { model: 4; delegate: Rectangle { width: KanteStyle.unit(4); height: 2; color: KanteStyle.mutedTextColor } }
             }
-            Text { text: pitch.targetLabel; color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
+            Text { text: KanteStyle.caps(pitch.targetLabel, font); color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
         }
         Row {
             spacing: KanteStyle.unit(5)
             visible: (pitch.actual || []).length > 1
             Rectangle { anchors.verticalCenter: parent.verticalCenter; width: KanteStyle.unit(18); height: 2; color: KanteStyle.infoColor }
-            Text { text: pitch.actualLabel; color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
+            Text { text: KanteStyle.caps(pitch.actualLabel, font); color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
         }
         Row {
             spacing: KanteStyle.unit(5)
             Rectangle { anchors.verticalCenter: parent.verticalCenter; width: KanteStyle.unit(8); height: width; color: KanteStyle.accentColor }
-            Text { text: pitch.kernelLabel; color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
+            Text { text: KanteStyle.caps(pitch.kernelLabel, font); color: KanteStyle.mutedTextColor; font: KanteStyle.labelFont() }
         }
-        Text { text: pitch.summary; color: KanteStyle.textColor; font: KanteStyle.labelFont() }
+        Text { text: KanteStyle.caps(pitch.summary, font); color: KanteStyle.textColor; font: KanteStyle.labelFont() }
     }
 }

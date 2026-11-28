@@ -125,7 +125,7 @@ FocusScope {
                         width: Math.min(implicitWidth, cell.width - KanteStyle.unit(6))
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: picker.nameOf(cell.level)
+                        text: KanteStyle.caps(picker.nameOf(cell.level), font)
                         font: picker.tight ? picker.tightFont : KanteStyle.labelFont()
                         color: cell.chosen ? cell.ink : KanteStyle.mutedTextColor
                     }

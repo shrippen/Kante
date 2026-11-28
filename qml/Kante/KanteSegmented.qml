@@ -100,7 +100,7 @@ FocusScope {
                     }
                     Text {
                         visible: String(item.modelData).length > 0
-                        text: item.modelData
+                        text: KanteStyle.caps(item.modelData, font)
                         font: KanteStyle.labelFont()
                         color: item.ink
                     }

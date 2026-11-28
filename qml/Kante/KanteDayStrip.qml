@@ -77,7 +77,7 @@ Item {
             Text {
                 anchors { left: parent.left; right: parent.right; leftMargin: KanteStyle.unit(10); rightMargin: KanteStyle.unit(10) }
                 y: (parent.height - KanteStyle.unit(4) - height) / 2
-                text: modelData.title || ""
+                text: KanteStyle.caps(modelData.title || "", font)
                 elide: Text.ElideRight
                 color: KanteStyle.textColor
                 font: KanteStyle.labelFont()
