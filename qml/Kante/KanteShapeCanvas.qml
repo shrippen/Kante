@@ -383,19 +383,28 @@ FocusScope {
             return c
         }
 
-        const xs = pts.filter((v, i) => i % 2 === 0)
-        const ys = pts.filter((v, i) => i % 2 === 1)
+        // The corners' extent, in one pass.
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+        for (let i = 0; i < pts.length; i++) {
+            if (i % 2 === 0) {
+                x0 = Math.min(x0, pts[i])
+                x1 = Math.max(x1, pts[i])
+            } else {
+                y0 = Math.min(y0, pts[i])
+                y1 = Math.max(y1, pts[i])
+            }
+        }
         c.topLeft = s.textAnchor === "topLeft"
         c.center = !c.topLeft
         if (c.center) {
-            c.mx = (Math.min(...xs) + Math.max(...xs)) / 2
-            c.my = (Math.min(...ys) + Math.max(...ys)) / 2
+            c.mx = (x0 + x1) / 2
+            c.my = (y0 + y1) / 2
             return c
         }
 
         // A rotated caption turns about the corner the card's own turn leaves in place.
-        c.mx = c.rot ? pts[0] : Math.min(...xs)
-        c.my = c.rot ? pts[1] : Math.min(...ys)
+        c.mx = c.rot ? pts[0] : x0
+        c.my = c.rot ? pts[1] : y0
         return c
     }
     // The box of each shape in model units, [x0, y0, x1, y1] one after the other: worked out when the
