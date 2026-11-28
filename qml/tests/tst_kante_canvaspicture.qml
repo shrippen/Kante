@@ -284,4 +284,23 @@ TestCase {
         }
         check("many alike", { contentWidth: 20, contentHeight: 15, gridStep: 0, zoom: 19, panX: 10, panY: 10 }, list)
     }
+
+    // Runs of one style with other shapes between: the order of the picture holds.
+    function test_runsAndInterruptions() {
+        const list = []
+        for (let i = 0; i < 12; i++) {
+            list.push({ kind: "line", points: [1, 1 + i, 19, 2 + i * 0.7], width: 0.1, label: "blue", stroke: "dashed", key: "d" + i })
+        }
+        for (let i = 0; i < 12; i++) {
+            list.push({ kind: "polyline", points: [i, 0, i + 3, 6, i + 1, 13], width: 0.12, label: "blue", stroke: "dotted", key: "p" + i })
+        }
+        list.push({ kind: "circle", points: [10, 7], radius: 4, label: "blue", fill: "tint", key: "tint" })
+        for (let i = 0; i < 12; i++) {
+            list.push({ kind: "polygon", points: [i, 1, i + 4, 3, i + 2, 9], width: 0.1, label: "blue", stroke: "dashed", key: "g" + i })
+        }
+        list.push({ kind: "line", points: [0, 7, 20, 8], width: 0.4, label: "green", opacity: 0.5, key: "half" })
+        list.push({ kind: "line", points: [0, 9, 20, 6], width: 0.4, label: "green", opacity: 0.5, key: "half2" })
+        list.push({ kind: "line", points: [0, 3, 20, 12], width: 0.4, label: "green", key: "g1" })
+        check("runs", { contentWidth: 20, contentHeight: 15, gridStep: 1, zoom: 19, panX: 10, panY: 10 }, list)
+    }
 }
