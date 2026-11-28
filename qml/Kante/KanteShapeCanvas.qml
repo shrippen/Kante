@@ -401,19 +401,53 @@ FocusScope {
     readonly property var _captions: _spots(shapes)
     on_CaptionsChanged: _fitCaptionRows()
 
-    // One row per caption. Rows are only added or removed at the end, so the Text items of the
-    // others stay; an integer model would recreate them all when the count changes.
+    // One row per caption, kept as a pool: a row is added when none is free and never removed, so a
+    // new plan reuses the Text items instead of building them again. A row past the last caption
+    // is `used: false` and hidden. Only the values that changed are written, so a delegate
+    // reworks the bindings of what moved, not all of its own.
     ListModel { id: captionRows }
-    readonly property var _noCaption: ({ text: "", label: "", size: 0, rot: 0, alpha: 0, mx: 0, my: 0, r: 0,
-                                         gx: 0, gy: 0, topLeft: false, center: false })
+    readonly property var _rowKeys: ["text", "label", "size", "rot", "alpha", "mx", "my", "r", "gx", "gy", "topLeft", "center"]
+    // What each row holds (the caption it was last given, also while it is not used).
+    property var _rowState: []
+    property int _usedRows: 0
+
+    // The values of caption `to` that differ from `from`, null for none.
+    function _delta(from, to) {
+        let changes = null
+        for (const k of _rowKeys) {
+            if (from[k] === to[k]) {
+                continue
+            }
+
+            changes = changes ?? {}
+            changes[k] = to[k]
+        }
+        return changes
+    }
+
     function _fitCaptionRows() {
         const n = _captions.length
-        if (captionRows.count > n) {
-            captionRows.remove(n, captionRows.count - n)
+        for (let i = 0; i < n; i++) {
+            const c = _captions[i]
+            if (i >= _rowState.length) {
+                captionRows.append(Object.assign({ used: true }, c))
+                _rowState.push(c)
+                continue
+            }
+
+            let changes = _delta(_rowState[i], c)
+            if (i >= _usedRows) {
+                changes = Object.assign(changes ?? {}, { used: true })
+            }
+            if (changes) {
+                captionRows.set(i, changes)
+            }
+            _rowState[i] = c
         }
-        while (captionRows.count < n) {
-            captionRows.append({})
+        for (let i = n; i < _usedRows; i++) {
+            captionRows.setProperty(i, "used", false)
         }
+        _usedRows = n
     }
     readonly property real _fontPx: KanteStyle.fontPixels(KanteStyle.smallFont)
 
@@ -663,48 +697,59 @@ FocusScope {
             Item {
                 id: spot
 
-                required property int index
-                // Fewer captions: until its row goes, a delegate at the end reads an empty one.
-                readonly property var c: root._captions[index] ?? root._noCaption
-                readonly property bool sized: c.size > 0
+                // The caption's row; `used` is false for a pooled row without a caption.
+                required property bool used
+                required property string text
+                required property string label
+                required property real size
+                required property real rot
+                required property real alpha
+                required property real mx
+                required property real my
+                required property real r
+                required property real gx
+                required property real gy
+                required property bool topLeft
+                required property bool center
+                readonly property bool sized: size > 0
                 // Font size on screen; 0 when too small to read.
-                readonly property real px: !sized ? root._fontPx : (c.size * root.zoom < root._minCaptionPx ? 0 : c.size * root.zoom)
+                readonly property real px: !sized ? root._fontPx : (size * root.zoom < root._minCaptionPx ? 0 : size * root.zoom)
                 readonly property real dp: sized ? Math.max(1, Math.round(px)) : px
                 readonly property real k: px / dp
                 readonly property real gap: sized ? px * root._captionGapEm : KanteStyle.unit(4)
                 readonly property real lineH: dp * root._lineSpacing
-                readonly property int rows: c.text.split("\n").length - 1
+                readonly property int rows: text.split("\n").length - 1
                 // Anchor in view pixels, then where the first line's middle lies from it.
-                readonly property real vx: root.panX + root.zoom * (c.mx + c.r) + c.gx * gap
-                readonly property real vy: root.panY + root.zoom * c.my + c.gy * gap
-                readonly property real first: c.topLeft ? gap + px / 2 : -rows * px * root._lineSpacing / 2
-                readonly property real reach: c.text.length * root._emsPerChar * px
+                readonly property real vx: root.panX + root.zoom * (mx + r) + gx * gap
+                readonly property real vy: root.panY + root.zoom * my + gy * gap
+                readonly property real first: topLeft ? gap + px / 2 : -rows * px * root._lineSpacing / 2
+                readonly property real reach: text.length * root._emsPerChar * px
                 readonly property real turnReach: reach + rows * px * root._lineSpacing + gap + 2 * px
-                readonly property bool out: c.rot
+                readonly property bool out: rot
                     ? vx + turnReach < 0 || vx - turnReach > root.width || vy + turnReach < 0 || vy - turnReach > root.height
-                    : vx + (c.topLeft ? gap : 0) + reach < 0 || vx + (c.topLeft ? gap : 0) - reach > root.width
+                    : vx + (topLeft ? gap : 0) + reach < 0 || vx + (topLeft ? gap : 0) - reach > root.width
                       || vy + first + rows * px * root._lineSpacing + px < 0 || vy + first - px > root.height
 
-                visible: px > 0 && !out
-                x: root.zoom * (c.mx + c.r) + c.gx * gap
-                y: root.zoom * c.my + c.gy * gap
-                rotation: c.rot
+                visible: used && px > 0 && !out
+                x: root.zoom * (mx + r) + gx * gap
+                y: root.zoom * my + gy * gap
+                rotation: rot
                 scale: k
                 transformOrigin: Item.TopLeft
-                opacity: c.alpha
+                opacity: alpha
 
                 Text {
-                    x: (c.topLeft ? spot.gap / spot.k : 0) - (c.center ? implicitWidth / 2 : 0)
-                    y: (c.topLeft ? spot.gap / spot.k + spot.dp / 2 : -spot.rows * spot.lineH / 2) - spot.lineH / 2 - spot.dp * root._baselineEm
-                    text: spot.c.text
+                    x: (spot.topLeft ? spot.gap / spot.k : 0) - (spot.center ? implicitWidth / 2 : 0)
+                    y: (spot.topLeft ? spot.gap / spot.k + spot.dp / 2 : -spot.rows * spot.lineH / 2) - spot.lineH / 2 - spot.dp * root._baselineEm
+                    text: spot.text
                     textFormat: Text.PlainText
                     style: root.captionHalo ? Text.Outline : Text.Normal
                     styleColor: KanteStyle.backgroundColor
-                    color: KanteStyle.readable(KanteStyle.namedColor(spot.c.label), KanteStyle.backgroundColor)
+                    color: KanteStyle.readable(KanteStyle.namedColor(spot.label), KanteStyle.backgroundColor)
                     font: spot.sized ? Qt.font({ family: KanteStyle.smallFont.family, pixelSize: spot.dp }) : KanteStyle.smallFont
                     lineHeight: spot.lineH
                     lineHeightMode: Text.FixedHeight
-                    horizontalAlignment: spot.c.center ? Text.AlignHCenter : Text.AlignLeft
+                    horizontalAlignment: spot.center ? Text.AlignHCenter : Text.AlignLeft
                     Accessible.ignored: true
                 }
             }
