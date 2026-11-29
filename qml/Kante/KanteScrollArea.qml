@@ -105,6 +105,9 @@ Item {
         // gone, so a wheel with a modifier reaches the parent's handlers. Touch drag goes with it.
         interactive: false
         clip: true
+        // A Shape (KanteCard) ignores the clip of its ancestors on some renderers and draws over
+        // what lies below the area; rendered as a layer, the content ends at the area's edge.
+        layer.enabled: true
 
         onContentHeightChanged: area.refresh()
         onHeightChanged: area.refresh()
