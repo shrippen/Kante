@@ -60,6 +60,11 @@ TestCase {
         KanteSectionLabel { text: "Gruppe"; padding: 5 }
     }
 
+    Component {
+        id: plainComponent
+        KanteSectionLabel { text: "Gruppe" }
+    }
+
     // The properties apps set on the Label still load and lay out like a plain Label.
     function test_labelProperties() {
         KanteStyle.kind = KanteStyle.Kind.Kante
@@ -71,7 +76,8 @@ TestCase {
         compare(label.baselineOffset, ref.baselineOffset)
         var padded = createTemporaryObject(paddingComponent, tc)
         compare(padded.padding, 5)
-        verify(padded.implicitWidth > label.contentWidth - 20)
+        var plain = createTemporaryObject(plainComponent, tc)
+        compare(padded.implicitWidth, plain.implicitWidth + 10)
         compare(padded.topPadding, 5)
     }
 
