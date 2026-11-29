@@ -15,12 +15,19 @@ Captions on a plan that stay readable over what lies beneath, an edge grip for a
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
 - `KanteEdgeGrip`: an upright strip at the edge of a window that stands for a folded column, with a symbol over the name turned along the strip. A click, Enter or Space asks to open the column; the app owns the state. It has a focus frame, a tooltip and a screen-reader description.
 - `KanteScaleBar`: a bar with end ticks and its length ("0,5 m") for a plan. It takes the pixels per metre, picks the longest round length that fits a target width and writes it in the locale's decimal separator.
+- `KanteHatch`: diagonal lines on a plain ground for a share that is not data (the open rest, "unknown", "not available"), as the web's `i.rest`. Colour from a role, stripe and gap from the new line token `--line-hatch` (`KanteStyle.hatchStep`, 6 px). `KanteLegend` draws it as a key too.
+- `KanteHoverTip`: a tooltip for any item (an area of a chart, a point on a map, a word), on hover and on keyboard focus. In the Kante style the card with the cut corner and the focus bar, elsewhere the platform's tooltip.
+- `KanteCanvas`: a `Canvas` that repaints itself when the kind, light or dark or a role colour changes.
+- `KanteStyle.stageLabelColor(name)`: the colour labels of the dark theme for surfaces that are dark in every theme (`stageColor`), where the light theme's `labelColor` is too dark.
+- `KanteChoiceText`: a sentence with words that cycle through options when tapped (a cloze), with Tab, Enter and Space, underlined choices, a tooltip with the options and wrapping like text.
+- `KanteLegend.marker`: `"fill"` (as before), `"ring"`, `"line"` or `"hatch"` per legend or per item, so a legend can tell a ring from a filled point.
 
 #### Improved
 - `KanteHeatGrid` draws its cells in one canvas instead of about seven items per cell, and keeps one item for the focus and one for the hover tooltip; screen readers hear a row at a time (an item per row with the role `Row`, named with its cells), as in `KanteCalendarHeatmap`, plus the focused cell. A grid of 25 rows and 40 columns has 178 items instead of 7197, takes about 43 ms to create instead of 300 and about 12 ms for new `cells` instead of 80 (measured on a loaded machine). Look, keys, tooltips, clicks and accessible names stay. `cellAt` still gives every cell an item to hang a mark on; `cellRect`, `levelAt`, `lookOf` and `rowSummary` are new.
 - `KanteShapeCanvas` draws and updates faster with the same picture. The grid draws only the lines in view, and a new plan reuses the caption items instead of building them again. With 610 shapes and 272 captions a frame takes 9 ms instead of 15 ms while panning, 12 ms instead of 18 ms while zooming, 15 ms instead of 22 ms while a plan plays and 14 ms instead of 52 ms for a new plan. A caption item that has no caption is hidden and kept for the next plan.
 
 #### Fixed
+- A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the area renders its content as a layer.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 
 All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
@@ -33,12 +40,19 @@ Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, e
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
 - `KanteEdgeGrip`: ein senkrechter Streifen am Fensterrand, der für eine eingeklappte Spalte steht, mit einem Symbol über dem Namen, der entlang des Streifens gedreht ist. Ein Klick, Enter oder Leertaste bittet darum, die Spalte zu öffnen; den Zustand führt die App. Er hat einen Fokusrahmen, einen Tooltip und eine Beschreibung für Screenreader.
 - `KanteScaleBar`: eine Leiste mit Endstrichen und ihrer Länge („0,5 m“) für einen Plan. Sie nimmt die Pixel je Meter, wählt die längste runde Länge, die in eine Zielbreite passt, und schreibt sie mit dem Dezimaltrennzeichen der Sprache.
+- `KanteHatch`: Schrägstriche auf einem einfarbigen Grund für einen Anteil, der keine Daten sind (der offene Rest, „unbekannt“, „nicht verfügbar“), wie das `i.rest` im Web. Farbe aus einer Rolle, Strich und Lücke aus dem neuen Linienwert `--line-hatch` (`KanteStyle.hatchStep`, 6 px). `KanteLegend` zeichnet es auch als Schlüssel.
+- `KanteHoverTip`: ein Tooltip für jedes Element (eine Fläche in einem Diagramm, ein Punkt auf einer Karte, ein Wort), beim Darüberfahren und bei Tastaturfokus. Im Kante-Stil die Karte mit abgeschnittener Ecke und Fokusleiste, sonst der Tooltip der Plattform.
+- `KanteCanvas`: ein `Canvas`, der sich neu zeichnet, wenn sich Art, Hell oder Dunkel oder eine Rollenfarbe ändert.
+- `KanteStyle.stageLabelColor(name)`: die Farbetiketten des dunklen Themes für Flächen, die in jedem Theme dunkel sind (`stageColor`), wo `labelColor` des hellen Themes zu dunkel ist.
+- `KanteChoiceText`: ein Satz mit Wörtern, die beim Antippen durch Optionen wechseln (ein Lückentext), mit Tab, Enter und Leertaste, unterstrichenen Auswahlwörtern, einem Tooltip mit den Optionen und Umbruch wie bei Text.
+- `KanteLegend.marker`: `"fill"` (wie bisher), `"ring"`, `"line"` oder `"hatch"` je Legende oder je Eintrag, damit eine Legende einen Ring von einem gefüllten Punkt unterscheiden kann.
 
 #### Verbessert
 - `KanteHeatGrid` zeichnet seine Zellen in einem Canvas statt in rund sieben Items je Zelle und hält ein Item für den Fokus und eines für den Hover-Tooltip; Screenreader hören eine Zeile nach der anderen (ein Item je Zeile mit der Rolle `Row`, benannt mit den Namen ihrer Zellen), wie bei `KanteCalendarHeatmap`, dazu die fokussierte Zelle. Ein Raster aus 25 Zeilen und 40 Spalten hat 178 statt 7197 Items, braucht zum Anlegen etwa 43 statt 300 ms und für neue `cells` etwa 12 statt 80 ms (auf einem ausgelasteten Rechner gemessen). Aussehen, Tasten, Tooltips, Klicks und zugängliche Namen bleiben. `cellAt` liefert weiter für jede Zelle ein Item, an das sich eine Markierung hängen lässt; `cellRect`, `levelAt`, `lookOf` und `rowSummary` sind neu.
 - `KanteShapeCanvas` zeichnet und aktualisiert schneller, mit demselben Bild. Das Gitter zeichnet nur die Linien im Sichtbereich, und ein neuer Plan nimmt die Beschriftungs-Items wieder, statt sie neu zu bauen. Mit 610 Formen und 272 Beschriftungen braucht ein Frame beim Verschieben 9 ms statt 15 ms, beim Zoomen 12 ms statt 18 ms, während ein Plan abgespielt wird 15 ms statt 22 ms und für einen neuen Plan 14 ms statt 52 ms. Ein Beschriftungs-Item ohne Beschriftung wird versteckt und für den nächsten Plan behalten.
 
 #### Behoben
+- Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: der Bereich rendert seinen Inhalt als Ebene.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186

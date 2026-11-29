@@ -1772,6 +1772,7 @@ Rectangle {
                     KanteScaleBar { pixelsPerUnit: 400; locale: Qt.locale("de_DE") }
                 }
             }
+            GalleryKlang { }
         }
     }
 }

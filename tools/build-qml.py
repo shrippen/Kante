@@ -109,6 +109,7 @@ QtObject {{
     readonly property int lineBorder: {shape['lines']['border']}
     readonly property int lineMark: {shape['lines']['mark']}
     readonly property int lineEdge: {shape['lines']['edge']}
+    readonly property int lineHatch: {shape['lines']['hatch']}
     readonly property var dash: {json.dumps(shape['dash'])}
     // Tint levels and opacities.
     readonly property real levelWash: {levels['wash']}
