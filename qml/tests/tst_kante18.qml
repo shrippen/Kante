@@ -323,6 +323,30 @@ TestCase {
         tryVerify(function () { return !c.popupOpen }, 1000, "closed (after a styled exit transition)")
     }
 
+    function test_searchComboOpensOnCurrent() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        var c = createTemporaryObject(comboComponent, tc)
+        activatedSpy.target = c
+        activatedSpy.clear()
+        c.exclude = ["Andon"]
+        c.currentIndex = 3
+        c.forceActiveFocus()
+        c.openList()
+        tryVerify(function () { return c.popupOpen })
+        // Row of "Kurrent" in matches [0, 2, 3], not row 0.
+        compare(c.highlighted, 2)
+        keyClick(Qt.Key_Return)
+        compare(c.currentIndex, 3)
+        tryVerify(function () { return !c.popupOpen }, 1000, "closed")
+        // Typing still starts at row 0.
+        c.currentIndex = 2
+        c.forceActiveFocus()
+        keyClick("k")
+        tryVerify(function () { return c.popupOpen })
+        compare(c.highlighted, 0)
+        c.close()
+    }
+
     function test_searchComboKeysAndNew() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         var c = createTemporaryObject(comboComponent, tc)
