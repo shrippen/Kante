@@ -27,7 +27,7 @@ Captions on a plan that stay readable over what lies beneath, an edge grip for a
 - `KanteShapeCanvas` draws and updates faster with the same picture. The grid draws only the lines in view, and a new plan reuses the caption items instead of building them again. With 610 shapes and 272 captions a frame takes 9 ms instead of 15 ms while panning, 12 ms instead of 18 ms while zooming, 15 ms instead of 22 ms while a plan plays and 14 ms instead of 52 ms for a new plan. A caption item that has no caption is hidden and kept for the next plan.
 
 #### Fixed
-- A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the area renders its content as a layer.
+- A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the card draws its Shape as a layer on the software renderer.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 
 All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
@@ -52,7 +52,7 @@ Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, e
 - `KanteShapeCanvas` zeichnet und aktualisiert schneller, mit demselben Bild. Das Gitter zeichnet nur die Linien im Sichtbereich, und ein neuer Plan nimmt die Beschriftungs-Items wieder, statt sie neu zu bauen. Mit 610 Formen und 272 Beschriftungen braucht ein Frame beim Verschieben 9 ms statt 15 ms, beim Zoomen 12 ms statt 18 ms, während ein Plan abgespielt wird 15 ms statt 22 ms und für einen neuen Plan 14 ms statt 52 ms. Ein Beschriftungs-Item ohne Beschriftung wird versteckt und für den nächsten Plan behalten.
 
 #### Behoben
-- Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: der Bereich rendert seinen Inhalt als Ebene.
+- Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: die Karte zeichnet ihre Shape beim Software-Renderer als Ebene.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186

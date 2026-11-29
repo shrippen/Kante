@@ -13,7 +13,7 @@
 <div class="table-wrap"><table class="table">
 <thead><tr><th>Gap</th><th>klang needed</th><th>Added</th></tr></thead>
 <tbody>
-<tr><td>Card in a scroll area</td><td>Cards of the third row in Garten mode drew over the legend below the scroll area</td><td>Fix: <code>KanteScrollArea</code> renders its content as a layer, so a Shape (<code>KanteCard</code>) ends at the area's edge</td></tr>
+<tr><td>Card in a scroll area</td><td>Cards of the third row in Garten mode drew over the legend below the scroll area</td><td>Fix: <code>KanteCard</code> draws its Shape as a layer on the software renderer, so the area's clip applies</td></tr>
 <tr><td>Hatched fill</td><td>A "rest" or "unknown" share in a chart or layer</td><td><code>KanteHatch</code> (<code>color</code>, <code>background</code>, <code>step</code>, <code>framed</code>); token <code>shape.lines.hatch</code> = <code>--line-hatch</code> = <code>KanteStyle.hatchStep</code> (6 px)</td></tr>
 <tr><td>Hover tip for any item</td><td>A tip on a band in a chart, a point on a map, a house in a drawing, on hover and keyboard focus</td><td><code>KanteHoverTip</code> (<code>target</code>, <code>text</code>, <code>delay</code>, <code>enabled</code>, <code>shown</code>): the Kante popup card in Kante, the platform <code>ToolTip</code> elsewhere</td></tr>
 <tr><td>Canvas that follows the style</td><td><code>requestPaint()</code> wired to <code>KanteStyle.kind</code> and <code>light</code> by hand in every canvas</td><td><code>KanteCanvas</code> (<code>repaintOn</code> for the app's own values)</td></tr>

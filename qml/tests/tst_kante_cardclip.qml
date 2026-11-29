@@ -1,5 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
+import QtQuick.Controls as QQC2
 import QtTest
 import Kante
 
@@ -52,5 +54,52 @@ TestCase {
         // Card 3 lies at y 200..300, completely outside the area (0..100).
         compare(img.pixel(50, 250), Qt.rgba(1, 1, 1, 1))
         compare(img.pixel(50, 150), Qt.rgba(1, 1, 1, 1))
+    }
+
+    Component {
+        id: backdrop
+        QQC2.Page {
+            width: 200
+            height: 300
+            padding: 0
+            background: Rectangle { color: "blue" }
+            KanteScrollArea {
+                anchors.fill: parent
+                Rectangle {
+                    width: parent.width
+                    height: 300
+                    color: "transparent"
+                    Text { text: "x"; color: "white"; font.underline: true }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: backdropWindow
+        Window {
+            width: 200
+            height: 300
+            color: "blue"
+            visible: true
+            KanteScrollArea {
+                anchors.fill: parent
+                Rectangle {
+                    width: parent.width
+                    height: 300
+                    color: "transparent"
+                    Text { text: "x"; color: "white"; font.underline: true }
+                }
+            }
+        }
+    }
+
+    // Transparent content (here underlined text) shows what lies behind the area: a layer around
+    // the scroll content rendered it black on the software renderer.
+    function test_transparentContentShowsBackdrop() {
+        const win = createTemporaryObject(backdropWindow, tc)
+        wait(200)
+        const img = grabImage(win.contentItem)
+        compare(img.pixel(50, 50), Qt.rgba(0, 0, 1, 1))
     }
 }
