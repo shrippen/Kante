@@ -23,6 +23,7 @@ Captions on a plan that stay readable over what lies beneath, an edge grip for a
 
 #### Fixed
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
+- `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
 
 All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
 
@@ -42,6 +43,7 @@ Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, e
 
 #### Behoben
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
+- `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
 
