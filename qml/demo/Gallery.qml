@@ -1215,7 +1215,7 @@ Rectangle {
                             rowSpacing: KanteStyle.unit(6)
                             KanteOptionTile { text: "Kamera"; hint: "Capture, Webcam"; icon.name: "camera-web"; checked: true }
                             KanteOptionTile { text: "Video"; hint: "Datei"; icon.name: "video-x-generic" }
-                            KanteOptionTile { text: "Stream"; hint: "HLS, RTMP"; icon.name: "network-wired" }
+                            KanteOptionTile { text: "Stream"; hint: "HLS, RTMP"; icon.name: "network-wired"; media: Rectangle { Layout.fillWidth: true; Layout.preferredHeight: KanteStyle.unit(24); color: KanteStyle.sunkenColor } }  // 1.86: `media` above name and hint
                         }
                         // 1.59, from Mitori: launch tiles with a glyph (a start menu).
                         RowLayout {
