@@ -347,6 +347,34 @@ TestCase {
         c.close()
     }
 
+    function test_searchComboNoCurrentWithoutKeepText() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        var c = createTemporaryObject(comboComponent, tc)
+        c.keepText = false
+        c.forceActiveFocus()
+        c.currentIndex = 3
+        c.choose(3)
+        tryVerify(function () { return !c.popupOpen }, 1000, "closed")
+        // The pick is stale: an add-picker has no current entry, so row 0.
+        c.model = [{ name: "Kurrent" }, { name: "Kimai" }, { name: "Kader" }, { name: "Andon" }]
+        c.openList()
+        tryVerify(function () { return c.popupOpen })
+        compare(c.highlighted, 0)
+        c.close()
+
+        var p = createTemporaryObject(tagComponent, tc)
+        p.search.forceActiveFocus()
+        keyClick("1"); keyClick("9")
+        keyClick(Qt.Key_Return)
+        compare(p.tagNames, ["urlaub", "archiv", "1998"])
+        p.tags = ["urlaub", "archiv"]
+        compare(p.search.matches, [2, 3])
+        p.search.openList()
+        tryVerify(function () { return p.search.popupOpen })
+        compare(p.search.highlighted, 0)
+        p.search.close()
+    }
+
     function test_searchComboKeysAndNew() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         var c = createTemporaryObject(comboComponent, tc)
