@@ -792,7 +792,7 @@ The keyboard view for Kontra's bass over MIDI (persona P5 Aylin, a keyboarder wh
 
 ### Added in Kante 1.86
 
-From Klappe: a caption halo for plans, an edge grip for a folded column and a scale bar for a plan.
+From Klappe: a caption halo for plans, an edge grip for a folded column and a scale bar for a plan. From Klecks: room for pictures in an option tile.
 
 | Element | Web | QML |
 |---|---|---|

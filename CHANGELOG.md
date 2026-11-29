@@ -9,7 +9,7 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan and a heat grid that opens and updates in a fraction of the time.
+Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
 
 #### New
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
@@ -28,7 +28,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.

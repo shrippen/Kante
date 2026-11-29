@@ -31,6 +31,18 @@ TestCase {
         }
     }
 
+    Component {
+        id: lateMedia
+        KanteOptionTile {
+            id: lateTile
+            property real picHeight: 0
+            width: 160
+            text: "+4,5 EV"
+            // As a picture that loads after the tile is made: no height at first.
+            media: Rectangle { objectName: "late"; Layout.fillWidth: true; implicitHeight: lateTile.picHeight }
+        }
+    }
+
     // findChild follows the QObject tree; the slot's items hang in the visual tree.
     function itemNamed(item, name) {
         if (item.objectName === name) {
@@ -79,5 +91,14 @@ TestCase {
         verify(top < labelTop, "media sits above the label")
         verify(pic2.mapToItem(t, 0, 0).y > top)
         compare(t.Accessible.name, "+4,5 EV")
+    }
+
+    function test_mediaThatGetsItsHeightLaterShows() {
+        const t = createTemporaryObject(lateMedia, tc.Window.contentItem)
+        compare(t.implicitHeight, 84)
+        t.picHeight = 60
+        const pic = itemNamed(t, "late")
+        tryVerify(() => pic.visible && pic.height === 60)
+        verify(t.implicitHeight > 84, "the tile grows with its media")
     }
 }

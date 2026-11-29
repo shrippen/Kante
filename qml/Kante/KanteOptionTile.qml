@@ -117,8 +117,9 @@ QQC2.AbstractButton {
         ColumnLayout {
             id: mediaSlot
             Layout.fillWidth: true
-            // Empty (or all items without height): no gap from the column's spacing.
-            visible: implicitHeight > 0
+            // Empty: no gap from the column's spacing. By its items, not its height: a hidden
+            // column keeps its height, so a picture that loads later would never show.
+            visible: children.length > 0
             spacing: KanteStyle.unit(6)
         }
         Item {
