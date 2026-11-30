@@ -34,6 +34,15 @@ Item {
     /** The Kirigami.ApplicationWindow. */
     required property QtObject window
 
+    /**
+     * The scope on `contentItem` is shallow (`KanteScope.shallow`): it watches no item of a new
+     * page while the page is enabled. For an app whose pages carry a `KanteScope` of their own: the
+     * non-shallow one watched every item of every page too (200 ms on the desktop, about 1 s on a
+     * phone). Lost: a disabled item inside an enabled page is dressed only by a non-shallow scope
+     * above it, here or in the page.
+     */
+    property bool shallow: false
+
     visible: false
 
     readonly property var stack: window ? window.pageStack : null
@@ -63,6 +72,7 @@ Item {
 
     KanteScope {
         target: root.window ? root.window.contentItem : null
+        shallow: root.shallow
     }
 
     Repeater {

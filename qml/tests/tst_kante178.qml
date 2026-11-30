@@ -265,4 +265,29 @@ TestCase {
             Kirigami.Theme.inherit: false
         }
     }
+
+    // A shallow window scope watches nothing while the window's content is enabled.
+    Component {
+        id: shallowWindowComponent
+        Kirigami.ApplicationWindow {
+            id: win
+            width: 800
+            height: 600
+            visible: true
+            property alias scope: windowScope
+            KanteWindowScope { id: windowScope; window: win; shallow: true }
+            pageStack.initialPage: Kirigami.Page { title: "First" }
+        }
+    }
+
+    function test_shallow_window_scope_watches_nothing() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const win = createTemporaryObject(shallowWindowComponent, tc)
+        wait(100)
+        const content = findAll(win.contentItem, c => c.objectName === "")
+        verify(content.length > 0)
+        const scopes = findAll(win.contentItem, c => c.shallow === true && c.target === win.contentItem)
+        compare(scopes.length, 1, "the content scope is shallow")
+        compare(scopes[0].watchedCount, 0, "items it watches")
+    }
 }
