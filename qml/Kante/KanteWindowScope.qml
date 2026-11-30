@@ -40,7 +40,7 @@ Item {
      * non-shallow one watched every item of every page too (200 ms on the desktop, about 1 s on a
      * phone). Lost: a disabled item inside an enabled page is dressed only by a non-shallow scope
      * above it, here or in the page. The bars' scopes are then not shallow: a disabled action in
-     * an enabled bar is still dressed (a bar has 27 to 53 items).
+     * an enabled bar is still dressed (a bar has 27 to 53 items). Set it once, at creation.
      */
     property bool shallow: false
 
