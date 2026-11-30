@@ -39,7 +39,8 @@ Item {
      * page while the page is enabled. For an app whose pages carry a `KanteScope` of their own: the
      * non-shallow one watched every item of every page too (200 ms on the desktop, about 1 s on a
      * phone). Lost: a disabled item inside an enabled page is dressed only by a non-shallow scope
-     * above it, here or in the page.
+     * above it, here or in the page. The bars' scopes are then not shallow: a disabled action in
+     * an enabled bar is still dressed (a bar has 27 to 53 items).
      */
     property bool shallow: false
 
@@ -67,7 +68,8 @@ Item {
         if (!bar || bar.children.some(c => c.objectName === scopeName)) {
             return
         }
-        barScope.createObject(bar, { target: bar })
+        // A shallow window leaves the disabled actions of an enabled bar to the bar's own scope.
+        barScope.createObject(bar, { target: bar, shallow: !root.shallow })
     }
 
     KanteScope {

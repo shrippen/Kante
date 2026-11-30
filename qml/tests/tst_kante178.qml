@@ -151,7 +151,8 @@ TestCase {
             visible: true
             property alias first: firstAction
             property alias later: laterAction
-            KanteWindowScope { window: win }
+            property bool shallowScope: false
+            KanteWindowScope { window: win; shallow: win.shallowScope }
             Kirigami.Action {
                 id: laterAction
                 text: "Later"
@@ -188,10 +189,18 @@ TestCase {
     // together keep a disabled button in Kante's colours.
     // A disabled button in an enabled bar has a colour table of its own in the platform's
     // colours: made disabled, disabled later, made late (ActionToolBar builds its buttons late).
-    function test_disabled_button_in_bar() {
+    // Also with a shallow window scope: the bars' own scopes dress their disabled actions then.
+    function test_disabled_button_in_bar_data() {
+        return [
+            { tag: "deep window", shallow: false },
+            { tag: "shallow window", shallow: true }
+        ]
+    }
+
+    function test_disabled_button_in_bar(data) {
         KanteStyle.kind = KanteStyle.Kind.Kante
         KanteStyle.preferDark = true
-        const win = createTemporaryObject(actionWindowComponent, tc)
+        const win = createTemporaryObject(actionWindowComponent, tc, { shallowScope: data.shallow })
         win.pageStack.globalToolBar.style = Kirigami.ApplicationHeaderStyle.ToolBar
         tryVerify(() => actionButtons(win).length >= 2, 2000, "buttons: " + actionButtons(win).length)
         verifyDisabledButtons(win, "made disabled")
