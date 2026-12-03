@@ -45,6 +45,15 @@ TestCase {
         return t
     }
 
+    // Signal arguments are no JS array: compared one by one.
+    function args(spy, call, expected) {
+        const got = spy.signalArguments[call]
+        compare(got.length, expected.length)
+        for (let i = 0; i < expected.length; i++) {
+            compare(got[i], expected[i], "argument " + i)
+        }
+    }
+
     function lane(t, row) {
         return t.rulerHeight + (row + 0.5) * t.trackHeight
     }
@@ -60,16 +69,16 @@ TestCase {
         const t = make()
         mouseClick(t, t.xAt(3), lane(t, 0))
         compare(picks.count, 1)
-        compare(picks.signalArguments[0], [0, 0])
+        args(picks, 0, [0, 0])
         compare(seeks.count, 1)
     }
 
     function test_clickBesideMarkersPicksNone() {
         const t = make()
         mouseClick(t, t.xAt(12), lane(t, 1))
-        compare(picks.signalArguments[0], [-1, -1])
+        args(picks, 0, [-1, -1])
         mouseClick(t, t.xAt(12), 5)
-        compare(picks.signalArguments[1], [-1, -1])
+        args(picks, 1, [-1, -1])
     }
 
     function test_pickedMarkerIsDrawnLargerInTheFocusColour() {
@@ -92,8 +101,8 @@ TestCase {
         keyClick(Qt.Key_Right)
         keyClick(Qt.Key_Left, Qt.ShiftModifier)
         compare(steps.count, 2)
-        compare(steps.signalArguments[0], [1, 0, 1, false])
-        compare(steps.signalArguments[1], [1, 0, -1, true])
+        args(steps, 0, [1, 0, 1, false])
+        args(steps, 1, [1, 0, -1, true])
         compare(seeks.count, 0)
     }
 
@@ -125,13 +134,13 @@ TestCase {
         const t = make()
         t.forceActiveFocus()
         keyClick(Qt.Key_Return)
-        compare(picks.signalArguments[0], [0, 1])
+        args(picks, 0, [0, 1])
         pick(t, 0, 1)
         keyClick(Qt.Key_Enter)
-        compare(picks.signalArguments[1], [1, 0])
+        args(picks, 1, [1, 0])
         pick(t, 1, 0)
         keyClick(Qt.Key_Return)
-        compare(picks.signalArguments[2], [0, 1])
+        args(picks, 2, [0, 1])
 
         // No marker under the playhead: nothing.
         t.position = 12
@@ -146,6 +155,6 @@ TestCase {
         compare(picks.count, 0)
         pick(t, 0, 0)
         keyClick(Qt.Key_Escape)
-        compare(picks.signalArguments[0], [-1, -1])
+        args(picks, 0, [-1, -1])
     }
 }
