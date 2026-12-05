@@ -246,7 +246,7 @@ Every landing page imports these variables (or copies them):
 | One primary per view | At most one filled primary button per view or dialog. Actions repeated per list item (hint cards, rows) are outline or quiet buttons |
 | Buttons | `.btn-accent` (primary), `.btn-outline`, `.btn-danger`, `.btn-data` (cyan, mono), `.btn-quiet`; `.btn-primary` / `.btn-ghost` inside the yellow box; sizes `.btn-sm` / `.btn-lg`, `.btn-icon`, `.btn-group`, `.is-busy` |
 
-**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in one block at the end of `css/components.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`.
+**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in one block at the end of `css/components.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`. Motion that loops forever changes only `transform` or `opacity`, which the compositor runs; a moving pattern is a wider copy on a pseudo-element, shifted (`tools/check-motion.py`). In QML it moves one item, not a binding per child.
 
 | Idea | Where | How |
 |---|---|---|
@@ -313,6 +313,33 @@ KanteButton { text: i18n("Stop"); emphasis: KanteButton.Emphasis.Destructive }
 QQC2.CheckBox { KanteCheckSkin { control: parent } }
 QQC2.RadioButton { KanteCheckSkin { control: parent; shape: KanteCheckSkin.Shape.Radio } }
 ```
+
+### Compile the module ahead of time
+
+Add Kante to an app's build as a QML module, not as plain resources: `qt_add_resources` leaves every
+file to be compiled at run time, on each first start after an install or update (on Android after
+every update), until Qt's disk cache holds it. As a module, `qmlcachegen` compiles it at build time.
+Measured (offscreen, Qt 6.12, 2026-12): Kante with Kirigami ready in 65 ms instead of 268 ms on a
+cold start, each component compiled 2 to 10 times faster (`KanteDateField` 16 → 6 ms,
+`KanteBassStaff` 17 → 3 ms). Creating components is as fast either way; a warm disk cache equals the
+compiled module.
+
+```cmake
+# app/qml/Kante/CMakeLists.txt, next to the copied files; leave Kante's qmldir out of the copy,
+# qt_add_qml_module writes its own
+file(GLOB KANTE_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS *.qml)
+file(GLOB_RECURSE KANTE_RES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS fonts/* *.png)
+set_source_files_properties(KanteStyle.qml KantePalette.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+qt_add_library(kante STATIC)
+qt_add_qml_module(kante URI Kante VERSION 1.0 QML_FILES ${KANTE_QML} RESOURCES ${KANTE_RES}
+    NO_LINT IMPORTS org.kde.kirigami)
+
+# app/CMakeLists.txt
+add_subdirectory(qml/Kante)
+target_link_libraries(app PRIVATE kanteplugin)   # static: Q_IMPORT_QML_PLUGIN(KantePlugin) in main.cpp
+```
+
+A Plasma widget has no build step and keeps the copied folder.
 
 ### What the module has
 
@@ -804,6 +831,8 @@ From Klappe: a caption halo for plans, an edge grip for a folded column, a scale
 | Capitals: ß as SS | – | Qt capitalises a lowercase ß to itself, which reads as a B in Rajdhani and JetBrains Mono ("Größe" showed "GRÖBE"). `KanteStyle.caps(text, font)` returns the text with ß and ẞ written SS when `font` is in capitals, else unchanged; the components that draw caller text in `titleFont`, `headingFont` or `labelFont` use it (`KanteSectionLabel`, `KanteButton`, `KanteTabBar`, `KanteHeading`, dialogs, toasts, pills, and so on). Display only: `text`, `Accessible.name` and tooltips keep the original. `KanteSectionLabel` is now an `Item` around a `QQC2.Label` (`text`, `font`, `color`, `elide`, `horizontalAlignment`, `contentWidth`, `rule` as before; aliases of the inner label for what apps set: `verticalAlignment`, `wrapMode`, `maximumLineCount`, `lineHeight`, `textFormat`, `contentHeight`, `truncated`, `padding`, `topPadding`, `leftPadding`, `rightPadding`, `bottomPadding`) |
 | Heat grid: drawn, not built | – | `KanteHeatGrid` draws its cells (fills, frames, numbers) in one `Canvas` and keeps one item for the focus, the ring and the focus tooltip and one for the hover tooltip, not about seven items per cell. Screen readers hear a row at a time, as in `KanteCalendarHeatmap`: an item per row with the role `Row`, named with its cells' names (gaps left out), plus the focused cell: 25 rows of 40 columns went from 7197 items to 178, creating from about 300 to 43 ms and a new `cells` from about 80 to 12 ms (offscreen, a loaded machine; `qml/perf/tst_heatgrid_perf.qml`). Looks, keys, focus, tooltips, clicks and accessible names are as before; the contrast of the number is worked out once per level, not per cell. `cellAt(row, column)` stays: it gives any cell of the grid an item lying over it (`row`, `column`, `value`, `level`, `text`, `shown`, `current`), made when asked for and kept, following the scroll and the data, so an app can hang a mark on a cell; the focus item is `kanteHeatCell`. New: `cellRect(row, column)` (a cell's place in the grid), `levelAt(row, column)`, `lookOf(row, column)` (how it is drawn: `level`, `text`, `color`, `framed`, `plate`, `ink`, `shown`, `numbered`) and `rowSummary(row)` (what a screen reader hears for the row). A `formatter` that reads values outside the grid (a language, a unit) redraws the numbers when they change |
 | Track timeline: picking a marker | – | `KanteTrackTimeline` (from Klappe: moving a mark of a figure or camera in time without the mouse): a marker takes `selected: true` and is then drawn half as large again in a frame of the focus colour (not by colour alone); `pickedMarker()` gives it as `{track, index}` and screen readers hear its text. A click on a marker, or Enter on the marker under the playhead (again: the next one there, rows top to bottom), says `markerPicked(track, marker)`; a click beside every marker and Escape say `markerPicked(-1, -1)`. The app owns the choice. While a picked marker could be dragged (`draggable`, row shown, nothing locked), Left / Right say `markerStepped(track, marker, direction, shift)` (direction -1 or 1, Shift held) instead of seeking one second; Kante does not move it. Test `qml/tests/tst_kante_timelinepick.qml` |
+| Endless web motion on the compositor | Marching stripes (busy button, banner, indeterminate progress bar, page load bar), the skeleton shimmer, Kante Gold's sheen and the running light moved by `transform` on a pseudo-element instead of `background-position` or an animated `@property`, which repainted the element in every frame: one of them cost 16 to 100 ms of main thread a second in Chromium, now about 1 ms. Same picture (pixel comparison in four themes at four points of the loop; stripe edges differ by anti-aliasing). The running light needs `hypot()` and container units (2023 browsers); `.is-pending` keeps its repainting light, which lasts seconds at most. `tools/check-motion.py` (in `build.sh`) fails on an endless animation of anything but transform or opacity | – |
+| Hazard stripes: one moving track | – | `KanteHazard` (and `KanteBanner`'s edges) moves one track instead of re-evaluating the place of each stripe per frame: a 1200 px edge took 1.9 s of CPU in 8 s, now 1.2 s (offscreen, software renderer; most of the rest is rasterising there). Test `qml/tests/tst_kante_hazard.qml` |
 
 ### Added in Kante 1.85
 
