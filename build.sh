@@ -19,6 +19,8 @@
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
 #  11. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright)
+#  12. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
+#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=docs/v1
@@ -56,10 +58,12 @@ tools/knust-zip.test.sh
 python3 tools/build-union.py
 python3 tools/check-union.py
 python3 .design-sync/make-bundle.py
-KANTE_PY="${KANTE_PY:-$(realpath -m ../shrippen.github.io/demo/tools/.venv/bin/python)}"
+# -s keeps the venv's python link: resolved, it named the system Python, without Playwright
+KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/python)}"
 if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
+  "$KANTE_PY" tools/check-js-speed.py
 else
-  echo "specimen and clip check skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip and script speed checks skipped (no Playwright in \$KANTE_PY)"
 fi

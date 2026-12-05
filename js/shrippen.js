@@ -200,6 +200,28 @@
     }
   }
 
+  // Parsed once per element and text, not on every move: three lines of 3000 points took 1.4 ms
+  // a move to parse again (tools/check-js-speed.py). A changed attribute is parsed anew.
+  var parsed = new WeakMap();
+  function once(el, key, raw, parse) {
+    var all = parsed.get(el) || {}, c = all[key];
+    if (c && c.raw === raw) return c.value;
+    all[key] = { raw: raw, value: parse(raw) };
+    parsed.set(el, all);
+    return all[key].value;
+  }
+  function linePoints(l) {
+    return once(l, 'points', l.getAttribute('points') || l.getAttribute('d') || '', function (raw) {
+      var n = raw.match(/-?[\d.]+(?:e-?\d+)?/gi) || [], out = [];
+      for (var i = 0; i + 1 < n.length; i += 2) out.push([+n[i], +n[i + 1]]);
+      return out;
+    });
+  }
+  // data-labels / data-values: split on "|" when present (values with decimal commas), else ",".
+  function list(el, name) {
+    return once(el, name, el.dataset[name] || '', function (v) { return v.split(v.indexOf('|') >= 0 ? '|' : ','); });
+  }
+
   function initReadout() {
     // ── Chart read-out and curve editor (Kante 1.6, 1.15) ────────────────
     // .chart-wrap[data-readout] > svg.chart: on hover a rule and marks sit on the nearest point
@@ -208,13 +230,6 @@
     //   strip) shows its own text instead. Delegated, so charts added later work too.
     // svg.curve[data-editable]: drag .pt squares, arrows move the focused one; fires "change"
     //   with detail = [{x, y}]. data-x/y-min/max and data-step give the range.
-    function linePoints(l) {
-      var raw = l.getAttribute('points') || l.getAttribute('d') || '', n = raw.match(/-?[\d.]+(?:e-?\d+)?/gi) || [], out = [];
-      for (var i = 0; i + 1 < n.length; i += 2) out.push([+n[i], +n[i + 1]]);
-      return out;
-    }
-    // data-labels / data-values: split on "|" when present (values with decimal commas), else ",".
-    function list(v) { v = v || ''; return v.split(v.indexOf('|') >= 0 ? '|' : ','); }
     function esc(t) { var x = d.createElement('span'); x.textContent = t; return x.innerHTML; }
     function readOff(wrap) {
       if (!wrap) return;
@@ -245,7 +260,7 @@
       var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (e.clientX - r.left) / r.width * vb.width + vb.x;
       var best = 0;
       pts[0].forEach(function (p, i) { if (Math.abs(p[0] - x) < Math.abs(pts[0][best][0] - x)) best = i; });
-      var px = pts[0][best][0], labels = list(svg.dataset.labels);
+      var px = pts[0][best][0], labels = list(svg, 'labels');
       probe.setAttribute('x1', px); probe.setAttribute('x2', px); probe.setAttribute('y1', vb.y); probe.setAttribute('y2', vb.y + vb.height);
       probe.style.display = '';
       var html = labels[best] ? '<b>' + labels[best] + '</b>' : '';
@@ -255,7 +270,7 @@
         var p = pts[i][best]; if (!p) return;
         marks[i].setAttribute('width', mw); marks[i].setAttribute('height', mh);
         marks[i].setAttribute('x', p[0] - mw / 2); marks[i].setAttribute('y', p[1] - mh / 2); marks[i].style.display = '';
-        html += list(l.dataset.values)[best] + (svg.dataset.unit || '') + ' ';
+        html += list(l, 'values')[best] + (svg.dataset.unit || '') + ' ';
       });
       readTip(wrap, tip, html, (px - vb.x) / vb.width * r.width, r.width);
       return true;
@@ -492,9 +507,13 @@
 
   function initTypewriter() {
     // Teleprinter (A07): [data-type] labels type in with a block cursor.
-    [].forEach.call(d.querySelectorAll('[data-type]'), function (el) {
+    // All heights first, then the writes: a read after the previous label's write forced a layout per
+    // label (65 for 60 labels, tools/check-js-speed.py).
+    var els = [].slice.call(d.querySelectorAll('[data-type]'));
+    var heights = els.map(function (el) { return el.offsetHeight; });
+    els.forEach(function (el, i) {
       el.dataset.text = el.textContent;
-      el.style.minHeight = el.offsetHeight + 'px';
+      el.style.minHeight = heights[i] + 'px';
       el.textContent = '';
     });
   }
