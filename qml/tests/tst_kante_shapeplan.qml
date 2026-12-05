@@ -132,6 +132,17 @@ TestCase {
         verify(runs(plan)[0] === first, "the first run is kept")
     }
 
+    // A plan on a hidden page keeps its images: hiding it does not drop and load them again.
+    function test_hiddenPlanKeepsImages() {
+        const plan = createTemporaryObject(planComponent, tc)
+        plan.shapes = [{ kind: "image", source: Qt.resolvedUrl("klappe-red.png"), points: [1, 1], width: 2, height: 2, key: "bg" }]
+        const image = runs(plan)[0].children.find(c => c.sourceSize !== undefined)
+        tryVerify(() => image.status === Image.Ready)
+        plan.visible = false
+        compare(image.status, Image.Ready, "still loaded while hidden")
+        compare(image.x, 1)
+    }
+
     function test_runsAreShort() {
         const list = []
         for (let i = 0; i < 60; i++) {

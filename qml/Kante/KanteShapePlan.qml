@@ -319,10 +319,12 @@ Item {
                 // An image: top left corner and size in model units, turned about the corner.
                 Image {
                     readonly property var s: run.modelData.image !== undefined ? root.shapes[run.modelData.image] ?? ({}) : ({})
-                    visible: run.modelData.image !== undefined && !!s.source && (s.points || []).length >= 2
-                    source: visible ? s.source : ""
-                    x: visible ? s.points[0] : 0
-                    y: visible ? s.points[1] : 0
+                    // Its own flag, not `visible`, which a hidden page clears: the image stays loaded.
+                    readonly property bool shown: run.modelData.image !== undefined && !!s.source && (s.points || []).length >= 2
+                    visible: shown
+                    source: shown ? s.source : ""
+                    x: shown ? s.points[0] : 0
+                    y: shown ? s.points[1] : 0
                     width: s.width || 0
                     height: s.height || 0
                     rotation: s.rotation || 0

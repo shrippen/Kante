@@ -112,8 +112,8 @@ stylesheet or copy the module.
 - `css/components.css` writes the dark palette out again for the areas that stay
   dark in every theme, and holds a few raw `rgba()` colours; the token check allows
   the first (not in `AUDIT.md`).
-- Not every component has a gallery entry (skins, helpers such as `KantePolygon` and
-  `KanteShapePlan`, which `KanteShapeCanvas` shows, the Plasma components and others); `KantePageTitle` has no test either
+- Not every component has a gallery entry (skins, helpers such as `KantePolygon`,
+  the Plasma components and others); `KantePageTitle` has no test either
   (not in `AUDIT.md`).
 - Two components read `KantePalette` directly (`KanteSticker`, `KanteRehearsalMark`;
   not in `AUDIT.md`).
