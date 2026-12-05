@@ -523,8 +523,8 @@ main,.foot{position:relative;z-index:1}
 .btn:disabled,.btn[aria-disabled="true"]{--bc:var(--bg2);background-color:var(--bg1);color:var(--fg3);cursor:not-allowed;transform:none;filter:none}
 .btn-outline:disabled,.btn-data:disabled,.btn-quiet:disabled{background-color:transparent}
 /* busy (A08): marching hazard stripes in the fill */
-.btn.is-busy{cursor:progress;background-image:repeating-linear-gradient(-45deg,var(--primary) 0 10px,var(--yellow-lo) 10px 20px);background-size:28.28px 28.28px}
-:is(.btn-outline,.btn-ghost,.btn-data).is-busy{background-image:repeating-linear-gradient(-45deg,transparent 0 10px,var(--bg1) 10px 20px)}
+.btn.is-busy{cursor:progress;--march:repeating-linear-gradient(-45deg,var(--primary) 0 10px,var(--yellow-lo) 10px 20px);background-image:var(--march);background-size:28.28px 28.28px}
+:is(.btn-outline,.btn-ghost,.btn-data).is-busy{--march:repeating-linear-gradient(-45deg,transparent 0 10px,var(--bg1) 10px 20px)}
 /* Outlined buttons draw their cut as one unrepeated image: busy, the stripes fill the whole button */
 :is(.btn-outline,.btn-ghost,.btn-data).is-busy{background-repeat:repeat;background-position:0 0}
 .btn-group{display:inline-flex;flex-wrap:wrap}
@@ -909,7 +909,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .pill[data-state="failed"]{--c:var(--red)}.pill[data-state="failed"]::before{content:"✕";width:auto;height:auto;background:none;font-size:.75rem;line-height:1}
 .progress{display:flex;flex-direction:column;gap:.45rem}
 .progress-head{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);font-variant-numeric:tabular-nums}
-.progress-bar{display:flex;height:8px;background:var(--bg-hard)}
+.progress-bar{position:relative;isolation:isolate;overflow:hidden;display:flex;height:8px;background:var(--bg-hard)}
 .progress-bar>i{display:block;height:100%;background:var(--primary);width:var(--p)}
 .progress-segs{display:flex;gap:3px}
 .progress-segs>i{flex:1;height:10px;background:var(--bg-hard)}
@@ -1009,7 +1009,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .table tbody tr[aria-selected="true"] td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
 /* Running light (A21): put <span class="runner" aria-hidden="true"></span> in a positioned surface that is working */
 .runner{position:absolute;inset:0;padding:2px;pointer-events:none;
-  background:conic-gradient(from var(--run),transparent 0 78%,var(--primary) 90%,transparent 100%);
+  --run-light:transparent 0 78%,var(--primary) 90%,transparent 100%;background:conic-gradient(from var(--run),var(--run-light));
   -webkit-mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0);mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0)}
 /* Waiting (1.47). Bar, pending light and busy region show after 150 ms, so a fast answer stays calm.
    .page-load: a bar on top while a page change loads (.is-on). .is-pending: the
@@ -1041,10 +1041,21 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .btn{transition:--c1 var(--dur) var(--ease-out),--c2 var(--dur) var(--ease-out),background-color var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast),transform 60ms}
   .press .btn{transition:transform 70ms}
   .press{transition:filter 70ms}
-  .btn.is-busy{animation:k-march .7s linear infinite}
-  .banner::before,.banner::after{animation:k-march-l 1.4s linear infinite}
-  .progress-bar.is-indeterminate{animation:k-march-s .9s linear infinite}
-  .page-load.is-on{transition:opacity var(--dur-fast) .15s,visibility 0s .15s;animation:k-march-s .9s linear infinite}
+  /* Endless motion runs on the compositor (tools/check-motion.py): the stripes are a copy of the
+     host's background one period wider, shifted by transform; a moving background-position
+     repainted the element in every frame. */
+  .page-load.is-on{transition:opacity var(--dur-fast) .15s,visibility 0s .15s;overflow:hidden}
+  :is(.btn.is-busy,.progress-bar.is-indeterminate,.page-load.is-on)::before{content:"";position:absolute;inset:0 0 0 -22.63px;z-index:-1;
+    background:inherit;pointer-events:none;animation:k-march-s .9s linear infinite}
+  /* A button's stripes may be see-through: the button keeps none and the stripes no ground, so
+     neither shows twice;
+     clipped to the padding box, so they run under the border as before */
+  .btn.is-busy{background-image:none;overflow:clip}
+  .btn.is-busy::before{left:-28.28px;background-color:transparent;background-image:var(--march);animation-name:k-march;animation-duration:.7s}
+  /* The button's own shadows (the focus ring, a pressed mark) would lie under the stripes: drawn again above them */
+  .btn.is-busy::after{content:"";position:absolute;inset:0;box-shadow:inherit;pointer-events:none}
+  .banner{overflow-x:clip}
+  .banner::before,.banner::after{left:-33.94px;animation:k-march-l 1.4s linear infinite}
   [aria-busy="true"]:not(html,body,dialog,.dialog,[role="dialog"],button,.btn)>:not(.runner,.loading,.loader,.progress-bar,.btn-row,.btn-status){transition:opacity var(--dur) .15s}
   .is-pending::after{animation:k-show 0s .15s forwards,k-run 1.8s linear .15s infinite}
   /* Segment display (A10): a segment switches on like a lamp when it gets .on; --i staggers a row */
@@ -1073,8 +1084,15 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .led[data-rhythm="puls"]{animation:k-breathe 1.2s ease-in-out infinite}
   .led[data-rhythm="takt"]{animation:k-tick 1s steps(1) infinite}
   .loader i{animation:k-hop .9s ease-in-out infinite}.loader i:nth-child(2){animation-delay:.15s}.loader i:nth-child(3){animation-delay:.3s}
-  .skel i{animation:k-skel 1.6s linear infinite}
-  .runner{animation:k-run 1.8s linear infinite}
+  /* Shimmer: two periods of the gradient, shifted by transform */
+  .skel i{position:relative;overflow:hidden}
+  .skel i::after{content:"";position:absolute;top:0;bottom:0;left:-300%;width:600%;background:inherit;background-size:50% 100%;
+    animation:k-skel 1.6s linear infinite}
+  /* Running light: the conic gradient on a square over the diagonal, turned by transform. Container
+     units measure the content box; the light runs in the 2px padding around it, hence the 4px */
+  .runner{container-type:size;overflow:hidden;background:none}
+  .runner::before{content:"";position:absolute;left:50%;top:50%;width:300%;width:hypot(100cqw + 4px,100cqh + 4px);aspect-ratio:1;
+    background:conic-gradient(var(--run-light));animation:k-spin 1.8s linear infinite}
   [data-type].is-typing::after{animation:k-blink 1s steps(1) infinite}
   .fact b .odo-r{transition:transform .9s var(--ease-out)}
   .toast{animation:k-toast-in 360ms cubic-bezier(.2,.9,.25,1) both}
@@ -1095,7 +1113,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .is-editing>.feat::before{transition:background var(--dur) calc(var(--i,0) * 70ms)}
   .is-editing>.feat::after,.is-editing>[data-editable]::after,.is-editing>.tile::after{animation:k-fade var(--dur) both;animation-delay:calc(var(--i,0) * 70ms)}
   /* Kante Gold: shimmer, glide, drifting crackle */
-  :root[data-kante="gold"] :is(.progress-bar.is-indeterminate,.btn.is-busy){animation:k-sheen 2.6s linear infinite}
+  :root[data-kante="gold"] :is(.progress-bar.is-indeterminate,.btn.is-busy)::before{left:-250%;right:auto;width:500%;background-size:50% 100%;animation:k-sheen 2.6s linear infinite}
   :root[data-kante="gold"] .banner::before,:root[data-kante="gold"] .banner::after{animation:none}
   :root[data-kante="gold"] body::before{will-change:transform;animation:k-drift 160s linear infinite}
   /* Entrances */
@@ -1113,16 +1131,17 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .wall-progress>i{animation:k-wall-time var(--wall-time,20s) linear both}
 }
 @keyframes k-wall-time{from{transform:scaleX(0)}to{transform:none}}
-@keyframes k-march{to{background-position:28.28px 0}}
-@keyframes k-sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes k-march{to{transform:translateX(28.28px)}}
+@keyframes k-sheen{from{transform:translateX(-30%)}to{transform:translateX(45%)}}
 @keyframes k-drift{to{transform:translate3d(480px,480px,0)}}
-@keyframes k-march-l{to{background-position:33.94px 0}}
-@keyframes k-march-s{to{background-position:22.63px 0}}
+@keyframes k-march-l{to{transform:translateX(33.94px)}}
+@keyframes k-march-s{to{transform:translateX(22.63px)}}
 @keyframes k-breathe{50%{opacity:.3}}
 @keyframes k-tick{0%{opacity:1}12%{opacity:.25}}
 @keyframes k-hop{0%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-4px)}}
-@keyframes k-skel{from{background-position:100% 0}to{background-position:-50% 0}}
+@keyframes k-skel{from{transform:translateX(-33.333%)}to{transform:translateX(16.667%)}}
 @keyframes k-run{to{--run:360deg}}
+@keyframes k-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(1turn)}}
 @keyframes k-show{to{opacity:1}}
 @keyframes k-blink{50%{opacity:0}}
 @keyframes k-toast-in{from{transform:translateX(110%)}}
@@ -2323,8 +2342,8 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
   background-position:top left}
 /* Busy: a slow shimmer instead of marching hazard stripes */
 :root[data-kante="gold"] .progress-bar.is-indeterminate{background:linear-gradient(90deg,var(--bg-hard) 0 30%,var(--yellow) 50%,var(--bg-hard) 70%) 0 0/250% 100%}
-:root[data-kante="gold"] .btn.is-busy{background-image:linear-gradient(90deg,var(--primary) 0 30%,var(--yellow-hi) 50%,var(--primary) 70%);background-size:250% 100%}
-:root[data-kante="gold"] :is(.btn-outline,.btn-ghost,.btn-data).is-busy{background-image:linear-gradient(90deg,transparent 0 30%,var(--tint-2) 50%,transparent 70%);background-size:250% 100%;background-position:0 0}
+:root[data-kante="gold"] .btn.is-busy{--march:linear-gradient(90deg,var(--primary) 0 30%,var(--yellow-hi) 50%,var(--primary) 70%);background-size:250% 100%}
+:root[data-kante="gold"] :is(.btn-outline,.btn-ghost,.btn-data).is-busy{--march:linear-gradient(90deg,transparent 0 30%,var(--tint-2) 50%,transparent 70%);background-size:250% 100%;background-position:0 0}
 :root[data-kante="gold"] .banner::before,:root[data-kante="gold"] .banner::after{height:var(--bar);background:var(--accent)}
 /* Crackle ground: Kintsugi's breaks in gold, very quiet, behind the whole page */
 :root[data-kante="gold"] body::before{content:"";position:fixed;top:-50%;left:-50%;width:200%;height:200%;z-index:-1;pointer-events:none;contain:strict;
