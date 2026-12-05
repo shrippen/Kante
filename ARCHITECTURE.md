@@ -19,6 +19,7 @@ stylesheet or copy the module.
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
 | `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts and loop split. |
+| `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
 | `qml/tests/`, `qml/demo/Gallery.qml` | A test and a gallery entry for every component. |
 | `kimai/knust/` | Knust: the Kimai plug-in that gives Kimai Kante's look. Released on its own (`knust-v*`). |
@@ -87,6 +88,7 @@ stylesheet or copy the module.
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
 | Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; `KanteStyle.motion` in QML |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
