@@ -26,7 +26,7 @@ stylesheet or copy the module.
 | `union/` | Kante as a style for KDE's Union engine and as KDE colour schemes (a spike). Only `template/` is written by hand. |
 | `templates/` | The starting point for a landing page. |
 | `tools/build-*.py`, `build.sh` | The build: generates everything below from the sources above. `tools/knust-zip.sh` packs Knust's release. |
-| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: tokens, release lists, QML tests, Union, structure limits (a synced copy). `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
+| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: tokens, endless motion on the compositor, release lists, QML tests, Union, structure limits (a synced copy). `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
 | `tools/specimen.html`, `tools/shoot-specimen.py` | One page with every web component, and its pictures in each theme. |
 | `tools/clip-fixture.html`, `tools/check-clip.py`, `tools/clip-expected.json` | The cut corner's test: one instance of every cut surface, its computed `clip-path` in four variants at two widths against the expectation. |
 | `docs/v1/` | The built web files. `shrippen.github.io` copies them and serves them to every page. Generated. |
