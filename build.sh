@@ -62,11 +62,15 @@ python3 tools/check-union.py
 python3 .design-sync/make-bundle.py
 # -s keeps the venv's python link: resolved, it named the system Python, without Playwright
 KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/python)}"
-if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
+if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
   "$KANTE_PY" tools/check-js-speed.py
+else
+  echo "specimen, clip and script speed checks skipped (no Playwright in \$KANTE_PY)"
+fi
+if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py
 else
-  echo "specimen, clip, script speed and busy focus checks skipped (no Playwright or Pillow in \$KANTE_PY)"
+  echo "busy focus check skipped (no Playwright or Pillow in \$KANTE_PY)"
 fi
