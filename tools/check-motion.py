@@ -24,6 +24,7 @@ REPAINT_OK = {"k-run"}
 KEYFRAMES = re.compile(r"@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}")
 PROPERTY = re.compile(r"([\w-]+)\s*:")
 ANIMATION = re.compile(r"animation\s*:([^;}]*)")
+ANIMATION_NAME = re.compile(r"animation-name\s*:([^;}]*)")
 
 
 def props(body):
@@ -34,13 +35,32 @@ def props(body):
     return found
 
 
+def parts(value):
+    """Splits an animation shorthand at top-level commas: 'a 1s steps(1,end) infinite,b 2s' -> 2 parts."""
+    out, depth, cur = [], 0, ""
+    for ch in value:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+            continue
+        cur += ch
+    return out + [cur]
+
+
 def endless(css):
-    """Names of the keyframes used with `infinite` in an animation shorthand."""
+    """Names of the keyframes that may loop forever.
+
+    A shorthand part with `infinite` names its keyframes. A name set by `animation-name` counts too:
+    its loop may come from another rule (`.btn.is-busy::before` takes the shorthand of a shared rule).
+    """
     names = set()
     for value in ANIMATION.findall(css):
-        for one in value.split(","):
+        for one in parts(value):
             if "infinite" in one.split():
                 names |= {w for w in one.split() if w.startswith("k-")}
+    for value in ANIMATION_NAME.findall(css):
+        names |= {w.strip() for w in value.split(",") if w.strip().startswith("k-")}
     return names
 
 

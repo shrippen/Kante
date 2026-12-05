@@ -616,7 +616,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .table tbody tr[aria-selected="true"] td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
 /* Running light (A21): put <span class="runner" aria-hidden="true"></span> in a positioned surface that is working */
 .runner{position:absolute;inset:0;padding:2px;pointer-events:none;
-  background:conic-gradient(from var(--run),transparent 0 78%,var(--primary) 90%,transparent 100%);
+  --run-light:transparent 0 78%,var(--primary) 90%,transparent 100%;background:conic-gradient(from var(--run),var(--run-light));
   -webkit-mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0);mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0)}
 /* Waiting (1.47). Bar, pending light and busy region show after 150 ms, so a fast answer stays calm.
    .page-load: a bar on top while a page change loads (.is-on). .is-pending: the
@@ -696,7 +696,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   /* Running light: the conic gradient on a square over the diagonal, turned by transform */
   .runner{container-type:size;overflow:hidden;background:none}
   .runner::before{content:"";position:absolute;left:50%;top:50%;width:300%;width:hypot(100cqw,100cqh);aspect-ratio:1;
-    background:conic-gradient(transparent 0 78%,var(--primary) 90%,transparent 100%);animation:k-spin 1.8s linear infinite}
+    background:conic-gradient(var(--run-light));animation:k-spin 1.8s linear infinite}
   [data-type].is-typing::after{animation:k-blink 1s steps(1) infinite}
   .fact b .odo-r{transition:transform .9s var(--ease-out)}
   .toast{animation:k-toast-in 360ms cubic-bezier(.2,.9,.25,1) both}
