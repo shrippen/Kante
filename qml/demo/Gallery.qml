@@ -1727,6 +1727,18 @@ Rectangle {
                         { kind: "line", points: [6, 1, 11, 1], label: "warning", stroke: "dotted", key: "cable" }
                     ]
                 }
+                // 1.86: what the canvas draws, without input or captions: a small preview of the plan.
+                KanteShapePlan {
+                    Layout.preferredWidth: KanteStyle.unit(180)
+                    Layout.preferredHeight: KanteStyle.unit(120)
+                    contentWidth: 12
+                    contentHeight: 8
+                    gridStep: 1
+                    zoom: KanteStyle.unit(14)
+                    panX: KanteStyle.unit(6)
+                    panY: KanteStyle.unit(4)
+                    shapes: galleryPlan.shapes
+                }
             }
 
             Section {

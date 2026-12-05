@@ -6,7 +6,9 @@ import Kante
  * Draw time of KanteShapeCanvas at Klappe's size (610 shapes, 272 captions). Not in the normal
  * suite (timings flicker). Run:
  *   QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -import qml -input qml/perf
- * Prints ms per paint with the shapes and with none.
+ * Prints ms to write the shapes into their paths, and ms per whole frame while panning, zooming,
+ * replacing the shapes and building a new plan. Offscreen the scene graph renders in software (each
+ * path drawn again per frame); run it in an Xvfb with OpenGL to see what a graphics card does.
  */
 TestCase {
     id: tc
@@ -53,35 +55,7 @@ TestCase {
         return { key: "extra" + n, kind: "circle", points: [1 + n, 25], radius: 0.4, label: "red", text: "Extra " + n }
     }
 
-    function canvasOf(item) {
-        for (let i = 0; i < item.children.length; i++) {
-            if (typeof item.children[i].getContext === "function") {
-                return item.children[i]
-            }
-        }
-        return null
-    }
-
-    // Ms per paint handler run (recording the drawing, not rendering it): 20 runs per round, the
-    // fastest of 5 rounds, as other load only ever adds time.
-    function msPaint(view) {
-        const canvas = canvasOf(view)
-        tryVerify(function () { return canvas.available })
-        const rect = Qt.rect(0, 0, canvas.width, canvas.height)
-        let best = Infinity
-        for (let round = 0; round < 5; round++) {
-            const t0 = Date.now()
-            for (let i = 0; i < 20; i++) {
-                view.panX += 1
-                canvas.paint(rect)
-            }
-            best = Math.min(best, (Date.now() - t0) / 20)
-        }
-        return best
-    }
-
-    // Ms per frame, all of it: change, polish, paint handler, scene graph sync and render. The
-    // paint handler alone leaves out the caption items and the upload of the canvas.
+    // Ms per frame, all of it: change, polish, scene graph sync and render.
     // Fastest of 5 rounds of 20 frames; `step` moves the view for every frame.
     function msFrame(view, step) {
         let best = Infinity
@@ -89,7 +63,7 @@ TestCase {
             const t0 = Date.now()
             for (let i = 0; i < 20; i++) {
                 step(view)
-                waitForRendering(view, 1000)
+                tc.grabImage(view)
             }
             best = Math.min(best, (Date.now() - t0) / 20)
         }
@@ -118,18 +92,13 @@ TestCase {
         }
         compare(shapes.length, 610)
 
-        const empty = msPaint(view)
+        // Writing the shapes into their paths: the first time, then the same shapes again.
+        let t0 = Date.now()
         view.shapes = shapes
-        const full = msPaint(view)
-        console.log("PERF shapes=610 captions=" + captions + " paint=" + full.toFixed(1)
-                    + " ms (no shapes " + empty.toFixed(1) + " ms)")
-
-        // Zoomed in three times: a ninth of the plan is in view.
-        view.zoom = 30
-        view.panX = -200
-        view.panY = -100
-        console.log("PERF zoomed in: paint=" + msPaint(view).toFixed(1) + " ms")
-        verify(full > 0)
+        const first = Date.now() - t0
+        t0 = Date.now()
+        view.shapes = shapes.slice()
+        console.log("PERF shapes=610 captions=" + captions + " write=" + first + " ms, again=" + (Date.now() - t0) + " ms")
 
         // Whole frames, with the plan back in full view: panning, then zooming.
         view.zoom = 10
@@ -151,7 +120,7 @@ TestCase {
         }
         console.log("PERF frame count change=" + msFrame(view, countStep).toFixed(1) + " ms")
         view.shapes = base
-        const t0 = Date.now()
+        t0 = Date.now()
         view.shapes = []
         view.shapes = plan()
         waitForRendering(view, 1000)
