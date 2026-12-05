@@ -693,9 +693,10 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .skel i{position:relative;overflow:hidden}
   .skel i::after{content:"";position:absolute;top:0;bottom:0;left:-300%;width:600%;background:inherit;background-size:50% 100%;
     animation:k-skel 1.6s linear infinite}
-  /* Running light: the conic gradient on a square over the diagonal, turned by transform */
+  /* Running light: the conic gradient on a square over the diagonal, turned by transform. Container
+     units measure the content box; the light runs in the 2px padding around it, hence the 4px */
   .runner{container-type:size;overflow:hidden;background:none}
-  .runner::before{content:"";position:absolute;left:50%;top:50%;width:300%;width:hypot(100cqw,100cqh);aspect-ratio:1;
+  .runner::before{content:"";position:absolute;left:50%;top:50%;width:300%;width:hypot(100cqw + 4px,100cqh + 4px);aspect-ratio:1;
     background:conic-gradient(var(--run-light));animation:k-spin 1.8s linear infinite}
   [data-type].is-typing::after{animation:k-blink 1s steps(1) infinite}
   .fact b .odo-r{transition:transform .9s var(--ease-out)}
