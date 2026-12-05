@@ -28,6 +28,8 @@ Item {
     property real contentHeight: 0
     property real gridStep: 0
 
+    clip: true
+
     readonly property real _minGridGap: KanteStyle.unit(6)
     readonly property real _tintAlpha: 0.2
     readonly property real _gridAlpha: 0.3
@@ -44,8 +46,8 @@ Item {
     }
 
     // The shapes in runs between images, so an image lies between the shapes as drawn in order:
-    // [{ from, to }, { image: n }, …]. The repeater counts the runs only, so a run keeps its items
-    // and paths when its shapes change. A run holds at most `_runSize` shapes: a Shape measures all
+    // [{ from, to }, { image: n }, …]. The repeater's model only counts them and grows or shrinks
+    // at the end, so a run keeps its items and paths when its shapes or the number of runs change. A run holds at most `_runSize` shapes: a Shape measures all
     // its paths on every change of one, so its cost grows with the square of their number.
     readonly property int _runSize: 25
     property var _runs: []
@@ -64,7 +66,14 @@ Item {
             }
         }
         _runs = runs
+        while (runCount.count < runs.length) {
+            runCount.append({})
+        }
+        if (runCount.count > runs.length) {
+            runCount.remove(runs.length, runCount.count - runs.length)
+        }
     }
+    ListModel { id: runCount }
 
     // The frame of a selected shape in pixels, and dashes in stroke widths.
     readonly property real _frame: KanteStyle.unit(2)
@@ -138,7 +147,12 @@ Item {
     // then measures them once (setting its whole path list took 116 ms for 610 shapes). Paths left
     // over draw nothing.
     function _syncRun(run) {
-        if (!run || run.from < 0) {
+        if (!run) {
+            return
+        }
+        // An image run misses the zooms: its shapes are written anew when they come back.
+        if (run.from < 0) {
+            run.drawn = []
             return
         }
         const n = run.to - run.from
@@ -277,7 +291,7 @@ Item {
 
         Repeater {
             id: runRepeater
-            model: root._runs.length
+            model: runCount
 
             Item {
                 id: run

@@ -174,6 +174,20 @@ TestCase {
         compare(t[1].parent.opacity, 1)
     }
 
+    // A view whose size, zoom and pan never changed (implicit size, zoom 1) shows its captions: the
+    // box they are checked against is set at the start, not only by a change. Far from the origin,
+    // so a box of nothing at (0, 0) misses it.
+    Component {
+        id: stillComponent
+        KanteShapeCanvas { contentWidth: 400; contentHeight: 300; fitOnLoad: false }
+    }
+    function test_captionShownBeforeAnyMove() {
+        const c = createTemporaryObject(stillComponent, tc.Window.contentItem)
+        c.shapes = [{ kind: "circle", points: [300, 250], radius: 1, label: "red", text: "A" }]
+        wait(20)
+        verify(texts(c)[0].visible)
+    }
+
     // Out of view captions are hidden; panning back shows them.
     function test_outOfViewIsHidden() {
         const c = make([{ kind: "circle", points: [5, 5], radius: 1, label: "red", text: "A" },
