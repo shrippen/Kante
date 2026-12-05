@@ -325,21 +325,27 @@ cold start, each component compiled 2 to 10 times faster (`KanteDateField` 16 â†
 compiled module.
 
 ```cmake
-# app/qml/Kante/CMakeLists.txt, next to the copied files; leave Kante's qmldir out of the copy,
-# qt_add_qml_module writes its own
-file(GLOB KANTE_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS *.qml)
-file(GLOB_RECURSE KANTE_RES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS fonts/* *.png)
-set_source_files_properties(KanteStyle.qml KantePalette.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+# app/CMakeLists.txt; qml/Kante is the unchanged copy. The singletons come from its qmldir,
+# each file keeps its name in the module (QT_RESOURCE_ALIAS).
+set(KANTE_DIR qml/Kante)
+file(GLOB KANTE_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS ${KANTE_DIR}/*.qml)
+file(GLOB_RECURSE KANTE_RES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS ${KANTE_DIR}/fonts/* ${KANTE_DIR}/*.png)
+file(STRINGS ${KANTE_DIR}/qmldir KANTE_SINGLETONS REGEX "^singleton ")
+foreach(line IN LISTS KANTE_SINGLETONS)
+    string(REGEX REPLACE "^singleton [^ ]+ [^ ]+ " "" file "${line}")
+    set_source_files_properties(${KANTE_DIR}/${file} PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+endforeach()
+foreach(f IN LISTS KANTE_QML KANTE_RES)
+    string(REPLACE "${KANTE_DIR}/" "" alias "${f}")
+    set_source_files_properties(${f} PROPERTIES QT_RESOURCE_ALIAS ${alias})
+endforeach()
 qt_add_library(kante STATIC)
 qt_add_qml_module(kante URI Kante VERSION 1.0 QML_FILES ${KANTE_QML} RESOURCES ${KANTE_RES}
-    NO_LINT IMPORTS org.kde.kirigami)
-
-# app/CMakeLists.txt
-add_subdirectory(qml/Kante)
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Kante NO_LINT IMPORTS org.kde.kirigami)
 target_link_libraries(app PRIVATE kanteplugin)   # static: Q_IMPORT_QML_PLUGIN(KantePlugin) in main.cpp
 ```
 
-A Plasma widget has no build step and keeps the copied folder.
+This replaces the `qt_add_resources` of `qml/Kante`. A Plasma widget has no build step and keeps the copied folder.
 
 ### What the module has
 

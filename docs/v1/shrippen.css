@@ -909,7 +909,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .pill[data-state="failed"]{--c:var(--red)}.pill[data-state="failed"]::before{content:"✕";width:auto;height:auto;background:none;font-size:.75rem;line-height:1}
 .progress{display:flex;flex-direction:column;gap:.45rem}
 .progress-head{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);font-variant-numeric:tabular-nums}
-.progress-bar{display:flex;height:8px;background:var(--bg-hard)}
+.progress-bar{position:relative;isolation:isolate;overflow:hidden;display:flex;height:8px;background:var(--bg-hard)}
 .progress-bar>i{display:block;height:100%;background:var(--primary);width:var(--p)}
 .progress-segs{display:flex;gap:3px}
 .progress-segs>i{flex:1;height:10px;background:var(--bg-hard)}
@@ -1044,7 +1044,6 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   /* Endless motion runs on the compositor (tools/check-motion.py): the stripes are a copy of the
      host's background one period wider, shifted by transform; a moving background-position
      repainted the element in every frame. */
-  .progress-bar.is-indeterminate{position:relative;overflow:hidden;isolation:isolate}
   .page-load.is-on{transition:opacity var(--dur-fast) .15s,visibility 0s .15s;overflow:hidden}
   :is(.btn.is-busy,.progress-bar.is-indeterminate,.page-load.is-on)::before{content:"";position:absolute;inset:0 0 0 -22.63px;z-index:-1;
     background:inherit;pointer-events:none;animation:k-march-s .9s linear infinite}
