@@ -188,6 +188,31 @@ TestCase {
         verify(texts(c)[0].visible)
     }
 
+    // A caption beside the view, still in the box it is checked against, is not drawn over the app
+    // around the canvas.
+    Component {
+        id: boxedComponent
+        Rectangle {
+            width: 600
+            height: 300
+            color: "white"
+            property alias canvas: inner
+            KanteShapeCanvas { id: inner; x: 300; width: 300; height: 300; contentWidth: 100; contentHeight: 100; fitOnLoad: false; zoom: 10; captionHalo: true }
+        }
+    }
+    function test_captionStaysInsideTheView() {
+        const box = createTemporaryObject(boxedComponent, tc.Window.contentItem)
+        box.canvas.shapes = [{ kind: "circle", points: [-10, 15], radius: 0.1, label: "red", text: "MMMMMMMM", key: "c" }]
+        wait(20)
+        verify(texts(box.canvas)[0].visible, "in the box: shown")
+        const img = grabImage(box)
+        for (let x = 0; x < 300; x += 2) {
+            for (let y = 130; y < 170; y += 2) {
+                compare(img.pixel(x, y).toString(), "#ffffff", "nothing left of the view at " + x + ", " + y)
+            }
+        }
+    }
+
     // Out of view captions are hidden; panning back shows them.
     function test_outOfViewIsHidden() {
         const c = make([{ kind: "circle", points: [5, 5], radius: 1, label: "red", text: "A" },

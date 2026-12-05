@@ -143,6 +143,18 @@ TestCase {
         compare(image.x, 1)
     }
 
+    // The grid going away (zoomed out below its gap, or panned off) leaves no binding reading a
+    // grid that is no more.
+    function test_gridGoesQuietly() {
+        failOnWarning(/TypeError/)
+        const plan = createTemporaryObject(planComponent, tc, { gridStep: 1 })
+        plan.zoom = 0.5
+        plan.zoom = 10
+        plan.panX = -10000
+        plan.panX = 0
+        verify(true)
+    }
+
     function test_runsAreShort() {
         const list = []
         for (let i = 0; i < 60; i++) {
