@@ -3,9 +3,9 @@ import QtTest
 import Kante
 
 /**
- * KanteHazard: the march moves one track, not each stripe. Each stripe's x is a binding on
- * the offset; a 1200 px banner edge re-evaluated about 80 of them per frame (25 % of a core,
- * offscreen). Run: tools/check-qml.sh (offscreen).
+ * KanteHazard: the march moves one track, not each stripe. Before, each stripe's x was a binding
+ * on the offset, and a 1200 px banner edge re-evaluated about 80 of them per frame (25 % of a
+ * core, offscreen). Run: tools/check-qml.sh (offscreen).
  */
 TestCase {
     id: tc

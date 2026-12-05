@@ -68,5 +68,5 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/check-js-speed.py
   "$KANTE_PY" tools/check-busy-focus.py
 else
-  echo "specimen, clip and script speed checks skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, script speed and busy focus checks skipped (no Playwright in \$KANTE_PY)"
 fi
