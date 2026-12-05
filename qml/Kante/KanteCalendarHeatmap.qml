@@ -142,8 +142,8 @@ Item {
     }
 
     // The days as one list, read once and counted from the first day: [{year, month (0-11), day,
-    // iso, shown}]. A JS Date per day, here and again for the month names, took 18 ms for half a
-    // year and 180 ms for five (All years in Mitori; qml/perf/tst_calendarheatmap_perf.qml).
+    // iso, shown}]. A JS Date per day, here and again for the month names, took 17 ms for half a
+    // year and 174 ms for five (All years in Mitori; qml/perf/tst_calendar_perf.qml).
     readonly property var cells: {
         const list = []
         const pad = n => (n < 10 ? "0" : "") + n

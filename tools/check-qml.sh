@@ -11,6 +11,8 @@ if [ -z "$RUNNER" ]; then
     echo "check-qml: qmltestrunner not found, skipped"
     exit 0
 fi
+# A zone with summer time, also on CI runners (UTC): the calendar tests cross its changes.
+export TZ="${TZ:-Europe/Berlin}"
 QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml -input qml/tests 2>&1 \
     | grep -E "^(FAIL|PASS|Totals|QWARN|QDEBUG)|qml:|Error" | grep -vE "^PASS" || true
 QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml -input qml/tests >/dev/null 2>&1
