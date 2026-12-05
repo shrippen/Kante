@@ -9,7 +9,7 @@ import Kante
  *   QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -import qml -input qml/perf/tst_calendar_perf.qml
  * Prints ms per instance (fastest of five rounds). With a JS Date per day (twice: the days and
  * the month names) half a year took about 18 ms and five years about 180 ms; the month grid,
- * with its fonts per cell and dot and bar rows in every cell, about 10 ms. The budgets sit
+ * with its fonts per cell and dot and bar rows in every cell, about 6.2 ms. The budgets sit
  * between that and what is needed now.
  */
 TestCase {

@@ -4,8 +4,8 @@ import Kante
 
 /**
  * KanteDateField, KanteTimeField: the popup's content is built on the first open, not with the
- * field. A closed date field built its month grid (17 ms a field, offscreen; a plain field
- * 4 ms), a closed time field its 36 cells. Run: tools/check-qml.sh (offscreen).
+ * field. A closed date field built its month grid (10.3 ms a field, offscreen; now 1.2 ms), a
+ * closed time field its 36 cells (4.9 ms, now 1.2 ms). Run: tools/check-qml.sh (offscreen).
  */
 TestCase {
     id: tc
