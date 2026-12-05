@@ -21,6 +21,8 @@
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright)
 #  12. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
+#  13. Busy buttons keep their focus ring above the marching stripes, in four themes
+#      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright)
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=docs/v1
@@ -64,6 +66,7 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
   "$KANTE_PY" tools/check-js-speed.py
+  "$KANTE_PY" tools/check-busy-focus.py
 else
   echo "specimen, clip and script speed checks skipped (no Playwright in \$KANTE_PY)"
 fi

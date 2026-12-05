@@ -658,6 +658,8 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
      clipped to the padding box, so they run under the border as before */
   .btn.is-busy{background-image:none;overflow:clip}
   .btn.is-busy::before{left:-28.28px;background-image:var(--march);animation-name:k-march;animation-duration:.7s}
+  /* The button's own shadows (the focus ring, a pressed mark) would lie under the stripes: drawn again above them */
+  .btn.is-busy::after{content:"";position:absolute;inset:0;box-shadow:inherit;pointer-events:none}
   .banner{overflow-x:clip}
   .banner::before,.banner::after{left:-33.94px;animation:k-march-l 1.4s linear infinite}
   [aria-busy="true"]:not(html,body,dialog,.dialog,[role="dialog"],button,.btn)>:not(.runner,.loading,.loader,.progress-bar,.btn-row,.btn-status){transition:opacity var(--dur) .15s}
