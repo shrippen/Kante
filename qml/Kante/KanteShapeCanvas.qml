@@ -35,8 +35,8 @@ import "."
  *             loadImage resolves a relative one against Kante, so pass Qt.resolvedUrl(...);
  *             points is the top left corner and width, height the size, both in model units;
  *             rotation in degrees, clockwise, about the top left corner; opacity 0..1 (default 1).
- *             Drawn in order like any shape. Loaded on first use and the view repaints when it
- *             arrives; a missing image draws nothing and is no error. It is background: the hit
+ *             Drawn in order like any shape. Loaded on first use and shown when it arrives;
+ *             a missing image draws nothing and is no error. It is background: the hit
  *             test never finds it (keyAt gives "" over it, shapeClicked and shapeDragged report
  *             what lies beneath, or empty ground), and it takes no label, fill, stroke or text.
  *   captionHalo  true outlines every caption in the theme's ground, so it reads over shapes (default false)
