@@ -18,7 +18,8 @@
 #  10. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
 #  11. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
-#      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright)
+#      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
+#      lets a mark stand over its edges (tools/check-overhang.py)
 #  12. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
 #  13. Busy buttons keep their focus ring above the marching stripes, in four themes
@@ -65,9 +66,10 @@ KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/
 if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
+  "$KANTE_PY" tools/check-overhang.py
   "$KANTE_PY" tools/check-js-speed.py
 else
-  echo "specimen, clip and script speed checks skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, overhang and script speed checks skipped (no Playwright in \$KANTE_PY)"
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py
