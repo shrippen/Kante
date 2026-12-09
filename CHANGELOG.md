@@ -9,7 +9,7 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
+Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
 
 #### New
 - `KanteTableHeader` can sort: `sortable` (and `sortable: false` per column) makes the titles buttons with hover, a focus frame, Tab, Enter and Space; `sortColumn` and `sortOrder` show an arrow on the sorted column. A click or key sends `sortRequested(column)`; the app sets the order (for example ascending, descending, none) and writes both back. Screen readers hear the title and the direction. Without `sortable` the header is unchanged.
@@ -37,7 +37,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
+Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
 - `KanteTableHeader` kann sortieren: `sortable` (und `sortable: false` je Spalte) macht die Titel zu Knöpfen mit Hover, Fokusrahmen, Tab, Enter und Leertaste; `sortColumn` und `sortOrder` zeigen einen Pfeil an der sortierten Spalte. Ein Klick oder eine Taste sendet `sortRequested(column)`; die App legt die Reihenfolge fest (etwa aufsteigend, absteigend, keine) und schreibt beides zurück. Screenreader hören Titel und Richtung. Ohne `sortable` bleibt der Kopf wie bisher.

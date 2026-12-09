@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Controls as QQC2
 import "."
 
 /**
@@ -12,7 +13,7 @@ import "."
  * Titles in label style (`KanteSectionLabel`), a 1 px rule under them. Screen readers get
  * each title as a column header.
  *
- * Sorting (Kante 1.87, for Klappe): with `sortable` the titles are buttons that ask to sort.
+ * Sorting (Kante 1.86, for Klappe): with `sortable` the titles are buttons that ask to sort.
  * The header shows the sort, the app owns it.
  *   sortable      titles ask to sort; a column opts out with `sortable: false` in `columns`.
  *                 Default false: the header looks and acts as before
@@ -38,9 +39,11 @@ Item {
     signal sortRequested(int column)
 
     readonly property real arrowSize: KanteStyle.unit(12)
+    readonly property real arrowGap: KanteStyle.unit(4)
+    readonly property int focusWidth: 2
 
     function canSort(i) {
-        return sortable && columns[i].sortable !== false
+        return sortable && columns[i] !== undefined && columns[i].sortable !== false
     }
 
     readonly property var widths: {
@@ -75,25 +78,37 @@ Item {
     Repeater {
         model: header.columns.length
 
-        Item {
+        // A Control for its visualFocus: the frame shows for Tab, not for a click (as KanteButton).
+        QQC2.Control {
             id: cell
             required property int index
-            readonly property var column: header.columns[cell.index]
+            // Empty while the repeater still holds a cell of a column list that just got shorter.
+            readonly property var column: header.columns[cell.index] || ({})
             readonly property bool sortOn: header.canSort(cell.index)
             readonly property bool sorted: header.sortColumn === cell.index
             readonly property bool alignRight: column.align === Text.AlignRight
+            // What the ColumnHeader children offered before sorting (Klappe reads them).
+            readonly property alias text: label.text
+            readonly property alias truncated: label.truncated
+            readonly property alias contentWidth: label.contentWidth
+            readonly property real arrowRoom: sortOn ? header.arrowSize + header.arrowGap : 0
             readonly property string direction: !sorted ? "" : (header.sortOrder === Qt.DescendingOrder ? header.descendingText : header.ascendingText)
 
             objectName: "head." + cell.index
             x: header.columnX(cell.index)
             width: header.columnWidth(cell.index)
             height: header.height
-            activeFocusOnTab: sortOn
+            padding: 0
+            focusPolicy: sortOn ? Qt.StrongFocus : Qt.NoFocus
 
             Accessible.role: sortOn ? Accessible.Button : Accessible.ColumnHeader
-            Accessible.name: label.text + (direction !== "" ? ", " + direction : "")
+            Accessible.name: cell.text + (direction !== "" ? ", " + direction : "")
             Accessible.focusable: sortOn
-            Accessible.onPressAction: header.sortRequested(cell.index)
+            Accessible.onPressAction: {
+                if (cell.sortOn) {
+                    header.sortRequested(cell.index)
+                }
+            }
 
             Keys.onPressed: function (event) {
                 const keys = [Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space]
@@ -110,10 +125,11 @@ Item {
                 color: KanteStyle.sunkenColor
             }
 
-            // The arrow sits at the title's outer edge; its room is kept while unsorted so
-            // the title does not jump.
+            // The arrow sits at the title's outer edge. Its room (arrow and gap) is kept while
+            // unsorted, so the title does not jump when the sort moves.
             KanteIcon {
                 id: arrow
+                objectName: "arrow." + cell.index
                 visible: cell.sorted
                 anchors.verticalCenter: parent.verticalCenter
                 x: cell.alignRight ? 0 : cell.width - width
@@ -125,8 +141,10 @@ Item {
 
             KanteSectionLabel {
                 id: label
-                x: cell.sortOn && cell.alignRight ? header.arrowSize : 0
-                width: cell.width - (cell.sortOn ? header.arrowSize : 0)
+                objectName: "title." + cell.index
+                x: cell.alignRight ? cell.arrowRoom : 0
+                width: Math.max(0, cell.width - cell.arrowRoom)
+                Accessible.ignored: true
                 anchors.verticalCenter: parent.verticalCenter
                 text: cell.column.title || ""
                 horizontalAlignment: cell.alignRight ? Text.AlignRight : Text.AlignLeft
@@ -147,16 +165,16 @@ Item {
             TapHandler {
                 enabled: cell.sortOn
                 onTapped: {
-                    cell.forceActiveFocus()
+                    cell.forceActiveFocus(Qt.MouseFocusReason)
                     header.sortRequested(cell.index)
                 }
             }
 
             Rectangle {
-                visible: cell.activeFocus
+                visible: cell.visualFocus
                 anchors.fill: parent
                 color: "transparent"
-                border.width: KanteStyle.borderWidth
+                border.width: header.focusWidth
                 border.color: KanteStyle.focusColor
             }
         }
