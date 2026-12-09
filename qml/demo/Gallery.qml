@@ -1074,10 +1074,9 @@ Rectangle {
                             currentIndex: 4
                             onPicked: function (i) { currentIndex = i }
                         }
-                        KanteTableHeader {
+                        GallerySortHeader {
                             id: galleryTable
                             Layout.preferredWidth: KanteStyle.unit(300)
-                            columns: [{ title: "", width: KanteStyle.unit(14) }, { title: "Ziel", width: 0 }, { title: "Format", width: KanteStyle.unit(70) }]
                         }
                         Repeater {
                             model: [["Aufnahme", "1080p30"], ["Stream", "720p30"]]

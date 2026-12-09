@@ -11,12 +11,37 @@ import "."
  *   spacing   gap between columns
  * Titles in label style (`KanteSectionLabel`), a 1 px rule under them. Screen readers get
  * each title as a column header.
+ *
+ * Sorting (Kante 1.87, for Klappe): with `sortable` the titles are buttons that ask to sort.
+ * The header shows the sort, the app owns it.
+ *   sortable      titles ask to sort; a column opts out with `sortable: false` in `columns`.
+ *                 Default false: the header looks and acts as before
+ *   sortColumn    the sorted column, -1 for none: it shows an arrow (up ascending, down descending)
+ *   sortOrder     Qt.AscendingOrder or Qt.DescendingOrder
+ *   sortRequested(column)   a click, Enter, Return or Space on a title. The app sets the
+ *                 three steps itself, e.g. ascending, descending, none, and writes
+ *                 `sortColumn` and `sortOrder`
+ *   ascendingText, descendingText   the app's words for the screen reader's column name
+ * Hover shades the title, Tab reaches each sortable title (a focus frame shows). A title not
+ * sortable is no focus stop. Screen readers get a button named "Title, ascending".
  */
 Item {
     id: header
 
     property var columns: []
     property real spacing: KanteStyle.unit(10)
+    property bool sortable: false
+    property int sortColumn: -1
+    property int sortOrder: Qt.AscendingOrder
+    property string ascendingText: "aufsteigend"
+    property string descendingText: "absteigend"
+    signal sortRequested(int column)
+
+    readonly property real arrowSize: KanteStyle.unit(12)
+
+    function canSort(i) {
+        return sortable && columns[i].sortable !== false
+    }
 
     readonly property var widths: {
         let fixed = 0
@@ -50,16 +75,90 @@ Item {
     Repeater {
         model: header.columns.length
 
-        KanteSectionLabel {
-            id: title
+        Item {
+            id: cell
             required property int index
-            x: header.columnX(title.index)
-            width: header.columnWidth(title.index)
-            anchors.verticalCenter: parent.verticalCenter
-            text: header.columns[title.index].title || ""
-            horizontalAlignment: header.columns[title.index].align === Text.AlignRight ? Text.AlignRight : Text.AlignLeft
-            Accessible.role: Accessible.ColumnHeader
-            Accessible.name: text
+            readonly property var column: header.columns[cell.index]
+            readonly property bool sortOn: header.canSort(cell.index)
+            readonly property bool sorted: header.sortColumn === cell.index
+            readonly property bool alignRight: column.align === Text.AlignRight
+            readonly property string direction: !sorted ? "" : (header.sortOrder === Qt.DescendingOrder ? header.descendingText : header.ascendingText)
+
+            objectName: "head." + cell.index
+            x: header.columnX(cell.index)
+            width: header.columnWidth(cell.index)
+            height: header.height
+            activeFocusOnTab: sortOn
+
+            Accessible.role: sortOn ? Accessible.Button : Accessible.ColumnHeader
+            Accessible.name: label.text + (direction !== "" ? ", " + direction : "")
+            Accessible.focusable: sortOn
+            Accessible.onPressAction: header.sortRequested(cell.index)
+
+            Keys.onPressed: function (event) {
+                const keys = [Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space]
+                if (!cell.sortOn || !keys.includes(event.key)) {
+                    return
+                }
+                header.sortRequested(cell.index)
+                event.accepted = true
+            }
+
+            Rectangle {
+                visible: cell.sortOn && hover.hovered
+                anchors.fill: parent
+                color: KanteStyle.sunkenColor
+            }
+
+            // The arrow sits at the title's outer edge; its room is kept while unsorted so
+            // the title does not jump.
+            KanteIcon {
+                id: arrow
+                visible: cell.sorted
+                anchors.verticalCenter: parent.verticalCenter
+                x: cell.alignRight ? 0 : cell.width - width
+                width: header.arrowSize
+                height: width
+                iconSource: header.sortOrder === Qt.DescendingOrder ? "arrow-down" : "arrow-up"
+                color: KanteStyle.strongTextColor
+            }
+
+            KanteSectionLabel {
+                id: label
+                x: cell.sortOn && cell.alignRight ? header.arrowSize : 0
+                width: cell.width - (cell.sortOn ? header.arrowSize : 0)
+                anchors.verticalCenter: parent.verticalCenter
+                text: cell.column.title || ""
+                horizontalAlignment: cell.alignRight ? Text.AlignRight : Text.AlignLeft
+            }
+            // Sortable titles light up on hover and when sorted; otherwise the label's own colour.
+            Binding {
+                target: label
+                property: "color"
+                value: KanteStyle.strongTextColor
+                when: cell.sortOn && (hover.hovered || cell.sorted)
+            }
+
+            HoverHandler {
+                id: hover
+                enabled: cell.sortOn
+                cursorShape: Qt.PointingHandCursor
+            }
+            TapHandler {
+                enabled: cell.sortOn
+                onTapped: {
+                    cell.forceActiveFocus()
+                    header.sortRequested(cell.index)
+                }
+            }
+
+            Rectangle {
+                visible: cell.activeFocus
+                anchors.fill: parent
+                color: "transparent"
+                border.width: KanteStyle.borderWidth
+                border.color: KanteStyle.focusColor
+            }
         }
     }
 

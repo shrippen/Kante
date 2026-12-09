@@ -12,6 +12,7 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
 
 #### New
+- `KanteTableHeader` can sort: `sortable` (and `sortable: false` per column) makes the titles buttons with hover, a focus frame, Tab, Enter and Space; `sortColumn` and `sortOrder` show an arrow on the sorted column. A click or key sends `sortRequested(column)`; the app sets the order (for example ascending, descending, none) and writes both back. Screen readers hear the title and the direction. Without `sortable` the header is unchanged.
 - `KanteStyle.opaqueSurfaces` (default `false`): when `true`, the ground of dialogs, toasts, popups, menus and drawers (`dialogColor`) has alpha 1 with the same colour, so the page behind does not show through. For phone apps used in daylight. Off, nothing changes.
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
 - `KanteEdgeGrip`: an upright strip at the edge of a window that stands for a folded column, with a symbol over the name turned along the strip. A click, Enter or Space asks to open the column; the app owns the state. It has a focus frame, a tooltip and a screen-reader description.
@@ -39,6 +40,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
+- `KanteTableHeader` kann sortieren: `sortable` (und `sortable: false` je Spalte) macht die Titel zu Knöpfen mit Hover, Fokusrahmen, Tab, Enter und Leertaste; `sortColumn` und `sortOrder` zeigen einen Pfeil an der sortierten Spalte. Ein Klick oder eine Taste sendet `sortRequested(column)`; die App legt die Reihenfolge fest (etwa aufsteigend, absteigend, keine) und schreibt beides zurück. Screenreader hören Titel und Richtung. Ohne `sortable` bleibt der Kopf wie bisher.
 - `KanteStyle.opaqueSurfaces` (Standard: `false`): bei `true` hat der Grund von Dialogen, Toasts, Popups, Menüs und Schubladen (`dialogColor`) Alpha 1 bei gleicher Farbe, die Seite dahinter scheint nicht durch. Für Handy-Apps bei Tageslicht. Aus ändert sich nichts.
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
 - `KanteEdgeGrip`: ein senkrechter Streifen am Fensterrand, der für eine eingeklappte Spalte steht, mit einem Symbol über dem Namen, der entlang des Streifens gedreht ist. Ein Klick, Enter oder Leertaste bittet darum, die Spalte zu öffnen; den Zustand führt die App. Er hat einen Fokusrahmen, einen Tooltip und eine Beschreibung für Screenreader.
