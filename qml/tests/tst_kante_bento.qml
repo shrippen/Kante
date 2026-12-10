@@ -257,8 +257,8 @@ TestCase {
     function bentoOf(properties) {
         const more = Array.from({ length: properties }, (_, i) => "property int p" + i).join("; ")
         const tile = "Item { required property int index; readonly property string key: 't' + index; " + more + " }"
-        return Qt.createQmlObject("import QtQuick; import Kante; Component { KanteBento { width: 420; "
-            + "Repeater { model: 9; " + tile + " } } }", tc)
+        return Qt.createQmlObject("import QtQuick; import Kante; QtObject { property Component made: Component { "
+            + "KanteBento { width: 420; Repeater { model: 9; " + tile + " } } } }", tc).made
     }
 
     function timeOf(component) {

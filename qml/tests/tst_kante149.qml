@@ -142,6 +142,41 @@ TestCase {
         compare(page.contentY, 70)
     }
 
+    // A page closes and the focus goes back to the item that had it here last: the person may have
+    // scrolled on since, the view stays. Tab back to it is a move of the focus and shows it.
+    function test_returnOfFocusDoesNotScroll_data() {
+        return [{ tag: "button", component: pageComponent }, { tag: "row", component: rowsComponent }]
+    }
+    function test_returnOfFocusDoesNotScroll(data) {
+        const page = createTemporaryObject(data.component, tc.Window.contentItem)
+        const other = createTemporaryObject(buttonComponent, tc.Window.contentItem, { x: 320 })
+        const last = page.column.children[11]
+        last.forceActiveFocus(Qt.TabFocusReason)
+        tryCompare(page, "contentY", 480 - 200)
+
+        page.contentY = 0
+        other.forceActiveFocus()
+        last.forceActiveFocus()
+        verify(last.activeFocus)
+        compare(page.contentY, 0)
+
+        // Another item than the last one is a move.
+        other.forceActiveFocus()
+        page.column.children[10].forceActiveFocus()
+        verify(page.contentY > 0)
+    }
+
+    function test_tabBackShowsTheItem() {
+        const page = createTemporaryObject(pageComponent, tc.Window.contentItem)
+        const other = createTemporaryObject(buttonComponent, tc.Window.contentItem, { x: 320 })
+        const last = page.column.children[11]
+        last.forceActiveFocus(Qt.TabFocusReason)
+        page.contentY = 0
+        other.forceActiveFocus(Qt.TabFocusReason)
+        last.forceActiveFocus(Qt.BacktabFocusReason)
+        tryCompare(page, "contentY", 480 - 200)
+    }
+
     // Review #86: a mouse press took the focus and scrolled the view, the release fell off the
     // button and the click was lost. The mouse never moves the view.
     function test_clickDoesNotScroll() {

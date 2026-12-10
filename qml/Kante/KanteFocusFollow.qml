@@ -14,6 +14,8 @@ import "."
  * press, and a scroll then would move it away from the pointer and lose the click. Rows and tiles
  * focus themselves from a tap and have no focusReason, so a pointer press in the flickable counts
  * too, until its release has been handled.
+ * Focus that comes back to the item that had it here last (a page or dialog over this one closed)
+ * does not move the view either: it stays where the person left it. Tab back to it does.
  * `topInset`: height of something that covers the view's top (a sticky header over the
  * content); the focused item is kept below it, not under it.
  */
@@ -29,7 +31,23 @@ QtObject {
     readonly property Item focusItem: flickable && flickable.Window.window
                                       ? flickable.Window.activeFocusItem : null
 
-    onFocusItemChanged: reveal(focusItem)
+    onFocusItemChanged: {
+        if (!focusItem || !flickable || !contains(focusItem)) {
+            return
+        }
+        const back = focusItem === _last && !_byTab(focusItem)
+        _last = focusItem
+        if (!back) {
+            reveal(focusItem)
+        }
+    }
+
+    // The item in the content that had the focus last.
+    property Item _last: null
+
+    function _byTab(item) {
+        return item.focusReason === Qt.TabFocusReason || item.focusReason === Qt.BacktabFocusReason
+    }
 
     /** True from a press in the flickable until the events of its release are handled. */
     property bool pointing: false
