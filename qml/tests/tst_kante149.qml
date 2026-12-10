@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtTest
 import Kante
 
@@ -142,39 +143,86 @@ TestCase {
         compare(page.contentY, 70)
     }
 
-    // A page closes and the focus goes back to the item that had it here last: the person may have
-    // scrolled on since, the view stays. Tab back to it is a move of the focus and shows it.
-    function test_returnOfFocusDoesNotScroll_data() {
+    // Something over the page, with the focus.
+    Component {
+        id: popupComponent
+        QQC2.Popup { width: 100; height: 50; focus: true; modal: true; contentItem: KanteButton { text: "Zu"; focus: true } }
+    }
+
+    function followed() {
         return [{ tag: "button", component: pageComponent }, { tag: "row", component: rowsComponent }]
     }
+
+    // A page or dialog closes and the focus goes back to the item that had it here last: the person
+    // may have scrolled on since, the view stays.
+    function test_returnOfFocusDoesNotScroll_data() { return followed() }
     function test_returnOfFocusDoesNotScroll(data) {
         const page = createTemporaryObject(data.component, tc.Window.contentItem)
-        const other = createTemporaryObject(buttonComponent, tc.Window.contentItem, { x: 320 })
+        const over = createTemporaryObject(popupComponent, tc.Window.contentItem)
         const last = page.column.children[11]
         last.forceActiveFocus(Qt.TabFocusReason)
         tryCompare(page, "contentY", 480 - 200)
 
         page.contentY = 0
-        other.forceActiveFocus()
-        last.forceActiveFocus()
-        verify(last.activeFocus)
+        over.open()
+        tryCompare(over, "activeFocus", true)
+        over.close()
+        tryCompare(last, "activeFocus", true)
         compare(page.contentY, 0)
 
-        // Another item than the last one is a move.
-        other.forceActiveFocus()
+        // From there the focus moves on as ever.
         page.column.children[10].forceActiveFocus()
         verify(page.contentY > 0)
     }
 
-    function test_tabBackShowsTheItem() {
-        const page = createTemporaryObject(pageComponent, tc.Window.contentItem)
+    // The same with a page of its own focus scope and another page over it.
+    Component {
+        id: pagesComponent
+        Item {
+            property alias below: below
+            property alias over: over
+            FocusScope { id: below }
+            FocusScope { id: over; KanteButton { text: "Oben"; focus: true } }
+        }
+    }
+
+    function test_returnFromAnotherPage_data() { return followed() }
+    function test_returnFromAnotherPage(data) {
+        const pages = createTemporaryObject(pagesComponent, tc.Window.contentItem)
+        const page = createTemporaryObject(data.component, pages.below)
+        const last = page.column.children[11]
+        last.forceActiveFocus()
+        page.contentY = 0
+        pages.over.forceActiveFocus()
+        verify(!last.activeFocus)
+        pages.below.forceActiveFocus()
+        verify(last.activeFocus)
+        compare(page.contentY, 0)
+    }
+
+    // To a neighbour of the page and back is a move of the focus, by key or by a call (a form that
+    // shows the field to correct): the item is shown.
+    function test_moveBackShowsTheItem_data() { return followed() }
+    function test_moveBackShowsTheItem(data) {
+        const page = createTemporaryObject(data.component, tc.Window.contentItem)
         const other = createTemporaryObject(buttonComponent, tc.Window.contentItem, { x: 320 })
         const last = page.column.children[11]
-        last.forceActiveFocus(Qt.TabFocusReason)
-        page.contentY = 0
         other.forceActiveFocus(Qt.TabFocusReason)
-        last.forceActiveFocus(Qt.BacktabFocusReason)
+        keyClick(Qt.Key_Tab, Qt.ShiftModifier)
+        verify(last.activeFocus)
         tryCompare(page, "contentY", 480 - 200)
+
+        keyClick(Qt.Key_Tab)
+        verify(other.activeFocus)
+        page.contentY = 0
+        keyClick(Qt.Key_Tab, Qt.ShiftModifier)
+        verify(last.activeFocus)
+        compare(page.contentY, 480 - 200)
+
+        other.forceActiveFocus()
+        page.contentY = 0
+        last.forceActiveFocus()
+        compare(page.contentY, 480 - 200)
     }
 
     // Review #86: a mouse press took the focus and scrolled the view, the release fell off the

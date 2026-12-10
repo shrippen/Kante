@@ -1375,7 +1375,7 @@ From Kontra's QA night (27.10.2026): a keyboard-only player at 200 %, deuteranop
 | Element | Web | QML |
 |---|---|---|
 | Return presses buttons | – | `KanteButton`, `KanteToolButton` (and `KantePlasmaButton`): Return and Enter press a focused button like Space (Qt Quick Controls take only Space); a disabled one lets the key through. `KanteStyle.pressByKey(button, event)` for own buttons |
-| Focus in view | – | `KanteFocusFollow { flickable: … }`: when the keyboard focus moves to an item in the flickable's content, the view scrolls the least it can to show it plus `margin` (default 16 px); taller items show their top. A press in the flickable (a button, a row, a tile) never moves it, nor does focus that returns to the item that had it last (a page or dialog over this one closed) |
+| Focus in view | – | `KanteFocusFollow { flickable: … }`: when the keyboard focus moves to an item in the flickable's content, the view scrolls the least it can to show it plus `margin` (default 16 px); taller items show their top. A press in the flickable (a button, a row, a tile) never moves it, nor does focus that returns because a page or dialog over this one closed; focus brought back from a neighbour (Tab, a call) does |
 | Skipped step | – | `KanteSteps.skipped`: indexes of passed steps the user left out; a muted 4 px bar and a dash in a hollow square instead of the check, „übersprungen“ for screen readers (`stateNames.skipped`) |
 | Axis title | – | `KanteBarChart.axisTitle`, written upwards left of the axis labels; `KanteTimingHistogram.axisTitle` (default „Noten“) |
 | Wrong note | – | `KanteTabLane`, `KanteKeyLane`: a wrong note's head (marks Full) is framed in the strong text colour, so it differs from a string's colour by shape, not only by red |

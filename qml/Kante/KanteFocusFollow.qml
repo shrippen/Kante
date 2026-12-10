@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import "."
 
 /**
@@ -14,8 +15,8 @@ import "."
  * press, and a scroll then would move it away from the pointer and lose the click. Rows and tiles
  * focus themselves from a tap and have no focusReason, so a pointer press in the flickable counts
  * too, until its release has been handled.
- * Focus that comes back to the item that had it here last (a page or dialog over this one closed)
- * does not move the view either: it stays where the person left it. Tab back to it does.
+ * Focus that returns because a page or dialog over this one closed does not move the view either:
+ * it stays where the person left it. Tab or a call that brings the focus back from a neighbour does.
  * `topInset`: height of something that covers the view's top (a sticky header over the
  * content); the focused item is kept below it, not under it.
  */
@@ -32,19 +33,52 @@ QtObject {
                                       ? flickable.Window.activeFocusItem : null
 
     onFocusItemChanged: {
-        if (!focusItem || !flickable || !contains(focusItem)) {
+        // Nothing has it for a moment: the window's root or another item around the flickable.
+        if (!focusItem || !flickable || _lies(flickable, focusItem)) {
             return
         }
-        const back = focusItem === _last && !_byTab(focusItem)
+        if (!contains(focusItem)) {
+            _covered = _covered && (_lies(focusItem, flickable.QQC2.Overlay.overlay) || _holders.every(item => item && item.focus))
+            return
+        }
+        const back = _covered && focusItem === _last && !_byTab(focusItem)
         _last = focusItem
+        _holders = _focused(focusItem)
+        _covered = true
         if (!back) {
             reveal(focusItem)
         }
     }
 
-    // The item in the content that had the focus last.
+    // The item in the content that had the focus last, and the items that hold it there: itself and
+    // the focus scopes around it.
     property Item _last: null
+    property var _holders: []
+    // Only something over the page is active: a popup, or another page, and then they hold the focus
+    // still. A neighbour takes it from one of them.
+    property bool _covered: false
 
+    // True when `item` is `outer` or lies in it.
+    function _lies(item, outer) {
+        for (let p = item; p; p = p.parent) {
+            if (p === outer) {
+                return true
+            }
+        }
+        return false
+    }
+
+    function _focused(item) {
+        const holders = []
+        for (let p = item; p && p !== flickable; p = p.parent) {
+            if (p.focus) {
+                holders.push(p)
+            }
+        }
+        return holders
+    }
+
+    // Rows and tiles have no focusReason; Controls from another focus scope do.
     function _byTab(item) {
         return item.focusReason === Qt.TabFocusReason || item.focusReason === Qt.BacktabFocusReason
     }
@@ -83,12 +117,7 @@ QtObject {
 
     /** True when `item` lies in the flickable's content. */
     function contains(item) {
-        for (let p = item; p; p = p.parent) {
-            if (p === flickable.contentItem) {
-                return true
-            }
-        }
-        return false
+        return _lies(item, flickable.contentItem)
     }
 
     /** contentY that shows `top`..`bottom` (content coordinates) with the least move. */

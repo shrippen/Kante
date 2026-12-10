@@ -33,7 +33,7 @@ A bento of tiles for start pages and a thumb bar, captions on a plan that stay r
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 
 #### Fixed
-- `KanteFocusFollow` leaves the view where it is when a page or dialog over it closes and the focus returns to the same item. The page jumped back to the item touched last.
+- `KanteFocusFollow` leaves the view where it is when a page or dialog over it closes and the focus returns. The page jumped back to the item touched last.
 - The bar of a `KanteCard` without a cut corner (System) ends with the card; it stood out by 4 px on the right.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
@@ -66,7 +66,7 @@ Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 
 #### Behoben
-- `KanteFocusFollow` lässt die Ansicht stehen, wenn eine Seite oder ein Dialog darüber schließt und der Fokus zum selben Element zurückkehrt. Die Seite sprang zum zuletzt berührten Element zurück.
+- `KanteFocusFollow` lässt die Ansicht stehen, wenn eine Seite oder ein Dialog darüber schließt und der Fokus zurückkehrt. Die Seite sprang zum zuletzt berührten Element zurück.
 - Der Balken einer `KanteCard` ohne geschnittene Ecke (System) endet mit der Karte; er ragte rechts 4 px hinaus.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
