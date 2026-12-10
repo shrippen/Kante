@@ -252,32 +252,40 @@ TestCase {
         verify(b.shownKeys.indexOf("recce") > 2, b.shownKeys.join())
     }
 
-    // A grid is cheap beside its tiles. With the tiles as its Repeater's model Qt copied every
-    // property of each: Mitori's change of style cost a tenth more.
+    // What the grid costs does not grow with what its tiles can do. With the tiles as its Repeater's
+    // model Qt copied every property of each: Mitori's change of style cost a tenth more.
+    component Plain: Item {
+        required property int index
+        readonly property string key: "t" + index
+    }
+    component Rich: Plain {
+        property int p00; property int p01; property int p02; property int p03; property int p04; property int p05; property int p06; property int p07
+        property int p10; property int p11; property int p12; property int p13; property int p14; property int p15; property int p16; property int p17
+        property int p20; property int p21; property int p22; property int p23; property int p24; property int p25; property int p26; property int p27
+        property int p30; property int p31; property int p32; property int p33; property int p34; property int p35; property int p36; property int p37
+        property int p40; property int p41; property int p42; property int p43; property int p44; property int p45; property int p46; property int p47
+        property int p50; property int p51; property int p52; property int p53; property int p54; property int p55; property int p56; property int p57
+        property int p60; property int p61; property int p62; property int p63; property int p64; property int p65; property int p66; property int p67
+        property int p70; property int p71; property int p72; property int p73; property int p74; property int p75; property int p76; property int p77
+    }
     Component {
-        id: tilesOnly
-        Item {
+        id: plainTiles
+        KanteBento {
             width: 420
-            Repeater {
-                model: 9
-                KanteBentoTile { required property int index; key: "t" + index; text: "a"; width: 200; height: 120 }
-            }
+            Repeater { model: 9; Plain {} }
         }
     }
     Component {
-        id: inBento
+        id: richTiles
         KanteBento {
             width: 420
-            Repeater {
-                model: 9
-                KanteBentoTile { required property int index; key: "t" + index; text: "a" }
-            }
+            Repeater { model: 9; Rich {} }
         }
     }
 
     function timeOf(component) {
         const start = Date.now()
-        for (let n = 0; n < 4; n++) {
+        for (let n = 0; n < 20; n++) {
             component.createObject(tc).destroy()
         }
         const took = Date.now() - start
@@ -287,14 +295,14 @@ TestCase {
 
     // The fastest of some rounds each, in turn: the machine's other work only adds, and to both.
     function test_gridIsCheap() {
-        let alone = Infinity
-        let placed = Infinity
+        let plain = Infinity
+        let rich = Infinity
         for (let i = 0; i < 25; i++) {
-            alone = Math.min(alone, timeOf(tilesOnly))
-            placed = Math.min(placed, timeOf(inBento))
+            plain = Math.min(plain, timeOf(plainTiles))
+            rich = Math.min(rich, timeOf(richTiles))
         }
-        console.log("4 x 9 tiles, ms: alone", alone, "in the bento", placed)
-        verify(placed < alone * 1.7, placed + " ms, alone " + alone)
+        console.log("20 x 9 tiles, ms: plain", plain, "rich", rich)
+        verify(rich < plain * 1.4, rich + " ms, plain " + plain)
     }
 
     // Tiles made from a list: one goes or comes, the others move up.
@@ -321,11 +329,14 @@ TestCase {
         const b = createTemporaryObject(fromList, tc)
         compare(places(b), "a 0,0 | b 1,0 | c 0,1 | d 1,1")
         b.list.remove(0)
-        tryCompare(b, "shownKeys", ["b", "c", "d"])
+        // Qt deletes the old slots later; what they leave behind counts.
+        wait(50)
+        compare(b.shownKeys, ["b", "c", "d"])
         compare(places(b), "b 0,0 | c 1,0 | d 0,1")
         verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
         b.list.insert(0, { name: "e" })
-        tryVerify(() => b.shownKeys.length === 4)
+        wait(50)
+        compare(b.shownKeys.length, 4)
         compare(places(b), b.shownKeys.map((k, i) => k + " " + i % 2 + "," + Math.floor(i / 2)).join(" | "))
         verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
     }

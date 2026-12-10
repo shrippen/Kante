@@ -366,11 +366,13 @@ Item {
                     NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
                 }
 
-                Binding { target: slot.tile; property: "x"; value: slot.x }
-                Binding { target: slot.tile; property: "y"; value: slot.y }
-                Binding { target: slot.tile; property: "width"; value: slot.width }
-                Binding { target: slot.tile; property: "height"; value: slot.height }
-                Binding { target: slot.tile; property: "z"; value: slot.held ? 2 : 0 }
+                // RestoreNone: when tiles come or go the slots are made anew, and the old ones, deleted
+                // later, would put the tiles back to what they were before.
+                Binding { target: slot.tile; property: "x"; value: slot.x; restoreMode: Binding.RestoreNone }
+                Binding { target: slot.tile; property: "y"; value: slot.y; restoreMode: Binding.RestoreNone }
+                Binding { target: slot.tile; property: "width"; value: slot.width; restoreMode: Binding.RestoreNone }
+                Binding { target: slot.tile; property: "height"; value: slot.height; restoreMode: Binding.RestoreNone }
+                Binding { target: slot.tile; property: "z"; value: slot.held ? 2 : 0; restoreMode: Binding.RestoreNone }
 
                 Loader {
                     anchors.fill: parent
