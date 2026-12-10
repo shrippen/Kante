@@ -9,9 +9,12 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-Captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
+A bento of tiles for start pages and a thumb bar, captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
 
 #### New
+- `KanteBento` and `KanteBentoTile`: a start page of tiles in up to three sizes, two columns on a phone, four where there is room, every cell as high as the next. A tile shows a sign, a figure, its own content, a state and a button of its own. With `arrangeable` the person moves tiles by press and hold and drag, or with Ctrl and an arrow; the app stores the order. Tiles in another look fit in too.
+- `KanteThumbBar`: the one to three most frequent actions of a page at the bottom, under the thumb, the main one yellow, each at least 56 px high.
+- `KanteOptionTile.barColor`: a bar along the top edge, such as a state. None by default.
 - `KanteTableHeader` can sort: `sortable` (and `sortable: false` per column) makes the titles buttons with hover, a focus frame, Tab, Enter and Space; `sortColumn` and `sortOrder` show an arrow on the sorted column. A click or key sends `sortRequested(column)`; the app sets the order (for example ascending, descending, none) and writes both back. Screen readers hear the title and the direction. Without `sortable` the header looks and reads as before; its titles now take mouse presses, so nothing under the header gets them.
 - `KanteStyle.opaqueSurfaces` (default `false`): when `true`, the ground of dialogs, toasts, popups, menus and drawers (`dialogColor`) has alpha 1 with the same colour, so the page behind does not show through. For phone apps used in daylight. Off, nothing changes.
 - `KanteShapeCanvas.captionHalo` outlines every caption in the theme's ground colour, so names and measures stay readable over cones, walls and tinted shapes. Off by default.
@@ -30,6 +33,7 @@ Captions on a plan that stay readable over what lies beneath, an edge grip for a
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 
 #### Fixed
+- The bar of a `KanteCard` without a cut corner (System) ends with the card; it stood out by 4 px on the right.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
 
@@ -37,9 +41,12 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
+Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
 
 #### Neu
+- `KanteBento` und `KanteBentoTile`: eine Startseite aus Kacheln in bis zu drei Größen, zwei Spalten auf dem Handy, vier, wo Platz ist, jede Zelle so hoch wie die nächste. Eine Kachel zeigt ein Zeichen, eine Zahl, eigenen Inhalt, einen Zustand und einen eigenen Knopf. Mit `arrangeable` verschiebt man Kacheln durch langes Drücken und Ziehen oder mit Strg und einer Pfeiltaste; die App speichert die Reihenfolge. Kacheln in einem anderen Stil passen auch hinein.
+- `KanteThumbBar`: die ein bis drei häufigsten Aktionen einer Seite unten, unter dem Daumen, die Hauptaktion gelb, jede mindestens 56 px hoch.
+- `KanteOptionTile.barColor`: ein Balken an der Oberkante, etwa für einen Zustand. Standard: keiner.
 - `KanteTableHeader` kann sortieren: `sortable` (und `sortable: false` je Spalte) macht die Titel zu Knöpfen mit Hover, Fokusrahmen, Tab, Enter und Leertaste; `sortColumn` und `sortOrder` zeigen einen Pfeil an der sortierten Spalte. Ein Klick oder eine Taste sendet `sortRequested(column)`; die App legt die Reihenfolge fest (etwa aufsteigend, absteigend, keine) und schreibt beides zurück. Screenreader hören Titel und Richtung. Ohne `sortable` sieht der Kopf aus und liest sich wie bisher; seine Titel nehmen jetzt Mausdrücke an, darunter liegende Flächen bekommen sie nicht mehr.
 - `KanteStyle.opaqueSurfaces` (Standard: `false`): bei `true` hat der Grund von Dialogen, Toasts, Popups, Menüs und Schubladen (`dialogColor`) Alpha 1 bei gleicher Farbe, die Seite dahinter scheint nicht durch. Für Handy-Apps bei Tageslicht. Aus ändert sich nichts.
 - `KanteShapeCanvas.captionHalo` umrandet jede Beschriftung in der Grundfarbe des Themes, damit Namen und Maße über Kegeln, Wänden und getönten Formen lesbar bleiben. Standard: aus.
@@ -58,6 +65,7 @@ Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, e
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 
 #### Behoben
+- Der Balken einer `KanteCard` ohne geschnittene Ecke (System) endet mit der Karte; er ragte rechts 4 px hinaus.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 
