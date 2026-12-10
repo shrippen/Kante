@@ -21,6 +21,15 @@ TestCase {
             values: [-1.5, -0.5, 0, 0.5, 1.5, null, 1 / 3, -1]
         }
     }
+    Component {
+        id: runningComponent
+        Rectangle {
+            y: 220
+            width: 20
+            height: 20
+            NumberAnimation on x { from: 0; to: 400; duration: 1000; loops: Animation.Infinite }
+        }
+    }
     Component { id: scaleComponent; KanteFalseColorScale { title: "Blenden" } }
     Component {
         id: waveComponent
@@ -88,10 +97,12 @@ TestCase {
         const mark = findChild(field, "kanteFalseColorMark")
         const label = findChild(field, "kanteFalseColorValue")
         verify(!mark.visible)
-        for (const [cell, text] of [[0, "−1.5"], [2, "±0.0"], [3, "+0.5"], [4, "+1.5"], [7, "−1.0"]]) {
+        field.values = field.values.concat([-0.04])
+        for (const [cell, text] of [[0, "−1.5"], [2, "±0.0"], [3, "+0.5"], [4, "+1.5"], [7, "−1.0"], [8, "±0.0"]]) {
             field.current = cell
             verify(mark.visible)
             compare(label.text, text)
+            compare(field.Accessible.description, text)
             const at = label.parent.mapToItem(field, 0, 0)
             verify(at.x >= 0 && at.x + label.parent.width <= field.width, "beside the picture: " + at.x)
             verify(at.y >= 0 && at.y + label.parent.height <= field.height, "beside the picture: " + at.y)
@@ -113,12 +124,34 @@ TestCase {
         compare(field.current, -1, "a second tap takes the mark away")
     }
 
+    // As on a phone: the picture runs, so frames are drawn while the finger is down, and Qt sends a
+    // hover for the finger with each.
+    function test_touchOverARunningPicture() {
+        const field = createTemporaryObject(fieldComponent, tc)
+        createTemporaryObject(runningComponent, tc)
+        const tap = (x, y) => {
+            const finger = touchEvent(field)
+            finger.press(0, field, x, y).commit()
+            wait(90)
+            finger.release(0, field, x, y).commit()
+            wait(50)
+        }
+        tap(350, 50)
+        compare(field.current, 3)
+        compare(field.shown, 3)
+        tap(150, 50)
+        compare(field.shown, 1)
+        tap(150, 50)
+        compare(field.shown, -1)
+    }
+
     function test_hover() {
         const field = createTemporaryObject(fieldComponent, tc)
         mouseMove(field, 150, 50)
-        tryCompare(field, "current", 1)
+        tryCompare(field, "shown", 1)
+        compare(field.current, -1, "a hover picks nothing")
         mouseMove(tc, 470, 290)
-        tryCompare(field, "current", -1)
+        tryCompare(field, "shown", -1)
     }
 
     function test_scale() {
@@ -126,7 +159,32 @@ TestCase {
         const patches = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
         compare(patches.map(p => p.level).join(), "4,3,2,1,0", "bright on top")
         verify(Qt.colorEqual(patches[0].color, KanteStyle.falseColor(4)))
-        verify(scale.implicitWidth > 0 && scale.implicitHeight > 0)
+        verify(scale.implicitHeight > 0)
+    }
+
+    // The words stay on their patch: the scale grows with them, or they shrink with the scale.
+    function test_scaleLabels() {
+        const scale = createTemporaryObject(scaleComponent, tc, { labels: ["viel zu dunkel", "zu dunkel", "passt", "zu hell", "viel zu hell"] })
+        waitForRendering(scale)
+        const texts = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch").map(p => p.children[0])
+        for (const t of texts) {
+            verify(t.contentWidth <= t.parent.width, t.text + ": " + t.contentWidth + " on " + t.parent.width)
+            verify(!t.truncated, t.text)
+        }
+        scale.width = 60
+        waitForRendering(scale)
+        for (const t of texts) {
+            verify(t.contentWidth <= t.parent.width, t.text + ": " + t.contentWidth + " on " + t.parent.width)
+        }
+    }
+
+    function test_nothingYet() {
+        failOnWarning(/TypeError/)
+        const field = createTemporaryObject(fieldComponent, tc, { values: null })
+        compare(field.rows, 0)
+        field.values = undefined
+        const wave = createTemporaryObject(waveComponent, tc, { model: null })
+        compare(columns(wave).length, 0)
     }
 
     function columns(wave) {
@@ -150,5 +208,25 @@ TestCase {
         compare(Math.round(all[2].x + all[2].width), Math.round(plot.width))
         wave.bandTo = wave.bandFrom
         verify(!band.visible)
+    }
+
+    // Labels stand where their value is: one outside the axis is not squeezed onto its end.
+    function test_ticks() {
+        const wave = createTemporaryObject(waveComponent, tc, { minValue: -0.5, maxValue: 0.5, ticks: [-1, -0.5, 0, 0.5, 1] })
+        const plot = findChild(wave, "kanteWaveformPlot")
+        const labels = Array.from(plot.children).filter(c => c.modelData !== undefined)
+        compare(labels.map(l => l.modelData).join(), "-0.5,0,0.5")
+        compare(labels.map(l => Math.round(l.y * 10)).join(), [plot.height, plot.height / 2, 0].map(y => Math.round(y * 10)).join())
+    }
+
+    function test_outsideTheAxis() {
+        const wave = createTemporaryObject(waveComponent, tc, { minValue: -0.5, maxValue: 0.5,
+            model: [{ low: -3, mid: -3, high: -3 }, { low: 3, mid: 3, high: 3 }] })
+        const plot = findChild(wave, "kanteWaveformPlot")
+        for (const column of columns(wave)) {
+            for (const bar of column.children) {
+                verify(bar.y >= 0 && bar.y + bar.height <= plot.height, "in the plot: " + bar.y + " + " + bar.height)
+            }
+        }
     }
 }

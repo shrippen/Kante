@@ -15,9 +15,9 @@ import "."
  *          left … right of the picture
  *
  *   model           per column {low, mid, high}, or null (nothing measured there)
- *   minValue, maxValue   ends of the axis (default −2 and 2); what lies outside is cut
+ *   minValue, maxValue   ends of the axis (default −2 and 2); what lies outside shows at the edge
  *   bandFrom, bandTo     the target band; the same value twice: none
- *   ticks           values with a line and a label
+ *   ticks           values with a line and a label; one outside the axis is left out
  *   formatter       function (value) -> string for the labels
  *   yTitle, xTitle  what the axes are, always set both
  *
@@ -38,6 +38,9 @@ Rectangle {
 
     readonly property font _font: KanteStyle.monoFont(KanteStyle.smallFont.pointSize, false)
 
+    readonly property var _columns: model ?? []
+    readonly property var _ticks: (ticks ?? []).filter(t => t >= minValue && t <= maxValue)
+
     /** Height of a value in the plot, from its top; cut to the plot. */
     function yOf(value) {
         const part = (wave.maxValue - value) / (wave.maxValue - wave.minValue)
@@ -54,7 +57,7 @@ Rectangle {
         id: widest
 
         font: wave._font
-        text: wave.ticks.map(t => wave.formatter(t)).reduce((a, b) => b.length > a.length ? b : a, "")
+        text: wave._ticks.map(t => wave.formatter(t)).reduce((a, b) => b.length > a.length ? b : a, "")
     }
     Text {
         id: yName
@@ -97,7 +100,7 @@ Rectangle {
             color: Qt.alpha(KantePalette.dark.positive, 0.25)
         }
         Repeater {
-            model: wave.ticks
+            model: wave._ticks
 
             Item {
                 required property real modelData
@@ -122,30 +125,30 @@ Rectangle {
             }
         }
         Repeater {
-            model: wave.model.length
+            model: wave._columns.length
 
             Item {
                 id: column
 
                 required property int index
-                readonly property var entry: wave.model[index] ?? null
+                readonly property var entry: wave._columns[index] ?? null
 
                 objectName: "kanteWaveformColumn"
                 visible: entry !== null
-                x: Math.round(index * plot.width / wave.model.length)
-                width: Math.round((index + 1) * plot.width / wave.model.length) - x
+                x: Math.round(index * plot.width / wave._columns.length)
+                width: Math.round((index + 1) * plot.width / wave._columns.length) - x
                 height: plot.height
 
                 Rectangle {
                     width: parent.width
-                    y: column.entry ? wave.yOf(column.entry.high) : 0
+                    y: column.entry ? Math.min(wave.yOf(column.entry.high), plot.height - KanteStyle.lineWidth) : 0
                     height: column.entry ? Math.max(KanteStyle.lineWidth, wave.yOf(column.entry.low) - y) : 0
                     color: KanteStyle.stageTextColor
                     opacity: 0.35
                 }
                 Rectangle {
                     width: parent.width
-                    y: column.entry ? wave.yOf(column.entry.mid) - height / 2 : 0
+                    y: column.entry ? Math.max(0, Math.min(plot.height - height, wave.yOf(column.entry.mid) - height / 2)) : 0
                     height: KanteStyle.lineWidth
                     color: KanteStyle.stageTextColor
                 }

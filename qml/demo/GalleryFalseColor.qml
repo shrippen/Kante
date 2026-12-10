@@ -29,6 +29,7 @@ RowLayout {
             anchors.fill: parent
             values: demo.stops
             columns: demo.columns
+            accessibleName: "Wand, Abweichung in Blenden"
             current: 40
         }
     }
