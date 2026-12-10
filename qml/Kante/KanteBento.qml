@@ -36,7 +36,6 @@ import "."
 Item {
     id: bento
 
-    default property alias tiles: field.data
     property int columns: width >= KanteStyle.unit(680) ? 4 : 2
     property real spacing: KanteStyle.unit(8)
     property real minCellHeight: KanteStyle.unit(120)
@@ -66,7 +65,7 @@ Item {
     signal arranged(var order)
 
     readonly property int _columns: Math.max(1, columns)
-    readonly property var _tiles: Array.from(field.children).filter(c => typeof c.key === "string" && c.key !== "")
+    readonly property var _tiles: Array.from(children).filter(c => typeof c.key === "string" && c.key !== "")
     // The order while a tile is lifted; null: the app's.
     property var _live: null
     // The lifted tile follows the pointer (`_held`), without a glide (`_direct`). Two properties: on
@@ -181,12 +180,13 @@ Item {
         return [...keys.slice(0, at), key, ...keys.slice(at)]
     }
 
-    // The shown tiles with `key` at least `steps` places on, null when the way ends before it moves.
+    // The shown tiles with `key` moved by `steps` places, or further until it has moved at all; more
+    // steps than places go to the end. Null when there is no way on.
     function _moved(key, steps) {
         const others = shownKeys.filter(k => k !== key)
         const from = shownKeys.indexOf(key)
         const way = Math.sign(steps)
-        for (let to = from + steps; to >= 0 && to <= others.length; to += way) {
+        for (let to = Math.max(0, Math.min(others.length, from + steps)); to >= 0 && to <= others.length; to += way) {
             const next = _packed(_insert(others, key, to)).cells.map(c => c.key)
             if ((next.indexOf(key) - from) * way > 0) {
                 return next
@@ -319,73 +319,74 @@ Item {
         height: spot.height
     }
 
-    Item {
-        id: field
-        anchors.fill: parent
-
-        // Under the lifted tile: Kante's cards are see-through.
-        KanteCard {
-            readonly property Item lifted: bento._tiles.find(t => t.key === bento._held) ?? null
-            objectName: "bentoLiftedGround"
-            visible: lifted !== null
-            x: lifted?.x ?? 0
-            y: lifted?.y ?? 0
-            z: 1
-            width: lifted?.width ?? 0
-            height: lifted?.height ?? 0
-            color: Qt.alpha(KanteStyle.backgroundColor, 1)
-            chamfer: KanteStyle.chamferSmall
-        }
+    // Under the lifted tile: Kante's cards are see-through.
+    KanteCard {
+        readonly property Item lifted: bento._tiles.find(t => t.key === bento._held) ?? null
+        objectName: "bentoLiftedGround"
+        visible: lifted !== null
+        x: lifted?.x ?? 0
+        y: lifted?.y ?? 0
+        z: 1
+        width: lifted?.width ?? 0
+        height: lifted?.height ?? 0
+        color: Qt.alpha(KanteStyle.backgroundColor, 1)
+        chamfer: KanteStyle.chamferSmall
     }
 
     // A slot per tile: its place, gliding while the tiles make room, which the tile takes over.
-    Repeater {
-        model: bento._tiles
+    // The model is a number: for items as the model Qt copies every property of each. The slots have
+    // an item of their own, so that none of them counts as a change among the tiles (`_tiles`).
+    Item {
+        z: 3
 
-        Item {
-            id: slot
+        Repeater {
+            model: bento._tiles.length
 
-            required property Item modelData
-            readonly property string key: modelData.key
-            readonly property var cell: bento._cellOf(bento._plan, key)
-            readonly property rect spot: cell ? bento._rectOf(cell) : Qt.rect(0, 0, 0, 0)
-            readonly property bool held: bento._held === key
+            Item {
+                id: slot
 
-            x: held ? bento._at.x - bento._grip.x : spot.x
-            y: held ? bento._at.y - bento._grip.y : spot.y
-            width: spot.width
-            height: spot.height
-            z: 1
+                required property int index
+                readonly property Item tile: bento._tiles[index] ?? null
+                readonly property string key: tile?.key ?? ""
+                readonly property var cell: bento._cellOf(bento._plan, key)
+                readonly property rect spot: cell ? bento._rectOf(cell) : Qt.rect(0, 0, 0, 0)
+                readonly property bool held: bento._held === key
 
-            Behavior on x {
-                enabled: bento._gliding && bento._direct !== slot.key
-                NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-            }
-            Behavior on y {
-                enabled: bento._gliding && bento._direct !== slot.key
-                NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-            }
+                x: held ? bento._at.x - bento._grip.x : spot.x
+                y: held ? bento._at.y - bento._grip.y : spot.y
+                width: spot.width
+                height: spot.height
 
-            Binding { target: slot.modelData; property: "x"; value: slot.x }
-            Binding { target: slot.modelData; property: "y"; value: slot.y }
-            Binding { target: slot.modelData; property: "width"; value: slot.width }
-            Binding { target: slot.modelData; property: "height"; value: slot.height }
-            Binding { target: slot.modelData; property: "z"; value: slot.held ? 2 : 0 }
+                Behavior on x {
+                    enabled: bento._gliding && bento._direct !== slot.key
+                    NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
+                }
+                Behavior on y {
+                    enabled: bento._gliding && bento._direct !== slot.key
+                    NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
+                }
 
-            Loader {
-                anchors.fill: parent
-                active: slot.held
-                sourceComponent: KantePickedFrame {}
-            }
-            // Only while arranging is allowed: a button whose pressAndHold is heard sends no click
-            // after a long press.
-            Loader {
-                active: bento.arrangeable
-                sourceComponent: Connections {
-                    target: slot.modelData
-                    ignoreUnknownSignals: true
-                    function onPressAndHold() {
-                        bento._lift(slot.modelData)
+                Binding { target: slot.tile; property: "x"; value: slot.x }
+                Binding { target: slot.tile; property: "y"; value: slot.y }
+                Binding { target: slot.tile; property: "width"; value: slot.width }
+                Binding { target: slot.tile; property: "height"; value: slot.height }
+                Binding { target: slot.tile; property: "z"; value: slot.held ? 2 : 0 }
+
+                Loader {
+                    anchors.fill: parent
+                    active: slot.held
+                    sourceComponent: KantePickedFrame {}
+                }
+                // Only while arranging is allowed: a button whose pressAndHold is heard sends no click
+                // after a long press.
+                Loader {
+                    active: bento.arrangeable
+                    sourceComponent: Connections {
+                        target: slot.tile
+                        ignoreUnknownSignals: true
+                        function onPressAndHold() {
+                            bento._lift(slot.tile)
+                        }
                     }
                 }
             }
@@ -396,7 +397,7 @@ Item {
     // tile is lifted, so that neither the tile nor a page that scrolls keeps or steals it.
     Item {
         anchors.fill: parent
-        z: 2
+        z: 4
 
         PointHandler {
             id: pointer

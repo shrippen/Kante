@@ -122,7 +122,7 @@ TestCase {
                 asked.push(keys.join())
                 order = keys
             }
-            KanteBentoTile { key: "vfx"; text: "VFX"; figure: "41"; unit: "Takes"; hint: "3 offen"; tier: KanteBentoTile.Tier.Check; onClicked: parent.parent.clicked.push(key) }
+            KanteBentoTile { key: "vfx"; text: "VFX"; figure: "41"; unit: "Takes"; hint: "3 offen"; tier: KanteBentoTile.Tier.Check; onClicked: parent.clicked.push(key) }
             KanteBentoTile { key: "finder"; text: "Sucher"; figure: "9" }
             KanteBentoTile { key: "recce"; text: "Begehung"; figure: "4" }
             KanteBentoTile { key: "light"; text: "Licht"; figure: "84 %" }
@@ -241,6 +241,93 @@ TestCase {
         b.moveTile("finder", 1)
         verify(b.shownKeys.indexOf("finder") > 1, "past the wide one: " + b.shownKeys)
         compare(b.asked.length, 2)
+    }
+
+    // "All the way to the front" from a menu: more steps than there are places go to the end.
+    function test_stepsPastTheEnd() {
+        const b = createTemporaryObject(companion, tc, { order: ["vfx", "finder", "recce", "light", "day"] })
+        b.moveTile("recce", -99)
+        compare(b.shownKeys.join(), "recce,vfx,finder,light,day")
+        b.moveTile("recce", 99)
+        verify(b.shownKeys.indexOf("recce") > 2, b.shownKeys.join())
+    }
+
+    // A grid is cheap beside its tiles. With the tiles as its Repeater's model Qt copied every
+    // property of each: Mitori's change of style cost a tenth more.
+    Component {
+        id: tilesOnly
+        Item {
+            width: 420
+            Repeater {
+                model: 9
+                KanteBentoTile { required property int index; key: "t" + index; text: "a"; width: 200; height: 120 }
+            }
+        }
+    }
+    Component {
+        id: inBento
+        KanteBento {
+            width: 420
+            Repeater {
+                model: 9
+                KanteBentoTile { required property int index; key: "t" + index; text: "a" }
+            }
+        }
+    }
+
+    function timeOf(component) {
+        const start = Date.now()
+        for (let n = 0; n < 4; n++) {
+            component.createObject(tc).destroy()
+        }
+        const took = Date.now() - start
+        wait(0)
+        return took
+    }
+
+    // The fastest of some rounds each, in turn: the machine's other work only adds, and to both.
+    function test_gridIsCheap() {
+        let alone = Infinity
+        let placed = Infinity
+        for (let i = 0; i < 25; i++) {
+            alone = Math.min(alone, timeOf(tilesOnly))
+            placed = Math.min(placed, timeOf(inBento))
+        }
+        console.log("4 x 9 tiles, ms: alone", alone, "in the bento", placed)
+        verify(placed < alone * 1.7, placed + " ms, alone " + alone)
+    }
+
+    // Tiles made from a list: one goes or comes, the others move up.
+    Component {
+        id: fromList
+        KanteBento {
+            property alias list: list
+            width: 420
+            ListModel {
+                id: list
+                ListElement { name: "a" }
+                ListElement { name: "b" }
+                ListElement { name: "c" }
+                ListElement { name: "d" }
+            }
+            Repeater {
+                model: list
+                KanteBentoTile { required property string name; key: name; text: name }
+            }
+        }
+    }
+
+    function test_tilesComeAndGo() {
+        const b = createTemporaryObject(fromList, tc)
+        compare(places(b), "a 0,0 | b 1,0 | c 0,1 | d 1,1")
+        b.list.remove(0)
+        tryCompare(b, "shownKeys", ["b", "c", "d"])
+        compare(places(b), "b 0,0 | c 1,0 | d 0,1")
+        verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
+        b.list.insert(0, { name: "e" })
+        tryVerify(() => b.shownKeys.length === 4)
+        compare(places(b), b.shownKeys.map((k, i) => k + " " + i % 2 + "," + Math.floor(i / 2)).join(" | "))
+        verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
     }
 
     function test_hiddenKeepTheirPlace() {
