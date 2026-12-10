@@ -1783,7 +1783,7 @@ Rectangle {
                     KanteScaleBar { pixelsPerUnit: 400; locale: Qt.locale("de_DE") }
                 }
             }
-            Section { title: "1.86 · bento, daumenleiste"; GalleryBento {} }
+            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} } }
         }
     }
 }
