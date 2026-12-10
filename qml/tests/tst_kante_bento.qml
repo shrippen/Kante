@@ -122,7 +122,7 @@ TestCase {
                 asked.push(keys.join())
                 order = keys
             }
-            KanteBentoTile { key: "vfx"; text: "VFX"; figure: "41"; unit: "Takes"; hint: "3 offen"; tier: KanteBentoTile.Tier.Check; onClicked: parent.parent.clicked.push(key) }
+            KanteBentoTile { key: "vfx"; text: "VFX"; figure: "41"; unit: "Takes"; hint: "3 offen"; tier: KanteBentoTile.Tier.Check; onClicked: parent.clicked.push(key) }
             KanteBentoTile { key: "finder"; text: "Sucher"; figure: "9" }
             KanteBentoTile { key: "recce"; text: "Begehung"; figure: "4" }
             KanteBentoTile { key: "light"; text: "Licht"; figure: "84 %" }
@@ -241,6 +241,84 @@ TestCase {
         b.moveTile("finder", 1)
         verify(b.shownKeys.indexOf("finder") > 1, "past the wide one: " + b.shownKeys)
         compare(b.asked.length, 2)
+    }
+
+    // "All the way to the front" from a menu: more steps than there are places go to the end.
+    function test_stepsPastTheEnd() {
+        const b = createTemporaryObject(companion, tc, { order: ["vfx", "finder", "recce", "light", "day"] })
+        b.moveTile("recce", -99)
+        compare(b.shownKeys.join(), "recce,vfx,finder,light,day")
+        b.moveTile("recce", 99)
+        verify(b.shownKeys.indexOf("recce") > 2, b.shownKeys.join())
+    }
+
+    // What the grid costs does not grow with what its tiles can do. With the tiles as its Repeater's
+    // model Qt copied every property of each: Mitori's change of style cost a tenth more.
+    function bentoOf(properties) {
+        const more = Array.from({ length: properties }, (_, i) => "property int p" + i).join("; ")
+        const tile = "Item { required property int index; readonly property string key: 't' + index; " + more + " }"
+        return Qt.createQmlObject("import QtQuick; import Kante; Component { KanteBento { width: 420; "
+            + "Repeater { model: 9; " + tile + " } } }", tc)
+    }
+
+    function timeOf(component) {
+        const start = Date.now()
+        for (let n = 0; n < 10; n++) {
+            component.createObject(tc).destroy()
+        }
+        const took = Date.now() - start
+        wait(0)
+        return took
+    }
+
+    // The fastest of some rounds each, in turn: the machine's other work only adds, and to both.
+    function test_gridIsCheap() {
+        const plainTiles = bentoOf(0)
+        const richTiles = bentoOf(400)
+        let plain = Infinity
+        let rich = Infinity
+        for (let i = 0; i < 25; i++) {
+            plain = Math.min(plain, timeOf(plainTiles))
+            rich = Math.min(rich, timeOf(richTiles))
+        }
+        console.log("10 x 9 tiles, ms: plain", plain, "rich", rich)
+        verify(rich < plain * 2.5, rich + " ms, plain " + plain)
+    }
+
+    // Tiles made from a list: one goes or comes, the others move up.
+    Component {
+        id: fromList
+        KanteBento {
+            property alias list: list
+            width: 420
+            ListModel {
+                id: list
+                ListElement { name: "a" }
+                ListElement { name: "b" }
+                ListElement { name: "c" }
+                ListElement { name: "d" }
+            }
+            Repeater {
+                model: list
+                KanteBentoTile { required property string name; key: name; text: name }
+            }
+        }
+    }
+
+    function test_tilesComeAndGo() {
+        const b = createTemporaryObject(fromList, tc)
+        compare(places(b), "a 0,0 | b 1,0 | c 0,1 | d 1,1")
+        b.list.remove(0)
+        // Qt deletes the old slots later; what they leave behind counts.
+        wait(50)
+        compare(b.shownKeys, ["b", "c", "d"])
+        compare(places(b), "b 0,0 | c 1,0 | d 0,1")
+        verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
+        b.list.insert(0, { name: "e" })
+        wait(50)
+        compare(b.shownKeys.length, 4)
+        compare(places(b), b.shownKeys.map((k, i) => k + " " + i % 2 + "," + Math.floor(i / 2)).join(" | "))
+        verify(b._tiles.every(t => t.width === b.cellWidth && t.height === b.cellHeight))
     }
 
     function test_hiddenKeepTheirPlace() {
