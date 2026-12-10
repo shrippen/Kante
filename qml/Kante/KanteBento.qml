@@ -18,7 +18,7 @@ import "."
  *
  * The tiles are the children, `KanteBentoTile` or any item (a tile in another look) with
  *   key         its name in `order`; children without one are no tiles (a Repeater)
- *   columnSpan  1 or 2; rowSpan 1 or 2 (both optional, 1)
+ *   columnSpan, rowSpan  (optional, 1) for the sizes 1 × 1, 2 × 1 and 2 × 2
  *   shown       false leaves it out; the tile binds its own `visible` to it. Not `visible`
  *               itself: that is also false while the whole page is hidden.
  * Height of a cell: what the fullest tile needs (`implicitHeight`), at least `minCellHeight`.
@@ -27,7 +27,8 @@ import "."
  * Arranging (`arrangeable`, off by default): press and hold lifts a tile, dragging moves it
  * while the others make room, letting go drops it; Escape puts it back. By keyboard Ctrl and an
  * arrow moves the tile in focus. The app owns the order: `arranged(order)` asks for a new one,
- * the app stores it and writes it to `order` (else the tiles go back). Lifting needs a tile with
+ * the app stores it and writes it to `order` (else the tiles go back). Hidden tiles keep
+ * their place in it. Lifting needs a tile with
  * the signal `pressAndHold` (every button). The page does not scroll during a drag; for a way
  * without dragging (a menu) call `moveTile(key, steps)`.
  * Arrows move the focus from tile to tile; Tab follows the order in which they are declared.
@@ -74,26 +75,39 @@ Item {
     property string _direct: ""
     property bool _gliding: false
     property point _grip
-    readonly property var _sequence: _sorted(_live ?? order)
-    readonly property var _plan: _pack(_sequence.filter(t => t.shown !== false))
+    // Where the pointer is; kept when the press ends, as the handler forgets it.
+    property point _at
+    readonly property var _plan: _packed(_live ?? order)
 
     implicitWidth: KanteStyle.unit(360)
     implicitHeight: Math.max(0, rows * (cellHeight + spacing) - spacing)
 
     onArrangeableChanged: if (!arrangeable) cancelArranging()
     onVisibleChanged: if (!visible) cancelArranging()
-    on_TilesChanged: if (_held !== "" && !_tiles.some(t => t.key === _held)) cancelArranging()
+    // The lifted tile is gone or hidden. Later: the plan is being worked out right now.
+    on_PlanChanged: if (_held !== "" && !_cellOf(_plan, _held)) Qt.callLater(cancelArranging)
 
-    /** Moves a tile by `steps` places in reading order (negative: towards the start). */
+    /**
+     * Moves a tile by `steps` places in reading order (negative: towards the start), further where
+     * the packing would put it back: a wide tile after one small one leaves a hole, which the next
+     * small one fills. Without a place on the way nothing happens.
+     */
     function moveTile(key, steps) {
         const keys = shownKeys
         const from = keys.indexOf(key)
-        const to = Math.max(0, Math.min(keys.length - 1, from + steps))
-        if (from < 0 || from === to) {
+        if (from < 0 || steps === 0) {
             return
         }
-        _startGlide()
-        _tell(_insert(keys.filter(k => k !== key), key, to))
+        const others = keys.filter(k => k !== key)
+        const way = Math.sign(steps)
+        for (let to = from + steps; to >= 0 && to < keys.length; to += way) {
+            const next = _packed(_insert(others, key, to)).cells.map(c => c.key)
+            if ((next.indexOf(key) - from) * way > 0) {
+                _startGlide()
+                _tell(next)
+                return
+            }
+        }
     }
 
     /** Puts a lifted tile back where it was. */
@@ -121,8 +135,13 @@ Item {
         return [...named, ..._tiles.filter(t => !named.includes(t))]
     }
 
+    function _packed(keys) {
+        return _pack(_sorted(keys).filter(t => t.shown !== false))
+    }
+
     // Each tile at the first place it fits, row by row: {cells [{key, column, row, columns, rows}], rows},
-    // the cells in reading order. Packed again in that order they come out the same.
+    // the cells in reading order. Packed again in that order they come out the same
+    // (checked for lists of the three sizes; not so with 1 × 2).
     function _pack(list) {
         const taken = {}
         const cells = []
@@ -171,10 +190,10 @@ Item {
         return [...keys.slice(0, at), key, ...keys.slice(at)]
     }
 
-    // Asks the app for a new order of the shown tiles; the hidden ones stay behind them, as they were.
+    // Asks the app for a new order of the shown tiles; the hidden ones keep their places.
     function _tell(keys) {
-        const hidden = _sequence.filter(t => t.shown === false).map(t => t.key)
-        arranged([...keys, ...hidden])
+        const shown = keys.slice()
+        arranged(_sorted(order).map(t => t.shown === false ? t.key : shown.shift()))
     }
 
     function _startGlide() {
@@ -186,8 +205,8 @@ Item {
         if (_held !== "" || !pointer.active) {
             return
         }
-        const at = pointer.point.position
-        _grip = Qt.point(at.x - tile.x, at.y - tile.y)
+        _at = pointer.point.position
+        _grip = Qt.point(_at.x - tile.x, _at.y - tile.y)
         _live = shownKeys
         _direct = tile.key
         _held = tile.key
@@ -198,14 +217,14 @@ Item {
     // The lifted tile goes to the place whose middle is nearest to its own.
     function _follow() {
         const tile = _tiles.find(t => t.key === _held)
-        const at = pointer.point.position
-        const middle = Qt.point(at.x - _grip.x + tile.width / 2, at.y - _grip.y + tile.height / 2)
+        _at = pointer.point.position
+        const middle = Qt.point(_at.x - _grip.x + tile.width / 2, _at.y - _grip.y + tile.height / 2)
         const others = _live.filter(k => k !== _held)
         let best = null
         let least = Infinity
         for (let i = 0; i <= others.length; i++) {
             const keys = _insert(others, _held, i)
-            const rect = _rectOf(_cellOf(_pack(_sorted(keys).filter(t => t.shown !== false)), _held))
+            const rect = _rectOf(_cellOf(_packed(keys), _held))
             const away = Math.hypot(rect.x + rect.width / 2 - middle.x, rect.y + rect.height / 2 - middle.y)
             if (away < least - 0.5) {
                 least = away
@@ -226,7 +245,7 @@ Item {
         _direct = ""
         _live = keys
         _held = ""
-        if (keys.join() !== _pack(_sorted(order).filter(t => t.shown !== false)).cells.map(c => c.key).join()) {
+        if (keys.join() !== _packed(order).cells.map(c => c.key).join()) {
             _tell(keys)
         }
         _live = null
@@ -327,8 +346,8 @@ Item {
             readonly property rect spot: cell ? bento._rectOf(cell) : Qt.rect(0, 0, 0, 0)
             readonly property bool held: bento._held === key
 
-            x: held ? pointer.point.position.x - bento._grip.x : spot.x
-            y: held ? pointer.point.position.y - bento._grip.y : spot.y
+            x: held ? bento._at.x - bento._grip.x : spot.x
+            y: held ? bento._at.y - bento._grip.y : spot.y
             width: spot.width
             height: spot.height
             z: 1
@@ -379,15 +398,17 @@ Item {
             enabled: bento.arrangeable
             onPointChanged: if (bento._held !== "" && active) bento._follow()
             onActiveChanged: if (!active) bento._drop()
-            onCanceled: bento.cancelArranging()
         }
         DragHandler {
+            objectName: "bentoDrag"
             target: null
             enabled: bento.arrangeable
             // Only a lifted tile is dragged: else the threshold is Qt's highest.
             readonly property int neverByItself: 32767
             dragThreshold: bento._held !== "" ? 0 : neverByItself
             grabPermissions: PointerHandler.CanTakeOverFromAnything
+            // The system takes the finger over: told here, before the press ends above.
+            onCanceled: bento.cancelArranging()
         }
     }
 }

@@ -164,8 +164,8 @@ TestCase {
         compare(b.asked.length, 0, "only the drop asks")
         fuzzyCompare(middle(b, "light").x, to.x, 2)
         mouseRelease(tc, to.x, to.y)
+        tryCompare(b, "liftedKey", "")
         compare(b.asked.join(";"), "light,vfx,finder,recce,day")
-        compare(b.liftedKey, "")
         compare(places(b), "light 0,0 | vfx 1,0 | finder 0,1 | recce 1,1 | day 0,2")
         compare(b.clicked.length, 0)
     }
@@ -178,6 +178,7 @@ TestCase {
         verify(b.shownKeys.join() !== "vfx,finder,recce,light,day")
         mouseMove(tc, from.x, from.y)
         mouseRelease(tc, from.x, from.y)
+        tryCompare(b, "liftedKey", "")
         compare(b.asked.length, 0)
         compare(places(b), "vfx 0,0 | finder 1,0 | recce 0,1 | light 1,1 | day 0,2")
     }
@@ -186,7 +187,7 @@ TestCase {
         const b = createTemporaryObject(companion, tc)
         const at = lift(b, "vfx")
         mouseRelease(tc, at.x, at.y)
-        compare(b.liftedKey, "")
+        tryCompare(b, "liftedKey", "")
         compare(b.asked.length, 0)
         compare(b.clicked.length, 0, "a long press opens nothing")
         mouseClick(tc, at.x, at.y)
@@ -209,6 +210,62 @@ TestCase {
         compare(b.clicked.length, 0)
     }
 
+    // The system takes the finger over (a gesture of its own): no order is asked for. QtTest cannot
+    // send a TouchCancel; on a real one Qt emits this signal, then ends the press.
+    function test_cancelledPressPutsBack() {
+        const b = createTemporaryObject(companion, tc)
+        const drag = findChild(b, "bentoDrag")
+        grabs.target = drag
+        grabs.clear()
+        lift(b, "light")
+        const to = middle(b, "vfx")
+        mouseMove(tc, to.x + 5, to.y)
+        mouseMove(tc, to.x, to.y)
+        compare(b.shownKeys[0], "light")
+        drag.canceled(grabs.signalArguments[0][1])
+        mouseRelease(tc, to.x, to.y)
+        compare(b.liftedKey, "")
+        compare(b.asked.length, 0)
+        compare(b.shownKeys.join(), "vfx,finder,recce,light,day")
+    }
+
+    // Packing fills a hole again, so one place on can look as before: a step goes on until the tile
+    // has moved, and nothing is asked when there is no way on.
+    function test_stepsPastWideTiles() {
+        const b = createTemporaryObject(companion, tc, { order: ["vfx", "finder", "day", "recce", "light"] })
+        b.moveTile("day", -1)
+        compare(b.shownKeys.join(), "day,vfx,finder,recce,light")
+        b.moveTile("day", -1)
+        compare(b.asked.length, 1, "first already")
+        b.order = ["vfx", "finder", "day", "recce", "light"]
+        b.moveTile("finder", 1)
+        verify(b.shownKeys.indexOf("finder") > 1, "past the wide one: " + b.shownKeys)
+        compare(b.asked.length, 2)
+    }
+
+    function test_hiddenKeepTheirPlace() {
+        const b = createTemporaryObject(companion, tc)
+        tileOf(b, "vfx").shown = false
+        b.moveTile("light", -1)
+        compare(b.asked.join(";"), "vfx,finder,light,recce,day")
+        tileOf(b, "vfx").shown = true
+        compare(b.shownKeys[0], "vfx")
+    }
+
+    function test_hiddenWhileLifted() {
+        failOnWarning(/TypeError|Binding loop/)
+        const b = createTemporaryObject(companion, tc)
+        const from = lift(b, "light")
+        mouseMove(tc, from.x - 20, from.y)
+        tileOf(b, "light").shown = false
+        tryCompare(b, "liftedKey", "")
+        mouseMove(tc, from.x - 60, from.y - 60)
+        mouseRelease(tc, from.x - 60, from.y - 60)
+        wait(50)
+        compare(b.asked.length, 0)
+        compare(b.shownKeys.join(), "vfx,finder,recce,day")
+    }
+
     // The app does not take the order over: the tiles go back.
     function test_orderIsTheApps() {
         const b = createTemporaryObject(mitori, tc, { arrangeable: true })
@@ -217,10 +274,11 @@ TestCase {
         spy.clear()
         b.moveTile("stats", -1)
         compare(spy.count, 1)
-        compare(spy.signalArguments[0][0].join(), "programme,today,stats,exam,courses,map,glossary,notes,lessons", "hidden ones too")
+        compare(spy.signalArguments[0][0].join(), "programme,today,stats,exam,courses,map,glossary,notes,lessons", "the hidden one too")
         compare(places(b), before)
     }
     SignalSpy { id: spy; signalName: "arranged" }
+    SignalSpy { id: grabs; signalName: "grabChanged" }
 
     function test_notArrangeable() {
         const b = createTemporaryObject(companion, tc, { arrangeable: false })
@@ -269,7 +327,7 @@ TestCase {
         compare(b.liftedKey, "vfx")
         verify(b.shownKeys.indexOf("vfx") > 1, "a row down: " + b.shownKeys)
         send("release", at.x, at.y + 140)
-        compare(b.liftedKey, "")
+        tryCompare(b, "liftedKey", "")
         compare(b.asked.length, 1)
         // Without a long press the page scrolls as always.
         send("press", at.x, at.y + 100)
@@ -368,7 +426,7 @@ TestCase {
         compare(Qt.rect(ground.x, ground.y, ground.width, ground.height), Qt.rect(t.x, t.y, t.width, t.height))
         verify(ground.z < t.z && ground.z > tileOf(b, "finder").z, "between the tile and the others")
         mouseRelease(tc, from.x + 100, from.y + 5)
-        verify(!ground.visible)
+        tryCompare(ground, "visible", false)
     }
 
     // A control in the tile's corner is its own: pressing it does not open the tile.
