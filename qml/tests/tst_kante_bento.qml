@@ -429,6 +429,28 @@ TestCase {
         tryCompare(ground, "visible", false)
     }
 
+    // Items of one's own at the top right, also without a figure beside them.
+    Component {
+        id: withAside
+        KanteBentoTile {
+            width: 400
+            height: 160
+            glyph: "稽"
+            text: "Heute üben"
+            aside: Rectangle { objectName: "own"; implicitWidth: 60; implicitHeight: 20 }
+        }
+    }
+
+    function test_asideStandsRight_data() {
+        return [{ tag: "alone", figure: "" }, { tag: "figure", figure: "10" }]
+    }
+    function test_asideStandsRight(data) {
+        const t = createTemporaryObject(withAside, tc, { figure: data.figure })
+        waitForRendering(t)
+        const own = findChild(t, "own")
+        fuzzyCompare(own.mapToItem(t, own.width, 0).x, t.width - t.rightPadding, 1)
+    }
+
     // A control in the tile's corner is its own: pressing it does not open the tile.
     Component {
         id: withCorner

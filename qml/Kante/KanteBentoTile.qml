@@ -49,7 +49,8 @@ KanteOptionTile {
     property alias aside: asideColumn.data
     property alias corner: cornerColumn.data
 
-    readonly property real base: KanteStyle.defaultFont.pointSize
+    // A platform may give its font in pixels only.
+    readonly property real base: KanteStyle.defaultFont.pointSize > 0 ? KanteStyle.defaultFont.pointSize : 10
     readonly property bool signed: glyph !== "" || icon.name !== "" || icon.source.toString() !== ""
 
     visible: shown
@@ -106,6 +107,8 @@ KanteOptionTile {
                 id: topColumn
                 Layout.alignment: Qt.AlignTop
                 Layout.fillWidth: true
+                // Also with nothing but `aside` in it, which would hold the column to its own width.
+                Layout.maximumWidth: Number.POSITIVE_INFINITY
                 spacing: 0
 
                 Line {

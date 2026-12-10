@@ -93,21 +93,12 @@ Item {
      * small one fills. Without a place on the way nothing happens.
      */
     function moveTile(key, steps) {
-        const keys = shownKeys
-        const from = keys.indexOf(key)
-        if (from < 0 || steps === 0) {
+        const next = shownKeys.includes(key) && steps !== 0 ? _moved(key, steps) : null
+        if (next === null) {
             return
         }
-        const others = keys.filter(k => k !== key)
-        const way = Math.sign(steps)
-        for (let to = from + steps; to >= 0 && to < keys.length; to += way) {
-            const next = _packed(_insert(others, key, to)).cells.map(c => c.key)
-            if ((next.indexOf(key) - from) * way > 0) {
-                _startGlide()
-                _tell(next)
-                return
-            }
-        }
+        _startGlide()
+        _tell(next)
     }
 
     /** Puts a lifted tile back where it was. */
@@ -188,6 +179,20 @@ Item {
 
     function _insert(keys, key, at) {
         return [...keys.slice(0, at), key, ...keys.slice(at)]
+    }
+
+    // The shown tiles with `key` at least `steps` places on, null when the way ends before it moves.
+    function _moved(key, steps) {
+        const others = shownKeys.filter(k => k !== key)
+        const from = shownKeys.indexOf(key)
+        const way = Math.sign(steps)
+        for (let to = from + steps; to >= 0 && to <= others.length; to += way) {
+            const next = _packed(_insert(others, key, to)).cells.map(c => c.key)
+            if ((next.indexOf(key) - from) * way > 0) {
+                return next
+            }
+        }
+        return null
     }
 
     // Asks the app for a new order of the shown tiles; the hidden ones keep their places.
