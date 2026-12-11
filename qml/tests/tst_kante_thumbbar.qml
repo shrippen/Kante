@@ -55,6 +55,29 @@ TestCase {
         compare(bar.done, "ftn")
     }
 
+    QQC2.Action { id: longAction; text: "Sprachnotiz lang" }
+
+    // A label wider than a third of the bar takes room from the short ones (Klappe Companion Q4-13:
+    // "Sprachn…" beside "Foto" on a phone).
+    function test_longLabelIsWhole() {
+        const bar = createTemporaryObject(barComponent, tc, { endAction: longAction })
+        waitForRendering(bar)
+        const all = buttons(bar)
+
+        const needed = all.reduce((sum, b) => sum + b.implicitWidth, 0)
+        const widest = Math.max(...all.map(b => b.implicitWidth))
+        bar.width = Math.max(needed + 60, widest * 2)
+        verify(widest > bar.width / 3, "the case: wider than a third")
+        waitForRendering(bar)
+
+        for (const b of all) {
+            verify(b.width >= b.implicitWidth, b.text + ": " + b.width + " of " + b.implicitWidth)
+        }
+
+        const last = all[2]
+        verify(last.mapToItem(bar, last.width, 0).x <= bar.width, "inside the bar")
+    }
+
     function test_leftOutAndDisabled() {
         const bar = createTemporaryObject(barComponent, tc, { startAction: null })
         waitForRendering(bar)

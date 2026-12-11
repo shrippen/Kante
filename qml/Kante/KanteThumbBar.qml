@@ -43,9 +43,19 @@ Rectangle {
         width: parent.width - 2 * pad
         height: bar.buttonHeight
         spacing: KanteStyle.unit(8)
-        uniformCellSizes: true
+        // Equally wide, unless a label needs more than its share: then each gets what its label needs.
+        uniformCellSizes: {
+            let widest = 0
+            for (let i = 0; i < actions.count; i++) {
+                widest = Math.max(widest, actions.itemAt(i)?.implicitWidth ?? 0)
+            }
+
+            return actions.count * (widest + spacing) - spacing <= width
+        }
 
         Repeater {
+            id: actions
+
             model: [bar.startAction, bar.mainAction, bar.endAction].filter(a => a !== null)
 
             KanteButton {
