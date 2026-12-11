@@ -89,6 +89,22 @@ TestCase {
         compare(handle.y, 40)
     }
 
+    // A real mouse drags in small steps; the list must not take the drag over.
+    function test_handleDragInSteps() {
+        const s = make()
+        const handle = findChild(s.list, "kanteScrollHandle")
+        const bar = findChild(s.list, "kanteScrollBar")
+        const x = bar.x + bar.width / 2
+        let y = handle.height / 2
+        mousePress(s.list, x, y)
+        for (let i = 0; i < 20; i++) {
+            y += 4
+            mouseMove(s.list, x, y)
+        }
+        mouseRelease(s.list, x, y)
+        compare(handle.y, 80)
+    }
+
     function test_trackPages() {
         const s = make()
         const bar = findChild(s.list, "kanteScrollBar")

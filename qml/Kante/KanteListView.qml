@@ -4,7 +4,8 @@ import "."
 /**
  * List view (Kante): a ListView with Kante's vertical bar at its right edge instead of the
  * style's, which the desktop style draws over the rows. Sections, currentIndex, keyNavigation,
- * delegates and positionViewAtIndex work as in ListView; an existing list only swaps the type.
+ * delegates and positionViewAtIndex work as in ListView. An existing list swaps the type, drops
+ * its attached `ScrollBar.vertical` and sizes its delegates by `rowWidth`.
  *   rowWidth    the width for delegates, section delegates, headers and footers: the view's
  *               width less the bar's gutter while the bar shows, else the full width.
  *               Use `width: ListView.view.rowWidth`

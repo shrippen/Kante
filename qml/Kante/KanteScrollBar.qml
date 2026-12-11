@@ -58,6 +58,8 @@ Item {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        // Inside a ListView the list would take a drag over after the drag threshold.
+        preventStealing: true
         property bool dragging: false
         property real grabY: 0
 
