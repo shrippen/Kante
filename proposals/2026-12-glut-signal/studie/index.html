@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kante weiterdenken</title>
+<meta name="claude:search" content="Entwurfsstudie mit Vorschlägen, wie das Design System Kante weitergehen kann: Befund, vier umschaltbare Stilrichtungen am selben Bildschirm, fünf Systemfragen und fünfzehn Detailvorschläge im Vergleich heute und neu. Vorschläge lassen sich mit Ja, Vielleicht oder Nein markieren und als Liste kopieren. Dunkle, warme, kantige Optik; auch Moodboard, Redesign-Vorschlag, Styleguide-Studie.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../docs/v1/shrippen.css"><link rel="stylesheet" href="worlds.css">
+<style>
+/* VOICE  work: a design review for the owner of the system
+   IDEA   the workshop bench: the same workpiece, machined four ways
+   PICTURE one app screen that switches between today and four directions
+   COLOUR Kante itself: warm dark ground, cream text, yellow choice, cyan marks (Leinen in light)
+   TYPE   Rajdhani + JetBrains Mono, Barlow for text (one of the proposals, used here)
+   LAYOUT title and finding, then the bench full width; below, rows of picture beside text */
+:root{--warmg:#17100b}
+*{min-width:0}html{scroll-padding-top:20px}
+body{margin:0;font:17px/1.55 Barlow,var(--font-sans);color:var(--fg1);background:var(--bg-void)}
+.x-band{padding:clamp(30px,4.5vw,68px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg-panel)}
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;text-transform:uppercase;line-height:1.05;color:var(--fg0);text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,52px);letter-spacing:.02em}h2{font-size:clamp(29px,3.6vw,38px);letter-spacing:.02em}h3{font-size:22px;letter-spacing:.03em}
+p{max-width:68ch}.lead{font-size:19px;line-height:1.5;margin-top:14px}.mut{color:var(--fg2)}
+h2+p{margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:end;margin-bottom:24px}.head .lead{margin:0}
+.x-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sg{display:flex;flex-wrap:wrap;gap:2px}
+.sg button{min-height:44px;padding:0 18px;border:0;background:var(--bg1);color:var(--fg1);font:700 17px/1 var(--font-heading);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.sg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}.sg button:hover{filter:brightness(1.12)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.note{min-height:3.2em;margin-top:14px}
+.jump{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:18px}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+/* Finding */
+.find{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 56px;margin-top:28px}
+.x-ch{display:grid;gap:9px}.x-ch .x-r{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;font:500 14px/1 var(--font-mono)}
+.x-ch .x-r>span:first-child{display:flex;align-items:center;gap:9px;white-space:nowrap}.sw{flex:none;width:26px;height:22px;border:1px solid var(--fg3)}
+.trk{height:16px;background:var(--bg-hard)}.trk i{display:block;height:100%;min-width:2px;background:var(--fg3)}.trk .w1{background:var(--primary)}.trk .cold{background:var(--cyan)}
+.axr{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;font:500 13px/1 var(--font-mono);color:var(--fg2)}.axr div{display:flex;justify-content:space-between}
+.x-num{text-align:right;font-variant-numeric:tabular-nums}
+.cap{margin-top:12px;font-size:15px;color:var(--fg2)}
+.fl{list-style:none;display:grid;gap:18px}.fl b{display:block;font-size:18px;color:var(--fg0);font-weight:600}
+/* Directions */
+.dir{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px 48px;align-items:stretch;padding:34px 0;border-top:2px solid var(--bg2)}
+.dir:nth-child(even) .w{order:2}.dir .w{display:grid;align-content:center;padding:clamp(18px,3cqi,34px)!important;min-height:100%}
+.dir .m-grid{padding:0!important;grid-template-columns:repeat(2,minmax(0,1fr))}.dir .m-c{grid-column:auto!important;margin:0!important}.dir .m-hero{grid-column:1/-1!important}
+.dir[data-d=signal] .m-hero{padding-right:60px}
+.dir dl{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px 14px;margin:16px 0 0;font-size:16px}.dir dt{font-weight:600;color:var(--fg0)}dd{margin:0}
+/* Vote */
+.vt{display:flex;gap:2px;flex-wrap:wrap;margin-top:18px}.vt button{min-height:44px;padding:0 15px;border:1px solid var(--fg3);background:none;color:var(--fg1);font:500 15px/1 Barlow,sans-serif;cursor:pointer}
+.vt button+button{border-left:0}.vt button:hover{background:var(--bg1)}.vt button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+/* System questions */
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;margin-top:30px}.sys>article{display:flex;flex-direction:column}.sys h3{margin:16px 0 6px}.sys .vt{margin-top:auto;padding-top:16px}.sys .x-wide{grid-column:1/-1}.sys .x-wide .plate{min-height:170px}
+.plate{background:var(--bg-hard);padding:18px;min-height:230px;display:grid;align-content:center}
+.ramp{display:grid;grid-template-columns:5.2em repeat(5,minmax(0,1fr));gap:6px 3px;align-items:center;font:500 13px/1.25 var(--font-mono)}.ramp i{outline:1px solid color-mix(in srgb,var(--fg3) 45%,transparent);display:flex;align-items:end;height:74px;padding:7px;font-style:normal;font-size:13px;color:#f3e3c3}
+.ramp.li i{color:#33241a}.ramp u{text-decoration:none;color:var(--fg2);text-align:left;overflow-wrap:anywhere}
+.lev{position:relative;height:250px;background:#0f0805;color:#ecd9b8;font:500 14px/1.2 var(--font-mono)}.lev div{position:absolute;padding:10px 12px}
+.ang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px;font-size:15px;line-height:1.3}.ang i{display:block;height:74px;background:var(--fg3);margin-bottom:8px}
+.loud{min-height:230px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}.loud div{padding:14px;color:#ecd9b8}.loud b{display:block;font-family:var(--font-heading)}.loud span{font-size:15px;line-height:1.35;display:block;margin-top:6px}
+.ty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.ty p{font-size:17px;margin-top:6px}.ty small{font:500 13px/1.3 var(--font-mono);color:var(--fg2)}
+/* Micro */
+.mic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px;margin-top:30px}
+.mic article{display:flex;flex-direction:column}.mic article:last-child:nth-child(odd){grid-column:1/-1}.mic h3{margin-bottom:6px}.mic p{font-size:16px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:14px;flex:1}
+.cmp>div{background:var(--bg-void);padding:12px 16px 20px;min-height:176px;display:flex;flex-direction:column;gap:12px}.alt .cmp>div{background:var(--bg-hard)}
+.cmp>div>small{font:500 13px/1.3 var(--font-mono);color:var(--fg2)}.cmp .x-s{margin:auto 0;display:grid;gap:10px}
+.cost{font-size:15px!important;color:var(--fg2);margin-top:10px}
+.fc{position:relative;--k:20px;background:var(--bg-panel);padding:9px 34px 9px 14px;font:700 18px/1.2 var(--font-heading);text-transform:uppercase;letter-spacing:.04em;color:var(--fg0);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%)}
+.alt .fc{background:var(--bg1)}
+.fc::after{content:"";position:absolute;right:0;top:0;width:var(--k);height:var(--k);background:linear-gradient(45deg,color-mix(in srgb,var(--c) 70%,#2a1206),var(--c) 49%,transparent 50%)}
+.key{position:relative;min-height:48px;padding:0 24px 6px;border:0;background:linear-gradient(0deg,#a8690d 0 6px,transparent 6px),#fabd2f;color:#1a0f08;font:700 17px/1 var(--font-heading);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));justify-self:start;transition:filter .7s}
+.key::after{content:"";position:absolute;inset:0 0 6px;background:radial-gradient(circle at 100% 0,#fff3cf,#fe801900 70%);opacity:0;transition:opacity .9s;pointer-events:none}
+.key:active{transform:translateY(4px);background:linear-gradient(0deg,#a8690d 0 2px,transparent 2px),#fabd2f;padding-bottom:2px}.key:active::after{opacity:1;transition:none}
+.kip{display:flex;align-items:center;gap:14px;min-height:44px;background:none;border:0;color:var(--fg1);font:500 16px Barlow,sans-serif;cursor:pointer;text-align:left}
+.kip i{position:relative;flex:none;width:62px;height:28px;background:var(--bg-hard);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.alt .kip i{background:var(--bg2)}
+.kip i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:36px;background:var(--fg3);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:transform .2s var(--ease-snap),background .2s}
+.kip[aria-checked=true] i::after{transform:translateX(26px);background:var(--primary)}.kip[aria-checked=true] i{background:linear-gradient(90deg,#8a2e08,#d65d0e)}
+.nf{position:relative;display:block;padding-top:9px}.nf span{position:absolute;left:12px;top:0;background:var(--bg-void);padding:0 8px;font:500 14px/18px Barlow,sans-serif;color:var(--fg2);z-index:1}.alt .nf span{background:var(--bg-hard)}
+.nf .bx{display:block;padding:1px;background:var(--fg3);--q:12px;clip-path:polygon(0 0,100% 0,100% 100%,var(--q) 100%,0 calc(100% - var(--q)))}.nf input{display:block;width:100%;min-height:46px;border:0;background:var(--bg-void);color:var(--fg0);font:400 16px var(--font-mono);padding:4px 14px;clip-path:polygon(0 0,100% 0,100% 100%,11.4px 100%,0 calc(100% - 11.4px));outline:0}.alt .nf input{background:var(--bg-hard)}
+.nf:focus-within .bx{background:var(--focus);padding:2px}.nf:focus-within span{color:var(--focus)}
+.wire{height:10px;background:var(--bg-hard);position:relative}.alt .wire{background:var(--bg2)}.wire i{display:block;height:100%;width:calc(var(--v)*1%);background:linear-gradient(90deg,#7c2408,#d65d0e 55%,#fabd2f);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+input[type=range]{width:100%;height:44px;accent-color:var(--primary)}
+.st{--tb:var(--bg-panel)}.alt .st{--tb:var(--bg1)}.st [role=tablist]{display:flex}.st [role=tab]{min-height:44px;padding:0 26px 0 18px;margin-right:-12px;border:0;background:var(--bg-hard);color:var(--fg2);font:700 16px/1 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%)}.alt .st [role=tab]{background:var(--bg-panel)}
+.st [role=tab][aria-selected=true]{background:var(--tb);color:var(--fg0);z-index:1;box-shadow:inset 0 4px 0 var(--primary)}.st [role=tabpanel]{background:var(--tb);padding:14px 18px;font-size:15px}
+.ld{position:relative;width:44px;height:44px;background:var(--bg1);margin:auto}.ld i{position:absolute;width:20px;height:20px;background:var(--primary);opacity:.12}
+.ld i:nth-child(1){right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%)}.ld i:nth-child(2){right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%);animation-delay:.3s}.ld i:nth-child(3){left:0;bottom:0;clip-path:polygon(0 0,100% 100%,0 100%);animation-delay:.6s}.ld i:nth-child(4){left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.9s}.ld i:first-child{opacity:1}
+.gh{position:relative;font:500 clamp(30px,3.6vw,42px)/1.1 var(--font-mono);letter-spacing:-.03em;color:var(--primary);white-space:nowrap}.gh s{position:absolute;left:0;top:0;text-decoration:none;color:var(--fg1);opacity:.17}.gh em{font-style:normal;color:var(--fg3)}
+:root[data-theme=light] .gh{color:#8a5a00}
+.nest{padding:16px;background:var(--bg1)}.nest div{height:74px;background:var(--bg-hard);border:0}
+.jog{display:grid;grid-template-columns:auto 24px minmax(0,1fr);align-items:stretch;font:700 21px/1.1 var(--font-heading);text-transform:uppercase;color:var(--fg0);height:34px}.jog b{border-bottom:2px solid var(--fg3);padding-right:8px}.jog svg{width:24px;height:34px}.jog u{border-top:2px solid var(--fg3);margin-top:15px;text-decoration:none;text-align:right;font:500 14px/22px var(--font-mono);color:var(--fg2)}
+.lr{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px 0 26px;width:100%;border:0;border-bottom:1px solid var(--bg2);background:none;color:var(--fg1);font:400 16px Barlow,sans-serif;cursor:pointer;text-align:left}.lr span{font:500 14px var(--font-mono);color:var(--fg2)}
+.lr[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 26%,transparent),transparent 80%);color:var(--fg0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 11px),11px 50%,0 calc(50% - 11px))}
+.ic{display:flex;gap:10px;flex-wrap:wrap}.ic svg{width:38px;height:38px;fill:none;stroke:var(--fg0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic.n svg{stroke-linecap:butt;stroke-linejoin:miter}.ic .y{stroke:var(--primary);fill:var(--primary)}
+:root[data-theme=light] .ic .y{stroke:#8a5a00;fill:#8a5a00}
+.fo{position:relative;height:92px;display:grid;place-items:center;font-size:15px;background:var(--bg-panel)}.alt .fo{background:var(--bg1)}.fo svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--focus);stroke-width:2}
+.vo{height:130px;display:grid;place-content:center;text-align:center;gap:4px;font-size:15px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg3) 34%,transparent) 0 1px,transparent 1px 9px);position:relative;isolation:isolate}.vo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 60%,var(--bg-void) 45%,transparent 100%)}.alt .vo::before{background:radial-gradient(ellipse at 40% 60%,var(--bg-hard) 45%,transparent 100%)}.vo b{font:700 19px var(--font-heading);text-transform:uppercase;color:var(--fg0)}
+.lc{width:100%;height:150px;display:block;touch-action:pan-y}.lc text{font:500 13px var(--font-mono);fill:var(--fg2)}
+/* Plan */
+.x-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:28px 0}.x-plan>div{padding:22px 24px 26px;background:var(--bg-hard)}.x-plan ol,.x-plan ul{padding-left:1.2em;margin-top:10px;display:grid;gap:8px;font-size:16px}
+.out{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start;margin-top:40px}
+.out textarea{width:100%;height:230px;background:var(--field);color:var(--fg0);border:1px solid var(--fg3);padding:14px;font:400 16px/1.5 var(--font-mono);border-radius:0;resize:vertical}
+.go{min-height:48px;margin-top:10px;padding:0 22px;border:0;background:var(--primary);color:var(--on-primary);font:700 17px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.ld i{animation:ld 1.2s infinite}.ld i:first-child{opacity:.12}}@keyframes ld{0%,30%{opacity:1}60%,100%{opacity:.12}}
+@media(max-width:960px){.mic{grid-template-columns:minmax(0,1fr)}.head,.find,.dir,.out{grid-template-columns:minmax(0,1fr)}.dir:nth-child(even) .w{order:0}.x-plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sys,.ty{grid-template-columns:minmax(0,1fr)}.ang{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cmp,.loud{grid-template-columns:minmax(0,1fr)}.cmp>div{min-height:120px}.sg button{padding:0 12px;font-size:16px}.x-ch .x-r,.axr{grid-template-columns:128px minmax(0,1fr) 50px;gap:8px}.ramp{grid-template-columns:repeat(5,minmax(0,1fr))}.ramp u:first-child,.ramp .lab{grid-column:1/-1}.ramp u:empty{display:none}.dir .m-grid{grid-template-columns:minmax(0,1fr)}.ramp i{padding:4px;font-size:13px}.dir dl{grid-template-columns:minmax(0,1fr);gap:2px}.dir dd{margin-bottom:8px}}
+</style></head><body>
+
+<section class="x-band"><div class="in">
+<div class="head"><h1>Kante weiterdenken</h1>
+<p class="lead">Der abgeschnittenen Ecke verdankt Kante den Namen, aber sie sagt nichts: Den Zustand trägt ein 4-px-Balken daneben. Mein Vorschlag ist, dass der Schnitt selbst arbeitet, und dass die Wärme aus der Schrift in den Raum wandert. Vier Wege dorthin, am selben Bildschirm:</p></div>
+<div class="x-ctl"><div class="sg" id="dirs" role="group" aria-label="Richtung"></div><div class="sg" id="modes" role="group" aria-label="Helligkeit"><button data-m="dark">Dunkel</button><button data-m="light">Hell</button></div></div>
+<div class="w" id="stage"></div>
+<p class="note" id="note" aria-live="polite"></p>
+<nav class="jump" aria-label="Abschnitte"><a href="#befund">Befund</a><a href="#makro">Vier Richtungen</a><a href="#system">Systemfragen</a><a href="#mikro">Details</a><a href="#plan">Empfehlung und Auswahl</a></nav>
+</div></section>
+
+<section class="x-band alt" id="befund"><div class="in"><h2>Im dunklen Kante ist der Raum grau, nicht warm</h2>
+<p>Gelesen habe ich Tokens, Stylesheet, README, die Musterseite und die früheren Audits: über 500 CSS-Klassen, 147 QML-Dateien, vier Themen. Die Rollen sind sauber geregelt. Die Luft nach oben liegt im Ausdruck.</p>
+<div class="find"><div><div class="x-ch" id="chroma"></div>
+<p class="cap">Buntheit (OKLCH C) der Gründe, aus <code>palette.json</code> gerechnet. Cyan markiert einen kühlen Ton (Farbwinkel 220°). Leinen ist gut fünfmal so bunt wie die dunkle Karte <code>bg-panel</code>.</p></div>
+<ul class="fl">
+<li><b>Der Grundton hat keine Farbe</b><code>bg0 #282828</code> ist reines Grau, <code>bg-hard #1d2021</code> leicht bläulich. Beides ist originales Gruvbox. Warm wirkt Kante durch Creme und Gelb darauf.</li>
+<li><b>Karten verschwinden</b><code>bg-panel</code> auf <code>bg0</code> hat einen Kontrast von 1,004 : 1. Den Umriss hält oft nur der Balken oben.</li>
+<li><b>Der Schnitt ist Dekor</b>Er sitzt an 30 Stellen im Stylesheet, fast immer gleich oben rechts. Was los ist, steht im Balken darüber, der an 21 Stellen neu geschrieben ist.</li>
+<li><b>Alles spricht gleich laut</b>87 Regeln setzen Versalien. Titel, Label, Knopf und Tab konkurrieren, nichts ist die eine große Sache der Seite.</li>
+<li><b>Das soll bleiben</b>Gelb ist die Wahl, Cyan die Markierung, Orange die Warnung. Versenkte Felder, mechanische Bewegung ohne Glitch, weiche Zeichen in harten Rahmen.</li>
+</ul></div></div></section>
+
+<section class="x-band" id="makro"><div class="in"><h2>Vier Richtungen für das Ganze</h2>
+<p>Jede ist ein eigener Charakter mit einer Regel, aus der sich der Rest ableitet. Sie schließen einander als Grundstil aus; einzelne Teile lassen sich übernehmen.</p>
+<div id="dl" style="margin-top:26px"></div></div></section>
+
+<section class="x-band alt" id="system"><div class="in"><h2>Fünf Systemfragen, die jede Richtung braucht</h2>
+<p>Diese Vorschläge wirken auch ohne neue Richtung. S1 und S2 beheben den Befund direkt.</p><div class="sys" id="sys"></div></div></section>
+
+<section class="x-band" id="mikro"><div class="in"><h2>Fünfzehn Details</h2>
+<p>Links Kante, wie es heute ist, mit dem echten Stylesheet; rechts der Vorschlag. Knöpfe, Schalter, Felder, Tabs und Listen lassen sich bedienen.</p><div class="mic" id="mic"></div></div></section>
+
+<section class="x-band alt" id="plan"><div class="in"><h2>Empfehlung: Glut als Grundstil, Signal für die Bühne</h2>
+<p>Glut trifft „kantig, aber warm“ am genauesten, ändert keine Rolle und lässt sich in kleinen Schritten einführen. Signal ist für Arbeitsflächen zu laut, für Landing Pages und die Wandanzeige aber genau richtig. Gehäuse lohnt sich als Bauweise für Geräte: Transportleiste, Stimmgerät, Pegel. Falz ist die Alternative, falls dir Licht zu nah an Kante Gold liegt.</p>
+<div class="x-plan">
+<div><h3>Zuerst: Fundament</h3><ol><li>S1 warme Gründe in <code>palette.json</code></li><li>S2 vier Ebenen, Karten heben sich ab</li><li>D9 parallele Schnitte</li></ol></div>
+<div><h3>Dann: die Kante arbeitet</h3><ol><li>D1 Zustand im Schnitt, Balken entfällt</li><li>S3 Winkelgrammatik ins README</li><li>D5, D6, D11, D15 als ein Paket</li></ol></div>
+<div><h3>Danach: Charakter</h3><ol><li>S4 Lautstärke und S5 Schrift</li><li>D2, D3, D8 für Geräte und Zähler</li><li>Signal auf einer Landing Page erproben</li></ol></div></div>
+<h3>Was dagegen spricht</h3>
+<ul class="fl" style="margin-top:12px;max-width:78ch;gap:10px"><li>Kante ist veröffentlicht: Neue Gründe und der Wegfall des Balkens ändern jedes Projekt auf einmal. Das braucht einen eigenen Hauptversionssprung und einen Rundgang durch alle Apps.</li><li>Kante Gold vergoldet heute schon jede Schnittkante. Damit beide unterscheidbar bleiben, gilt in Glut: Licht nur bei Zustand, neutrale Flächen bleiben dunkel.</li><li>Verläufe je Karte kosten in QML Zeichenzeit. Vor der Einführung an <code>KanteBento</code> und langen Listen messen. Falz kommt mit einem Dreieck aus.</li><li>Kante Light folgt den Breeze-Farben und übernimmt nur Formen, keine Gründe und kein Licht.</li></ul>
+<div class="out"><div><h3>Deine Auswahl</h3><p style="margin-top:8px">Was du oben mit Ja, Vielleicht oder Nein markierst, sammelt sich hier. Kopier die Liste in unser Gespräch, dann arbeite ich damit weiter. Sie bleibt nur in diesem Browser gespeichert.</p><button class="go" id="copy">Auswahl kopieren</button> <button class="go" id="reset" style="background:var(--bg1);color:var(--fg1)">Leeren</button><p id="cs" aria-live="polite" class="cap"></p></div><textarea id="sum" readonly aria-label="Auswahl als Text"></textarea></div>
+<p class="cap" style="margin-top:28px">Kunden, Zeiten und Dienste in den Beispielen sind erfunden (Studio Weber).</p>
+</div></section>
+<script src="page.js"></script></body></html>

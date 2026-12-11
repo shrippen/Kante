@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de" data-ground="warm" data-mark="cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontra in Signal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../docs/v1/shrippen.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="kontra.css">
+</head>
+<body>
+<header class="top">
+  <button class="g-brand" data-go="start">Kontra</button>
+  <nav aria-label="Bereiche">
+    <button data-go="start">Start</button>
+    <button data-go="ueben">Üben</button>
+    <button data-go="auswertung">Auswertung</button>
+    <button data-go="stimmen">Stimmen</button>
+  </nav>
+</header>
+<main>
+  <section data-screen="start" id="start"></section>
+  <section data-screen="ueben" id="ueben" hidden></section>
+  <section data-screen="auswertung" id="auswertung" hidden></section>
+  <section data-screen="stimmen" id="stimmen" hidden></section>
+</main>
+<div class="float say" id="say" role="status" hidden></div>
+<script src="look.js"></script>
+<script src="kontra-data.js"></script>
+<script src="kontra.js"></script>
+</body>
+</html>

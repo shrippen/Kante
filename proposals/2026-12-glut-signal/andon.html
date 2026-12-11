@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de" data-ground="warm" data-mark="cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andon in Glut</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../docs/v1/shrippen.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="andon.css">
+</head>
+<body>
+<header class="top" id="top">
+  <button class="g-brand" data-go="lage">Andon</button>
+  <nav aria-label="Bereiche">
+    <button data-go="lage">Lage</button>
+    <button data-go="hinweise">Hinweise <span class="count" id="n-hints"></span></button>
+    <button data-go="abrechnung">Abrechnung <span class="count" id="n-drafts"></span></button>
+    <button data-go="wand">Wandanzeige</button>
+    <details class="more"><summary>Mehr</summary><div class="float" id="more" data-v="S2"></div></details>
+  </nav>
+</header>
+<main>
+  <section data-screen="lage" id="lage"></section>
+  <section data-screen="hinweise" id="hinweise" hidden></section>
+  <section data-screen="abrechnung" id="abrechnung" hidden></section>
+  <section data-screen="wand" id="wand" hidden></section>
+</main>
+<dialog id="ask" class="float"></dialog>
+<div class="float say" id="say" role="status" hidden></div>
+<script src="look.js"></script>
+<script src="andon-data.js"></script>
+<script src="andon.js"></script>
+</body>
+</html>

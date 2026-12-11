@@ -1,0 +1,121 @@
+/*
+ * Glut and Signal: the proposed look as a layer on top of Kante (docs/v1/shrippen.css).
+ * Only what the owner chose on 11.12.2026 is here; buttons, switches, loader and icons stay Kante's.
+ * Switches on <html>: data-ground="warm|today" (S1), data-mark="cut|bar" (D1), data-theme="light".
+ */
+
+/* ── S1: warm grounds, one hue (55 degrees), more chroma the lighter they get ── */
+:root[data-ground="warm"]{
+  --bg-hard:#0f0805; --bg-void:#170e09; --bg0:#170e09; --bg-panel:#271b13; --bg1:#3a2a1f; --bg2:#564336;
+  --fg3:#b59f86;
+}
+:root[data-ground="warm"][data-theme="light"]{
+  --bg-hard:#e2d1b0; --bg-void:#eee0c6; --bg0:#eee0c6; --bg-panel:#f9f0dd; --bg1:#fffaee; --bg2:#d0bb97;
+  --fg3:#5f5040;
+}
+:root{--loud:#fabd2f; --on-loud:#1b0f07; --on-loud-2:#4a2f10; --alarm:#f4502f; --calm:#8ec07c;
+  --font-text:'Barlow',var(--font-sans)}
+:root[data-theme="light"]{--alarm:#e8502c}
+
+/* ── S5: text in Barlow. S4: capitals only on titles and buttons ── */
+body{margin:0;font:17px/1.5 var(--font-text);background:var(--bg-void);color:var(--fg1);min-height:100vh}
+*{min-width:0}
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.03em;color:var(--fg0);text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:26px}h3{font-size:20px}
+button{font:inherit}
+.mute{color:var(--fg2)}.small{font-size:15px}
+.fig{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn:focus-visible{z-index:1}
+
+/* ── S2 + S3 + D9: levels and cuts. --k is the depth of the cut, light falls from the top right ── */
+.plate,.float{--k:20px;--c:transparent;position:relative;display:block;padding:18px 20px;color:var(--fg1);text-align:left;border:0;
+  clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%);
+  background:linear-gradient(200deg,color-mix(in srgb,var(--bg1) 72%,var(--bg-panel)),var(--bg-panel) 55%)}
+.float{background:linear-gradient(200deg,color-mix(in srgb,var(--bg2) 80%,var(--bg1)),var(--bg1) 60%)}
+.pit{background:var(--bg-hard);padding:14px 16px}
+.plate.is-loud{--k:60px;padding:26px 28px 28px}
+/* A plate inside a plate: the inner cut is the outer one minus 0.586 times the gap, so the rim is even */
+.nest{--gap:12px;padding:var(--gap)}
+.nest>.pit{--i:calc(var(--k) - .586*var(--gap));clip-path:polygon(0 0,calc(100% - var(--i)) 0,100% var(--i),100% 100%,0 100%)}
+
+/* ── D1: the cut carries the state. Light comes in through it; without a state it stays dark ── */
+[data-s="bad"]{--c:var(--red)}[data-s="warn"]{--c:var(--orange)}[data-s="ok"]{--c:var(--aqua)}[data-s="info"]{--c:var(--cyan)}[data-s="pri"]{--c:var(--primary)}
+:root[data-mark="cut"] .plate[data-s]{--d:calc(var(--k)*.7071);--glow:38%;
+  background:linear-gradient(225deg,transparent var(--d),var(--c) var(--d) calc(var(--d) + 4px),transparent calc(var(--d) + 4px)) 100% 0/90px 90px no-repeat,
+    radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) var(--glow),transparent),transparent min(60%,var(--reach,300px))),
+    linear-gradient(200deg,color-mix(in srgb,var(--bg1) 60%,var(--bg-panel)),var(--bg-panel) 55%)}
+:root[data-mark="cut"][data-theme="light"] .plate[data-s]{--glow:24%}
+:root[data-mark="bar"] .plate[data-s]::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+/* The shape of the mark is the second signal next to the colour */
+.g-mk{display:inline-block;flex:none;width:12px;height:12px;background:var(--c)}
+[data-s="warn"]>.g-mk,.g-mk[data-s="warn"]{transform:rotate(45deg) scale(.9)}
+[data-s="bad"]>.g-mk,.g-mk[data-s="bad"]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-s="info"]>.g-mk,.g-mk[data-s="info"]{background:none;box-shadow:inset 0 0 0 3px var(--c)}
+
+/* ── D15: focus brackets follow the cut ── */
+button.plate,a.plate{cursor:pointer;width:100%;text-decoration:none}
+button.plate:hover{filter:brightness(1.1)}
+button.plate:focus-visible,a.plate:focus-visible{outline:0}
+button.plate:focus-visible::after,a.plate:focus-visible::after{--q:calc(var(--k) - 3.5px);--f:linear-gradient(var(--focus),var(--focus));content:"";position:absolute;inset:6px;pointer-events:none;
+  background:var(--f) 0 0/14px 2px,var(--f) 0 0/2px 14px,var(--f) 0 100%/14px 2px,var(--f) 0 100%/2px 14px,var(--f) 100% 100%/14px 2px,var(--f) 100% 100%/2px 14px,
+    linear-gradient(225deg,transparent calc(50% - 1px),var(--focus) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 100% 0/var(--q) var(--q),
+    var(--f) calc(100% - var(--q)) 0/10px 2px,var(--f) 100% var(--q)/2px 10px;background-repeat:no-repeat}
+
+/* ── D4: a field is cut at the bottom left; its label sits in the frame ── */
+.fld{position:relative;display:block;padding-top:9px}
+.fld>span{position:absolute;left:12px;top:0;z-index:1;padding:0 7px;background:var(--on,var(--bg-void));color:var(--fg2);font:500 14px/18px var(--font-text)}
+.fld>b{display:block;padding:1px;background:var(--fg3);clip-path:polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px))}
+.fld input{display:block;width:100%;min-height:46px;padding:4px 14px;border:0;border-radius:0;outline:0;background:var(--on,var(--bg-void));color:var(--fg0);font:400 16px var(--font-mono);
+  clip-path:polygon(0 0,100% 0,100% 100%,11.4px 100%,0 calc(100% - 11.4px))}
+.fld:focus-within>b{background:var(--focus);padding:2px}.fld:focus-within>span{color:var(--focus)}
+.fld input::placeholder{color:var(--fg3)}
+
+/* ── D10: the section line steps up behind the title ── */
+.jog{display:grid;grid-template-columns:auto 22px minmax(0,1fr);height:36px;margin:0 0 14px}
+.jog>:first-child{border-bottom:2px solid var(--fg3);padding:4px 8px 0 0;white-space:nowrap}
+.jog>i{background:linear-gradient(135deg,transparent calc(50% - 1px),var(--fg3) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 100%/22px 22px no-repeat}
+.jog>:last-child{align-self:end;height:22px;border-top:2px solid var(--fg3);text-align:right;font-size:15px;line-height:20px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── D8: running figures over their unlit segments ── */
+.ghost{position:relative;display:inline-block;font:500 var(--gs,44px)/1.05 var(--font-mono);letter-spacing:-.03em;color:var(--gc,var(--primary));white-space:nowrap}
+.ghost::before{content:attr(data-g);position:absolute;inset:0;color:var(--fg1);opacity:.13}
+.ghost em{font-style:normal;color:var(--fg3)}
+:root[data-theme="light"] .ghost{--gc:#8a5a00}
+
+/* ── D14: nothing here yet: hatched like a section drawing ── */
+.void{position:relative;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:8px;min-height:220px;padding:28px;text-align:center;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg3) 34%,transparent) 0 1px,transparent 1px 9px)}
+.void::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 40% 55%,var(--bg-void) 48%,transparent 100%)}
+
+/* ── D11: the marked row has a notch; cyan stays the mark ── */
+.g-row{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 12px 6px 24px;border:0;background:none;color:var(--fg1);text-align:left;cursor:pointer}
+.g-row:hover{background:var(--tint-1)}.g-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.g-row>:last-child:not(:first-child){margin-left:auto}
+.g-row[aria-pressed="true"],.g-row[aria-current="true"]{color:var(--fg0);background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 26%,transparent),color-mix(in srgb,var(--cyan) 5%,transparent) 85%);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 11px),11px 50%,0 calc(50% - 11px))}
+
+/* ── D6: the chosen tab is one piece with its surface ── */
+.tabs2{display:flex;flex-wrap:wrap}
+.tabs2>button{min-height:46px;padding:0 30px 0 20px;margin-right:-12px;border:0;background:color-mix(in srgb,var(--bg-panel) 55%,var(--bg-void));color:var(--fg2);cursor:pointer;
+  font:700 17px/1 var(--font-heading);letter-spacing:.05em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 23px) 0,100% 100%,0 100%)}
+.tabs2>button:hover{color:var(--fg0)}.tabs2>button:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.tabs2>button[aria-selected="true"]{z-index:1;background:var(--bg-panel);color:var(--fg0);box-shadow:inset 0 4px 0 var(--primary)}
+
+/* ── D12: charts with a drawn leader ── */
+.g-line{display:block;width:100%;height:var(--h,210px);touch-action:pan-y}
+.g-line text{font:500 13px var(--font-mono);fill:var(--fg2)}.g-line .hot{font-size:15px;fill:var(--fg0)}
+
+/* ── S3: in Signal, neighbours share one long seam ── */
+.loud{background:var(--loud);color:var(--on-loud)}
+.loud :is(h1,h2,h3){color:var(--on-loud)}.loud .mute{color:var(--on-loud-2)}
+.loud[data-s="bad"]{background:var(--alarm)}.loud[data-s="bad"] .mute{color:var(--on-loud)}
+.loud[data-s="ok"]{background:var(--calm)}.loud[data-s="ok"] .mute{color:#1d2a14}
+.loud .btn-ink{background:var(--on-loud);color:#fdf0d0}.loud .btn-ink:hover{background:#3a2412}
+.loud .btn-ghost{--bc:var(--on-loud);color:var(--on-loud)}
+.loud .btn:focus-visible{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--on-loud)}
+
+/* Feedback and the tags that name a proposal */
+.say{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:16px;max-width:min(440px,calc(100vw - 40px));transform:translateY(0);transition:transform var(--dur) var(--ease-out),opacity var(--dur-fast)}
+.say[hidden]{display:none!important}
+.tag{position:absolute;z-index:15;padding:1px 7px;background:var(--cyan);color:#141312;font:500 13px/20px var(--font-mono);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

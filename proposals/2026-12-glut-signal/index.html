@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de" data-ground="warm" data-mark="cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kante Glut und Signal</title>
+<meta name="claude:search" content="Zwei Klickdummys zu einer möglichen neuen Richtung des Design Systems Kante: Andon, ein Dashboard mit Hinweisen, Abrechnung und Wandanzeige, und Kontra, ein Bass-Trainer mit laufender Tab-Lane, Auswertung und Stimmgerät. Oben lassen sich Gründe, Zustandsmarkierung und Helligkeit umschalten. Warme, dunkle, kantige Optik; auch Prototyp, Mockup, Redesign-Studie.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../docs/v1/shrippen.css">
+<link rel="stylesheet" href="look.css">
+<style>
+/* The bench: both dummies in a frame, the open questions as switches above it */
+html,body{height:100%}body{display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 16px;background:var(--bg-panel);border-bottom:2px solid var(--bg2)}
+.bar .seg button{min-height:40px;font:500 15px var(--font-text)}
+.bar .set{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}.bar .switch{font:500 15px var(--font-text);letter-spacing:0;min-height:40px;gap:9px}
+iframe{flex:1;width:100%;border:0;background:var(--bg-void);min-height:0}
+.note{flex:1;overflow:auto;padding:30px max(5vw,18px) 60px}.note>*{max-width:1080px}
+.note h1{margin-bottom:10px}.note .jog{margin-top:34px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px}.two ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:8px}
+.ask li{margin-bottom:12px}.ask{padding-left:1.2em}.ask b{color:var(--fg0)}
+table{border-collapse:collapse;width:100%}td,th{padding:9px 14px 9px 0;border-bottom:1px solid var(--bg2);text-align:left;vertical-align:top}th{color:var(--fg0);font-weight:600;white-space:nowrap}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar .set{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="seg" role="group" aria-label="Ansicht" id="views">
+    <button data-view="andon" aria-pressed="true">Andon</button><button data-view="kontra" aria-pressed="false">Kontra</button><button data-view="note" aria-pressed="false">Notizen</button>
+  </div>
+  <div class="set" id="set">
+    <button class="switch" role="switch" aria-checked="true" data-key="ground" data-on="warm" data-off="today"><span class="switch-track"></span>Warme Gründe (S1)</button>
+    <button class="switch" role="switch" aria-checked="true" data-key="mark" data-on="cut" data-off="bar"><span class="switch-track"></span>Zustand im Schnitt (D1)</button>
+    <button class="switch" role="switch" aria-checked="false" data-key="theme" data-on="light" data-off="dark"><span class="switch-track"></span>Hell</button>
+    <button class="switch" role="switch" aria-checked="false" data-key="tags" data-on="on" data-off="off"><span class="switch-track"></span>Kürzel zeigen</button>
+  </div>
+</header>
+<iframe data-pane="andon" src="andon.html" title="Andon als Klickdummy"></iframe>
+<iframe data-pane="kontra" src="kontra.html" title="Kontra als Klickdummy" hidden></iframe>
+<main class="note" data-pane="note" hidden>
+  <h1>Glut für die Arbeit, Signal für den Blick</h1>
+  <p style="max-width:68ch">Die Grenze verläuft nicht zwischen Apps, sondern zwischen Situationen. Wer davor sitzt, bekommt Glut. Wer quer durch den Raum schaut oder die Hände voll hat, bekommt Signal. Andon zeigt beides: Die Wandanzeige ist derselbe Datenstand in Signal.</p>
+  <div class="jog"><h3>Zum Durchklicken</h3><i></i><span></span></div>
+  <div class="two">
+    <div><h3>Andon</h3><ul><li>Lage: das Dringendste groß, erledige es und das Nächste rückt nach.</li><li>Hinweise: filtern, suchen, ansehen, erledigen. Ein leerer Filter zeigt die Schraffur.</li><li>Abrechnung: Fahrtkosten dazunehmen, Entwurf anlegen.</li><li>Wandanzeige: Störungen nacheinander beheben, bis sie ruhig wird.</li></ul></div>
+    <div><h3>Kontra</h3><ul><li>Üben: abspielen oder Leertaste. „Warten“ hält bei jedem Ton, „Werkstatt“ läuft im Kreis und wird schneller.</li><li>Auswertung: kommt am Ende des Stücks von selbst.</li><li>Stimmen: Regler bewegen, die Fläche wechselt die Farbe.</li></ul></div>
+  </div>
+  <div class="jog"><h3>Was gegenüber heute anders ist</h3><i></i><span></span></div>
+  <table>
+    <tr><th>Andon</th><td>Eine laute Fläche statt rund zwanzig gleicher Balken. Licht nur an Diensten, bei denen etwas offen ist. Kennzahlen ohne Kasten. Die Navigation passt in eine Zeile, Seltenes liegt unter „Mehr“.</td></tr>
+    <tr><th>Kontra</th><td>Der nächste Ton ist das Größte auf dem Schirm. Gelb ist nur noch er, vorher waren es bis zu fünf Flächen zugleich. Die Lane füllt den Platz, der leer stand.</td></tr>
+    <tr><th>Unverändert</th><td>Knöpfe, Schalter, Segmente, Häkchen und die Farbrollen kommen aus dem heutigen Stylesheet. Tastenhub, Glühdraht, wandernder Lader und harte Zeichen sind draußen.</td></tr>
+  </table>
+  <div class="jog"><h3>Offen</h3><i></i><span>am besten mit den Schaltern oben</span></div>
+  <ol class="ask">
+    <li><b>S1 Warme Gründe:</b> stand nicht in deiner Auswahl. Schalte sie ab und vergleiche; ohne sie verliert Glut viel von seiner Wirkung.</li>
+    <li><b>D1 Zustand im Schnitt:</b> war ein Vielleicht. Der Schalter setzt den heutigen Balken zurück.</li>
+    <li><b>D6 Tabs, D11 Kerbe:</b> auch Vielleicht. Sie stecken in Abrechnung und im Filter der Hinweise.</li>
+    <li><b>Signal in Rot und Grün:</b> Störung und „Stimmt“ füllen hier die ganze Fläche. Das ist neu, bisher füllt nur Gelb.</li>
+    <li><b>D3 Kippschalter:</b> hattest du nicht markiert, er ist darum nicht drin.</li>
+  </ol>
+  <p class="mute" style="margin-top:26px">Alle Daten sind erfunden (Studio Weber). Kontra hört und spielt nichts, der Spieler ist simuliert.</p>
+</main>
+<script>
+"use strict";
+
+(() => {
+  const root = document.documentElement;
+  const frames = [...document.querySelectorAll("iframe")];
+  const look = { ground: "warm", mark: "cut", theme: root.dataset.theme === "light" ? "light" : "dark", tags: "off" };
+
+  function tell() {
+    frames.forEach((frame) => frame.contentWindow.postMessage({ look }, "*"));
+  }
+
+  function paint() {
+    root.dataset.ground = look.ground;
+    root.dataset.mark = look.mark;
+
+    if ((root.dataset.theme || "dark") !== look.theme) {
+      root.dataset.theme = look.theme;
+    }
+    document.querySelectorAll("#set [data-key]").forEach((el) => {
+      el.setAttribute("aria-checked", look[el.dataset.key] === el.dataset.on);
+    });
+    tell();
+  }
+
+  document.getElementById("set").onclick = (event) => {
+    const el = event.target.closest("[data-key]");
+
+    if (el) {
+      const { key, on, off } = el.dataset;
+      look[key] = look[key] === on ? off : on;
+      paint();
+    }
+  };
+
+  function view(name) {
+    document.querySelectorAll("[data-pane]").forEach((el) => { el.hidden = el.dataset.pane !== name; });
+    document.querySelectorAll("[data-view]").forEach((el) => { el.setAttribute("aria-pressed", el.dataset.view === name); });
+  }
+
+  document.getElementById("views").onclick = (event) => {
+    const el = event.target.closest("[data-view]");
+
+    if (el) {
+      view(el.dataset.view);
+    }
+  };
+
+  // The viewer around an artifact sets the theme on this page: hand it on
+  new MutationObserver(() => {
+    const theme = root.dataset.theme === "light" ? "light" : "dark";
+
+    if (theme !== look.theme) {
+      look.theme = theme;
+      paint();
+    }
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+  addEventListener("message", (event) => {
+    if (event.data && event.data.lookReady) {
+      tell();
+    }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
