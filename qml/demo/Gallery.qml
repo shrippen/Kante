@@ -1757,6 +1757,22 @@ Rectangle {
             }
 
             Section {
+                title: "1.86 · listenansicht"
+                KanteListView {
+                    Layout.preferredWidth: KanteStyle.unit(320)
+                    Layout.preferredHeight: KanteStyle.unit(180)
+                    model: 12
+                    delegate: KanteListRow {
+                        required property int index
+                        width: ListView.view.rowWidth
+                        text: "Szene " + (index + 1)
+                        meta: "0" + (index % 9 + 1) + ":14"
+                        selected: index === 1
+                    }
+                }
+            }
+
+            Section {
                 title: "1.85 · schwebende karte"
                 Item {
                     Layout.preferredWidth: KanteStyle.unit(320)

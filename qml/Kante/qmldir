@@ -67,6 +67,7 @@ KanteLevelMeter 1.0 KanteLevelMeter.qml
 KanteLevelPicker 1.0 KanteLevelPicker.qml
 KanteLineChart 1.0 KanteLineChart.qml
 KanteListRow 1.0 KanteListRow.qml
+KanteListView 1.0 KanteListView.qml
 KanteLiveLine 1.0 KanteLiveLine.qml
 KanteLiveText 1.0 KanteLiveText.qml
 KanteLoader 1.0 KanteLoader.qml
@@ -97,6 +98,7 @@ KanteScaleBar 1.0 KanteScaleBar.qml
 KanteScatterChart 1.0 KanteScatterChart.qml
 KanteScope 1.0 KanteScope.qml
 KanteScrollArea 1.0 KanteScrollArea.qml
+KanteScrollBar 1.0 KanteScrollBar.qml
 KanteScrollMeter 1.0 KanteScrollMeter.qml
 KanteSearchCombo 1.0 KanteSearchCombo.qml
 KanteSectionLabel 1.0 KanteSectionLabel.qml
