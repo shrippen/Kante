@@ -43,14 +43,19 @@ Rectangle {
         width: parent.width - 2 * pad
         height: bar.buttonHeight
         spacing: KanteStyle.unit(8)
-        // Equally wide, unless a label needs more than its share: then each gets what its label needs.
+        // Equally wide, unless a label needs more than its share and the others can spare it: then
+        // each gets what its label needs. Too little room for all labels: equally wide again.
         uniformCellSizes: {
+            const gaps = (actions.count - 1) * spacing
             let widest = 0
+            let sum = 0
             for (let i = 0; i < actions.count; i++) {
-                widest = Math.max(widest, actions.itemAt(i)?.implicitWidth ?? 0)
+                const needed = actions.itemAt(i)?.implicitWidth ?? 0
+                widest = Math.max(widest, needed)
+                sum += needed
             }
 
-            return actions.count * (widest + spacing) - spacing <= width
+            return actions.count * widest + gaps <= width || sum + gaps > width
         }
 
         Repeater {
