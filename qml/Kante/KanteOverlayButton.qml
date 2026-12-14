@@ -16,7 +16,7 @@ import "."
 T.AbstractButton {
     id: control
 
-    readonly property real minHeight: Math.max(44, KanteStyle.unit(44))
+    property real minHeight: Math.max(44, KanteStyle.unit(44))
     readonly property color ink: checked ? KanteStyle.primaryTextColor : KanteStyle.stageTextColor
 
     implicitWidth: Math.max(minHeight, label.implicitWidth + 2 * KanteStyle.unit(12))

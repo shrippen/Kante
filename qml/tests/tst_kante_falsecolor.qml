@@ -162,6 +162,23 @@ TestCase {
         verify(scale.implicitHeight > 0)
     }
 
+    function test_scale_entries() {
+        const entries = [
+            { color: KanteStyle.exposureColor("red"), text: "Clip" },
+            { color: KanteStyle.exposureColor("straw"), text: "Haut" },
+            { color: KanteStyle.exposureColor("purple"), text: "Schwarz" }
+        ]
+        const scale = createTemporaryObject(scaleComponent, tc, { entries: entries })
+        const patches = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(patches.length, 3)
+        compare(patches.map(p => p.children[0].text).join(), "Clip,Haut,Schwarz", "first on top")
+        verify(Qt.colorEqual(patches[1].color, KanteStyle.exposureColor("straw")))
+        verify(Qt.colorEqual(patches[1].children[0].color, KanteStyle.exposureInk("straw")))
+        scale.entries = []
+        const own = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(own.length, 5, "empty: the five levels again")
+    }
+
     // The words stay on their patch: the scale grows with them, or they shrink with the scale.
     function test_scaleLabels() {
         const scale = createTemporaryObject(scaleComponent, tc, { labels: ["viel zu dunkel", "zu dunkel", "passt", "zu hell", "viel zu hell"] })
