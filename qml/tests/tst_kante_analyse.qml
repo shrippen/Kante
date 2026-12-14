@@ -76,6 +76,15 @@ TestCase {
         verify(scope.Accessible.description.indexOf("2×") >= 0)
     }
 
+    function test_scope_bars_shown() {
+        const scope = createTemporaryObject(scopeComponent, tc, { targets: [{ name: "Wand", angle: 241, radius: 0.35, color: "#00ff00" }] })
+        compare(all(scope, "kanteVectorscopeTarget").length, 6)
+        scope.barsShown = false
+        tryCompare(scope, "_bars", [])
+        compare(all(scope, "kanteVectorscopeTarget").length, 0)
+        compare(all(scope, "kanteVectorscopeOwn").length, 1, "own targets stay")
+    }
+
     function test_scope_skin_line_and_trace() {
         const scope = createTemporaryObject(scopeComponent, tc)
         verify(!findChild(scope, "kanteVectorscopeSkin").visible)
