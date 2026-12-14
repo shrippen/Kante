@@ -64,7 +64,7 @@ stylesheet or copy the module.
 - No raw colour or font outside `tokens/`. CSS uses the custom properties; a QML
   component asks `KanteStyle`, never `KantePalette`, and never decides the theme itself.
 - Generated files are committed and changed only by `./build.sh`: `docs/v1/`,
-  `qml/Kante/KantePalette.qml`, `qmldir` and `fonts/`, `tokens/palette.qml`,
+  `qml/Kante/KantePalette.qml`, `qmldir`, `qml/Kante/*.qsb` and `fonts/`, `tokens/palette.qml`,
   `tokens/variables.css`, `qml/KantePlasma/KantePlasmaButton.qml`, `knust-palette.css`, the kit's
   `assets.html.twig`, `union/styles/`, `union/colors/`.
 - A shape or behaviour several components share is written once and used by them: in

@@ -4,7 +4,8 @@
 #   1. Kante for the web: docs/v1/shrippen.css, shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
-#      generated from tokens/palette.json (tools/build-qml.py)
+#      generated from tokens/palette.json (tools/build-qml.py); the shaders qml/Kante/*.frag.qsb from
+#      their .frag files when qsb is installed (tools/build-shaders.sh)
 #   3. Knust palette: docs/v1/knust-palette.css (--shr-* for the Kimai theme), copied unchanged
 #      into kimai/knust/Resources/public/css/ (tools/build-knust.py)
 #   4. Token check: no raw colours or fonts outside tokens/, variables.css is current with palette.json
@@ -46,6 +47,7 @@ cp fonts/*.ttf fonts/*.woff2 fonts/OFL.txt "$OUT/fonts/"
 cp css/fonts.css "$OUT/fonts.css"
 echo "built $OUT/shrippen.css ($(wc -c < "$OUT/shrippen.css") bytes), shrippen.js"
 python3 tools/build-qml.py
+tools/build-shaders.sh
 python3 tools/build-knust.py
 cp "$OUT/knust-palette.css" kimai/knust/Resources/public/css/knust-palette.css
 python3 tools/check-tokens.py

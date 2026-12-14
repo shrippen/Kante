@@ -60,12 +60,7 @@ Rectangle {
 
     /** The colour a pane's name is written in. */
     function paneColor(name) {
-        switch (name) {
-        case "R": return KantePalette.dark.negative
-        case "G": return KantePalette.dark.revisionGreen
-        case "B": return KantePalette.dark.revisionBlue
-        default: return KanteStyle.stageTextColor
-        }
+        return KanteStyle.scopeColor(name === "R" || name === "G" || name === "B" ? name : "")
     }
 
     implicitWidth: KanteStyle.unit(360)
@@ -118,7 +113,7 @@ Rectangle {
             width: parent.width
             y: wave.yOf(Math.max(wave.bandFrom, wave.bandTo))
             height: wave.yOf(Math.min(wave.bandFrom, wave.bandTo)) - y
-            color: Qt.alpha(KantePalette.dark.positive, 0.25)
+            color: Qt.alpha(KanteStyle.scopeColor("band"), 0.25)
         }
         Repeater {
             model: wave._ticks

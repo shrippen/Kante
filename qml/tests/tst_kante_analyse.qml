@@ -44,14 +44,20 @@ TestCase {
         const r = scope.radius100
         const targets = all(scope, "kanteVectorscopeTarget")
         compare(targets.length, 6)
-        // Red at 103 degrees: a little left of the top, 0.68 out.
-        const red = scope.pointOf(103, 0.68)
+        // Rec. 709 Cb/Cr of the 75 % bars, as the formula gives them.
+        const want = { R: [102.9, 0.769], Mg: [49.7, 0.893], B: [354.8, 0.753], Cy: [282.9, 0.769], G: [229.7, 0.893], Yl: [174.8, 0.753] }
+        for (const bar of scope.bars) {
+            fuzzyCompare(bar.angle, want[bar.name][0], 0.1, bar.name + " angle")
+            fuzzyCompare(bar.radius, want[bar.name][1], 0.005, bar.name + " radius")
+        }
+        // Red: a little left of the top; its box lies there.
+        const red = scope.pointOf(scope.bars[0].angle, scope.bars[0].radius)
         compare(targets[0].x, red.x)
-        verify(targets[0].x < scope.center.x && targets[0].y < scope.center.y)
-        // Blue at 347 degrees: right, a little below the middle.
-        const blue = scope.pointOf(347, 0.68)
-        verify(blue.x > scope.center.x + 0.6 * r && blue.y > scope.center.y)
-        fuzzyCompare(Math.hypot(blue.x - scope.center.x, blue.y - scope.center.y), 0.68 * r, 1e-6)
+        verify(red.x < scope.center.x && red.y < scope.center.y)
+        // Blue: right, a little below the middle, further than half the circle.
+        const blue = scope.pointOf(scope.bars[2].angle, scope.bars[2].radius)
+        verify(blue.x > scope.center.x + 0.7 * r && blue.y > scope.center.y)
+        fuzzyCompare(Math.hypot(blue.x - scope.center.x, blue.y - scope.center.y), scope.bars[2].radius * r, 1e-6)
     }
 
     function test_scope_gain_hides_targets_that_leave_the_circle() {
@@ -60,7 +66,7 @@ TestCase {
         compare(all(scope, "kanteVectorscopeOwn").length, 2)
         verify(!findChild(scope, "kanteVectorscopeGain").visible)
         scope.gain = 2
-        compare(all(scope, "kanteVectorscopeTarget").length, 0, "0.68 x 2 leaves the circle")
+        compare(all(scope, "kanteVectorscopeTarget").length, 0, "every radius x 2 leaves the circle")
         compare(all(scope, "kanteVectorscopeOwn").length, 1, "0.4 x 2 stays, 0.6 x 2 leaves")
         const gain = findChild(scope, "kanteVectorscopeGain")
         verify(gain.visible)

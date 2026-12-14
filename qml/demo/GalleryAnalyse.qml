@@ -8,14 +8,24 @@ ColumnLayout {
 
     property int page: 0
     property bool falseOn: true
+    // Not yellow: the frame guide's border is the accent colour.
+    readonly property var bands: [
+        { from: 0, to: 0.08, color: KanteStyle.falseColor(0), name: "unter 8 %" },
+        { from: 0.4, to: 0.5, color: KanteStyle.falseColor(2), name: "40 bis 50 %" },
+        { from: 0.92, to: 1, color: KanteStyle.falseColor(4), name: "über 92 %" }
+    ]
 
     spacing: KanteStyle.unit(16)
 
     RowLayout {
         spacing: KanteStyle.unit(24)
 
-        Item {
+        ColumnLayout {
             Layout.preferredWidth: KanteStyle.unit(400)
+            spacing: KanteStyle.unit(8)
+
+        Item {
+            Layout.fillWidth: true
             Layout.preferredHeight: KanteStyle.unit(300)
 
             // A grey ramp stands for the live picture.
@@ -33,11 +43,7 @@ ColumnLayout {
                 anchors.fill: parent
                 visible: demo.falseOn
                 source: picture
-                bands: [
-                    { from: 0, to: 0.08, color: KanteStyle.falseColor(0) },
-                    { from: 0.4, to: 0.5, color: KanteStyle.falseColor(3) },
-                    { from: 0.92, to: 1, color: KanteStyle.falseColor(4) }
-                ]
+                bands: demo.bands
             }
             KanteFrameGuide {
                 anchors.fill: parent
@@ -58,11 +64,17 @@ ColumnLayout {
                 text: "Raster"
             }
         }
+        KanteLegend {
+            Layout.fillWidth: true
+            visible: demo.falseOn
+            model: demo.bands.map(b => ({ color: b.color, text: b.name }))
+        }
+        }
         KanteVectorscope {
             Layout.preferredWidth: KanteStyle.unit(300)
             Layout.preferredHeight: KanteStyle.unit(300)
             skinLine: true
-            targets: [{ name: "Wand", angle: 241, radius: 0.35, color: KantePalette.dark.revisionGreen }]
+            targets: [{ name: "Wand", angle: 241, radius: 0.35, color: KanteStyle.scopeColor("G") }]
         }
         KanteVectorscope {
             Layout.preferredWidth: KanteStyle.unit(300)

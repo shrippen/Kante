@@ -13,14 +13,17 @@ import "."
  *          │  ┼   │         boxes: the six 75 % colour bar targets
  *        Cy╰──────╯ G       dashed boxes: own `targets`
  *
- * Angles run counter-clockwise from the right (Rec. 709, Cb to the right, Cr up).
+ * Angles run counter-clockwise from the right in Rec. 709 Cb/Cr (Cb to the right, Cr up). Each of
+ * the six targets has its own angle and radius, worked out from the 75 % bars: R 103°, Mg 50°,
+ * B 355°, Cy 283°, G 230°, Yl 175°; the outer circle is Cb/Cr 0.5.
  *
  *   traceSource   url of the trace image, drawn over the circle's square; empty: no trace
  *   skinLine      the line of skin tones at 123°
  *   targets       extra targets of the app: { name, angle, radius, color }, drawn as dashed boxes
  *                 with their name; radius is a part of the circle at gain 1
- *   gain          1 or 2: the trace and the radii are enlarged; a target that then leaves the
- *                 circle is hidden, the gain stands in the top right corner ("2×")
+ *   gain          1 or 2: the radii are enlarged; a target that then leaves the circle is hidden,
+ *                 the gain stands in the top right corner ("2×"). The trace image is not
+ *                 scaled: the app draws it at that gain
  *   title         the scope's name, in the top left corner
  *   accessibleName, accessibleDescription   for screen readers
  *
@@ -37,17 +40,20 @@ Rectangle {
     property string accessibleName: title
     property string accessibleDescription: ""
 
-    // Rec. 709 75 % colour bars: name, angle in degrees, colour.
-    readonly property real barRadius: 0.68
+    // The 75 % colour bars (components 0 or 0.75) in Rec. 709 Cb/Cr: angle of (Cb, Cr), radius
+    // as a part of the circle, which ends at 0.5 (full saturation).
     readonly property real skinAngle: 123
-    readonly property var bars: [
-        { name: "R", angle: 103, color: KantePalette.dark.negative },
-        { name: "Mg", angle: 61, color: KantePalette.dark.tag },
-        { name: "B", angle: 347, color: KantePalette.dark.revisionBlue },
-        { name: "Cy", angle: 283, color: KantePalette.dark.info },
-        { name: "G", angle: 241, color: KantePalette.dark.revisionGreen },
-        { name: "Yl", angle: 167, color: KantePalette.dark.revisionYellow }
-    ]
+    readonly property var bars: [["R", 1, 0, 0], ["Mg", 1, 0, 1], ["B", 0, 0, 1],
+                                 ["Cy", 0, 1, 1], ["G", 0, 1, 0], ["Yl", 1, 1, 0]].map(b => {
+        const kr = 0.2126
+        const kb = 0.0722
+        const level = 0.75
+        const y = level * (kr * b[1] + (1 - kr - kb) * b[2] + kb * b[3])
+        const cb = (level * b[3] - y) / 1.8556
+        const cr = (level * b[1] - y) / 1.5748
+        const angle = Math.atan2(cr, cb) * 180 / Math.PI
+        return { name: b[0], angle: (angle + 360) % 360, radius: Math.hypot(cb, cr) / 0.5, color: KanteStyle.scopeColor(b[0]) }
+    })
 
     readonly property real side: Math.min(width, height)
     readonly property real _margin: KanteStyle.unit(20)
@@ -58,7 +64,7 @@ Rectangle {
     readonly property color _ink: KanteStyle.stageTextColor
     readonly property real _gain: gain >= 2 ? 2 : 1
     readonly property var _targets: (targets ?? []).filter(t => t.radius * _gain <= 1)
-    readonly property var _bars: bars.filter(b => barRadius * _gain <= 1)
+    readonly property var _bars: bars.filter(b => b.radius * _gain <= 1)
 
     /** Where a target of `angle` degrees and `radius` (a part of the circle at gain 1) lies. */
     function pointOf(angle, radius) {
@@ -130,7 +136,7 @@ Rectangle {
         y: scope.center.y - height / 2
         width: scope.radius100
         height: KanteStyle.lineWidth
-        color: KantePalette.dark.revisionBuff
+        color: KanteStyle.scopeColor("skin")
         transformOrigin: Item.Left
         rotation: -scope.skinAngle
     }
@@ -142,7 +148,7 @@ Rectangle {
             id: bar
 
             required property var modelData
-            readonly property point at: scope.pointOf(modelData.angle, scope.barRadius)
+            readonly property point at: scope.pointOf(modelData.angle, modelData.radius)
 
             objectName: "kanteVectorscopeTarget"
             x: at.x

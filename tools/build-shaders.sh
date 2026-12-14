@@ -8,7 +8,7 @@ for c in /usr/lib/qt6/bin/qsb qsb6 qsb; do
     if command -v "$c" >/dev/null 2>&1; then QSB=$(command -v "$c"); break; fi
 done
 if [ -z "$QSB" ]; then
-    echo "build-shaders: qsb not found, skipped"
+    echo "build-shaders: qsb not found, the committed .qsb files stay"
     exit 0
 fi
 for f in *.frag; do
