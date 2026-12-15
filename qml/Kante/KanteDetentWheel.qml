@@ -32,8 +32,8 @@ Item {
     readonly property bool upright: orientation === Qt.Vertical
     /** Where the wheel stands, in options; between two while it is dragged. */
     readonly property real position: reel.at
-    /** The chosen option and its mark, readable on the stage in every kind. */
-    readonly property color markColor: KanteStyle.readable(KanteStyle.primaryColor, KanteStyle.stageColor)
+    /** The option at the mark: currentIndex, or the last one while the list is shorter than that. */
+    readonly property int chosen: Math.max(0, Math.min(last, currentIndex))
 
     signal activated(int index)
     signal detent()
@@ -50,7 +50,7 @@ Item {
     }
 
     function choose(index) {
-        if (index === currentIndex || last < 0) {
+        if (index === chosen || last < 0) {
             return
         }
         currentIndex = index
@@ -78,21 +78,13 @@ Item {
     implicitHeight: upright ? 5 * stepSize : Math.max(48, KanteStyle.unit(48))
     activeFocusOnTab: true
     clip: true
-    onCurrentIndexChanged: if (!touch.turning) { reel.settle() }
-    // A shorter list leaves no empty mark; an empty one is not filled yet.
-    onNamesChanged: {
-        // Not `last`: its binding may not have followed yet.
-        if (names.length > 0 && currentIndex >= names.length) {
-            currentIndex = names.length - 1
-        }
-        reel.settle()
-    }
+    onChosenChanged: if (!touch.turning) { reel.settle() }
     Component.onCompleted: reel.stand()
 
     Keys.onPressed: event => {
         const steps = { [Qt.Key_Down]: 1, [Qt.Key_Right]: 1, [Qt.Key_Up]: -1, [Qt.Key_Left]: -1 }
         if (steps[event.key] !== undefined) {
-            wheel.turnTo(wheel.currentIndex + steps[event.key])
+            wheel.turnTo(wheel.chosen + steps[event.key])
         } else if (event.key === Qt.Key_Home) {
             wheel.turnTo(0)
         } else if (event.key === Qt.Key_End) {
@@ -104,14 +96,16 @@ Item {
     }
 
     Accessible.role: Accessible.Slider
-    Accessible.name: spoken[currentIndex] ?? ""
+    Accessible.name: spoken[chosen] ?? ""
     Accessible.focusable: true
-    Accessible.onIncreaseAction: turnTo(currentIndex + 1)
-    Accessible.onDecreaseAction: turnTo(currentIndex - 1)
+    Accessible.onIncreaseAction: turnTo(chosen + 1)
+    Accessible.onDecreaseAction: turnTo(chosen - 1)
 
+    // Dark enough that the options are read over a white picture.
     KantePolygon {
+        objectName: "kanteWheelGround"
         anchors.fill: parent
-        fillColor: Qt.alpha(KanteStyle.stageColor, 0.55)
+        fillColor: Qt.alpha(KanteStyle.stageColor, 0.75)
         strokeColor: wheel.activeFocus ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
         strokeWidth: wheel.activeFocus ? 2 : KanteStyle.borderWidth
         cutTopRight: KanteStyle.cutSmall
@@ -124,7 +118,7 @@ Item {
         height: wheel.upright ? wheel.stepSize * 0.6 : KanteStyle.unit(3)
         x: wheel.upright ? 0 : (wheel.width - width) / 2
         y: wheel.upright ? (wheel.height - height) / 2 : wheel.height - height
-        color: wheel.markColor
+        color: KanteStyle.primaryColor
     }
 
     Item {
@@ -135,14 +129,14 @@ Item {
         /** Into the nearest option, quickly and without swinging over. */
         function settle() {
             fall.stop()
-            fall.to = wheel.currentIndex
+            fall.to = wheel.chosen
             fall.start()
         }
 
         /** At its option at once: it is not seen moving when the page opens. */
         function stand() {
             fall.stop()
-            at = wheel.currentIndex
+            at = wheel.chosen
         }
 
         anchors.fill: parent
@@ -165,7 +159,9 @@ Item {
                 required property string modelData
                 required property int index
                 readonly property real off: index - reel.at
-                readonly property bool chosen: index === wheel.currentIndex
+                readonly property bool chosen: index === wheel.chosen
+                // Not the primary colour: it is made for a ground of its own, not for a picture.
+                readonly property color ink: KanteStyle.stageTextColor
 
                 objectName: "kanteWheelOption"
                 width: wheel.upright ? wheel.width : wheel.stepSize
@@ -181,7 +177,7 @@ Item {
                     font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize)
                     fontSizeMode: Text.HorizontalFit
                     minimumPointSize: KanteStyle.smallFont.pointSize * 0.8
-                    color: option.chosen ? wheel.markColor : KanteStyle.stageTextColor
+                    color: option.ink
                 }
 
                 // A notch between this option and the next.
@@ -217,6 +213,9 @@ Item {
         function along(mouse) { return wheel.upright ? mouse.y : mouse.x }
 
         function finish() {
+            if (turning) {
+                wheel.choose(Math.round(reel.at))
+            }
             turning = false
             reel.settle()
         }
@@ -240,7 +239,7 @@ Item {
             const asked = from - way / wheel.stepSize
             const inside = Math.max(0, Math.min(wheel.last, asked))
             const over = asked - inside
-            if (Math.abs(inside - wheel.currentIndex) > reach) {
+            if (Math.abs(inside - wheel.chosen) > reach) {
                 wheel.choose(Math.round(inside))
             }
             // It gives a little past its end, never to the next option.
@@ -268,7 +267,7 @@ Item {
                 return
             }
             angle -= steps * notch
-            wheel.turnTo(wheel.currentIndex - steps)
+            wheel.turnTo(wheel.chosen - steps)
         }
     }
 }

@@ -17,6 +17,22 @@ TestCase {
     Component { id: flatComponent; KanteDetentWheel { width: 200; height: 48; stepSize: tc.step; orientation: Qt.Horizontal; names: ["18", "25", "35"] } }
     Component { id: shutterComponent; KanteShutterButton { text: "Festhalten" } }
     Component { id: thirdComponent; KanteDetentWheel { width: 80; height: 200; names: ["A", "B", "C", "D"]; currentIndex: 3 } }
+    Component {
+        id: appComponent
+
+        Item {
+            id: app
+
+            property var names: ["A", "B", "C", "D"]
+            property int index: 3
+            readonly property alias wheel: bound
+
+            width: 80
+            height: 200
+
+            KanteDetentWheel { id: bound; anchors.fill: parent; names: app.names; currentIndex: app.index }
+        }
+    }
     Component { id: gearComponent; Component { KanteGear { objectName: "gear" } } }
     Component { id: buttonComponent; KanteOverlayButton { text: "Einstellungen" } }
     Component { id: spyComponent; SignalSpy {} }
@@ -34,6 +50,17 @@ TestCase {
             }
         }
         return null
+    }
+
+    function all(root, name) {
+        const found = []
+        for (const c of root.children) {
+            if (c.objectName === name) {
+                found.push(c)
+            }
+            found.push(...all(c, name))
+        }
+        return found
     }
 
     function test_a_drag_clicks_into_each_option() {
@@ -123,12 +150,26 @@ TestCase {
     }
 
     function test_a_shorter_list_keeps_an_option_at_the_mark() {
-        const wheel = createTemporaryObject(thirdComponent, tc)
-        wheel.names = []
-        compare(wheel.currentIndex, 3, "none yet: it waits")
-        wheel.names = ["A", "B"]
-        compare(wheel.currentIndex, 1)
+        const app = createTemporaryObject(appComponent, tc)
+        const wheel = app.wheel
+        app.names = ["A", "B"]
+        tryCompare(wheel, "position", 1)
         compare(wheel.Accessible.name, "B")
+        // The app still leads: its binding was not written over.
+        app.index = 0
+        tryCompare(wheel, "position", 0)
+        app.names = ["A", "B", "C", "D"]
+        app.index = 3
+        tryCompare(wheel, "position", 3)
+    }
+
+    function test_let_go_it_falls_into_the_nearest() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        mousePress(wheel, 40, 150)
+        mouseMove(wheel, 40, 150 - tc.step * 0.55)
+        compare(wheel.currentIndex, 0, "not yet chosen")
+        mouseRelease(wheel, 40, 150 - tc.step * 0.55)
+        compare(wheel.currentIndex, 1)
         tryCompare(wheel, "position", 1)
     }
 
@@ -138,12 +179,16 @@ TestCase {
         compare(wheel.currentIndex, 3)
     }
 
-    // The chosen option is read on the dark stage in every kind, also with the platform's own blue.
+    // The chosen option is read in every kind, also where the picture beneath is white.
     function test_the_chosen_option_is_readable() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         for (const kind of [KanteStyle.Kind.Kante, KanteStyle.Kind.KanteLight, KanteStyle.Kind.System]) {
             KanteStyle.kind = kind
-            verify(KanteStyle.contrastOf(wheel.markColor, KanteStyle.stageColor) >= 4.5, "kind " + kind)
+            const ground = Qt.tint("#ffffff", child(wheel, "kanteWheelGround").fillColor)
+            const option = all(wheel, "kanteWheelOption").find(o => o.chosen)
+            const ratio = KanteStyle.contrastOf(option.ink, ground)
+            compare(option.opacity, 1)
+            verify(ratio >= 4.5, "kind " + kind + ": " + ratio)
         }
         KanteStyle.kind = KanteStyle.Kind.Kante
     }
