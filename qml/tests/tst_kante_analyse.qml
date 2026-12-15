@@ -2,7 +2,7 @@ import QtQuick
 import QtTest
 import Kante
 
-/** The building blocks of a camera monitor: vectorscope, waveform panes and trace, page dots, frame guide, overlay button, false colour layer. Run: tools/check-qml.sh (offscreen). */
+/** The building blocks of a camera monitor: vectorscope, waveform panes and trace, page dots, frame guide, overlay button, false colour layer, black and white layer. Run: tools/check-qml.sh (offscreen). */
 TestCase {
     id: tc
     name: "KanteAnalyse"
@@ -17,6 +17,7 @@ TestCase {
     Component { id: guideComponent; KanteFrameGuide { width: 400; height: 300 } }
     Component { id: buttonComponent; KanteOverlayButton { text: "Falschfarbe" } }
     Component { id: layerComponent; KanteFalseColorLayer { width: 100; height: 100 } }
+    Component { id: monoComponent; KanteMonoLayer { width: 100; height: 100 } }
     Component { id: signalSpyComponent; SignalSpy {} }
     Component { id: sourceComponent; Rectangle { width: 100; height: 100; color: "#808080" } }
 
@@ -73,6 +74,15 @@ TestCase {
         compare(gain.text, "2×")
         compare(scope.accessibleDescription, "")
         verify(scope.Accessible.description.indexOf("2×") >= 0)
+    }
+
+    function test_scope_bars_shown() {
+        const scope = createTemporaryObject(scopeComponent, tc, { targets: [{ name: "Wand", angle: 241, radius: 0.35, color: "#00ff00" }] })
+        compare(all(scope, "kanteVectorscopeTarget").length, 6)
+        scope.barsShown = false
+        tryCompare(scope, "_bars", [])
+        compare(all(scope, "kanteVectorscopeTarget").length, 0)
+        compare(all(scope, "kanteVectorscopeOwn").length, 1, "own targets stay")
     }
 
     function test_scope_skin_line_and_trace() {
@@ -148,6 +158,24 @@ TestCase {
         }
         compare(slots[0].Accessible.name, "Bild")
         verify(slots[1].Accessible.selected)
+    }
+
+    function test_dots_touch_size_48() {
+        const dots = createTemporaryObject(dotsComponent, tc, { touchSize: 48 })
+        compare(dots.implicitHeight, 48)
+        for (const s of all(dots, "kantePageDot")) {
+            compare(s.width, 48)
+            compare(s.height, 48)
+        }
+    }
+
+    function test_overlay_button_min_height_48() {
+        const button = createTemporaryObject(buttonComponent, tc)
+        verify(button.implicitHeight >= 44)
+        const base = button.implicitHeight
+        button.minHeight = 48
+        compare(button.implicitHeight, 48)
+        verify(48 >= base)
     }
 
     function test_dots_tap_emits_activated() {
@@ -246,12 +274,34 @@ TestCase {
         compare(layer.range2, Qt.vector4d(2, -1, 0, 0), "no band: an empty range")
     }
 
-    function test_layer_takes_six_bands_and_uses_the_shader() {
-        const bands = Array.from({ length: 8 }, (_, i) => ({ from: i / 8, to: (i + 1) / 8, color: "white" }))
+    function test_layer_takes_ten_bands_and_uses_the_shader() {
+        const bands = Array.from({ length: 12 }, (_, i) => ({ from: i / 12, to: (i + 1) / 12, color: "white" }))
         const layer = createTemporaryObject(layerComponent, tc, { bands: bands, strength: 0.5 })
-        compare(layer._bands.length, layer.maxBands)
+        compare(layer.maxBands, 10)
+        compare(layer._bands.length, layer.maxBands, "an 11th and 12th band are ignored")
         compare(layer.strength, 0.5)
         verify(String(layer.fragmentShader).indexOf("KanteFalseColorLayer.frag.qsb") >= 0)
+    }
+
+    function test_layer_nine_bands() {
+        // RED's video mode: nine bands of a ninth each, in the colours of the exposure scale.
+        const names = ["purple", "blue", "teal", "green", "lightGrey", "straw", "yellow", "orange", "red"]
+        const bands = names.map((n, i) => ({ from: i / 9, to: (i + 1) / 9 - 0.001, color: KanteStyle.exposureColor(n) }))
+        const layer = createTemporaryObject(layerComponent, tc, { bands: bands })
+        for (let i = 0; i < 9; i++) {
+            compare(String(layer.colorAt(i / 9 + 0.05)), String(Qt.color(String(KanteStyle.exposureColor(names[i])))), names[i])
+        }
+        compare(layer.range8, Qt.vector4d(8 / 9, 1 - 0.001, 0, 0), "the ninth band reaches the shader")
+        compare(layer.tone8.x, Qt.alpha(KanteStyle.exposureColor("red"), 1).r)
+        compare(layer.range9, Qt.vector4d(2, -1, 0, 0), "the tenth is empty")
+    }
+
+    function test_layer_eleventh_band_ignored() {
+        const bands = Array.from({ length: 11 }, (_, i) => ({ from: i / 11, to: (i + 1) / 11 - 0.001, color: "#ff0000" }))
+        const layer = createTemporaryObject(layerComponent, tc, { bands: bands })
+        compare(String(layer.colorAt(0.5)), String(Qt.color("#ff0000")), "the tenth band (9/11 .. 10/11) is not reached yet at 0.5")
+        const last = 10 / 11 + 0.02
+        compare(String(layer.colorAt(last)), String(Qt.rgba(last, last, last, 1)), "the 11th band colours nothing")
     }
 
     function test_layer_paints_the_band() {
@@ -277,5 +327,63 @@ TestCase {
         compare(colorAt(), String(Qt.color("#808080")), "strength 0: the picture")
         layer.strength = 1
         compare(colorAt(), String(Qt.color("#00ff00")))
+    }
+
+    // Black and white layer
+
+    function test_mono_weights() {
+        const layer = createTemporaryObject(monoComponent, tc)
+        compare(layer.weightVector, Qt.vector3d(0.2126, 0.7152, 0.0722), "Rec. 709 by default")
+        const grey = layer.colorAt(1, 0, 0)
+        fuzzyCompare(grey.r, 0.2126, 0.002)
+        compare(grey.r, grey.g)
+        compare(grey.g, grey.b)
+        layer.weights = [1, 0, 0]
+        compare(layer.weightVector, Qt.vector3d(1, 0, 0))
+        compare(String(layer.colorAt(0.3, 0.9, 0.9)), String(Qt.rgba(0.3, 0.3, 0.3, 1)), "only red")
+        layer.weights = Qt.vector3d(0, 0, 1)
+        compare(String(layer.colorAt(0.3, 0.9, 0.6)), String(Qt.rgba(0.6, 0.6, 0.6, 1)), "only blue")
+        layer.weights = [1, 1, 1]
+        compare(String(layer.colorAt(1, 1, 1)), String(Qt.rgba(1, 1, 1, 1)), "clamped")
+        verify(String(layer.fragmentShader).indexOf("KanteMonoLayer.frag.qsb") >= 0)
+    }
+
+    function test_mono_paints_grey() {
+        const source = createTemporaryObject(sourceComponent, tc, { color: "#ff0000" })
+        const layer = createTemporaryObject(monoComponent, tc, { source: source, weights: [1, 0, 0] })
+        waitForRendering(layer)
+        if (layer.GraphicsInfo.api === GraphicsInfo.Software) {
+            skip("software renderer: no shaders")
+        }
+        wait(200)
+        compare(String(grabImage(layer).pixel(50, 50)), String(Qt.color("#ffffff")), "red only: white")
+        layer.weights = [0, 1, 0]
+        wait(200)
+        compare(String(grabImage(layer).pixel(50, 50)), String(Qt.color("#000000")), "green only: black")
+    }
+
+    // Exposure colours
+
+    function test_exposure_colors() {
+        const names = ["purple", "blue", "teal", "green", "darkGrey", "lightGrey", "pink", "straw", "yellow", "orange", "red"]
+        const seen = {}
+        for (const n of names) {
+            const c = KanteStyle.exposureColor(n)
+            verify(!Qt.colorEqual(c, KanteStyle.stageTextColor), n + " is its own colour")
+            seen[String(c)] = true
+            verify(KanteStyle.contrastOf(c, KanteStyle.exposureInk(n)) >= 4.5, n + ": ink reads " + KanteStyle.contrastOf(c, KanteStyle.exposureInk(n)))
+        }
+        compare(Object.keys(seen).length, names.length, "all different")
+        verify(Qt.colorEqual(KanteStyle.exposureColor("nonsense"), KanteStyle.stageTextColor))
+        const light = KanteStyle.exposureColor("lightGrey")
+        KanteStyle.kind = KanteStyle.Kind.KanteLight
+        verify(Qt.colorEqual(KanteStyle.exposureColor("lightGrey"), light), "the same in every theme")
+        KanteStyle.kind = KanteStyle.Kind.Kante
+    }
+
+    // Review #254: a colour given as text got the light ink on yellow (1.25:1).
+    function test_picture_ink_reads_on_a_colour_as_text() {
+        verify(Qt.colorEqual(KanteStyle.pictureInk("#f5e22a"), KanteStyle.pictureInk(Qt.color("#f5e22a"))))
+        verify(Qt.colorEqual(KanteStyle.pictureInk("#f5e22a"), KantePalette.dark.accentForeground))
     }
 }

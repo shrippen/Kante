@@ -8,6 +8,8 @@ ColumnLayout {
 
     property int page: 0
     property bool falseOn: true
+    property int monoChannel: 0
+    readonly property var monoWeights: [[0.2126, 0.7152, 0.0722], [1, 0, 0], [0, 1, 0], [0, 0, 1]]
     // Not yellow: the frame guide's border is the accent colour.
     readonly property var bands: [
         { from: 0, to: 0.08, color: KanteStyle.falseColor(0), name: "unter 8 %" },
@@ -68,6 +70,44 @@ ColumnLayout {
             Layout.fillWidth: true
             visible: demo.falseOn
             model: demo.bands.map(b => ({ color: b.color, text: b.name }))
+        }
+        // The picture in black and white, from luma or one channel.
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: KanteStyle.unit(8)
+
+            Item {
+                Layout.preferredWidth: KanteStyle.unit(160)
+                Layout.preferredHeight: KanteStyle.unit(90)
+
+                Rectangle {
+                    id: colorful
+
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0; color: KanteStyle.exposureColor("red") }
+                        GradientStop { position: 0.5; color: KanteStyle.exposureColor("green") }
+                        GradientStop { position: 1; color: KanteStyle.exposureColor("blue") }
+                    }
+                }
+                KanteMonoLayer {
+                    anchors.fill: parent
+                    source: colorful
+                    weights: demo.monoWeights[demo.monoChannel]
+                }
+            }
+            KanteSegmented {
+                model: ["Luma", "R", "G", "B"]
+                currentIndex: demo.monoChannel
+                onActivated: index => demo.monoChannel = index
+            }
+        }
+        // A camera template's legend, in the colours of the exposure scales.
+        KanteFalseColorScale {
+            Layout.preferredWidth: KanteStyle.unit(160)
+            title: "Vorlage"
+            entries: ["red", "orange", "yellow", "straw", "green", "teal", "blue", "purple"].map(n => ({ color: KanteStyle.exposureColor(n), text: n }))
         }
         }
         KanteVectorscope {
