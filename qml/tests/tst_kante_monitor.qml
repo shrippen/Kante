@@ -163,6 +163,18 @@ TestCase {
         tryCompare(wheel, "position", 3)
     }
 
+    // A phone names its lenses only once its camera is open.
+    function test_a_late_list_finds_it_in_place() {
+        const wheel = createTemporaryObject(thirdComponent, tc)
+        for (const names of [[], ["A", "B", "C", "D"]]) {
+            wheel.names = names
+            for (let i = 0; i < 5; ++i) {
+                compare(wheel.position, 3)
+                wait(15)
+            }
+        }
+    }
+
     function test_let_go_it_falls_into_the_nearest() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         mousePress(wheel, 40, 150)
@@ -189,6 +201,8 @@ TestCase {
             const ratio = KanteStyle.contrastOf(option.ink, ground)
             compare(option.opacity, 1)
             verify(ratio >= 4.5, "kind " + kind + ": " + ratio)
+            // The mark on the bars beside the picture.
+            verify(KanteStyle.contrastOf(child(wheel, "kanteWheelMark").color, KanteStyle.stageColor) >= 4.5, "mark, kind " + kind)
         }
         KanteStyle.kind = KanteStyle.Kind.Kante
     }
