@@ -75,6 +75,7 @@ FocusScope {
     Keys.onSpacePressed: clicked()
 
     KanteCard {
+        objectName: "kanteTileCard"
         anchors.fill: parent
         color: KanteStyle.cardColor
         barColor: tile._editShown ? KanteStyle.focusColor

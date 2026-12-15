@@ -28,6 +28,8 @@ TestCase {
         verify(Qt.colorEqual(plain.tone, KanteStyle.mutedTextColor))
         const good = createTemporaryObject(goodTileComponent, tc)
         verify(Qt.colorEqual(good.tone, KanteStyle.positiveTextColor))
+        verify(Qt.colorEqual(findChild(plain, "kanteTileCard").barColor, KanteStyle.frameColor))
+        verify(Qt.colorEqual(findChild(good, "kanteTileCard").barColor, KanteStyle.positiveTextColor))
         compare(plain.Accessible.name, "Burghof, 50 mm")
         compare(plain.Accessible.role, Accessible.Button)
     }

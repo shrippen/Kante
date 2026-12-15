@@ -21,7 +21,7 @@ A bento of tiles for start pages and a thumb bar, captions on a plan that stay r
 - `KantePageDots.touchSize` and `KanteOverlayButton.minHeight` can be set, for apps with a 48 dp rule (default max(44, unit(44)), unchanged; for a 48 dp rule max(48, unit(48))).
 - Controls for a camera monitor: `KanteDetentWheel` (a wheel for a few options, upright or flat, that clings to each and clicks in: drag, tap, mouse wheel or keys; `grip` sets how firmly; `grain`, `detent` and `stopped` let the app make the device tick), `KanteShutterButton` (the round button that takes a picture) and `KanteGear` (a drawn gear, for settings without an icon theme). `KanteOverlayButton.sign` shows such a sign in place of the words, which stay the name for a screen reader.
 - `KanteZoomWheel`: a wheel that turns freely between two values, as the zoom ring of a lens, with numbers engraved at the marks the app names; upright or flat, by finger, mouse wheel or keys.
-- `KanteComboBox`: a box made higher than usual, as for a finger, has rows as high in its list, up to 48.
+- `KanteComboBox`: a box made higher than usual, as for a finger, has rows as high in its list, up to max(48, unit(48)).
 - `KanteTile.Tier.None`: a tile for a picture nobody judges, with a plain bar and a muted figure. Every `KanteTile` now tells a screen reader that it is a button, with its name and figure.
 - `KanteVectorscope.barsShown` (default `true`): `false` hides the six 75 % targets; own `targets` stay.
 - `KanteOptionTile.barColor`: a bar along the top edge, such as a state. None by default.
@@ -44,7 +44,7 @@ A bento of tiles for start pages and a thumb bar, captions on a plan that stay r
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 
 #### Fixed
-- `KanteTile`: its height follows the width a grid gives it; before, the caption lay over the picture of a stretched tile.
+- `KanteTile`: its height follows the width a grid gives it; before, the caption lay over the picture of a stretched tile. An app that added the missing part itself (`implicitHeight + (width - implicitWidth) / stageAspect`) must now use `implicitHeight` alone.
 - The bar of a `KanteCard` without a cut corner (System) ends with the card; it stood out by 4 px on the right.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
@@ -65,7 +65,7 @@ Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf
 - `KantePageDots.touchSize` und `KanteOverlayButton.minHeight` lassen sich setzen, für Apps mit einer 48-dp-Regel (Standard max(44, unit(44)), unverändert; für eine 48-dp-Regel max(48, unit(48))).
 - Bedienteile für einen Kamera-Monitor: `KanteDetentWheel` (ein Rad für wenige Optionen, stehend oder liegend, das an jeder haftet und einrastet: ziehen, antippen, Mausrad oder Tasten; `grip` stellt ein, wie fest; über `grain`, `detent` und `stopped` lässt die App das Gerät ticken), `KanteShutterButton` (der runde Knopf, der ein Bild aufnimmt) und `KanteGear` (ein gezeichnetes Zahnrad, für Einstellungen ohne Icon-Thema). `KanteOverlayButton.sign` zeigt ein solches Zeichen statt der Wörter; sie bleiben der Name für einen Screenreader.
 - `KanteZoomWheel`: ein Rad, das sich zwischen zwei Werten frei dreht wie der Zoomring eines Objektivs, mit Zahlen an den Marken, die die App nennt; stehend oder liegend, mit Finger, Mausrad oder Tasten.
-- `KanteComboBox`: Ist das Feld höher als üblich, etwa für den Finger, sind die Zeilen seiner Liste genauso hoch, höchstens 48.
+- `KanteComboBox`: Ist das Feld höher als üblich, etwa für den Finger, sind die Zeilen seiner Liste genauso hoch, höchstens max(48, unit(48)).
 - `KanteTile.Tier.None`: eine Kachel für ein Bild ohne Urteil, mit schlichter Leiste und gedämpfter Figur. Jede `KanteTile` meldet sich beim Screenreader jetzt als Knopf mit Name und Figur.
 - `KanteVectorscope.barsShown` (Standard `true`): `false` blendet die sechs 75-%-Ziele aus; eigene `targets` bleiben.
 - `KanteOptionTile.barColor`: ein Balken an der Oberkante, etwa für einen Zustand. Standard: keiner.
@@ -88,7 +88,7 @@ Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 
 #### Behoben
-- `KanteTile`: Die Höhe folgt der Breite, die ein Raster ihr gibt; vorher lag die Beschriftung einer gestreckten Kachel über dem Bild.
+- `KanteTile`: Die Höhe folgt der Breite, die ein Raster ihr gibt; vorher lag die Beschriftung einer gestreckten Kachel über dem Bild. Eine App, die den fehlenden Teil selbst dazurechnet (`implicitHeight + (width - implicitWidth) / stageAspect`), nimmt jetzt nur noch `implicitHeight`.
 - Der Balken einer `KanteCard` ohne geschnittene Ecke (System) endet mit der Karte; er ragte rechts 4 px hinaus.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
