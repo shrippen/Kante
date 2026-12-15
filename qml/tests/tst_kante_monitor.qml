@@ -16,7 +16,8 @@ TestCase {
     Component { id: uprightComponent; KanteDetentWheel { width: 80; height: 200; stepSize: tc.step; names: ["IMG", "FLSCLR", "WVFRM", "VCTSCP", "B/W"] } }
     Component { id: flatComponent; KanteDetentWheel { width: 200; height: 48; stepSize: tc.step; orientation: Qt.Horizontal; names: ["18", "25", "35"] } }
     Component { id: shutterComponent; KanteShutterButton { text: "Festhalten" } }
-    Component { id: gearComponent; Component { KanteGear {} } }
+    Component { id: thirdComponent; KanteDetentWheel { width: 80; height: 200; names: ["A", "B", "C", "D"]; currentIndex: 3 } }
+    Component { id: gearComponent; Component { KanteGear { objectName: "gear" } } }
     Component { id: buttonComponent; KanteOverlayButton { text: "Einstellungen" } }
     Component { id: spyComponent; SignalSpy {} }
 
@@ -84,6 +85,69 @@ TestCase {
         compare(wheel.currentIndex, 0)
     }
 
+    function test_it_stands_at_its_option_from_the_start() {
+        const wheel = createTemporaryObject(thirdComponent, tc)
+        for (let i = 0; i < 10; ++i) {
+            compare(wheel.position, 3)
+            wait(15)
+        }
+    }
+
+    function test_a_trembling_finger_ticks_once() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const ticks = spy(wheel, "detent")
+        const stops = spy(wheel, "stopped")
+        mousePress(wheel, 40, 150)
+        for (let i = 0; i < 5; ++i) {
+            mouseMove(wheel, 40, 150 - tc.step * 0.65)
+            mouseMove(wheel, 40, 150 - tc.step * 0.45)
+        }
+        compare(ticks.count, 1, "between two options")
+        for (let i = 0; i < 5; ++i) {
+            mouseMove(wheel, 40, 150 + tc.step * 0.4)
+            mouseMove(wheel, 40, 150 + tc.step * 0.3)
+        }
+        compare(stops.count, 1, "at the end")
+        mouseRelease(wheel, 40, 150)
+    }
+
+    function test_caught_while_falling_it_does_not_jump() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        wheel.turnTo(4)
+        tryVerify(() => wheel.position > 1 && wheel.position < 3.9, 1000, "on its way")
+        mousePress(wheel, 40, 100)
+        const at = wheel.position
+        mouseMove(wheel, 40, 100 - tc.step * 0.2)
+        verify(Math.abs(wheel.position - at) < 0.5, at + " to " + wheel.position)
+        mouseRelease(wheel, 40, 100 - tc.step * 0.2)
+    }
+
+    function test_a_shorter_list_keeps_an_option_at_the_mark() {
+        const wheel = createTemporaryObject(thirdComponent, tc)
+        wheel.names = []
+        compare(wheel.currentIndex, 3, "none yet: it waits")
+        wheel.names = ["A", "B"]
+        compare(wheel.currentIndex, 1)
+        compare(wheel.Accessible.name, "B")
+        tryCompare(wheel, "position", 1)
+    }
+
+    function test_a_quick_mouse_wheel_loses_no_step() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        mouseWheel(wheel, 40, 100, 0, -360)
+        compare(wheel.currentIndex, 3)
+    }
+
+    // The chosen option is read on the dark stage in every kind, also with the platform's own blue.
+    function test_the_chosen_option_is_readable() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        for (const kind of [KanteStyle.Kind.Kante, KanteStyle.Kind.KanteLight, KanteStyle.Kind.System]) {
+            KanteStyle.kind = kind
+            verify(KanteStyle.contrastOf(wheel.markColor, KanteStyle.stageColor) >= 4.5, "kind " + kind)
+        }
+        KanteStyle.kind = KanteStyle.Kind.Kante
+    }
+
     function test_keys_and_mouse_wheel() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         wheel.forceActiveFocus()
@@ -134,5 +198,10 @@ TestCase {
         compare(button.implicitWidth, button.minHeight)
         verify(wide > button.implicitWidth)
         compare(button.Accessible.name, "Einstellungen")
+        const gear = child(button, "gear")
+        verify(gear !== null, "the gear is drawn")
+        compare(gear.color, button.ink)
+        button.checked = true
+        compare(gear.color, button.ink, "in the button's ink")
     }
 }
