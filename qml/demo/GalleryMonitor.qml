@@ -41,6 +41,17 @@ Rectangle {
         currentIndex: 1
         onActivated: demo.taken = ""
     }
+    KanteZoomWheel {
+        id: zoom
+
+        x: KanteStyle.unit(100)
+        y: KanteStyle.unit(64)
+        height: KanteStyle.unit(220)
+        from: 18
+        to: 135
+        marks: [18, 25, 35, 50, 85, 135]
+        value: 35
+    }
     KanteShutterButton {
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
