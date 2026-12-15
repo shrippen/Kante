@@ -32,8 +32,8 @@ Item {
     readonly property bool upright: orientation === Qt.Vertical
     /** Where the wheel stands, in options; between two while it is dragged. */
     readonly property real position: reel.at
-    /** The option at the mark: currentIndex, or the last one while the list is shorter than that. */
-    readonly property int chosen: Math.max(0, Math.min(last, currentIndex))
+    /** The option at the mark: currentIndex, or the last one while the list is shorter than that. An empty list is not filled yet: it waits. */
+    readonly property int chosen: last < 0 ? currentIndex : Math.max(0, Math.min(last, currentIndex))
 
     signal activated(int index)
     signal detent()
@@ -101,7 +101,7 @@ Item {
     Accessible.onIncreaseAction: turnTo(chosen + 1)
     Accessible.onDecreaseAction: turnTo(chosen - 1)
 
-    // Dark enough that the options are read over a white picture.
+    // Dark enough that the chosen option is read over a white picture.
     KantePolygon {
         objectName: "kanteWheelGround"
         anchors.fill: parent
@@ -118,7 +118,7 @@ Item {
         height: wheel.upright ? wheel.stepSize * 0.6 : KanteStyle.unit(3)
         x: wheel.upright ? 0 : (wheel.width - width) / 2
         y: wheel.upright ? (wheel.height - height) / 2 : wheel.height - height
-        color: KanteStyle.primaryColor
+        color: KanteStyle.readable(KanteStyle.primaryColor, KanteStyle.stageColor)
     }
 
     Item {
