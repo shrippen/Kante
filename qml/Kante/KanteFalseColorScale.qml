@@ -36,6 +36,11 @@ Item {
         return Math.ceil(w) + 2 * KanteStyle.unit(6)
     }
 
+    // Where a patch on its side begins: whole pixels, the last one ends at the right edge.
+    function _edge(index) {
+        return Math.round(index * stack.width / _count)
+    }
+
     implicitWidth: Math.max(_flat ? _count * _widest : KanteStyle.unit(72), _widest, heading.visible ? heading.implicitWidth : 0)
     implicitHeight: stack.implicitHeight
     Accessible.role: Accessible.Grouping
@@ -70,7 +75,7 @@ Item {
                 readonly property var entry: scale._own ? scale.entries[index] : null
 
                 objectName: "kanteFalseColorPatch"
-                width: scale._flat ? Math.floor(stack.width / scale._count) : stack.width
+                width: scale._flat ? scale._edge(index + 1) - scale._edge(index) : stack.width
                 height: text.implicitHeight + 2 * KanteStyle.unit(3)
                 color: entry ? entry.color : KanteStyle.falseColor(level)
 

@@ -20,21 +20,31 @@ RowLayout {
 
     spacing: KanteStyle.unit(24)
 
-    Rectangle {
-        Layout.preferredWidth: KanteStyle.unit(400)
-        Layout.preferredHeight: KanteStyle.unit(225)
-        color: KantePalette.dark.revisionGreen
+    // The same scale on its side, as a line under the picture.
+    ColumnLayout {
+        spacing: KanteStyle.unit(8)
 
-        KanteFalseColor {
-            anchors.fill: parent
-            values: demo.stops
-            columns: demo.columns
-            accessibleName: "Wand, Abweichung in Blenden"
-            current: 40
+        Rectangle {
+            Layout.preferredWidth: KanteStyle.unit(400)
+            Layout.preferredHeight: KanteStyle.unit(225)
+            color: KantePalette.dark.revisionGreen
+
+            KanteFalseColor {
+                anchors.fill: parent
+                values: demo.stops
+                columns: demo.columns
+                accessibleName: "Wand, Abweichung in Blenden"
+                current: 40
+            }
+        }
+        KanteFalseColorScale {
+            Layout.fillWidth: true
+            Layout.maximumWidth: KanteStyle.unit(400)
+            title: "Blenden"
+            orientation: Qt.Horizontal
         }
     }
     KanteFalseColorScale { title: "Blenden" }
-    KanteFalseColorScale { title: "Blenden"; orientation: Qt.Horizontal }
     KanteWaveform {
         Layout.preferredWidth: KanteStyle.unit(400)
         Layout.preferredHeight: KanteStyle.unit(225)

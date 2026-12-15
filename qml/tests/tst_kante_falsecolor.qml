@@ -197,6 +197,14 @@ TestCase {
         const own = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
         compare(own.map(p => p.children[0].text).join(), "0,99", "the first on the left")
         compare(own[0].y, own[1].y)
+
+        // As wide as the picture above: no gap on the right, whatever the width divides into.
+        scale.entries = Array.from({ length: 10 }, (_, i) => ({ color: "#000000", text: String(i) }))
+        scale.width = 328
+        waitForRendering(scale)
+        const ten = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(ten[9].x + ten[9].width, 328, "flush on the right")
+        compare(ten[9].y, ten[0].y, "still one row")
     }
 
     // The words stay on their patch: the scale grows with them, or they shrink with the scale.
