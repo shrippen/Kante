@@ -138,6 +138,39 @@ TestCase {
         mouseRelease(wheel, 40, 150)
     }
 
+    // Between two options the hand feels the wheel run: a fine grain at each quarter, none where it
+    // clicks, trembles on the spot or stands at its end.
+    function test_it_runs_with_a_grain_between_options() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const grains = spy(wheel, "grain")
+        const ticks = spy(wheel, "detent")
+        mousePress(wheel, 40, 150)
+        for (let way = 0.1; way < 1.05; way += 0.1) {
+            mouseMove(wheel, 40, 150 - tc.step * way)
+        }
+        compare(ticks.count, 1)
+        verify(grains.count >= 2 && grains.count <= 3, "grains: " + grains.count)
+
+        const before = grains.count
+        for (let i = 0; i < 5; ++i) {
+            mouseMove(wheel, 40, 150 - tc.step * 1.36)
+            mouseMove(wheel, 40, 150 - tc.step * 1.39)
+        }
+        verify(grains.count <= before + 1, "it does not flutter: " + (grains.count - before))
+        mouseRelease(wheel, 40, 150 - tc.step)
+
+        const still = grains.count
+        wheel.turnTo(0)
+        compare(grains.count, still, "a tap only clicks")
+        tryCompare(wheel, "position", 0)
+        mousePress(wheel, 40, 100)
+        for (const way of [0.2, 0.5, 0.8, 1.2]) {
+            mouseMove(wheel, 40, 100 + tc.step * way)
+        }
+        compare(grains.count, still, "nothing runs past the end")
+        mouseRelease(wheel, 40, 100)
+    }
+
     function test_caught_while_falling_it_does_not_jump() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         wheel.turnTo(4)
