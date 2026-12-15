@@ -380,4 +380,10 @@ TestCase {
         verify(Qt.colorEqual(KanteStyle.exposureColor("lightGrey"), light), "the same in every theme")
         KanteStyle.kind = KanteStyle.Kind.Kante
     }
+
+    // Review #254: a colour given as text got the light ink on yellow (1.25:1).
+    function test_picture_ink_reads_on_a_colour_as_text() {
+        verify(Qt.colorEqual(KanteStyle.pictureInk("#f5e22a"), KanteStyle.pictureInk(Qt.color("#f5e22a"))))
+        verify(Qt.colorEqual(KanteStyle.pictureInk("#f5e22a"), KantePalette.dark.accentForeground))
+    }
 }

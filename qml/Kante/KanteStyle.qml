@@ -319,9 +319,11 @@ QtObject {
     }
     /** Dark or light ink, whichever has more contrast on `ground`, for a legend on a picture's colours. */
     function pictureInk(ground) {
+        // A colour given as text ("#f5e22a") has no r, g, b until it is made a colour.
+        const shade = Qt.color(ground)
         const darkInk = KantePalette.dark.accentForeground
         const lightInk = KantePalette.light.onState
-        return contrastOf(ground, darkInk) >= contrastOf(ground, lightInk) ? darkInk : lightInk
+        return contrastOf(shade, darkInk) >= contrastOf(shade, lightInk) ? darkInk : lightInk
     }
     // Map and entity roles, as on the web (--map-marker, --map-route, --entity-fallback).
     /** Pins and markers on a map (cyan). */

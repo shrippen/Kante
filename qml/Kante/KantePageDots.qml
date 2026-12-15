@@ -14,7 +14,7 @@ import "."
  *   count          number of pages
  *   currentIndex   the page shown
  *   names          the name of each page: its tooltip and what a screen reader says
- *   touchSize      the side of each dot's tap area (default 44 px; 48 for an app with a 48 dp rule)
+ *   touchSize      the side of each dot's tap area (default max(44, unit(44)); for a 48 dp rule max(48, unit(48)))
  *
  * Each dot has a tap area of `touchSize`, which the row's height and the dots' width include.
  */
