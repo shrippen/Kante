@@ -240,7 +240,7 @@ Rectangle {
                     KanteTile { name: "Jellyfin"; figure: "OK"; stale: true; staleText: "seit 12 min"; Rectangle { anchors.fill: parent; color: "#3c3836" } }
                     KanteTile { name: "Editiermodus"; figure: ""; editing: true; Rectangle { anchors.fill: parent; color: "#3c3836" } }
                     KanteTile { name: "Aufgenommen"; figure: ""; picked: true; Rectangle { anchors.fill: parent; color: "#3c3836" } }
-                    KanteTile { name: "Ohne Bild"; figure: "—" }
+                    KanteTile { name: "Ohne Bild"; figure: "50 mm"; tier: KanteTile.Tier.None }
                     KanteTile { Layout.preferredWidth: KanteStyle.unit(120); placeholder: true }
                     KanteFileDrop { Layout.preferredWidth: KanteStyle.unit(260); Layout.preferredHeight: KanteStyle.unit(84); hint: "Dateien hierher ziehen"; chooseText: "Auswählen" }
                     KanteDropZone { Layout.preferredWidth: KanteStyle.unit(100); Layout.preferredHeight: KanteStyle.unit(70) }

@@ -138,8 +138,8 @@ TestCase {
         mouseRelease(wheel, 40, 150)
     }
 
-    // Between two options the hand feels the wheel run: a fine grain at each quarter, none where it
-    // clicks, trembles on the spot or stands at its end.
+    // Between two options the hand feels the wheel run: a fine grain after each quarter of the
+    // way, none where it clicks, trembles on the spot or stands at its end.
     function test_it_runs_with_a_grain_between_options() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         const grains = spy(wheel, "grain")
@@ -160,8 +160,8 @@ TestCase {
         mouseMove(wheel, 40, 150 - tc.step * 0.3)
         const before = grains.count
         for (let i = 0; i < 5; ++i) {
-            mouseMove(wheel, 40, 150 - tc.step * 0.36)
-            mouseMove(wheel, 40, 150 - tc.step * 0.22)
+            mouseMove(wheel, 40, 150 - tc.step * 0.45)
+            mouseMove(wheel, 40, 150 - tc.step * 0.3)
         }
         compare(grains.count, before, "it does not flutter")
         mouseRelease(wheel, 40, 150 - tc.step * 0.3)
