@@ -34,6 +34,7 @@ RowLayout {
         }
     }
     KanteFalseColorScale { title: "Blenden" }
+    KanteFalseColorScale { title: "Blenden"; orientation: Qt.Horizontal }
     KanteWaveform {
         Layout.preferredWidth: KanteStyle.unit(400)
         Layout.preferredHeight: KanteStyle.unit(225)
