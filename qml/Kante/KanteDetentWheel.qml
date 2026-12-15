@@ -35,6 +35,12 @@ Item {
     /** The option at the mark: currentIndex, or the last one while the list is shorter than that. An empty list is not filled yet: it waits. */
     readonly property int chosen: last < 0 ? currentIndex : Math.max(0, Math.min(last, currentIndex))
 
+    // The list has stood since it was filled: only then is a change of the option seen moving. An
+    // app that looks its option up in the list has it a moment after the list.
+    property bool filled: false
+    // Reached or turned by key: only then the focus ring shows (a touch needs none).
+    property bool byKey: false
+
     signal activated(int index)
     signal detent()
     signal stopped()
@@ -53,6 +59,7 @@ Item {
         if (index === chosen || last < 0) {
             return
         }
+        filled = true
         currentIndex = index
         detent()
         activated(index)
@@ -78,10 +85,25 @@ Item {
     implicitHeight: upright ? 5 * stepSize : Math.max(48, KanteStyle.unit(48))
     activeFocusOnTab: true
     clip: true
-    onChosenChanged: if (!touch.turning) { reel.settle() }
-    Component.onCompleted: reel.stand()
+    onLastChanged: {
+        filled = filled && last >= 0
+        Qt.callLater(() => { wheel.filled = wheel.last >= 0 })
+    }
+    onChosenChanged: {
+        if (!filled) {
+            reel.stand()
+        } else if (!touch.turning) {
+            reel.settle()
+        }
+    }
+    onActiveFocusChanged: byKey = activeFocus && !touch.pressed
+    Component.onCompleted: {
+        reel.stand()
+        Qt.callLater(() => { wheel.filled = wheel.last >= 0 })
+    }
 
     Keys.onPressed: event => {
+        byKey = true
         const steps = { [Qt.Key_Down]: 1, [Qt.Key_Right]: 1, [Qt.Key_Up]: -1, [Qt.Key_Left]: -1 }
         if (steps[event.key] !== undefined) {
             wheel.turnTo(wheel.chosen + steps[event.key])
@@ -106,8 +128,8 @@ Item {
         objectName: "kanteWheelGround"
         anchors.fill: parent
         fillColor: Qt.alpha(KanteStyle.stageColor, 0.75)
-        strokeColor: wheel.activeFocus ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
-        strokeWidth: wheel.activeFocus ? 2 : KanteStyle.borderWidth
+        strokeColor: wheel.byKey ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
+        strokeWidth: wheel.byKey ? 2 : KanteStyle.borderWidth
         cutTopRight: KanteStyle.cutSmall
     }
 
@@ -225,6 +247,7 @@ Item {
         onPressed: mouse => {
             fall.stop()
             wheel.forceActiveFocus(Qt.MouseFocusReason)
+            wheel.byKey = false
             start = along(mouse)
             from = wheel.loose(reel.at)
             atEnd = false
