@@ -145,19 +145,27 @@ TestCase {
         const grains = spy(wheel, "grain")
         const ticks = spy(wheel, "detent")
         mousePress(wheel, 40, 150)
-        for (let way = 0.1; way < 1.05; way += 0.1) {
-            mouseMove(wheel, 40, 150 - tc.step * way)
+        // Slowly, pixel by pixel: two grains, then the click, and nothing right after it.
+        for (let way = 1; way <= tc.step; ++way) {
+            mouseMove(wheel, 40, 150 - way)
+            compare(ticks.count, way > tc.step * 0.6 ? 1 : 0, "at " + way)
         }
-        compare(ticks.count, 1)
-        verify(grains.count >= 2 && grains.count <= 3, "grains: " + grains.count)
+        compare(grains.count, 2)
+        for (let way = tc.step; way >= 0; --way) {
+            mouseMove(wheel, 40, 150 - way)
+        }
+        compare(ticks.count, 2)
+        compare(grains.count, 4, "the same on the way back")
 
+        mouseMove(wheel, 40, 150 - tc.step * 0.3)
         const before = grains.count
         for (let i = 0; i < 5; ++i) {
-            mouseMove(wheel, 40, 150 - tc.step * 1.36)
-            mouseMove(wheel, 40, 150 - tc.step * 1.39)
+            mouseMove(wheel, 40, 150 - tc.step * 0.36)
+            mouseMove(wheel, 40, 150 - tc.step * 0.22)
         }
-        verify(grains.count <= before + 1, "it does not flutter: " + (grains.count - before))
-        mouseRelease(wheel, 40, 150 - tc.step)
+        compare(grains.count, before, "it does not flutter")
+        mouseRelease(wheel, 40, 150 - tc.step * 0.3)
+        wheel.turnTo(1)
 
         const still = grains.count
         wheel.turnTo(0)
