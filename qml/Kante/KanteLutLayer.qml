@@ -16,7 +16,9 @@ import QtQuick
  *               EI 800), "srgb" or "linear"
  *   lutSource   the 3D LUT as a strip picture, `lutSize` tiles of lutSize x lutSize side by
  *               side (width lutSize^2, height lutSize): tile = blue, x in the tile = red,
- *               y = green (row 0 = green 0). Empty: no LUT, the rest of the chain still applies
+ *               y = green (row 0 = green 0). Empty, still loading or broken: no LUT, the rest
+ *               of the chain still applies. A relative url is read against Kante's folder: give
+ *               an absolute one (Qt.resolvedUrl in the app, or file://)
  *   lutSize     N of the LUT, 2 to 65 (default 33)
  *   strength    0 to 1: how much of the result is mixed into the picture (1: all)
  *
@@ -59,7 +61,10 @@ ShaderEffect {
     // The shader's uniforms (a property of the effect is the uniform of the same name).
     readonly property real decodeMode: _decodeModes[layer.decode] ?? _decodeModes.srgb
     readonly property real encodeMode: _encodeModes[layer.encode] ?? _encodeModes.acescct
-    readonly property real lutOn: layer.lutSource.toString() !== "" ? 1 : 0
+    // Only a strip that has loaded: one still loading or broken would turn the picture black.
+    readonly property real lutOn: layer.lutTexture.status === Image.Ready ? 1 : 0
+    // The size as a float: an int property reaches the shader as integer bits (review #255).
+    readonly property real steps: layer.lutSize
     readonly property matrix4x4 chain: {
         const m = layer.matrix
         if (m === undefined || m === null) {
@@ -71,10 +76,16 @@ ShaderEffect {
         return m
     }
 
+    // The curves' numbers, as the shader names them.
+    readonly property var _srgb: ({ slope: 12.92, offset: 0.055, gamma: 2.4, cutEncoded: 0.04045, cutLinear: 0.0031308 })
+    readonly property var _cct: ({ a: 10.5402377416545, b: 0.0729055341958355, cut: 0.0078125, logOffset: 9.72, logScale: 17.52 })
+    readonly property var _logc3: ({ cut: 0.010591, a: 5.555556, b: 0.052272, c: 0.247190, d: 0.385537, e: 5.367655, f: 0.092809 })
+
     /** The linear value of `v` (0 to 1) in the picture's encoding `name`: "srgb" or "linear". */
     function decodeAt(name, v) {
+        const k = _srgb
         if (name === "srgb") {
-            return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+            return v <= k.cutEncoded ? v / k.slope : Math.pow((v + k.offset) / (1 + k.offset), k.gamma)
         }
         return v
     }
@@ -82,13 +93,16 @@ ShaderEffect {
     /** The LUT input value for linear `v`: "acescct", "logc3", "srgb" or "linear", unclamped. */
     function encodeAt(name, v) {
         if (name === "acescct") {
-            return v <= 0.0078125 ? 10.5402377416545 * v + 0.0729055341958355 : (Math.log2(v) + 9.72) / 17.52
+            const k = _cct
+            return v <= k.cut ? k.a * v + k.b : (Math.log2(v) + k.logOffset) / k.logScale
         }
         if (name === "logc3") {
-            return v > 0.010591 ? 0.247190 * Math.log10(5.555556 * v + 0.052272) + 0.385537 : 5.367655 * v + 0.092809
+            const k = _logc3
+            return v > k.cut ? k.c * Math.log10(k.a * v + k.b) + k.d : k.e * v + k.f
         }
         if (name === "srgb") {
-            return v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055
+            const k = _srgb
+            return v <= k.cutLinear ? v * k.slope : (1 + k.offset) * Math.pow(v, 1 / k.gamma) - k.offset
         }
         return v
     }

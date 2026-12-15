@@ -421,8 +421,13 @@ TestCase {
         layer.strength = 0
         compare(colorAt(), String(Qt.color("#ff0000")), "strength 0: the picture")
         layer.strength = 1
-        layer.matrix = [0, 1, 0, 0, 1, 0, 0, 0, 1]
-        compare(colorAt(), String(Qt.color("#ff00ff")), "matrix swaps red into green, then inverted")
+        // Not symmetric: row-major, red goes into green only (transposed it would be black).
+        layer.matrix = [0, 0, 0, 1, 0, 0, 0, 0, 0]
+        compare(colorAt(), String(Qt.color("#ff00ff")), "matrix moves red into green, then inverted")
+        // Grey hits the middle of the strip, not its edge (review #255: an int size read as ~0).
+        layer.matrix = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+        source.color = "#808080"
+        compare(colorAt(), String(Qt.color("#7f7f7f")), "grey inverted")
     }
 
     // Exposure colours
