@@ -2,7 +2,7 @@ import QtQuick
 import QtTest
 import Kante
 
-/** The building blocks of a camera monitor: vectorscope, waveform panes and trace, page dots, frame guide, overlay button, false colour layer, black and white layer. Run: tools/check-qml.sh (offscreen). */
+/** The building blocks of a camera monitor: vectorscope, waveform panes and trace, page dots, frame guide, overlay button, false colour layer, black and white layer, LUT layer. Run: tools/check-qml.sh (offscreen). */
 TestCase {
     id: tc
     name: "KanteAnalyse"
@@ -18,6 +18,7 @@ TestCase {
     Component { id: buttonComponent; KanteOverlayButton { text: "Falschfarbe" } }
     Component { id: layerComponent; KanteFalseColorLayer { width: 100; height: 100 } }
     Component { id: monoComponent; KanteMonoLayer { width: 100; height: 100 } }
+    Component { id: lutComponent; KanteLutLayer { width: 100; height: 100 } }
     Component { id: signalSpyComponent; SignalSpy {} }
     Component { id: sourceComponent; Rectangle { width: 100; height: 100; color: "#808080" } }
 
@@ -360,6 +361,68 @@ TestCase {
         layer.weights = [0, 1, 0]
         wait(200)
         compare(String(grabImage(layer).pixel(50, 50)), String(Qt.color("#000000")), "green only: black")
+    }
+
+    // LUT layer
+
+    function test_lut_defaults() {
+        const layer = createTemporaryObject(lutComponent, tc)
+        compare(layer.decode, "srgb")
+        compare(layer.encode, "acescct")
+        compare(layer.lutSize, 33)
+        compare(layer.strength, 1)
+        compare(layer.lutOn, 0, "no LUT: skipped")
+        compare(layer.chain, Qt.matrix4x4(), "identity")
+        verify(String(layer.fragmentShader).indexOf("KanteLutLayer.frag.qsb") >= 0)
+    }
+
+    function test_lut_uniforms() {
+        const layer = createTemporaryObject(lutComponent, tc, {
+            decode: "linear", encode: "logc3", matrix: [1, 2, 3, 4, 5, 6, 7, 8, 9], lutSource: Qt.resolvedUrl("lut-invert-2.png")
+        })
+        compare(layer.decodeMode, 0)
+        compare(layer.encodeMode, 3)
+        compare(layer.lutOn, 1)
+        compare(layer.chain, Qt.matrix4x4(1, 2, 3, 0, 4, 5, 6, 0, 7, 8, 9, 0, 0, 0, 0, 1), "row-major list")
+        layer.matrix = Qt.matrix4x4(2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1)
+        compare(layer.chain.m22, 2)
+    }
+
+    function test_lut_curves() {
+        const layer = createTemporaryObject(lutComponent, tc)
+        fuzzyCompare(layer.encodeAt("acescct", 0.18), 0.4135884, 0.00001)
+        fuzzyCompare(layer.encodeAt("logc3", 0.18), 0.391007, 0.00001)
+        fuzzyCompare(layer.encodeAt("acescct", 0), 0.0729055, 0.00001, "the toe")
+        fuzzyCompare(layer.encodeAt("logc3", 0), 0.092809, 0.00001, "the toe")
+        fuzzyCompare(layer.encodeAt("srgb", 0.2140411), 0.5, 0.0001)
+        fuzzyCompare(layer.decodeAt("srgb", 0.5), 0.2140411, 0.0001)
+        compare(layer.decodeAt("linear", 0.3), 0.3)
+        compare(layer.encodeAt("linear", 0.3), 0.3)
+        // The two pieces meet at their cuts.
+        fuzzyCompare(layer.encodeAt("acescct", 0.0078125 + 1e-9), layer.encodeAt("acescct", 0.0078125), 0.0001)
+        fuzzyCompare(layer.encodeAt("logc3", 0.010591 + 1e-9), layer.encodeAt("logc3", 0.010591), 0.0001)
+    }
+
+    function test_lut_paints() {
+        const source = createTemporaryObject(sourceComponent, tc, { color: "#ff0000" })
+        const layer = createTemporaryObject(lutComponent, tc, { source: source, decode: "linear", encode: "linear" })
+        waitForRendering(layer)
+        if (layer.GraphicsInfo.api === GraphicsInfo.Software) {
+            skip("software renderer: no shaders")
+        }
+        const colorAt = () => {
+            wait(200)
+            return String(grabImage(layer).pixel(50, 50))
+        }
+        compare(colorAt(), String(Qt.color("#ff0000")), "no LUT: the chain leaves red")
+        layer.lutSource = Qt.resolvedUrl("lut-invert-2.png")
+        layer.lutSize = 2
+        compare(colorAt(), String(Qt.color("#00ffff")), "inverting LUT")
+        layer.strength = 0
+        compare(colorAt(), String(Qt.color("#ff0000")), "strength 0: the picture")
+        layer.strength = 1
+        layer.matrix = [0, 1, 0, 0, 1, 0, 0, 0, 1]
+        compare(colorAt(), String(Qt.color("#ff00ff")), "matrix swaps red into green, then inverted")
     }
 
     // Exposure colours
