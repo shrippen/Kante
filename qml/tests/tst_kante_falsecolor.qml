@@ -179,6 +179,39 @@ TestCase {
         compare(own.length, 5, "empty: the five levels again")
     }
 
+    // A line under a picture: one row, from under to over, the words whole.
+    function test_scaleFlat() {
+        const scale = createTemporaryObject(scaleComponent, tc, { orientation: Qt.Horizontal })
+        waitForRendering(scale)
+        const patches = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(patches.map(p => p.level).join(), "0,1,2,3,4", "under on the left")
+        for (let i = 1; i < patches.length; i++) {
+            compare(patches[i].y, patches[0].y, "one row")
+            compare(patches[i].x, patches[i - 1].x + patches[i - 1].width, "side by side")
+        }
+        for (const p of patches) {
+            verify(!p.children[0].truncated, p.children[0].text)
+        }
+        scale.entries = [{ color: "#000000", text: "0" }, { color: "#ffffff", text: "99" }]
+        waitForRendering(scale)
+        const own = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(own.map(p => p.children[0].text).join(), "0,99", "the first on the left")
+        compare(own[0].y, own[1].y)
+
+        // As wide as the picture above: no gap on the right, whatever the width divides into.
+        scale.entries = Array.from({ length: 10 }, (_, i) => ({ color: "#000000", text: String(i) }))
+        scale.width = 328
+        waitForRendering(scale)
+        const ten = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
+        compare(ten[9].x + ten[9].width, 328, "flush on the right")
+        compare(ten[9].y, ten[0].y, "still one row")
+
+        // A width from a share or a ratio is no whole number: the last one must not wrap.
+        scale.width = 328.5
+        waitForRendering(scale)
+        compare(ten[9].y, ten[0].y, "one row at 328.5 too")
+    }
+
     // The words stay on their patch: the scale grows with them, or they shrink with the scale.
     function test_scaleLabels() {
         const scale = createTemporaryObject(scaleComponent, tc, { labels: ["viel zu dunkel", "zu dunkel", "passt", "zu hell", "viel zu hell"] })
