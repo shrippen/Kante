@@ -202,6 +202,13 @@ TestCase {
         compare(stopped.count, 1)
         mouseWheel(wheel, 30, 150, 0, 120)
         fuzzyCompare(wheel.value, 80 * Math.pow(2, -1 / 12), 0.01, "back at once")
+        // Steps that add up to a hair before the end.
+        stopped.clear()
+        wheel.value = 40
+        for (let i = 0; i < 600; i++) {
+            mouseWheel(wheel, 30, 150, 0, -30)
+        }
+        compare([wheel.value, stopped.count], [80, 1])
         wheel.value = 80
         mouseWheel(wheel, 30, 150, 0, -120)
         wheel.value = 40
