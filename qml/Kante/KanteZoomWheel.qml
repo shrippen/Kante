@@ -7,7 +7,7 @@ import "."
  * lies over a live picture (stage colours), beside or in place of a KanteDetentWheel.
  *
  *   from, to      the ends, both above 0
- *   value         where it stands; set by the wheel, and by the app
+ *   value         where it stands; set by the wheel, and by the app (outside, the wheel stands at the end)
  *   marks         the values engraved with their number ([18, 25, 35, 50])
  *   format        value => text, for the engraving and a screen reader
  *   orientation   Qt.Vertical (default, a side bar) or Qt.Horizontal (above a shutter)
@@ -17,9 +17,10 @@ import "."
  * Page Down (the next mark), Home and End. Let go, it stays where it is.
  *
  *   moved(value)  the person turned it
- *   grain()       it ran over a notch: a fine tick
- *   detent()      it ran over a mark
+ *   grain()       it came to a notch: a fine tick
+ *   detent()      it came to a mark
  *   stopped()     it was turned against its end
+ * A notch or mark ticks again only once the wheel has left it, so a trembling finger feels nothing.
  */
 T.Control {
     id: ring
@@ -47,38 +48,44 @@ T.Control {
         return usable && v > 0 ? Math.max(0, Math.min(way, Math.log2(v / from))) : 0
     }
 
-    /** Turns to a place as the person does: ticks for what it ran over, stops at an end. */
+    /** The value at a place; the exact ends, as a power gives them back a hair off. */
+    function valueAt(at) {
+        return at <= 0 ? from : at >= way ? to : from * Math.pow(2, at)
+    }
+
+    /** Turns to a place as the person does; past an end it stays and says so. */
     function turnTo(at) {
         if (!usable) {
             return
         }
-        const before = position
-        const next = Math.max(0, Math.min(way, at))
-        if (next !== before) {
-            // The exact ends: a power gives them back a hair off.
-            value = next === 0 ? from : next === way ? to : from * Math.pow(2, next)
-            moved(value)
-            feel(before, next)
+        move(at)
+        if (at < -touch.eps || at > way + touch.eps) {
+            stopped()
         }
-        touch.mind(at)
     }
 
-    function feel(a, b) {
-        // What it arrives at counts, what it leaves does not.
-        const eps = 1e-6
-        const over = p => b > a ? p > a + eps && p <= b + eps : p < a - eps && p >= b - eps
-        if (marks.some(m => over(place(m)))) {
-            detent()
-        } else if (Math.floor(a * notches.perOctave + eps) !== Math.floor(b * notches.perOctave + eps)) {
-            grain()
+    function move(at) {
+        const before = position
+        const next = Math.max(0, Math.min(way, at))
+        const to = valueAt(next)
+        if (Math.abs(to - value) < touch.eps * to) {
+            return
         }
+        value = to
+        moved(to)
+        touch.feel(before, next)
     }
 
     /** To the next mark in a direction, or the end. */
     function toMark(direction) {
+        const end = direction > 0 ? way : 0
+        if (Math.abs(position - end) < touch.eps) {
+            stopped()
+            return
+        }
         const eps = 1e-4
         const ahead = marks.filter(m => m >= from && m <= to).map(m => place(m)).filter(p => (p - position) * direction > eps)
-        turnTo(ahead.length > 0 ? (direction > 0 ? Math.min(...ahead) : Math.max(...ahead)) : direction > 0 ? way : 0)
+        turnTo(ahead.length === 0 ? end : direction > 0 ? Math.min(...ahead) : Math.max(...ahead))
     }
 
     implicitWidth: upright ? KanteStyle.unit(72) : KanteStyle.unit(320)
@@ -105,7 +112,7 @@ T.Control {
     }
 
     Accessible.role: Accessible.Slider
-    Accessible.name: format(value)
+    Accessible.name: format(valueAt(position))
     Accessible.focusable: true
     Accessible.onIncreaseAction: turnTo(position + 1 / notches.perOctave)
     Accessible.onDecreaseAction: turnTo(position - 1 / notches.perOctave)
@@ -191,8 +198,14 @@ T.Control {
 
         readonly property real slack: KanteStyle.unit(6)
         readonly property int notch: 120
+        // Places and values nearer than this are the same.
+        readonly property real eps: 1e-6
+        // How far the wheel must leave a place before it ticks there again, in octaves.
+        readonly property real clear: 0.4 / notches.perOctave
+        // The places that ticked and were not left yet.
+        property var felt: []
         // How far past an end it says stop, and where it forgets, in octaves.
-        readonly property real endHit: 0.1
+        readonly property real endHit: 0.08
         readonly property real endFree: 0.05
         property bool turning: false
         property bool atEnd: false
@@ -201,9 +214,30 @@ T.Control {
 
         function along(mouse) { return ring.upright ? mouse.y : mouse.x }
 
-        /** Says once that the end is reached, until it was left. */
-        function mind(asked) {
-            const over = Math.max(-asked, asked - ring.way)
+        /** Ticks for what lies between two places, the arrival included, the start not. */
+        function feel(a, b) {
+            const low = Math.min(a, b)
+            const high = Math.max(a, b)
+            const come = p => p >= low - eps && p <= high + eps && Math.abs(p - a) > eps && !felt.some(f => Math.abs(f - p) < eps)
+            const marks = ring.marks.filter(m => m >= ring.from && m <= ring.to).map(m => ring.place(m)).filter(come)
+            const grains = []
+            for (let i = Math.ceil(low * notches.perOctave - eps); i <= high * notches.perOctave + eps; i++) {
+                if (come(i / notches.perOctave)) {
+                    grains.push(i / notches.perOctave)
+                }
+            }
+            felt = felt.concat(marks, grains).filter(p => Math.abs(p - b) < clear)
+            if (marks.length > 0) {
+                ring.detent()
+            } else if (grains.length > 0) {
+                ring.grain()
+            }
+        }
+
+        /** Dragged or scrolled: says once that the end is reached, until it was left. */
+        function push(at) {
+            ring.move(at)
+            const over = Math.max(-at, at - ring.way)
             if (over > endHit && !atEnd) {
                 atEnd = true
                 ring.stopped()
@@ -226,12 +260,11 @@ T.Control {
             const way = along(mouse) - start
             if (!turning && Math.abs(way) > slack) {
                 turning = true
-                // From here on it follows the finger, without a jump over the slack.
-                start = along(mouse)
-                return
+                // It follows the finger without a jump over the slack.
+                start += Math.sign(way) * slack
             }
             if (turning) {
-                ring.turnTo(begun - way / ring.octave)
+                push(begun - (along(mouse) - start) / ring.octave)
             }
         }
         onReleased: mouse => {
@@ -243,6 +276,6 @@ T.Control {
             turning = false
         }
         onCanceled: turning = false
-        onWheel: event => ring.turnTo(ring.position - event.angleDelta.y / notch / notches.perOctave)
+        onWheel: event => push(ring.position - event.angleDelta.y / notch / notches.perOctave)
     }
 }

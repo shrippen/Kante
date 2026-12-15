@@ -1,7 +1,7 @@
 import QtQuick
 import Kante
 
-// The gallery's camera monitor in landscape: the detent wheel and the gear on the left, the shutter on the right.
+// The gallery's camera monitor in landscape: the detent wheel, the zoom wheel and the gear on the left, the shutter on the right.
 Rectangle {
     id: demo
 
@@ -42,8 +42,6 @@ Rectangle {
         onActivated: demo.taken = ""
     }
     KanteZoomWheel {
-        id: zoom
-
         x: KanteStyle.unit(100)
         y: KanteStyle.unit(64)
         height: KanteStyle.unit(220)

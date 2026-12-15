@@ -11,6 +11,9 @@ TestCase {
     width: 400
     height: 400
 
+    // Pixels before a press becomes a turn.
+    readonly property real touchSlack: KanteStyle.unit(6)
+
     Component {
         id: maker
 
@@ -48,11 +51,11 @@ TestCase {
     function test_drag_follows_the_finger_in_octaves() {
         const wheel = make()
         mousePress(wheel, 30, 150)
-        mouseMove(wheel, 30, 140)
+        mouseMove(wheel, 30, 150 - touchSlack)
         compare(wheel.value, 40, "the slack does not turn it")
-        mouseMove(wheel, 30, 90)
+        mouseMove(wheel, 30, 100 - touchSlack)
         fuzzyCompare(wheel.value, 40 * Math.sqrt(2), 0.01)
-        mouseRelease(wheel, 30, 90)
+        mouseRelease(wheel, 30, 100 - touchSlack)
         fuzzyCompare(wheel.value, 40 * Math.sqrt(2), 0.01, "it stays where it is let go")
         verify(moved.count > 0)
         verify(grain.count > 0)
@@ -61,9 +64,8 @@ TestCase {
     function test_flat_it_turns_sideways() {
         const wheel = make({ orientation: Qt.Horizontal, width: 300, height: 48 })
         mousePress(wheel, 150, 20)
-        mouseMove(wheel, 160, 20)
-        mouseMove(wheel, 210, 20)
-        mouseRelease(wheel, 210, 20)
+        mouseMove(wheel, 200 + touchSlack, 20)
+        mouseRelease(wheel, 200 + touchSlack, 20)
         fuzzyCompare(wheel.value, 40 / Math.sqrt(2), 0.01)
     }
 
@@ -113,6 +115,64 @@ TestCase {
         wheel.value = 20
         compare(shown[0].mapToItem(wheel, 0, 0).y, 150)
         compare(moved.count, 0, "the app's own change is not told")
+    }
+
+    // A finger that rests and trembles must not make the phone tick on and on (review of #261).
+    function test_a_trembling_finger_feels_one_tick() {
+        for (const at of [{ way: 15, name: "a notch" }, { way: 100, name: "a mark" }]) {
+            const wheel = make({ from: 20, to: 320, value: 40, octave: 180, marks: [20, 40 * Math.pow(2, 100 / 180), 320] })
+            mousePress(wheel, 30, 250)
+            mouseMove(wheel, 30, 240)
+            const start = 250 - touchSlack
+            for (let y = 235; y > start - at.way + 1; y -= 4) {
+                mouseMove(wheel, 30, y)
+            }
+            grain.clear()
+            detent.clear()
+            for (let i = 0; i < 20; i++) {
+                mouseMove(wheel, 30, start - at.way + (i % 2 === 0 ? -1 : 1))
+            }
+            verify(grain.count + detent.count <= 2, at.name + ": " + grain.count + " grains, " + detent.count + " detents")
+            mouseRelease(wheel, 30, 200)
+        }
+    }
+
+    function test_turned_by_key_or_mouse_wheel_it_says_its_end() {
+        const wheel = make({ value: 80 })
+        wheel.forceActiveFocus(Qt.TabFocusReason)
+        keyClick(Qt.Key_Down)
+        compare(stopped.count, 1)
+        keyClick(Qt.Key_PageDown)
+        compare(stopped.count, 2)
+        keyClick(Qt.Key_Home)
+        compare(stopped.count, 2)
+        keyClick(Qt.Key_Up)
+        compare(stopped.count, 3)
+        stopped.clear()
+        mouseWheel(wheel, 30, 150, 0, 120)
+        mouseWheel(wheel, 30, 150, 0, 120)
+        compare(stopped.count, 1, "once, until it left the end: a touchpad sends many")
+        mouseWheel(wheel, 30, 150, 0, -120)
+        mouseWheel(wheel, 30, 150, 0, 120)
+        mouseWheel(wheel, 30, 150, 0, 120)
+        compare(stopped.count, 2)
+    }
+
+    function test_a_value_outside_is_read_as_its_end() {
+        const wheel = make({ from: 50, to: 135, value: 35 })
+        compare(wheel.Accessible.name, "50")
+        wheel.forceActiveFocus(Qt.TabFocusReason)
+        keyClick(Qt.Key_Home)
+        compare(wheel.value, 50)
+        compare(moved.count, 1)
+    }
+
+    function test_a_quick_swipe_keeps_its_start() {
+        const wheel = make()
+        mousePress(wheel, 30, 150)
+        mouseMove(wheel, 30, 90)
+        mouseRelease(wheel, 30, 90)
+        fuzzyCompare(wheel.value, 40 * Math.pow(2, (60 - touchSlack) / 100), 0.01)
     }
 
     function test_without_a_range_it_stands_still() {
