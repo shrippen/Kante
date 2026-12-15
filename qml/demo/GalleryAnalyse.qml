@@ -9,6 +9,7 @@ ColumnLayout {
     property int page: 0
     property bool falseOn: true
     property int monoChannel: 0
+    property int lutStrength: 1
     readonly property var monoWeights: [[0.2126, 0.7152, 0.0722], [1, 0, 0], [0, 1, 0], [0, 0, 1]]
     // Not yellow: the frame guide's border is the accent colour.
     readonly property var bands: [
@@ -101,6 +102,38 @@ ColumnLayout {
                 model: ["Luma", "R", "G", "B"]
                 currentIndex: demo.monoChannel
                 onActivated: index => demo.monoChannel = index
+            }
+        }
+        // The picture through a colour chain: sRGB to LogC3, without a LUT file; strength mixes it back.
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: KanteStyle.unit(8)
+
+            Item {
+                Layout.preferredWidth: KanteStyle.unit(160)
+                Layout.preferredHeight: KanteStyle.unit(90)
+
+                Rectangle {
+                    id: ramp
+
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0; color: KanteStyle.exposureColor("darkGrey") }
+                        GradientStop { position: 1; color: KanteStyle.exposureColor("lightGrey") }
+                    }
+                }
+                KanteLutLayer {
+                    anchors.fill: parent
+                    source: ramp
+                    encode: "logc3"
+                    strength: demo.lutStrength
+                }
+            }
+            KanteSegmented {
+                model: ["Bild", "LogC3"]
+                currentIndex: demo.lutStrength
+                onActivated: index => demo.lutStrength = index
             }
         }
         // A camera template's legend, in the colours of the exposure scales.
