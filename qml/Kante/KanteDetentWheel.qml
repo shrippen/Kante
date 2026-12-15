@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Templates as T
 import "."
 
 /**
@@ -19,7 +20,8 @@ import "."
  *   detent()          it clicked into an option: the app lets the device tick (Kante reaches no motor)
  *   stopped()         it was turned against its end: a firmer, double tick
  */
-Item {
+// A Control for its visualFocus: the ring shows for Tab, not for a touch.
+T.Control {
     id: wheel
 
     property var names: []
@@ -53,6 +55,7 @@ Item {
         if (index === chosen || last < 0) {
             return
         }
+        reel.filled = true
         currentIndex = index
         detent()
         activated(index)
@@ -76,10 +79,23 @@ Item {
 
     implicitWidth: upright ? KanteStyle.unit(72) : 5 * stepSize
     implicitHeight: upright ? 5 * stepSize : Math.max(48, KanteStyle.unit(48))
-    activeFocusOnTab: true
+    focusPolicy: Qt.StrongFocus
     clip: true
-    onChosenChanged: if (!touch.turning) { reel.settle() }
-    Component.onCompleted: reel.stand()
+    onLastChanged: {
+        reel.filled = reel.filled && last >= 0
+        Qt.callLater(() => { reel.filled = wheel.last >= 0 })
+    }
+    onChosenChanged: {
+        if (!reel.filled) {
+            reel.stand()
+        } else if (!touch.turning) {
+            reel.settle()
+        }
+    }
+    Component.onCompleted: {
+        reel.stand()
+        Qt.callLater(() => { reel.filled = wheel.last >= 0 })
+    }
 
     Keys.onPressed: event => {
         const steps = { [Qt.Key_Down]: 1, [Qt.Key_Right]: 1, [Qt.Key_Up]: -1, [Qt.Key_Left]: -1 }
@@ -93,6 +109,8 @@ Item {
             return
         }
         event.accepted = true
+        // Turned by key after a touch: the ring shows from now on.
+        wheel.focusReason = Qt.TabFocusReason
     }
 
     Accessible.role: Accessible.Slider
@@ -106,8 +124,8 @@ Item {
         objectName: "kanteWheelGround"
         anchors.fill: parent
         fillColor: Qt.alpha(KanteStyle.stageColor, 0.75)
-        strokeColor: wheel.activeFocus ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
-        strokeWidth: wheel.activeFocus ? 2 : KanteStyle.borderWidth
+        strokeColor: wheel.visualFocus ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
+        strokeWidth: wheel.visualFocus ? 2 : KanteStyle.borderWidth
         cutTopRight: KanteStyle.cutSmall
     }
 
@@ -125,6 +143,9 @@ Item {
         id: reel
 
         property real at: 0
+        // The list has stood since it was filled: only then is a change of the option seen moving.
+        // An app that looks its option up in the list has it a moment after the list.
+        property bool filled: false
 
         /** Into the nearest option, quickly and without swinging over. */
         function settle() {
@@ -225,6 +246,8 @@ Item {
         onPressed: mouse => {
             fall.stop()
             wheel.forceActiveFocus(Qt.MouseFocusReason)
+            // Also where it had the focus from a key.
+            wheel.focusReason = Qt.MouseFocusReason
             start = along(mouse)
             from = wheel.loose(reel.at)
             atEnd = false

@@ -175,6 +175,43 @@ TestCase {
         }
     }
 
+    // On the phone the focus ring stayed after every touch; it is for the keys.
+    function test_the_ring_is_for_the_keys() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const ground = child(wheel, "kanteWheelGround")
+        mouseClick(wheel, 40, 100)
+        verify(wheel.activeFocus)
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+        keyClick(Qt.Key_Down)
+        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+        mouseClick(wheel, 40, 100)
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+
+        // Another key, and the focus gone and back (another app, a popup): still none.
+        keyClick(Qt.Key_VolumeUp)
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "a key that does not turn it")
+        for (const reason of [Qt.ActiveWindowFocusReason, Qt.PopupFocusReason, Qt.OtherFocusReason]) {
+            wheel.focus = false
+            wheel.forceActiveFocus(reason)
+            verify(wheel.activeFocus)
+            verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "reason " + reason)
+        }
+        wheel.focus = false
+        wheel.forceActiveFocus(Qt.TabFocusReason)
+        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "reached by Tab")
+    }
+
+    // An app looks its option up in the list (indexOf): -1 while that is empty.
+    function test_an_option_looked_up_late_is_in_place() {
+        const wheel = createTemporaryObject(thirdComponent, tc, { names: [], currentIndex: -1 })
+        wheel.currentIndex = Qt.binding(() => wheel.names.indexOf("C"))
+        wheel.names = ["A", "B", "C", "D"]
+        for (let i = 0; i < 5; ++i) {
+            compare(wheel.position, 2)
+            wait(15)
+        }
+    }
+
     function test_let_go_it_falls_into_the_nearest() {
         const wheel = createTemporaryObject(uprightComponent, tc)
         mousePress(wheel, 40, 150)
