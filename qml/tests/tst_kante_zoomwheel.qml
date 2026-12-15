@@ -165,6 +165,10 @@ TestCase {
         keyClick(Qt.Key_Home)
         compare(wheel.value, 50)
         compare(moved.count, 1)
+        wheel.value = 35
+        keyClick(Qt.Key_PageUp)
+        compare(wheel.value, 50)
+        compare(stopped.count, 0)
     }
 
     function test_a_quick_swipe_keeps_its_start() {
@@ -176,9 +180,42 @@ TestCase {
     }
 
     function test_without_a_range_it_stands_still() {
-        const wheel = make({ from: 0, to: 0, value: 0 })
-        mouseClick(wheel, 30, 200)
-        compare(moved.count, 0)
-        compare(wheel.position, 0)
+        // Before the app has its lens, and with a lens of one focal length.
+        for (const range of [{ from: 0, to: 0, value: 40 }, { from: 50, to: 50, value: 35 }]) {
+            const wheel = make(range)
+            mouseClick(wheel, 30, 200)
+            mousePress(wheel, 30, 200)
+            mouseMove(wheel, 30, 100)
+            mouseRelease(wheel, 30, 100)
+            mouseWheel(wheel, 30, 150, 0, -120)
+            compare(wheel.value, range.value)
+            compare(moved.count + stopped.count, 0)
+            compare(wheel.position, 0)
+        }
+    }
+
+    function test_scrolled_in_small_steps_it_says_its_end() {
+        const wheel = make({ value: 80 })
+        for (let i = 0; i < 40; i++) {
+            mouseWheel(wheel, 30, 150, 0, -15)
+        }
+        compare(stopped.count, 1)
+        mouseWheel(wheel, 30, 150, 0, 120)
+        fuzzyCompare(wheel.value, 80 * Math.pow(2, -1 / 12), 0.01, "back at once")
+        wheel.value = 80
+        mouseWheel(wheel, 30, 150, 0, -120)
+        wheel.value = 40
+        mouseWheel(wheel, 30, 150, 0, -120)
+        fuzzyCompare(wheel.value, 40 * Math.pow(2, 1 / 12), 0.01, "no jump after the app turned it")
+    }
+
+    // The app set it back meanwhile: the mark ticks again.
+    function test_a_mark_left_by_the_app_ticks_again() {
+        const wheel = make({ value: 30 })
+        wheel.forceActiveFocus(Qt.TabFocusReason)
+        keyClick(Qt.Key_PageDown)
+        wheel.value = 30
+        keyClick(Qt.Key_PageDown)
+        compare(detent.count, 2)
     }
 }
