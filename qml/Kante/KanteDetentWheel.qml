@@ -1,0 +1,242 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import "."
+
+/**
+ * A wheel to choose one of a few options that clicks into each, as the ring of a machine: the
+ * views or focal lengths of a camera monitor. It lies over a live picture (stage colours).
+ *
+ *   names         the options, short ("FLSCLR"); `spoken` their full names for a screen reader
+ *   currentIndex  the option at the mark; set by the wheel, and by the app
+ *   orientation   Qt.Vertical (default, a side bar) or Qt.Horizontal (above a shutter)
+ *   stepSize      from one option to the next (default max(44, unit(44)))
+ *   grip          how hard it clings to an option while dragged: 0 moves with the finger, 1 hard
+ *
+ * Drag it, tap an option, turn the mouse wheel, or use the arrow keys, Home and End. Let go, it falls
+ * into the nearest option without swinging. At either end it hardly gives.
+ *
+ *   activated(index)  the person chose another option
+ *   detent()          it clicked into an option: the app lets the device tick (Kante reaches no motor)
+ *   stopped()         it was turned against its end: a firmer, double tick
+ */
+Item {
+    id: wheel
+
+    property var names: []
+    property var spoken: names
+    property int currentIndex: 0
+    property int orientation: Qt.Vertical
+    property real stepSize: Math.max(44, KanteStyle.unit(44))
+    property real grip: 0.55
+    readonly property int last: names.length - 1
+    readonly property bool upright: orientation === Qt.Vertical
+    /** Where the wheel stands, in options; between two while it is dragged. */
+    readonly property real position: reel.at
+
+    signal activated(int index)
+    signal detent()
+    signal stopped()
+
+    /** Turns to an option as the person does; past an end it stays and says so. */
+    function turnTo(index) {
+        const to = Math.max(0, Math.min(last, index))
+        if (to !== index) {
+            stopped()
+        }
+        choose(to)
+        reel.settle()
+    }
+
+    function choose(index) {
+        if (index === currentIndex || last < 0) {
+            return
+        }
+        currentIndex = index
+        detent()
+        activated(index)
+    }
+
+    /** The place for a finger at `x` options: slow near an option, quick between two. */
+    function clung(x) {
+        const near = Math.round(x)
+        const off = x - near
+
+        return near + Math.sign(off) * Math.pow(Math.abs(off) * 2, 1 + 2 * grip) / 2
+    }
+
+    implicitWidth: upright ? KanteStyle.unit(72) : 5 * stepSize
+    implicitHeight: upright ? 5 * stepSize : Math.max(48, KanteStyle.unit(48))
+    activeFocusOnTab: true
+    clip: true
+    onCurrentIndexChanged: if (!touch.turning) { reel.settle() }
+    onNamesChanged: reel.settle()
+    Component.onCompleted: reel.at = currentIndex
+
+    Keys.onPressed: event => {
+        const steps = { [Qt.Key_Down]: 1, [Qt.Key_Right]: 1, [Qt.Key_Up]: -1, [Qt.Key_Left]: -1 }
+        if (steps[event.key] !== undefined) {
+            wheel.turnTo(wheel.currentIndex + steps[event.key])
+        } else if (event.key === Qt.Key_Home) {
+            wheel.turnTo(0)
+        } else if (event.key === Qt.Key_End) {
+            wheel.turnTo(wheel.last)
+        } else {
+            return
+        }
+        event.accepted = true
+    }
+
+    Accessible.role: Accessible.Slider
+    Accessible.name: spoken[currentIndex] ?? ""
+    Accessible.focusable: true
+    Accessible.onIncreaseAction: turnTo(currentIndex + 1)
+    Accessible.onDecreaseAction: turnTo(currentIndex - 1)
+
+    KantePolygon {
+        anchors.fill: parent
+        fillColor: Qt.alpha(KanteStyle.stageColor, 0.55)
+        strokeColor: wheel.activeFocus ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
+        strokeWidth: wheel.activeFocus ? 2 : KanteStyle.borderWidth
+        cutTopRight: KanteStyle.cutSmall
+    }
+
+    // The mark the chosen option stands at.
+    Rectangle {
+        objectName: "kanteWheelMark"
+        width: wheel.upright ? KanteStyle.unit(3) : wheel.stepSize * 0.6
+        height: wheel.upright ? wheel.stepSize * 0.6 : KanteStyle.unit(3)
+        x: wheel.upright ? 0 : (wheel.width - width) / 2
+        y: wheel.upright ? (wheel.height - height) / 2 : wheel.height - height
+        color: KanteStyle.primaryColor
+    }
+
+    Item {
+        id: reel
+
+        property real at: 0
+
+        /** Into the nearest option, quickly and without swinging over. */
+        function settle() {
+            fall.stop()
+            fall.to = wheel.currentIndex
+            fall.start()
+        }
+
+        anchors.fill: parent
+
+        NumberAnimation {
+            id: fall
+
+            target: reel
+            property: "at"
+            duration: KanteStyle.durationFast
+            easing.type: Easing.OutCubic
+        }
+
+        Repeater {
+            model: wheel.names
+
+            Item {
+                id: option
+
+                required property string modelData
+                required property int index
+                readonly property real off: index - reel.at
+                readonly property bool chosen: index === wheel.currentIndex
+
+                objectName: "kanteWheelOption"
+                width: wheel.upright ? wheel.width : wheel.stepSize
+                height: wheel.upright ? wheel.stepSize : wheel.height
+                x: wheel.upright ? 0 : (wheel.width - width) / 2 + off * wheel.stepSize
+                y: wheel.upright ? (wheel.height - height) / 2 + off * wheel.stepSize : 0
+                opacity: Math.max(0.25, 1 - Math.abs(off) * 0.3)
+
+                Text {
+                    anchors.centerIn: parent
+                    width: Math.min(implicitWidth, parent.width - KanteStyle.unit(8))
+                    text: option.modelData
+                    font: KanteStyle.headingFont(KanteStyle.defaultFont.pointSize)
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPointSize: KanteStyle.smallFont.pointSize * 0.8
+                    color: option.chosen ? KanteStyle.primaryColor : KanteStyle.stageTextColor
+                }
+
+                // A notch between this option and the next.
+                Rectangle {
+                    visible: option.index < wheel.last
+                    width: wheel.upright ? KanteStyle.unit(6) : KanteStyle.borderWidth
+                    height: wheel.upright ? KanteStyle.borderWidth : KanteStyle.unit(6)
+                    x: wheel.upright ? parent.width - width : parent.width
+                    y: wheel.upright ? parent.height : 0
+                    color: Qt.alpha(KanteStyle.stageTextColor, 0.6)
+                }
+            }
+        }
+    }
+
+    MouseArea {
+        id: touch
+
+        // Pixels before a press becomes a turn, and a wheel's angle for one option.
+        readonly property real slack: KanteStyle.unit(6)
+        readonly property int notch: 120
+        property bool turning: false
+        property bool atEnd: false
+        property real from: 0
+        property real start: 0
+        property real angle: 0
+
+        function along(mouse) { return wheel.upright ? mouse.y : mouse.x }
+
+        function finish() {
+            turning = false
+            reel.settle()
+        }
+
+        anchors.fill: parent
+        preventStealing: true
+        onPressed: mouse => {
+            fall.stop()
+            wheel.forceActiveFocus(Qt.MouseFocusReason)
+            start = along(mouse)
+            from = wheel.currentIndex
+            atEnd = false
+        }
+        onPositionChanged: mouse => {
+            const way = along(mouse) - start
+            turning = turning || Math.abs(way) > slack
+            if (!turning) {
+                return
+            }
+
+            const asked = from - way / wheel.stepSize
+            const inside = Math.max(0, Math.min(wheel.last, asked))
+            const over = asked - inside
+            wheel.choose(Math.round(inside))
+            // It gives a little past its end, never to the next option.
+            reel.at = wheel.clung(inside) + Math.max(-0.18, Math.min(0.18, over * 0.2))
+
+            const hit = Math.abs(over) > 0.35
+            if (hit && !atEnd) {
+                wheel.stopped()
+            }
+            atEnd = hit
+        }
+        onReleased: mouse => {
+            if (!turning) {
+                const middle = (wheel.upright ? height : width) / 2
+                wheel.turnTo(wheel.currentIndex + Math.round((along(mouse) - middle) / wheel.stepSize))
+            }
+            finish()
+        }
+        onCanceled: finish()
+        onWheel: event => {
+            angle += event.angleDelta.y
+            if (Math.abs(angle) < notch) {
+                return
+            }
+            wheel.turnTo(wheel.currentIndex - Math.sign(angle))
+            angle = 0
+        }
+    }
+}

@@ -1,0 +1,138 @@
+import QtQuick
+import QtTest
+import Kante
+
+/** The controls of a camera monitor: detent wheel, shutter, gear on an overlay button. Run: tools/check-qml.sh (offscreen). */
+TestCase {
+    id: tc
+    name: "KanteMonitor"
+    width: 400
+    height: 400
+    visible: true
+    when: windowShown
+
+    readonly property int step: 40
+
+    Component { id: uprightComponent; KanteDetentWheel { width: 80; height: 200; stepSize: tc.step; names: ["IMG", "FLSCLR", "WVFRM", "VCTSCP", "B/W"] } }
+    Component { id: flatComponent; KanteDetentWheel { width: 200; height: 48; stepSize: tc.step; orientation: Qt.Horizontal; names: ["18", "25", "35"] } }
+    Component { id: shutterComponent; KanteShutterButton { text: "Festhalten" } }
+    Component { id: gearComponent; Component { KanteGear {} } }
+    Component { id: buttonComponent; KanteOverlayButton { text: "Einstellungen" } }
+    Component { id: spyComponent; SignalSpy {} }
+
+    function initTestCase() { KanteStyle.kind = KanteStyle.Kind.Kante }
+    function cleanupTestCase() { KanteStyle.kind = KanteStyle.Kind.System }
+
+    function spy(target, signalName) { return createTemporaryObject(spyComponent, tc, { target: target, signalName: signalName }) }
+
+    function child(root, name) {
+        for (const c of root.children) {
+            const found = c.objectName === name ? c : child(c, name)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    function test_a_drag_clicks_into_each_option() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const ticks = spy(wheel, "detent")
+        mousePress(wheel, 40, 150)
+        mouseMove(wheel, 40, 150 - tc.step)
+        compare(wheel.currentIndex, 1)
+        mouseMove(wheel, 40, 150 - 2 * tc.step)
+        compare(wheel.currentIndex, 2)
+        compare(ticks.count, 2)
+        mouseRelease(wheel, 40, 150 - 2 * tc.step)
+        tryCompare(wheel, "position", 2)
+        compare(wheel.currentIndex, 2, "letting go chooses nothing else")
+    }
+
+    function test_it_clings_to_an_option() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        mousePress(wheel, 40, 150)
+        mouseMove(wheel, 40, 150 - tc.step * 0.3)
+        verify(wheel.position > 0 && wheel.position < 0.2, "behind the finger: " + wheel.position)
+        mouseRelease(wheel, 40, 150 - tc.step * 0.3)
+        tryCompare(wheel, "position", 0)
+        wheel.grip = 0
+        fuzzyCompare(wheel.clung(1.3), 1.3, 0.001, "without grip it follows the finger")
+    }
+
+    function test_a_tap_takes_the_option_under_it() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const chosen = spy(wheel, "activated")
+        mouseClick(wheel, 40, 100 + 2 * tc.step)
+        compare(wheel.currentIndex, 2)
+        compare(chosen.count, 1)
+        tryCompare(wheel, "position", 2)
+        mouseClick(wheel, 40, 100)
+        compare(chosen.count, 1, "the chosen one again is no choice")
+    }
+
+    function test_it_stops_at_its_ends() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const stops = spy(wheel, "stopped")
+        mousePress(wheel, 40, 60)
+        mouseMove(wheel, 40, 60 + tc.step)
+        mouseMove(wheel, 40, 60 + 2 * tc.step)
+        compare(stops.count, 1, "once for one push")
+        verify(wheel.position >= -0.18 && wheel.position < 0, "it gives a little")
+        mouseRelease(wheel, 40, 60 + 2 * tc.step)
+        tryCompare(wheel, "position", 0)
+        compare(wheel.currentIndex, 0)
+    }
+
+    function test_keys_and_mouse_wheel() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        wheel.forceActiveFocus()
+        keyClick(Qt.Key_Down)
+        compare(wheel.currentIndex, 1)
+        keyClick(Qt.Key_End)
+        compare(wheel.currentIndex, 4)
+        keyClick(Qt.Key_Home)
+        compare(wheel.currentIndex, 0)
+        mouseWheel(wheel, 40, 100, 0, -120)
+        compare(wheel.currentIndex, 1)
+    }
+
+    function test_the_app_sets_it_quietly() {
+        const wheel = createTemporaryObject(uprightComponent, tc)
+        const ticks = spy(wheel, "detent")
+        wheel.currentIndex = 3
+        tryCompare(wheel, "position", 3)
+        compare(ticks.count, 0)
+    }
+
+    function test_flat_it_runs_left_to_right() {
+        const wheel = createTemporaryObject(flatComponent, tc)
+        mouseClick(wheel, 100 + tc.step, 24)
+        compare(wheel.currentIndex, 1)
+    }
+
+    function test_shutter() {
+        const shutter = createTemporaryObject(shutterComponent, tc)
+        const clicks = spy(shutter, "clicked")
+        verify(shutter.width >= 64)
+        compare(shutter.Accessible.name, "Festhalten")
+        const disc = child(shutter, "kanteShutterDisc")
+        mousePress(shutter)
+        tryVerify(() => disc.scale < 0.9)
+        mouseRelease(shutter)
+        compare(clicks.count, 1)
+        tryCompare(disc, "scale", 1)
+        shutter.forceActiveFocus()
+        keyClick(Qt.Key_Return)
+        tryCompare(clicks, "count", 2)
+    }
+
+    function test_a_sign_takes_the_words_place() {
+        const button = createTemporaryObject(buttonComponent, tc)
+        const wide = button.implicitWidth
+        button.sign = gearComponent.createObject(tc)
+        compare(button.implicitWidth, button.minHeight)
+        verify(wide > button.implicitWidth)
+        compare(button.Accessible.name, "Einstellungen")
+    }
+}
