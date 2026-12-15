@@ -205,6 +205,11 @@ TestCase {
         const ten = Array.from(scale.children[0].children).filter(c => c.objectName === "kanteFalseColorPatch")
         compare(ten[9].x + ten[9].width, 328, "flush on the right")
         compare(ten[9].y, ten[0].y, "still one row")
+
+        // A width from a share or a ratio is no whole number: the last one must not wrap.
+        scale.width = 328.5
+        waitForRendering(scale)
+        compare(ten[9].y, ten[0].y, "one row at 328.5 too")
     }
 
     // The words stay on their patch: the scale grows with them, or they shrink with the scale.

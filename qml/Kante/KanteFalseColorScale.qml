@@ -36,9 +36,9 @@ Item {
         return Math.ceil(w) + 2 * KanteStyle.unit(6)
     }
 
-    // Where a patch on its side begins: whole pixels, the last one ends at the right edge.
+    // Where a patch on its side begins: whole pixels, never past the right edge.
     function _edge(index) {
-        return Math.round(index * stack.width / _count)
+        return Math.floor(index * stack.width / _count)
     }
 
     implicitWidth: Math.max(_flat ? _count * _widest : KanteStyle.unit(72), _widest, heading.visible ? heading.implicitWidth : 0)
