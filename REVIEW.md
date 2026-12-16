@@ -55,7 +55,7 @@ sources does not count: it is checked as code like any other change.
 
 ## Skip
 
-- `docs/v1/`, the generated files above, `union/colors/`, `union/styles/`
+- `docs/v1/`, the generated files above
   (check only that they match their source); screenshots, images, fonts.
 - `proposals/` catalogue pages, unless the PR is about them.
 
