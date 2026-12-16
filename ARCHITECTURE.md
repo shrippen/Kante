@@ -6,9 +6,9 @@ How this repository is meant to be built. Where the code differs today is listed
 ## What it does
 
 Kante is the design system of all shrippen projects: one palette, and from it a
-stylesheet for web pages, a QML module for apps, a theme and a UI kit for Kimai plug-ins,
-and a style for KDE. The projects build nothing of their own; they link the built
-stylesheet or copy the module.
+stylesheet for web pages, a QML module for apps, and a theme and a UI kit for Kimai
+plug-ins. The projects build nothing of their own; they link the built stylesheet or copy
+the module.
 
 ## Building blocks
 
