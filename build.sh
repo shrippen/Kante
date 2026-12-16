@@ -13,17 +13,15 @@
 #   5. QML module test: qml/tests, if qmltestrunner is installed (tools/check-qml.sh)
 #   6. Kimai plugin kit: assets.html.twig from kit.css/kit.js, self test (kimai/kit/bin/lint.sh)
 #   7. Knust plugin zip: dist/KnustBundle-<version>.zip from the committed files (tools/knust-zip.sh, checked by tools/knust-zip.test.sh)
-#   8. Union style (spike): union/ styles and KDE colour schemes from palette.json (tools/build-union.py),
-#      checked against Union's property list (tools/check-union.py)
-#   9. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
-#  10. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
+#   8. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
+#   9. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
-#  11. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
+#  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
 #      lets a mark stand over its edges (tools/check-overhang.py)
-#  12. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
+#  11. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
-#  13. Busy buttons keep their focus ring above the marching stripes, in four themes
+#  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -60,8 +58,6 @@ tools/check-qml.sh
 kimai/kit/bin/build-assets.sh >/dev/null
 kimai/kit/bin/lint.sh
 tools/knust-zip.test.sh
-python3 tools/build-union.py
-python3 tools/check-union.py
 python3 .design-sync/make-bundle.py
 # -s keeps the venv's python link: resolved, it named the system Python, without Playwright
 KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/python)}"
