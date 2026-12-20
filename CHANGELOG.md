@@ -9,7 +9,7 @@ per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELO
 
 ### English
 
-A bento of tiles for start pages and a thumb bar, captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile and a heat grid that opens and updates in a fraction of the time.
+A bento of tiles for start pages and a thumb bar, captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile, a heat grid that opens and updates in a fraction of the time, and for the web a shelf, a cover wall, an album hero, lyrics lines and more for a music collection.
 
 #### New
 - Parts for Kontor (a web interface for a music collection), web only: a shelf (`.shelf`, `.shelf-board`, `.spines` with a link or button per spine, `--c`, `--w`, `--h`, `.shelf-tip`), a cover wall (`.cover-wall`, `.cover`, `.cover-cell`, `.strip-covers`), an album hero that is dark in both themes with text kept at 4.5:1 or more (`.hero-album`), lyrics lines (`.lyrics`), finds (`.finds`), a picture comparison (`.versus`), path blocks and a folder tree (`.path-blocks`, `.dirtree`). Covers are `.cover-art`.
@@ -55,7 +55,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ### Deutsch
 
-Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel und eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert.
+Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel, eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert, und fürs Web ein Regal, eine Coverwand, ein Albumkopf, Lyrics-Zeilen und mehr für eine Musiksammlung.
 
 #### Neu
 - Bausteine für Kontor (eine Weboberfläche für eine Musiksammlung), nur Web: ein Regal (`.shelf`, `.shelf-board`, `.spines` mit einem Link oder Knopf je Rücken, `--c`, `--w`, `--h`, `.shelf-tip`), eine Coverwand (`.cover-wall`, `.cover`, `.cover-cell`, `.strip-covers`), ein Albumkopf, der in beiden Themes dunkel bleibt und dessen Text mindestens 4,5:1 hält (`.hero-album`), Lyrics-Zeilen (`.lyrics`), Befunde (`.finds`), ein Bildvergleich (`.versus`), Pfadblöcke und ein Ordnerbaum (`.path-blocks`, `.dirtree`). Cover sind `.cover-art`.

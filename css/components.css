@@ -665,10 +665,12 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .banner::before,.banner::after{left:-33.94px;animation:k-march-l 1.4s linear infinite}
   [aria-busy="true"]:not(html,body,dialog,.dialog,[role="dialog"],button,.btn)>:not(.runner,.loading,.loader,.progress-bar,.btn-row,.btn-status){transition:opacity var(--dur) .15s}
   .is-pending::after{animation:k-show 0s .15s forwards,k-run 1.8s linear .15s infinite}
-  /* Kontor parts: spines and covers lift on hover or focus */
+  /* Kontor parts: spines and covers lift on hover or focus; with reduced motion they stay put (the focus ring remains) */
   .spines>:is(a,button){transition:transform var(--dur-fast)}
+  .spines>:is(a,button):is(:hover,:focus-visible){transform:translateY(-9px)}
+  .spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
   .cover .cover-art{transition:transform var(--dur-fast)}
-  .cover:hover .cover-art{transform:translateY(-4px)}
+  .cover:is(:hover,:focus-visible) .cover-art{transform:translateY(-4px)}
   /* Segment display (A10): a segment switches on like a lamp when it gets .on; --i staggers a row */
   .progress-segs>i.on{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 60ms)}
   a.feat{transition:--chamfer var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
@@ -2286,7 +2288,7 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 .chart a:focus-visible .ev{stroke:var(--focus);stroke-width:4;stroke-dasharray:none;vector-effect:non-scaling-stroke}
 .chart text.is-late{fill:var(--warn)}
 
-/* ── Kontor parts (1.87): shelf, cover wall, album hero, lyrics, finds, versus, path blocks, tree ──
+/* ── Kontor parts (1.86): shelf, cover wall, album hero, lyrics, finds, versus, path blocks, tree ──
    Cover colours are data: the app sets --c (a spine, a path block) or the background of .cover-art.
    .shelf > .shelf-tools, .shelf-board (button = decade, .spines > a|button[--c,--w,--h][.is-lean], .num), .legend
    .shelf-tip (the app positions it, fixed): .cover-art, text
@@ -2302,17 +2304,15 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 .shelf-tools{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
 .shelf-board{display:grid;grid-template-columns:3.6rem minmax(0,1fr) 3.4rem;gap:.7rem;align-items:end}
 .shelf-board+.shelf-board{margin-top:.55rem}
-.shelf-board>button{background:none;border:0;padding:0 0 .25rem;text-align:left;cursor:pointer;color:var(--fg2);font-family:var(--font-heading);font-weight:700;font-size:1.25rem}
-.shelf-board>button:hover{color:var(--fg0)}
-.shelf-board>button:focus-visible{outline:2px solid var(--focus)}
+.shelf-board>:is(a,button){background:none;border:0;text-decoration:none;padding:0 0 .25rem;text-align:left;cursor:pointer;color:var(--fg2);font-family:var(--font-heading);font-weight:700;font-size:1.25rem}
+.shelf-board>:is(a,button):hover{color:var(--fg0)}
+.shelf-board>:is(a,button):focus-visible{outline:2px solid var(--focus)}
 .shelf-board>.num{padding-bottom:.35rem;text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--fg3)}
 .spines{display:flex;align-items:flex-end;height:3.5rem;border-bottom:5px solid var(--bg2)}
 .spines>:is(a,button){display:block;flex:none;width:var(--w,.5rem);height:var(--h,100%);max-height:100%;padding:0;border:0;background:var(--c,var(--bg2));
   box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointer}
-.spines>:is(a,button):hover{transform:translateY(-9px)}
-.spines>:is(a,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px;transform:translateY(-9px);position:relative;z-index:1}
+.spines>:is(a,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px;position:relative;z-index:1}
 .spines>.is-lean{transform:rotate(5deg);transform-origin:0 100%;margin-right:3px}
-.spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
 .shelf>.legend{margin-top:.9rem}
 .shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
 .shelf-tip[hidden]{display:none}
@@ -2337,7 +2337,7 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 
 /* Album hero: the cover lights the head. The stage is dark in both themes, so the text roles are
    set to their dark values here. The wash over the glow keeps text above 4.5:1 even on a white cover. */
-.hero-album{--bg-void:#141312;--bg-hard:#1d2021;--bg1:#3c3836;--bg2:#504945;--fg0:#fbf1c7;--fg1:#ebdbb2;--fg3:#a89984;--scrim:rgba(20,19,18,.62);
+.hero-album{--bg-void:#141312;--bg-hard:#1d2021;--bg1:#3c3836;--bg2:#504945;--fg0:#fbf1c7;--fg1:#ebdbb2;--fg3:#a89984;--cyan:#5ccfc4;--focus:var(--cyan);--scrim:rgba(20,19,18,.62);
   position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
 .hero-album>.hero-glow{position:absolute;inset:-30%;z-index:-2;filter:blur(48px) saturate(1.4)}
 .hero-glow>.cover-art{height:100%;aspect-ratio:auto}
@@ -2347,6 +2347,8 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 .hero-body h1{margin:0;color:var(--fg0);font-family:var(--font-heading);font-weight:700;font-size:clamp(2rem,5.5vw,3.9rem);line-height:.98;overflow-wrap:anywhere}
 .hero-body p{margin:.5rem 0 0;color:var(--fg1)}
 .hero-body .btn-row{margin-top:1.2rem}
+.hero-body .btn-outline{--bc:var(--fg3)}
+:root[data-kante="light"] .hero-body .btn-outline{border-color:var(--fg3)} /* beats the 1px --bg2 edge of Kante Light */
 @media(max-width:640px){.hero-body{grid-template-columns:minmax(0,1fr);gap:1.2rem}.hero-body>.cover-art{width:min(62%,15rem)}}
 
 /* Lyrics: time and line, the current line marked */
