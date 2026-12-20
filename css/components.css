@@ -2294,7 +2294,7 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
    .shelf-tip (the app positions it, fixed): .cover-art, text
    .cover-wall > .cover (a) > .cover-art, b, small, em[.is-missing on .cover]; .cover-cell > label.check + .cover
    .hero-album > .hero-glow > .cover-art, .hero-body > .cover-art, div > h1, p, .btn-row
-   .lyrics > button[aria-current] > span.num, span;  .finds > .find > b, strong, p, div
+   .lyrics > button|p[aria-current] > span.num, span;  .finds > .find > b, strong, p, div
    .versus > figure, b, figure;  .path-blocks > span[--c], i;  .dirtree li > span.dir, ul */
 .cover-art{display:block;width:100%;aspect-ratio:1;background:var(--c,var(--bg-hard))}
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
