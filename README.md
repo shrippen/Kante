@@ -869,8 +869,8 @@ From Klappe: a caption halo for plans, an edge grip for a folded column, a scale
 | Shelf tooltip | `.shelf-tip` (`hidden` hides it): fixed, the app sets `left` and `top` (on hover and on focus); holds a `.cover-art` and text | – |
 | Cover wall | `.cover-wall` (auto-filling grid) > `a.cover` > `.cover-art`, `b` (title), `small` (line under it), optional `em` (mark at the top right); `.is-missing` on `.cover` greys it. The picture lifts on hover and focus (not with reduced motion). Not `.wall-stage`, the screen wall of `kante-wall.js` | – |
 | Cover choice | `.cover-cell` > `label.check` (checkbox at the top left) + `a.cover`; a checked box outlines the cover in cyan. `.strip-covers`: four covers in a row | – |
-| Album hero | `.hero-album` > `.hero-glow` (a `.cover-art`, blurred) and `.hero-body` > `.cover-art`, a `div` with `h1`, `p`, `.btn-row` (main action `.btn-accent`, others `.btn-outline`). Dark in both themes (roles, `--cyan` and `--focus` are the dark values); a wash over the glow keeps the text at 4.5:1 or more even on a white cover. For a full-width head put it outside the page's column | – |
-| Lyrics lines | `.lyrics` > `button` > `span.num` (time), `span` (text); `aria-current="true"` marks the current line | – |
+| Album hero | `.hero-album` > `.hero-glow` (a `.cover-art`, blurred) and `.hero-body` > `.cover-art`, a `div` with `h1`, `p`, `.btn-row` (main action `.btn-accent`, others `.btn-outline`). Dark in every theme: roles, `--cyan` and `--focus` take the values of Kante dark, also in Gold; a wash over the glow keeps the text at 4.5:1 or more even on a white cover. For a full-width head put it outside the page's column | – |
+| Lyrics lines | `.lyrics` > `button` (a click jumps there) or `p` (only shown) > `span.num` (time), `span` (text); `aria-current="true"` marks the current line | – |
 | Finds | `.finds` > `.find` > `b` (the figure), `strong` (the finding), `p`, `div` (the action) | – |
 | Picture comparison | `.versus` > `figure` (`.cover-art`, `figcaption`), `b` (the arrow), `figure` | – |
 | Path blocks | `.path-blocks` > `span` (`--c` colours its lower edge), `i` (the separator) | – |

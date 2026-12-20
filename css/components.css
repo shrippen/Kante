@@ -2347,13 +2347,13 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 .hero-body h1{margin:0;color:var(--fg0);font-family:var(--font-heading);font-weight:700;font-size:clamp(2rem,5.5vw,3.9rem);line-height:.98;overflow-wrap:anywhere}
 .hero-body p{margin:.5rem 0 0;color:var(--fg1)}
 .hero-body .btn-row{margin-top:1.2rem}
-.hero-body .btn-outline{--bc:var(--fg3)}
 :root[data-kante="light"] .hero-body .btn-outline{border-color:var(--fg3)} /* beats the 1px --bg2 edge of Kante Light */
 @media(max-width:640px){.hero-body{grid-template-columns:minmax(0,1fr);gap:1.2rem}.hero-body>.cover-art{width:min(62%,15rem)}}
 
 /* Lyrics: time and line, the current line marked */
 .lyrics{display:grid;gap:.1rem;max-width:44rem}
-.lyrics>button{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem;align-items:baseline;width:100%;padding:.4rem .6rem;border:0;background:none;color:var(--fg3);text-align:left;font:inherit;font-size:1.18rem;cursor:pointer}
+.lyrics>:is(button,p){display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem;align-items:baseline;width:100%;margin:0;padding:.4rem .6rem;border:0;background:none;color:var(--fg3);text-align:left;font:inherit;font-size:1.18rem}
+.lyrics>button{cursor:pointer}
 .lyrics>button:hover{background:var(--tint-1)}
 .lyrics>button:focus-visible{outline:2px solid var(--focus)}
 .lyrics .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:.76rem}
