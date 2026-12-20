@@ -825,7 +825,7 @@ The keyboard view for Kontra's bass over MIDI (persona P5 Aylin, a keyboarder wh
 
 ### Added in Kante 1.86
 
-From Klappe: a caption halo for plans, an edge grip for a folded column, a scale bar for a plan, a picked marker in the track timeline that the keys move and a table header that sorts. From Klecks: room for pictures in an option tile. For Klappe Companion and Mitori: a bento for start pages and a thumb bar.
+From Klappe: a caption halo for plans, an edge grip for a folded column, a scale bar for a plan, a picked marker in the track timeline that the keys move and a table header that sorts. From Klecks: room for pictures in an option tile. For Klappe Companion and Mitori: a bento for start pages and a thumb bar. From Kontor (a web interface for a music collection): a shelf of spines, a cover wall, an album hero, lyrics lines, finds, a picture comparison, path blocks and a folder tree (web only).
 
 | Element | Web | QML |
 |---|---|---|
@@ -863,6 +863,18 @@ From Klappe: a caption halo for plans, an edge grip for a folded column, a scale
 | Calendar heatmap: days counted, not dated | – | `KanteCalendarHeatmap` counts its days from the first one instead of making a JS `Date` per day, twice (days and month names): half a year 17 → 8 ms to create, five years (Mitori's All years) 174 → 69 ms. A `Date` is made only where a date is formatted (tooltip, screen reader names). Same days, shown days and month names as before, checked against `Date` across leap days, summer time, new year and both first weekdays (`qml/tests/tst_kante_heatdays.qml`); `cells` entries now hold `year`, `month` (0–11) and `day` instead of `date` |
 | Month grid: lighter cells | – | `KanteCalendarGrid` works out the day font once instead of per cell and builds a day's dots and holiday or absence bar only on the days that have them: about 6.2 → 4.7 ms per month (same picture, pixel for pixel). Measure with `qml/perf/tst_calendar_perf.qml` |
 | Chart read-out and teleprinter: less main thread | `shrippen.js` parses a chart's line points, labels and values once per element and text instead of on every pointer move: three lines of 3000 points took 1.4 ms a move, now 0.1 ms; a changed attribute is parsed anew. The teleprinter reads all label heights before it empties them: 60 labels forced 65 layouts at load, now 7. `tools/check-js-speed.py` (in `build.sh` with Playwright) keeps both under a budget | – |
+| Cover art | `.cover-art` | – (a square, `--c` or a picture inside; the base of the parts below) |
+| Shelf | `.shelf` > `.shelf-tools`, `.shelf-board` (an `a` or `button` with the group, `.spines`, `.num` with the count), `.legend` | – |
+| Spine | `.spines` > `a` or `button` with `--c` (colour), `--w` (width, default .5rem), `--h` (height, default the board's; at most the board's) and an `aria-label` (the name); `.is-lean` leans the last one. Hover and focus lift it (only without reduced motion), the focus ring is `--focus` | – |
+| Shelf tooltip | `.shelf-tip` (`hidden` hides it): fixed, the app sets `left` and `top` (on hover and on focus); holds a `.cover-art` and text | – |
+| Cover wall | `.cover-wall` (auto-filling grid) > `a.cover` > `.cover-art`, `b` (title), `small` (line under it), optional `em` (mark at the top right); `.is-missing` on `.cover` greys it. The picture lifts on hover and focus (not with reduced motion). Not `.wall-stage`, the screen wall of `kante-wall.js` | – |
+| Cover choice | `.cover-cell` > `label.check` (checkbox at the top left) + `a.cover`; a checked box outlines the cover in cyan. `.strip-covers`: four covers in a row | – |
+| Album hero | `.hero-album` > `.hero-glow` (a `.cover-art`, blurred) and `.hero-body` > `.cover-art`, a `div` with `h1`, `p`, `.btn-row` (main action `.btn-accent`, others `.btn-outline`). Dark in every theme: roles, `--cyan` and `--focus` take the values of Kante dark, also in Gold; a wash over the glow keeps the text at 4.5:1 or more even on a white cover. For a full-width head put it outside the page's column | – |
+| Lyrics lines | `.lyrics` > `button` (a click jumps there) or `p` (only shown) > `span.num` (time), `span` (text); `aria-current="true"` marks the current line | – |
+| Finds | `.finds` > `.find` > `b` (the figure), `strong` (the finding), `p`, `div` (the action) | – |
+| Picture comparison | `.versus` > `figure` (`.cover-art`, `figcaption`), `b` (the arrow), `figure` | – |
+| Path blocks | `.path-blocks` > `span` (`--c` colours its lower edge), `i` (the separator) | – |
+| Folder tree | `ul.dirtree` > `li` > `span.dir`, nested `ul` | – |
 
 ### Added in Kante 1.85
 
