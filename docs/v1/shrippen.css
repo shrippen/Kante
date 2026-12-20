@@ -1058,6 +1058,10 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
   .banner::before,.banner::after{left:-33.94px;animation:k-march-l 1.4s linear infinite}
   [aria-busy="true"]:not(html,body,dialog,.dialog,[role="dialog"],button,.btn)>:not(.runner,.loading,.loader,.progress-bar,.btn-row,.btn-status){transition:opacity var(--dur) .15s}
   .is-pending::after{animation:k-show 0s .15s forwards,k-run 1.8s linear .15s infinite}
+  /* Kontor parts: spines and covers lift on hover or focus */
+  .spines>:is(a,button){transition:transform var(--dur-fast)}
+  .cover .cover-art{transition:transform var(--dur-fast)}
+  .cover:hover .cover-art{transform:translateY(-4px)}
   /* Segment display (A10): a segment switches on like a lamp when it gets .on; --i staggers a row */
   .progress-segs>i.on{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 60ms)}
   a.feat{transition:--chamfer var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
@@ -2674,3 +2678,95 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 .chart a:focus-visible:has(.ev){outline:none}
 .chart a:focus-visible .ev{stroke:var(--focus);stroke-width:4;stroke-dasharray:none;vector-effect:non-scaling-stroke}
 .chart text.is-late{fill:var(--warn)}
+
+/* ── Kontor parts (1.87): shelf, cover wall, album hero, lyrics, finds, versus, path blocks, tree ──
+   Cover colours are data: the app sets --c (a spine, a path block) or the background of .cover-art.
+   .shelf > .shelf-tools, .shelf-board (button = decade, .spines > a|button[--c,--w,--h][.is-lean], .num), .legend
+   .shelf-tip (the app positions it, fixed): .cover-art, text
+   .cover-wall > .cover (a) > .cover-art, b, small, em[.is-missing on .cover]; .cover-cell > label.check + .cover
+   .hero-album > .hero-glow > .cover-art, .hero-body > .cover-art, div > h1, p, .btn-row
+   .lyrics > button[aria-current] > span.num, span;  .finds > .find > b, strong, p, div
+   .versus > figure, b, figure;  .path-blocks > span[--c], i;  .dirtree li > span.dir, ul */
+.cover-art{display:block;width:100%;aspect-ratio:1;background:var(--c,var(--bg-hard))}
+.cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Shelf: one board per group, one spine per entry */
+.shelf{padding:1.2rem 1.2rem .9rem;background:var(--bg-panel);clip-path:var(--cut-shape);--cut:22px}
+.shelf-tools{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.shelf-board{display:grid;grid-template-columns:3.6rem minmax(0,1fr) 3.4rem;gap:.7rem;align-items:end}
+.shelf-board+.shelf-board{margin-top:.55rem}
+.shelf-board>button{background:none;border:0;padding:0 0 .25rem;text-align:left;cursor:pointer;color:var(--fg2);font-family:var(--font-heading);font-weight:700;font-size:1.25rem}
+.shelf-board>button:hover{color:var(--fg0)}
+.shelf-board>button:focus-visible{outline:2px solid var(--focus)}
+.shelf-board>.num{padding-bottom:.35rem;text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--fg3)}
+.spines{display:flex;align-items:flex-end;height:3.5rem;border-bottom:5px solid var(--bg2)}
+.spines>:is(a,button){display:block;flex:none;width:var(--w,.5rem);height:var(--h,100%);max-height:100%;padding:0;border:0;background:var(--c,var(--bg2));
+  box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointer}
+.spines>:is(a,button):hover{transform:translateY(-9px)}
+.spines>:is(a,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px;transform:translateY(-9px);position:relative;z-index:1}
+.spines>.is-lean{transform:rotate(5deg);transform-origin:0 100%;margin-right:3px}
+.spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
+.shelf>.legend{margin-top:.9rem}
+.shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
+.shelf-tip[hidden]{display:none}
+.shelf-tip>.cover-art{width:3.6rem;flex:none}
+.shelf-tip small{color:var(--fg3)}
+
+/* Cover wall (not .wall-stage, the screen wall of kante-wall.js) */
+.cover-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,10.5rem),1fr));gap:1.3rem 1rem}
+.cover{position:relative;display:block;color:inherit;text-decoration:none;min-width:0}
+.cover:hover{text-decoration:none}
+.cover:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.cover b,.cover small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover b{margin-top:.55rem;font-weight:500;font-size:.92rem;color:var(--fg0)}
+.cover small{font-size:.8rem;color:var(--fg3)}
+.cover em{position:absolute;right:0;top:0;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
+.cover.is-missing .cover-art{opacity:.28;filter:grayscale(1)}
+.cover.is-missing em{color:var(--warn)}
+.cover-cell{position:relative;min-width:0}
+.cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
+.cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
+.strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+
+/* Album hero: the cover lights the head. The stage is dark in both themes, so the text roles are
+   set to their dark values here. The wash over the glow keeps text above 4.5:1 even on a white cover. */
+.hero-album{--bg-void:#141312;--bg-hard:#1d2021;--bg1:#3c3836;--bg2:#504945;--fg0:#fbf1c7;--fg1:#ebdbb2;--fg3:#a89984;--scrim:rgba(20,19,18,.62);
+  position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
+.hero-album>.hero-glow{position:absolute;inset:-30%;z-index:-2;filter:blur(48px) saturate(1.4)}
+.hero-glow>.cover-art{height:100%;aspect-ratio:auto}
+.hero-album::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-void) 78%,transparent),color-mix(in srgb,var(--bg-void) 88%,transparent))}
+.hero-body{display:grid;grid-template-columns:minmax(9rem,17rem) minmax(0,1fr);gap:2rem;align-items:end;max-width:var(--max-w-wide);margin:0 auto;padding:0 var(--gutter)}
+.hero-body>.cover-art{box-shadow:0 18px 50px var(--scrim)}
+.hero-body h1{margin:0;color:var(--fg0);font-family:var(--font-heading);font-weight:700;font-size:clamp(2rem,5.5vw,3.9rem);line-height:.98;overflow-wrap:anywhere}
+.hero-body p{margin:.5rem 0 0;color:var(--fg1)}
+.hero-body .btn-row{margin-top:1.2rem}
+@media(max-width:640px){.hero-body{grid-template-columns:minmax(0,1fr);gap:1.2rem}.hero-body>.cover-art{width:min(62%,15rem)}}
+
+/* Lyrics: time and line, the current line marked */
+.lyrics{display:grid;gap:.1rem;max-width:44rem}
+.lyrics>button{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem;align-items:baseline;width:100%;padding:.4rem .6rem;border:0;background:none;color:var(--fg3);text-align:left;font:inherit;font-size:1.18rem;cursor:pointer}
+.lyrics>button:hover{background:var(--tint-1)}
+.lyrics>button:focus-visible{outline:2px solid var(--focus)}
+.lyrics .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:.76rem}
+.lyrics>[aria-current="true"]{color:var(--fg0);background:var(--cyan-tint);box-shadow:inset var(--line-edge) 0 0 var(--cyan)}
+
+/* Finds: a figure, the finding, the action */
+.finds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}
+.find{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem 1.1rem;background:var(--bg-panel);clip-path:var(--cut-shape);--cut:14px}
+.find>b{font:700 2.6rem/1 var(--font-heading);color:var(--fg0)}
+.find>strong{color:var(--fg1);font-weight:500}
+.find>p{margin:0;flex:1;color:var(--fg3);font-size:.86rem}
+
+/* Versus: two pictures side by side */
+.versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1rem;align-items:center;max-width:34rem}
+.versus>figure{margin:0}
+.versus figcaption{margin-top:.5rem;font-size:.84rem;color:var(--fg2)}
+.versus>b{font:700 1.5rem var(--font-heading);color:var(--fg3)}
+
+/* Path blocks and tree: a folder rule as blocks, its result as a tree */
+.path-blocks{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch;font-family:var(--font-mono);font-size:.84rem}
+.path-blocks>span{padding:.45rem .7rem;background:var(--bg1);color:var(--fg1);border-bottom:3px solid var(--c,var(--bg2))}
+.path-blocks>i{align-self:center;padding:0 .2rem;font-style:normal;color:var(--fg3)}
+.dirtree{margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-wrap:anywhere}
+.dirtree ul{margin:0 0 0 .5rem;padding:0 0 0 1.1rem;list-style:none;border-left:1px solid var(--bg2)}
+.dirtree .dir{color:var(--fg0)}

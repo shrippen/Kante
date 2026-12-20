@@ -823,6 +823,25 @@ The keyboard view for Kontra's bass over MIDI (persona P5 Aylin, a keyboarder wh
 | Keyboard | – | `KanteKeyboard`: keys `low`..`high`; `noteNames`, `middleCOctave`; `keyNames` CKeys (default: "C2" on every C), WhiteKeys, None; `markers` [{midi, role, label, cents}] with a shape per role as on `KanteFretboard` (`current` filled square and the key tinted, `next` hollow square, `root` diamond, `scale` round dot; `label` inside) and the note states `hit`, `wrong`, `missed`, `early`, `late`, `offpitch` as `KanteNoteMark` signs (offpitch with its cents); markers outside the range are left out. White keys in the lighter of ground and text colour, black keys in the darker, so it reads as a piano in dark and light. `interactive` (default false, a display like the other instrument components): Tab focus, Left / Right, Home / End move a cyan focus ring (`focusKey`), Enter / Space or a click fire `activated(midi)`. Screen readers hear the markers ("Aktuell: D2; Nächste: E2"; `roleNames`, `markerText`) |
 | Key lane | – | `KanteKeyLane`: falling notes over the keys, `KanteTabLane`'s twin for keys: `notes` [{time, duration, midi, state, label, cents}] (the tab lane's notes with `midi` instead of string and fret), `position`, `pixelsPerSecond`, `playLine` (0..1 from the bottom, default 0.2 as the lane), `bars` (with `number`), `loopStart` / `loopEnd`, `marks` Full / Quiet / Off, `showCents`, `setNoteState(index, state[, cents])`, `resetStates()`, `stateOf(i)`, `centsOf(i)`, `stateRevision`, `nextIndex`. Same width, `low` and `high` as a `KanteKeyboard` below it: its columns stand over the keys. A note is a block in its key's column with a square head at its onset (key name or `label` on it, `names`), pending in `noteColor` (info), states by sign as on the lane. Black key columns tinted, a line at every C. Same speed design as the lane: one moving strip, note visuals made asynchronously near the view; signs only while their head is in view (the software renderer does not clip a Shape) |
 
+### Added in Kante 1.87
+
+From Kontor (a web interface for a music collection): a shelf of spines, a cover wall, an album hero, lyrics lines, a finds card, a picture comparison, path blocks and a folder tree. Web only. Cover colours are data: the app sets `--c` or the `background` of `.cover-art`; everything else uses roles. Motion (a lift on hover) is in the `prefers-reduced-motion: no-preference` block.
+
+| Element | Web | QML |
+|---|---|---|
+| Cover art | `.cover-art` | – (a square, `--c` or a picture inside; the base of the parts below) |
+| Shelf | `.shelf` > `.shelf-tools`, `.shelf-board` (a `button` with the group, `.spines`, `.num` with the count), `.legend` | – |
+| Spine | `.spines` > `a` or `button` with `--c` (colour), `--w` (width, default .5rem), `--h` (height, default the board's; at most the board's) and an `aria-label` (the name); `.is-lean` leans the last one. Hover and focus lift it, the focus ring is `--focus` | – |
+| Shelf tooltip | `.shelf-tip` (`hidden` hides it): fixed, the app sets `left` and `top` (on hover and on focus); holds a `.cover-art` and text | – |
+| Cover wall | `.cover-wall` (auto-filling grid) > `a.cover` > `.cover-art`, `b` (title), `small` (line under it), optional `em` (mark at the top right); `.is-missing` on `.cover` greys it. Not `.wall-stage`, the screen wall of `kante-wall.js` | – |
+| Cover choice | `.cover-cell` > `label.check` (checkbox at the top left) + `a.cover`; a checked box outlines the cover in cyan. `.strip-covers`: four covers in a row | – |
+| Album hero | `.hero-album` > `.hero-glow` (a `.cover-art`, blurred) and `.hero-body` > `.cover-art`, a `div` with `h1`, `p`, `.btn-row`. Dark in both themes (its text roles are the dark values); a wash over the glow keeps the text at 4.5:1 or more even on a white cover. For a full-width head put it outside the page's column | – |
+| Lyrics lines | `.lyrics` > `button` > `span.num` (time), `span` (text); `aria-current="true"` marks the current line | – |
+| Finds | `.finds` > `.find` > `b` (the figure), `strong` (the finding), `p`, `div` (the action) | – |
+| Picture comparison | `.versus` > `figure` (`.cover-art`, `figcaption`), `b` (the arrow), `figure` | – |
+| Path blocks | `.path-blocks` > `span` (`--c` colours its lower edge), `i` (the separator) | – |
+| Folder tree | `ul.dirtree` > `li` > `span.dir`, nested `ul` | – |
+
 ### Added in Kante 1.86
 
 From Klappe: a caption halo for plans, an edge grip for a folded column, a scale bar for a plan, a picked marker in the track timeline that the keys move and a table header that sorts. From Klecks: room for pictures in an option tile. For Klappe Companion and Mitori: a bento for start pages and a thumb bar.
