@@ -68,6 +68,15 @@ TestCase {
         }
     }
 
+    // Material's button box has a vertical padding of 2, which wins over `padding`: the buttons
+    // stood on the dialog's lower edge (Klappe Companion on a phone).
+    function test_buttonsKeepOffTheLowerEdge() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const dialog = createTemporaryObject(dialogs, tc, { standardButtons: Dialog.Ok, padding: 24 })
+        dialog.footer.verticalPadding = 2
+        compare(dialog.footer.bottomPadding, 24)
+    }
+
     function test_fitMeasuresOwnContentItem() {
         const dialog = createTemporaryObject(formDialogs, tc)
         compare(dialog.contentWidth, dialog.contentItem.implicitWidth)

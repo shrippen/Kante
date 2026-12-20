@@ -344,6 +344,8 @@ QQC2.Dialog {
         alignment: Qt.AlignRight
         spacing: Kirigami.Units.smallSpacing
         padding: control.padding
+        // Material's button box sets a vertical padding of 2, which `padding` does not replace.
+        bottomPadding: control.padding
         background: null
         // Cancel before the red button (lmix rule 1): whoever reads from the left meets
         // the way out first.

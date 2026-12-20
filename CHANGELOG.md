@@ -44,6 +44,7 @@ A bento of tiles for start pages and a thumb bar, captions on a plan that stay r
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 
 #### Fixed
+- `KanteDialog`: the buttons keep the dialog's padding below them also where the platform's button box sets a vertical padding of its own (Material, on Android); they stood on the lower edge.
 - `KanteTile`: its height follows the width a grid gives it; before, the caption lay over the picture of a stretched tile. An app that added the missing part itself (`implicitHeight + (width - implicitWidth) / stageAspect`) must now use `implicitHeight` alone.
 - The bar of a `KanteCard` without a cut corner (System) ends with the card; it stood out by 4 px on the right.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
@@ -88,6 +89,7 @@ Ein Bento aus Kacheln für Startseiten und eine Daumenleiste, Beschriftungen auf
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 
 #### Behoben
+- `KanteDialog`: Unter den Schaltflächen bleibt der Abstand des Dialogs auch dort, wo die Schaltflächenleiste der Plattform einen eigenen senkrechten Abstand setzt (Material, auf Android); sie standen auf der unteren Kante.
 - `KanteTile`: Die Höhe folgt der Breite, die ein Raster ihr gibt; vorher lag die Beschriftung einer gestreckten Kachel über dem Bild. Eine App, die den fehlenden Teil selbst dazurechnet (`implicitHeight + (width - implicitWidth) / stageAspect`), nimmt jetzt nur noch `implicitHeight`.
 - Der Balken einer `KanteCard` ohne geschnittene Ecke (System) endet mit der Karte; er ragte rechts 4 px hinaus.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
