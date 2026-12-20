@@ -125,6 +125,8 @@ QQC2.Dialog {
         anchors.left: parent ? parent.left : undefined
         anchors.leftMargin: parent ? parent.padding : 0
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+        // In the middle of the room between the paddings, where the standard buttons stand.
+        anchors.verticalCenterOffset: parent ? (parent.topPadding - parent.bottomPadding) / 2 : 0
         spacing: Kirigami.Units.smallSpacing
     }
     // The buttons placed so far: one no longer in footerStart leaves the footer again.

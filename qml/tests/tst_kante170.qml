@@ -77,6 +77,28 @@ TestCase {
         compare(dialog.footer.bottomPadding, 24)
     }
 
+    Component {
+        id: startDialogs
+        KanteDialog {
+            padding: 24
+            standardButtons: Dialog.Close
+            footerStart: KanteButton { text: "Own" }
+            Label { text: "Hello" }
+        }
+    }
+
+    function test_ownButtonsStandBesideTheStandardOnes() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const dialog = createTemporaryObject(startDialogs, tc)
+        dialog.footer.verticalPadding = 2
+        dialog.open()
+        tryVerify(() => dialog.opened)
+        const middle = item => item.mapToItem(dialog.footer, 0, item.height / 2).y
+        tryCompare(dialog.standardButton(Dialog.Close), "visible", true)
+        fuzzyCompare(middle(dialog.footerStart[0]), middle(dialog.standardButton(Dialog.Close)), 1)
+        dialog.close()
+    }
+
     function test_fitMeasuresOwnContentItem() {
         const dialog = createTemporaryObject(formDialogs, tc)
         compare(dialog.contentWidth, dialog.contentItem.implicitWidth)
