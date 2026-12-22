@@ -107,12 +107,7 @@ Rectangle {
                 title: "navigation"
                 KanteTabBar { model: ["Alle", "Prüfen", "Fertig"]; counts: [42, 7, 35] }
                 KanteSegmented { model: ["Raster", "Liste", "Bühne"] }
-                KanteSteps { model: ["Einlesen", "Erkennen", "Prüfen", "Übergeben"]; current: 2 }
-                // A skipped step shows a dash, not the check (1.49).
-                KanteSteps { model: ["Instrument", "Eingang", "Latenz", "Fertig"]; current: 3; skipped: [2] }
-                KanteSteps { model: ["Name", "Herkunft", "Beruf"]; current: 0; reached: [1]; Component.onCompleted: celebrate(1, "すごい!", "Tanaka") }
-                // Clickable steps, one failed (an error shows in shape and colour).
-                KanteSteps { model: ["Einlesen", "Erkennen", "Prüfen", "Übergeben"]; current: 2; clickable: true; errors: [1] }
+                GallerySteps {}
                 // Page bar at the window's foot: busy dots by kind, a picture area (stage) and an action at the right end.
                 KantePageBar {
                     Layout.fillWidth: true
