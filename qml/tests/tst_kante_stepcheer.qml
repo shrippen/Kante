@@ -26,14 +26,42 @@ TestCase {
     }
     Component { id: spyComponent; SignalSpy { } }
 
-    // Without the new properties the steps are as before: same height, no card.
+    // Unused, the steps are as before: as high as their first step, no card, nothing reached.
     function test_unusedChangesNothing() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         const s = createTemporaryObject(stepsComponent, tc)
-        const plain = createTemporaryObject(stepsComponent, tc)
-        compare(s.implicitHeight, plain.implicitHeight)
+        compare(s.implicitHeight, findChild(s, "step0").height)
         compare(s.cheer, "")
-        verify(s.implicitHeight > 0)
+        compare(s.reached.length, 0)
+        const names = [0, 1, 2].map(i => findChild(s, "step" + i).Accessible.name)
+        compare(names[0], "Schritt 1 von 3: Name, aktuell")
+        compare(names[1], "Schritt 2 von 3: Origin, offen")
+    }
+
+    // A banner without slim keeps its stripes and shows no link.
+    function test_plainBannerUnchanged() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const b = createTemporaryObject(bannerComponent, tc, { linkText: "x" })
+        verify(!b.slim)
+        verify(!findChild(b, "bannerLink").visible)
+        verify(b.implicitHeight > KanteStyle.unit(40))
+    }
+
+    // The card is laid over: the steps keep their height during a cheer (nothing below moves).
+    function test_cheerTakesNoRoom() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const s = createTemporaryObject(stepsComponent, tc, { cheerTime: 300 })
+        const before = s.implicitHeight
+        s.celebrate(1, "Sugoi!", "Tanaka")
+        compare(s.implicitHeight, before)
+        compare(s.height, before)
+        tryCompare(s, "cheer", "", 2000)
+    }
+
+    // A reached step that is also the current one says both.
+    function test_reachedCurrentSaysBoth() {
+        const s = createTemporaryObject(stepsComponent, tc, { reached: [0] })
+        compare(findChild(s, "step0").Accessible.name, "Schritt 1 von 3: Name, aktuell, erledigt")
     }
 
     // A step later in the list is done while an earlier one is open, and is heard as done.
@@ -55,7 +83,7 @@ TestCase {
         compare(spy.signalArguments[0][0], 1)
         compare(s.cheer, "Sugoi!")
         compare(s.cheerAuthor, "Tanaka")
-        verify(s.implicitHeight > before)
+        compare(s.implicitHeight, before)
         s.celebrate(0, "Yatta!")
         compare(spy.count, 2)
         compare(spy.signalArguments[1][0], 0)
