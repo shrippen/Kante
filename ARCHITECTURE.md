@@ -92,7 +92,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
-| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; `KanteStyle.motion` in QML |
+| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
 | A theme or variant | `tokens/palette.json`, its block in `tokens/variables.src.css`, `KanteStyle`, the build scripts that list themes |
 | A proposal before it is built | `proposals/<year>-<month>-<name>/` |

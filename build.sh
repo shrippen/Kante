@@ -20,7 +20,8 @@
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
 #      lets a mark stand over its edges (tools/check-overhang.py)
 #  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
-#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
+#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright); transitions, moving and
+#      with reduced motion (tools/check-transitions.py)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
@@ -29,7 +30,7 @@ OUT=docs/v1
 mkdir -p "$OUT"
 python3 tools/build-variables.py
 python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
-cp js/shrippen.js "$OUT/shrippen.js"
+cat js/shrippen.js js/shrippen-motion.js > "$OUT/shrippen.js"
 # Vector maps: kante-map.js and the map libraries it loads on first use (map/)
 cp js/kante-map.js "$OUT/kante-map.js"
 # Wall display transitions (Kante.wall)
@@ -63,8 +64,9 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/check-clip.py
   "$KANTE_PY" tools/check-overhang.py
   "$KANTE_PY" tools/check-js-speed.py
+  "$KANTE_PY" tools/check-transitions.py
 else
-  echo "specimen, clip, overhang and script speed checks skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, overhang, script speed and transition checks skipped (no Playwright in \$KANTE_PY)"
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py

@@ -260,6 +260,15 @@ Every landing page imports these variables (or copies them):
 | Edit mode (L4) | `Kante.edit(box, on)` (class `.is-editing`) on a grid of `.tile`, `.feat` or `[data-editable]` | tier bars turn cyan, brackets appear one after the other |
 | Drop settles (L5) | `.is-picked`, `.drop-gap`, `.drop-cell`, then `Kante.settle(el, fromRect)` | the dropped element glides into its cell with a small overshoot |
 | Segment display (A10) | `.progress-segs > i` (`.on` lights a segment, `--i` staggers them, `data-tier`) | automatic |
+| Fold, menu, dialog | `.fold`, `.faq details`, `details.dropdown > .menu`, `.scrim > .dialog`, native `<dialog class="dialog">` | automatic; a fold needs `::details-content`, else it opens at once. A dialog put in anew (a swap inside an open scrim) rises again |
+| Out and in | `Kante.leave(el)` removes a toast (slides out) or a row (fades), `Kante.leave(el, 'hide')` hides a `.scrim`; `Kante.enter(row)` right after inserting it | what stands around glides to its new place; `leave` returns a promise |
+| Whole look changes | `Kante.wipe(function () { … })` around the switch of `data-theme` or `data-kante` | the new look moves in behind a 45° edge |
+| Tab panel | `[role="tab"][aria-controls]` in `.tabs` | the panel comes from the side its tab lies on |
+| Page to page | every page with `body > .nav` that links Kante, on the same origin | the nav stands, the rest changes (`@view-transition`, type `kante-page`) |
+| Section being read | links to `#sections` in `.nav-links` | a line glides under the link, which gets `aria-current="location"`; shown without motion too |
+| Charts draw themselves | `svg.chart` in the page at load: `.line` and `.bar` | once, when scrolled into view; charts and data that come later stand at once |
+| Small answers | `.copy-btn` (a tick), `.table` rows under the pointer (cyan stripe), `.progress-bar > i` (glides to its value), `aria-invalid="true"` and `.field-hint.is-error` (one nudge) | automatic |
+| Title and headings | `.hero h1` is cut open once at load; `.section h2` has a line that grows in | automatic |
 | Bar loads (A05) | `.feat` | automatic |
 | Counter (A06) | `.fact b` with a number | automatic |
 | Teleprinter (A07) | mono labels | add `data-type` |
@@ -883,6 +892,9 @@ From Klappe: a caption halo for plans, an edge grip for a folded column, a scale
 | Month grid: lighter cells | – | `KanteCalendarGrid` works out the day font once instead of per cell and builds a day's dots and holiday or absence bar only on the days that have them: about 6.2 → 4.7 ms per month (same picture, pixel for pixel). Measure with `qml/perf/tst_calendar_perf.qml` |
 | Chart read-out and teleprinter: less main thread | `shrippen.js` parses a chart's line points, labels and values once per element and text instead of on every pointer move: three lines of 3000 points took 1.4 ms a move, now 0.1 ms; a changed attribute is parsed anew. The teleprinter reads all label heights before it empties them: 60 labels forced 65 layouts at load, now 7. `tools/check-js-speed.py` (in `build.sh` with Playwright) keeps both under a budget | – |
 | Lighter web files | `docs/v1/shrippen.css` carries no comments (`tools/build-css.py`; 57 → 35 KB gzipped); read them in `css/` and `tokens/`. `fonts.css` loads WOFF2 first and TTF as the fallback (`tools/build-web-fonts.sh`, run by hand when a font changes; Rajdhani without Devanagari): 960 → 118 KB. An app that vendors Kante copies the `.woff2` files too. The scroll meter follows the page's scroll timeline (`animation-timeline: scroll(root)`), without it `shrippen.js` sets `--scroll` on `.nav-meter`: 58 layouts in 60 frames of scrolling, now 0 (`tools/check-js-speed.py`) | – |
+| The bar runs around the corner | `.feat`, `.tier-card`, `.hint-card`, `.callout`, `.toast`, `.dialog`, `.sheet`, `.palette`, `.login`, `.status`, `.flow-node`, `.faq details`, `.bulk-bar`, `.editbar`, `a.link-tile`, `.launch`: the colour bar goes on down the cut. `--edge` is its colour, `--edge-w` its height (4 px); a project that recolours `border-top` sets `--edge` too, one that gives the cut up (`clip-path:none`) also sets `background-image:none`. Cards (`.feat`, `.tier-card`) take a faint glow of the bar. Kante Gold keeps its gilded cuts | – |
+| Hero hatching, heading line | `.hero::after` draws fine 45° lines on the right, `.section h2::after` a short bar in `--primary`. Both are pseudo-elements now taken | – |
+| Transitions | `js/shrippen-motion.js` (part of the built `shrippen.js`) and the motion block; list under "Motion" above. Checked moving and with reduced motion by `tools/check-transitions.py` | – |
 | Cover art | `.cover-art` | – (a square, `--c` or a picture inside; the base of the parts below) |
 | Shelf | `.shelf` > `.shelf-tools`, `.shelf-board` (an `a` or `button` with the group, `.spines`, `.num` with the count), `.legend` | – |
 | Spine | `.spines` > `a` or `button` with `--c` (colour), `--w` (width, default .5rem), `--h` (height, default the board's; at most the board's) and an `aria-label` (the name); `.is-lean` leans the last one. Hover and focus lift it (only without reduced motion), the focus ring is `--focus` | – |
