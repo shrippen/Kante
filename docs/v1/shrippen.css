@@ -124,6 +124,7 @@
   --line-border: 1px;    /* borders and grid lines */
   --line-mark:   2px;    /* lines that mark: today, the picked day, the now line, underlines */
   --line-edge:   3px;    /* the colour edge of an entry (a calendar's or project's colour) */
+  --line-hatch:  6px;    /* stripe and gap of a hatched fill (i.rest); half of it for a small key */
   --level-wash:   6%;    /* tint levels of a data colour, for color-mix(): a tray */
   --level-fill:   12%;   /* free time, a draft */
   --level-strong: 22%;   /* a planned block */
@@ -767,7 +768,8 @@ a.feat:focus-visible::after{inset:6px;background:var(--brk)}
 /* ── App components (Companion-UI: review, edit, hand over) ─────────────
    Roles, not colours: they follow the theme (dark default, light via data-theme).
    Image stages are dark in BOTH themes (judging colour on a beige ground is
-   misleading), so they restore the dark values locally. Group colours:
+   misleading), so they restore the dark values locally (the colour labels' --red, --aqua … and the
+   revision colours too, so data-label and data-revision inside a stage read on it; QML: KanteStyle.stageLabelColor). Group colours:
    green = --aqua, yellow = --yellow, red = --red; status is never colour alone. */
 .stage,.tile-img,.strip button{--bg0:#282828;--bg1:#3c3836;--bg2:#504945;--bg-hard:#1d2021;--bg-void:#141312;
   --fg2:#d5c4a1;--fg3:#a89984;--aqua:#8ec07c;--yellow:#fabd2f;--red:#fb4934;--danger:var(--red);--warn:var(--orange);--info:var(--cyan);--blue:#83a598;--purple:#d3869b;--orange:#fe8019;--cyan:#5ccfc4;--cyan-tint:#1e2b2a;
@@ -1687,8 +1689,8 @@ button.list-row{width:100%;border:0;border-bottom:1px solid var(--bg1);backgroun
 .sumbar{display:flex;flex-direction:column;gap:.35rem}
 .sumbar>.progress-bar{height:12px}
 .sumbar>.progress-bar>i{background:var(--c,var(--primary));box-shadow:inset -2px 0 0 var(--bg1)}
-.sumbar>.progress-bar>i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 6px,transparent 6px 12px);box-shadow:none}
-.legend i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--bg2)}
+.sumbar>.progress-bar>i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 var(--line-hatch),transparent var(--line-hatch) calc(2 * var(--line-hatch)));box-shadow:none}
+.legend i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 calc(var(--line-hatch) / 2),transparent calc(var(--line-hatch) / 2) var(--line-hatch));box-shadow:inset 0 0 0 1px var(--bg2)}
 .sumbar-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;font-size:.84rem;color:var(--fg2)}
 .sumbar-line b{font-family:var(--font-mono);font-weight:500;color:var(--fg0);font-variant-numeric:tabular-nums}
 .sumbar-line [data-state="ok"],.sumbar-line [data-state="ok"] b{color:var(--aqua)}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kante for klang</title>
+<link rel="stylesheet" href="../../docs/v1/shrippen.css">
+</head>
+<body>
+<main style="max-width:60rem;margin:0 auto;padding:1.5rem 1rem;display:flex;flex-direction:column;gap:1.2rem">
+<h1>Kante for klang: QML gaps (Kante 1.87)</h1>
+<p>klang (an experimental music player, Qt Quick) copies Kante's QML module unchanged and solved these locally. They are QML only, except the hatched fill, which the web has as <code>i.rest</code> (1.48) and which now shares the token <code>--line-hatch</code>. Live: <code>qml/demo/Gallery.qml</code> (section 1.87); tests: <code>qml/tests/tst_kante_klang.qml</code>, <code>qml/tests/tst_kante_cardclip.qml</code>.</p>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Gap</th><th>klang needed</th><th>Added</th></tr></thead>
+<tbody>
+<tr><td>Card in a scroll area</td><td>Cards of the third row in Garten mode drew over the legend below the scroll area</td><td>Fix: <code>KanteCard</code> draws its Shape as a layer on the software renderer, so the area's clip applies</td></tr>
+<tr><td>Hatched fill</td><td>A "rest" or "unknown" share in a chart or layer</td><td><code>KanteHatch</code> (<code>color</code>, <code>background</code>, <code>step</code>, <code>framed</code>); token <code>shape.lines.hatch</code> = <code>--line-hatch</code> = <code>KanteStyle.hatchStep</code> (6 px)</td></tr>
+<tr><td>Hover tip for any item</td><td>A tip on a band in a chart, a point on a map, a house in a drawing, on hover and keyboard focus</td><td><code>KanteHoverTip</code> (<code>target</code>, <code>text</code>, <code>delay</code>, <code>enabled</code>, <code>shown</code>): the Kante popup card in Kante, the platform <code>ToolTip</code> elsewhere</td></tr>
+<tr><td>Canvas that follows the style</td><td><code>requestPaint()</code> wired to <code>KanteStyle.kind</code> and <code>light</code> by hand in every canvas</td><td><code>KanteCanvas</code> (<code>repaintOn</code> for the app's own values)</td></tr>
+<tr><td>Labels on a dark stage</td><td>The light theme's label colours are too dark on <code>stageColor</code></td><td><code>KanteStyle.stageLabelColor(name)</code>; the web's <code>.stage</code> already restores the dark values, now said in its comment</td></tr>
+<tr><td>Inline choice in text</td><td>A cloze: "Es ist [spät]. Ich bin [müde] ..." with tappable words (also for language learning)</td><td><code>KanteChoiceText</code> (<code>model</code> [{text}, {choices, index}], <code>chosen(part, index)</code>, <code>text</code>, <code>cycle(part)</code>)</td></tr>
+<tr><td>Legend marker shapes</td><td>A ring ("your range") against a filled point</td><td><code>KanteLegend.marker</code> and the item's <code>marker</code>: <code>fill</code>, <code>ring</code>, <code>line</code>, <code>hatch</code></td></tr>
+</tbody></table></div>
+</main>
+<script src="../../docs/v1/shrippen.js"></script>
+</body>
+</html>
