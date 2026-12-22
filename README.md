@@ -351,7 +351,8 @@ This replaces the `qt_add_resources` of `qml/Kante`. A Plasma widget has no buil
 
 | Part | Purpose |
 |---|---|
-| `KanteStyle` | Singleton: all colour, font and shape roles. `kind` System and KanteLight forward `Kirigami.Theme` colours; Kante reads `KantePalette` (dark, or "Leinen" when the platform theme is light; `preferDark` forces dark, e.g. Android Material Dark; `preferLight` forces Leinen, e.g. an app's style setting) |
+| `KanteStyle` | Singleton: all colour, font and shape roles. `kind` System and KanteLight forward `Kirigami.Theme` colours; Kante reads `KantePalette` (dark, or "Leinen" when the platform theme is light; `preferDark` forces dark, e.g. Android Material Dark; `preferLight` forces Leinen, e.g. an app's style setting). `corners`: `Cut` (default) or `Stepped`, see below |
+| `KanteOutline` | Singleton: the outline of every cut surface, `Cut` or `Stepped`, for a component that draws its own shape |
 | `KantePalette` | Generated from `tokens/palette.json` (`tools/build-qml.py`), never edited by hand |
 | `KanteFocusFollow` | Keeps the keyboard focus in view in a Flickable (1.49) |
 | `KanteFocusTrap` | Keeps Tab and Shift+Tab inside a sheet or overlay in the page while it is shown; the page behind is disabled or hidden, the focus goes back to `returnTo` (1.51) |
@@ -363,6 +364,10 @@ This replaces the `qt_add_resources` of `qml/Kante`. A Plasma widget has no buil
 | `KantePullToRefresh` | Pull to refresh for a `Kirigami.Page` with a `QQC2.ScrollView` |
 | `../KantePlasma` | `KantePlasmaButton`, `KantePlasmaToolButton`, `KantePlasmaHeading`: the same wrappers on PlasmaComponents3 / PlasmaExtras for Plasma widgets |
 | `fonts/` | Rajdhani 600/700, JetBrains Mono 400/500 (SIL OFL), loaded by `KanteStyle`, never installed; Bravura (SIL OFL, `OFL-Bravura.txt`), loaded only by the notation components (1.23) |
+
+### Stepped corners
+
+`KanteStyle.corners: KanteStyle.Corners.Stepped` ends every cut surface as a pixel stair instead of the slant, for an app whose pictures are pixel art; set it once, `Cut` is the default. All four corners go in by two steps of `KanteStyle.cornerStep` (4 px at a grid unit of 18), one step on a surface lower than 32 px; tabs step only their upper corners. The edges are whole pixels without antialiasing. Accent bar, border, focus ring, running light and the frames of a hovered, selected or picked tile follow the stair; the hover lift of a link card stays, the cut does not grow. Sizes and click areas are the same, with two exceptions: a menu or combo list with little padding gets up to two steps more above and below (`KantePopupSkin`), and a tile's picture stands one step in from the sides. Still square: everything in System; what has no cut (chips, check boxes, fields, the steps of `KanteSteps`, an empty state without a bar); the focus brackets of tiles and steps (`KanteBrackets`), which stand on the corners; the left edge bar of a `KantePath` node. A component with its own shape takes it from `KanteOutline.points`; what an app lays along a card's edge stays inside with `KanteOutline.reach`. Apps only: the web keeps the slant.
 
 ### Components added in Kante 1.4
 
