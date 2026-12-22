@@ -2,6 +2,13 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.9.2] — 2026-12-22
+
+### Behoben
+- `update_hint`: Auch eine gescheiterte Anfrage (kein Netz, unlesbare Antwort, abgebrochen) zählt für den Tag. Bisher
+  fragte dann jeder Seitenaufruf erneut nach `versions.json`. Eine schon bekannte neue Version bleibt dabei
+  sichtbar, auch nach einem HTTP-Fehler.
+
 ## [0.9.1] — 2026-10-29
 
 ### Behoben
