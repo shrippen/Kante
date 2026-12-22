@@ -165,6 +165,6 @@ KanteVectorscope 1.0 KanteVectorscope.qml
 KanteWaveform 1.0 KanteWaveform.qml
 KanteWeekTimeline 1.0 KanteWeekTimeline.qml
 KanteWeekView 1.0 KanteWeekView.qml
-KanteWindowScope 1.0 KanteWindowScope.qml
 KanteWheelGround 1.0 KanteWheelGround.qml
+KanteWindowScope 1.0 KanteWindowScope.qml
 KanteZoomWheel 1.0 KanteZoomWheel.qml
