@@ -85,9 +85,10 @@ FocusScope {
 
     Item {
         id: stage
-        x: 0
+        // A stepped card: one step in from the sides, or the picture fills the notches.
+        x: KanteOutline.reach(tile.width, tile.height, KanteStyle.chamferSmall) > 0 ? KanteStyle.cornerStep : 0
         y: KanteStyle.unit(4)
-        width: parent.width
+        width: parent.width - 2 * x
         height: width / tile.stageAspect
         clip: true
         opacity: tile.stale ? 0.55 : 1
