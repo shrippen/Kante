@@ -28,6 +28,17 @@
     {{ parent() }}
     {% include '@DemoBundle/_kit/assets.html.twig' with {kpu_part: 'js'} %}
     <script>
+        // Seit 0.10: Liste neben Karte. Leaflet bringt das Plugin mit und lädt es vor diesem Skript.
+        (function () {
+            const element = document.getElementById('kpu-demo-map');
+            if (typeof L === 'undefined') { return; }
+            const items = JSON.parse(element.dataset.items);
+            const map = L.map(element);
+            map.fitBounds(KimaiPluginUi.MapList.bounds(items), {padding: [20, 20], maxZoom: 15});
+            new KimaiPluginUi.MapList(map, items);
+        })();
+    </script>
+    <script>
         // Seiten-JS (nur Demo): auf die Auswahl reagieren und den Rückgängig-Toast direkt auslösen
         document.addEventListener('kpu:selection-change', function (event) {
             if (event.detail.form !== 'kpu-demo-bulk') { return; }
@@ -264,6 +275,25 @@
             <p class="mt-3 mb-0 d-flex align-items-center gap-2">{{ kit.map_pin('Studio Adlershof') }} Studio Adlershof</p>
         </div>
     </div>
+
+    {# ---------- Seit 0.10: Liste neben Karte (Zeichnen und Verknüpfen: Skript im javascripts-Block, braucht Leaflet) ---------- #}
+    {% set demo_places = [
+        {id: 1, label: 'Studio Adlershof', lat: 52.4343, lng: 13.5406, radius: 250, color: 'var(--knust-d3, var(--tblr-purple))'},
+        {id: 2, label: 'Hauptbahnhof', lat: 52.5251, lng: 13.3694, radius: 400},
+        {id: 3, label: 'Neuer Ort', lat: 52.4793, lng: 13.4390, radius: 600, provisional: true},
+    ] %}
+    {% set demo_list %}
+        <div class="card"><div class="table-responsive"><table class="table table-hover card-table">
+            <thead><tr><th>Ort</th><th class="text-end">Radius</th></tr></thead>
+            <tbody>
+                {% for place in demo_places %}
+                    <tr data-kpu-map-id="{{ place.id }}"><td>{{ place.label }}</td><td class="text-end"><span class="kpu-num">{{ place.radius }} m</span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table></div></div>
+    {% endset %}
+    {% set demo_map %}<div id="kpu-demo-map" data-items="{{ demo_places|json_encode }}"></div>{% endset %}
+    <div class="mb-3">{{ kit.split(demo_list, demo_map) }}</div>
 
     {# Rückgängig-Toast direkt auslösen (nur Demo, Skript im javascripts-Block) #}
     <button type="button" class="btn" id="kpu-demo-toast">Toast zeigen</button>

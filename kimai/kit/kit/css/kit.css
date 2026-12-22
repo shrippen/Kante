@@ -6,6 +6,7 @@
  * Kennzeichnungen (seit 0.4): .kpu-num, .kpu-tier[data-kpu-tier], .kpu-mark sagen, WAS ein Element ist.
  * Das Kit gibt ihnen nur eine neutrale Grundform; ein Theme (z. B. Knust) gestaltet sie weiter.
  * Theme-Variablen (seit 0.6) nur mit Rückfallwert: var(--knust-focus, var(--tblr-primary)).
+ * Seit 0.10: .kpu-split (Liste neben Karte), .kpu-map-area (Fläche auf einer Karte).
  * Seit 0.7: .kpu-day (Kalendertag), .kpu-field-group, .kpu-map-pin, data-kpu-good an .kpu-delta, data-kpu-status an .kpu-status.
  */
 
@@ -697,9 +698,84 @@ a.kpu-hint-card-title:hover {
     box-sizing: border-box;
     width: 14px;
     height: 14px;
-    background: var(--kpu-pin-color, var(--knust-map-marker, var(--tblr-primary)));
+    background: var(--kpu-pin-color, var(--kpu-area-color, var(--knust-map-marker, var(--tblr-primary))));
     border: 2px solid var(--tblr-bg-surface);
     vertical-align: middle;
+}
+
+/* Fläche auf einer Karte (Leaflet: L.circle(…, {className: 'kpu-map-area'})); CSS schlägt Leaflets SVG-Attribute */
+.kpu-map-area {
+    stroke: var(--kpu-area-color, var(--knust-map-marker, var(--tblr-primary)));
+    stroke-width: 2;
+    stroke-opacity: 1;
+    fill: var(--kpu-area-color, var(--knust-map-marker, var(--tblr-primary)));
+    fill-opacity: var(--knust-map-area-fill, .16);
+}
+.kpu-map-area[data-kpu-provisional] {
+    stroke-dasharray: 6 5;
+}
+.kpu-map-area[data-kpu-active] {
+    stroke-width: 4;
+    fill-opacity: var(--knust-map-area-fill-active, .38);
+}
+.kpu-map-pin[data-kpu-active] {
+    outline: 3px solid var(--kpu-area-color, var(--knust-map-marker, var(--tblr-primary)));
+}
+
+/* Liste neben Karte (kit.split): ab 1200 px (xl) nebeneinander, darunter die Karte über der Liste. Die Karte und der
+   Tabellenkopf bleiben beim Scrollen stehen, in beiden Fällen scrollt die Seite. */
+.kpu-split {
+    --kpu-split-map-height: min(15rem, 36vh);
+    --kpu-split-head-top: var(--kpu-split-map-height); /* der Kopf klebt unter der Karte */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.kpu-split-map {
+    position: sticky;
+    top: 0;
+    z-index: 3; /* über dem Tabellenkopf und den Zeilen */
+    order: -1;
+    height: var(--kpu-split-map-height);
+    overflow: hidden;
+    isolation: isolate; /* Leaflets hohe z-index bleiben darin */
+}
+.kpu-split-map .leaflet-container {
+    width: 100%;
+    height: 100%;
+}
+/* overflow: auto hielte den klebenden Kopf fest */
+.kpu-split-list .table-responsive {
+    overflow: visible;
+}
+.kpu-split-list thead th {
+    position: sticky;
+    top: var(--kpu-split-head-top);
+    z-index: 2;
+    background-color: var(--tblr-bg-surface);
+}
+.kpu-split-list [data-kpu-map-id] {
+    scroll-margin-top: calc(var(--kpu-split-head-top) + 3rem); /* 3rem: Tabellenkopf */
+    scroll-margin-bottom: 1rem;
+}
+.kpu-split-list [data-kpu-map-id][data-kpu-active] > * {
+    background-color: var(--knust-tint-hl, var(--tblr-active-bg));
+    box-shadow: none; /* Tablers Hover-Tönung liegt als Schatten darauf; der Balken unten ersetzt sie sonst nur in einer Zelle */
+}
+.kpu-split-list [data-kpu-map-id][data-kpu-active] > :first-child {
+    box-shadow: inset 4px 0 var(--kpu-area-color, var(--knust-map-marker, var(--tblr-primary)));
+}
+@media (min-width: 1200px) {
+    .kpu-split {
+        --kpu-split-map-height: calc(100vh - 2rem);
+        --kpu-split-head-top: 0px;
+        grid-template-columns: minmax(0, 37.5rem) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+    }
+    .kpu-split-map {
+        top: 1rem;
+        order: 0;
+    }
 }
 
 @media (max-width: 575.98px) {

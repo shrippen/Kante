@@ -7,14 +7,14 @@ cd "$ROOT"
 fail=0
 
 if command -v node >/dev/null 2>&1; then
-    node --check kit/js/kit.js && echo "ok   kit.js Syntax"
-    node tests/kit.test.js || { echo "FEHLER tests/kit.test.js" >&2; fail=1; }
+    node --check kit/js/kit.js && node --check kit/js/map-list.js && echo "ok   kit/js Syntax"
+    for t in tests/*.test.js; do node "$t" || { echo "FEHLER $t" >&2; fail=1; }; done
 else
     echo "skip kit.js Syntax und Tests (node fehlt)"
 fi
 
 # kit.js setzt nie HTML ein (Texte nur über textContent; Texte für Kimais alert-Plugin über escapeHtml)
-if grep -nE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write' kit/js/kit.js | grep -v '^\s*[0-9]*:\s*\*'; then
+if grep -nE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write' kit/js/*.js | grep -v ':\s*\*'; then
     echo "FEHLER kit.js setzt HTML ein (innerHTML & Co.)" >&2; fail=1
 else
     echo "ok   kit.js ohne innerHTML & Co."
