@@ -39,6 +39,21 @@ Item {
             compare(bar.tabAt(1).Accessible.name, "Einstellungen")
         }
 
+        Component { id: gearComponent; KanteGear { } }
+
+        function test_aSignIsDrawnInTheTabsInk() {
+            var bar = createTemporaryObject(barComponent, stage, { width: 500, model: ["Heute", ""], icons: [], signs: [null, gearComponent], names: ["Heute", "Einstellungen"] })
+            waitForRendering(bar)
+            var tab = bar.tabAt(1)
+            var gear = findChild(tab, "tabSign")
+            verify(gear, "the sign is there")
+            verify(gear.visible)
+            verify(gear.item, "loaded")
+            compare(gear.item.color, tab.ink)
+            verify(!findChild(bar.tabAt(0), "tabSign").visible, "no sign on a tab without one")
+            compare(tab.Accessible.name, "Einstellungen")
+        }
+
         function test_anIconOnlyTabHasItsNameAsTooltip() {
             var bar = createTemporaryObject(barComponent, stage, { width: 500, names: ["Heute", "Einstellungen"] })
             waitForRendering(bar)
