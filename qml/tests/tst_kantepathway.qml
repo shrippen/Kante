@@ -29,12 +29,17 @@ TestCase {
         return p
     }
 
+    // The nodes that show, in the order they stand.
     function nodes(p) {
         const all = []
         for (let i = 0; i < p.children.length; i++) {
-            if (p.children[i].st !== undefined) { all.push(p.children[i]) }
+            if (p.children[i].st !== undefined && p.children[i].visible) { all.push(p.children[i]) }
         }
         return all
+    }
+
+    function indexes(p) {
+        return nodes(p).map(n => n.index)
     }
 
     function fold(p) {
@@ -44,21 +49,56 @@ TestCase {
         return null
     }
 
-    function test_folded_nodes_hide_behind_one_row_that_opens() {
-        const p = make({ model: model, foldedText: "+ 2 gesperrt: Café, Bahnhof" })
-        const n = nodes(p)
-        verify(n[1].visible)
-        verify(!n[2].visible && !n[3].visible)
+    function test_folded_nodes_hide_behind_a_row_that_toggles_and_stays() {
+        const p = make({ model: model, foldedText: "+ 2 gesperrt: Café, Bahnhof", foldedOpenText: "Weniger" })
+        compare(indexes(p), [0, 1])
         const f = fold(p)
         verify(f.visible)
         compare(f.Accessible.name, "+ 2 gesperrt: Café, Bahnhof")
+        compare(f.Accessible.expandable, true)
         compare(f.Accessible.expanded, false)
+
         mouseClick(f)
         compare(p.foldedOpen, true)
-        verify(n[2].visible && n[3].visible)
-        verify(!f.visible)
+        compare(indexes(p), [0, 1, 2, 3])
+        verify(f.visible, "the row stays")
+        compare(f.Accessible.expandable, true)
         compare(f.Accessible.expanded, true)
-        verify(n[2].Accessible.name.indexOf("gesperrt") > 0)
+        compare(f.Accessible.name, "Weniger")
+        verify(nodes(p)[2].Accessible.name.indexOf("gesperrt") > 0)
+
+        mouseClick(f)
+        compare(p.foldedOpen, false)
+        compare(indexes(p), [0, 1])
+        compare(f.Accessible.expanded, false)
+        compare(f.Accessible.name, "+ 2 gesperrt: Café, Bahnhof")
+    }
+
+    function test_focus_stays_on_the_row_and_tab_reaches_the_first_opened_node() {
+        const p = make({ model: [
+            { title: "A", state: "current" },
+            { title: "B", state: "open", folded: true },
+            { title: "C", state: "open", folded: true }], foldedText: "+ 2" })
+        const f = fold(p)
+        f.forceActiveFocus()
+        keyClick(Qt.Key_Return)
+        compare(p.foldedOpen, true)
+        compare(f.activeFocus, true)
+        keyClick(Qt.Key_Tab)
+        const focused = nodes(p).filter(n => n.activeFocus)
+        compare(focused.length, 1)
+        compare(focused[0].index, 1)
+        keyClick(Qt.Key_Backtab)
+        compare(f.activeFocus, true)
+        keyClick(Qt.Key_Space)
+        compare(p.foldedOpen, false)
+        compare(f.activeFocus, true)
+    }
+
+    function test_without_foldedText_nothing_folds() {
+        const p = make({ model: model })
+        compare(indexes(p), [0, 1, 2, 3])
+        verify(!fold(p).visible)
     }
 
     function test_a_card_has_buttons_badge_and_a_taller_node() {
