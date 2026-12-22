@@ -29,7 +29,7 @@ import "."
  * until `foldedOpen`. One row after the nodes toggles `foldedOpen`: it reads `foldedText`
  * ("+ 6 gesperrt: …") while closed and `foldedOpenText` ("Weniger anzeigen") while open, stays
  * where it is (so focus stays) and tells a screen reader that it expands and whether it is
- * open. Without `foldedText` nothing folds. Defaults draw as before.
+ * open (not on Qt 6.10). Without `foldedText` nothing folds. Defaults draw as before.
  */
 Column {
     id: path
