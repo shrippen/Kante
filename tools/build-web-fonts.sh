@@ -2,7 +2,8 @@
 # Packs the offline fonts for the web: fonts/*.ttf -> fonts/*.woff2, the files css/fonts.css loads first.
 # Run by hand when a .ttf changes; the results are committed, build.sh only copies them.
 # JetBrains Mono keeps every glyph. Rajdhani leaves out Devanagari, three quarters of its size:
-# no shrippen page uses it, and the .ttf stays beside it as the fallback.
+# no shrippen page uses it. The .ttf is the fallback only for an app that lacks the .woff2 file,
+# not for a missing character.
 # Usage: tools/build-web-fonts.sh   (needs pipx)
 set -euo pipefail
 cd "$(dirname "$0")/../fonts"

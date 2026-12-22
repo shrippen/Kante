@@ -2,7 +2,7 @@
 """Joins the stylesheets into docs/v1/shrippen.css, without their comments.
 
 The comments are for whoever edits css/ and tokens/; they made up a third of what every page
-downloads (57 KB gzipped, 36 KB without). Rules, order and lines stay as they are.
+downloads (57 KB gzipped, 35 KB without). Rules, order and lines stay as they are.
 
 Usage: python3 tools/build-css.py <out> <source.css>...   (build.sh runs it)
 """

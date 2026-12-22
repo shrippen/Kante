@@ -1,7 +1,7 @@
 /* Kante v1 — language switch, nav brand reveal, copy button, motion.
  * Load synchronously in <head> so the stored language applies before first paint.
- * Motion (entrances, counters, typing, sliding tabs, scroll meter) only runs when
- * the reader has not asked for reduced motion; html.motion marks that. */
+ * Motion (entrances, counters, typing, sliding tabs) only runs when the reader has not
+ * asked for reduced motion; html.motion marks that. The scroll meter always follows. */
 (function () {
   var d = document, h = d.documentElement, KEY = 'shrippen-lang';
   h.classList.add('js');

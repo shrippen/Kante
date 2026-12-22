@@ -28,6 +28,7 @@ MOVE_BUDGET_MS = 1.0
 LAYOUT_BUDGET = 10
 SCROLL_FRAMES = 60
 SCROLL_BUDGET = 5
+METER_TOLERANCE = 0.02
 
 
 def chart_page(js):
@@ -60,6 +61,11 @@ def layout_count(cdp):
 SCROLL = """n => new Promise(done => { let i = 0;
   const step = () => { scrollTo({ top: i * 20, behavior: 'instant' }); ++i < n ? requestAnimationFrame(step) : done() };
   step() })"""
+
+METER = """() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => {
+  const root = document.documentElement;
+  done([document.querySelector('.nav-meter').getBoundingClientRect().width / root.clientWidth,
+        scrollY / (root.scrollHeight - innerHeight)]) })))"""
 
 MOVE = """n => { const svg = document.querySelector('svg'), r = svg.getBoundingClientRect();
   const t = performance.now();
@@ -109,6 +115,11 @@ def main():
         print(f"check-js-speed: {SCROLL_FRAMES} frames of scrolling, {layouts:.0f} layouts (budget {SCROLL_BUDGET})")
         if layouts > SCROLL_BUDGET:
             bad.append("scroll meter")
+        # The line must also move: no layouts is just as true of one that stands still.
+        shown, scrolled = page.evaluate(METER)
+        if abs(shown - scrolled) > METER_TOLERANCE:
+            print(f"check-js-speed: the scroll meter shows {shown:.2f}, the page is at {scrolled:.2f}")
+            bad.append("scroll meter position")
         browser.close()
     if bad:
         print("check-js-speed: over budget: " + ", ".join(bad))
