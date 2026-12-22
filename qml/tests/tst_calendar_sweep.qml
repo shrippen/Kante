@@ -13,6 +13,22 @@ Item {
         KanteCalendarGrid { year: 2026; month: 10 }
     }
 
+    // A page that takes a longer drag for itself.
+    Component {
+        id: greedyPage
+        Item {
+            property alias grid: inner
+            width: 280
+            height: 300
+            KanteCalendarGrid { id: inner; width: 280; year: 2026; month: 10; sweepable: true }
+            DragHandler {
+                target: null
+                dragThreshold: 60
+                grabPermissions: PointerHandler.CanTakeOverFromAnything
+            }
+        }
+    }
+
     TestCase {
         name: "CalendarSweep"
         when: windowShown
@@ -63,6 +79,31 @@ Item {
             mouseClick(c, end.x, end.y)
             compare(clicked.count, 1)
             compare(swept.count, 2)
+        }
+
+        function test_aTakenSweepPicksNothing() {
+            const page = createTemporaryObject(greedyPage, stage)
+            const swept = createTemporaryObject(sweepSpy, stage, { target: page.grid, signalName: "daysSwept" })
+            mousePress(page, 60, 80)
+            for (let x = 70; x <= 170; x += 5) {
+                mouseMove(page, x, 80 + (x - 60) / 2, -1, Qt.LeftButton)
+            }
+            compare(swept.count, 0)
+            mouseRelease(page, 170, 135)
+            compare(swept.count, 0)
+            verify(!findChild(page.grid, "calendarCell10").inRange)
+        }
+
+        function test_anotherMonthEndsTheSweep() {
+            const c = createTemporaryObject(calendar, stage, { width: 280, sweepable: true })
+            const swept = createTemporaryObject(sweepSpy, stage, { target: c, signalName: "daysSwept" })
+            mousePress(c, 60, 80)
+            mouseMove(c, 90, 100, -1, Qt.LeftButton)
+            mouseMove(c, 120, 120, -1, Qt.LeftButton)
+            c.month = 11
+            mouseMove(c, 130, 120, -1, Qt.LeftButton)
+            mouseRelease(c, 130, 120)
+            compare(swept.count, 0)
         }
 
         function test_calendarGridSweepsOnlyWhenAsked() {

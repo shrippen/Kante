@@ -33,13 +33,22 @@ Item {
     signal daysSwept(int from, int to)
 
     // The day a running sweep began on and the one it is over; 0 without.
-    property int sweepStart: 0
-    property int sweepEnd: 0
-    readonly property int sweepFrom: Math.min(sweepStart, sweepEnd)
-    readonly property int sweepTo: Math.max(sweepStart, sweepEnd)
+    property int _sweepStart: 0
+    property int _sweepEnd: 0
+    readonly property int _sweepFrom: Math.min(_sweepStart, _sweepEnd)
+    readonly property int _sweepTo: Math.max(_sweepStart, _sweepEnd)
 
-    /** The day at a point of the grid of cells; beside the month its first or last day. */
-    function dayAt(x, y) {
+    // Its days are those of the month it began in.
+    onYearChanged: _endSweep()
+    onMonthChanged: _endSweep()
+
+    function _endSweep() {
+        _sweepStart = 0
+        _sweepEnd = 0
+    }
+
+    // The day at a point of the grid of cells; beside the month its first or last day.
+    function _dayAt(x, y) {
         const column = Math.max(0, Math.min(6, Math.floor(x / (width / 7))))
         const rowHeight = (width - 12) / 7 * 0.85 + grid.spacing
         const row = Math.max(0, Math.floor(y / rowHeight))
@@ -105,26 +114,25 @@ Item {
             onActiveChanged: {
                 if (active) {
                     const from = centroid.pressPosition
-                    cal.sweepStart = cal.dayAt(from.x, from.y)
-                    cal.sweepEnd = cal.dayAt(centroid.position.x, centroid.position.y)
+                    cal._sweepStart = cal._dayAt(from.x, from.y)
+                    cal._sweepEnd = cal._dayAt(centroid.position.x, centroid.position.y)
+                }
+            }
+            // Let go is a release; a sweep another handler takes over picks nothing.
+            onGrabChanged: transition => {
+                if (active) {
                     return
                 }
-                const [first, last] = [cal.sweepFrom, cal.sweepTo]
-                cal.sweepStart = 0
-                cal.sweepEnd = 0
-                if (first > 0) {
+                const [first, last] = [cal._sweepFrom, cal._sweepTo]
+                cal._endSweep()
+                if (first > 0 && transition === PointerDevice.UngrabExclusive) {
                     cal.daysSwept(first, last)
                 }
             }
             onCentroidChanged: {
-                if (active) {
-                    cal.sweepEnd = cal.dayAt(centroid.position.x, centroid.position.y)
+                if (active && cal._sweepStart > 0) {
+                    cal._sweepEnd = cal._dayAt(centroid.position.x, centroid.position.y)
                 }
-            }
-            // Taken away by another handler: no stretch.
-            onCanceled: {
-                cal.sweepStart = 0
-                cal.sweepEnd = 0
             }
         }
 
@@ -139,7 +147,7 @@ Item {
                 readonly property bool weekend: (index % 7) >= 5
                 readonly property bool holiday: real && cal.holidays.indexOf(day) >= 0
                 readonly property bool absent: real && cal.absences.indexOf(day) >= 0
-                readonly property bool swept: real && cal.sweepFrom > 0 && day >= cal.sweepFrom && day <= cal.sweepTo
+                readonly property bool swept: real && cal._sweepFrom > 0 && day >= cal._sweepFrom && day <= cal._sweepTo
                 readonly property bool inRange: swept || (real && cal.rangeFrom > 0 && day >= cal.rangeFrom && day <= cal.rangeTo)
                 width: (cal.width - 12) / 7
                 height: width * 0.85
