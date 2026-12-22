@@ -535,6 +535,7 @@ Tested with the real Plasma style (`org.kde.desktop`, Breeze Light and Breeze Da
 | Fold state by shape, not only colour | `.fold` closed: outlined marker; open: filled cyan | – |
 | Hero watermark never widens the page | `.hero:has(>.hero-wm){overflow-x:clip}` | – |
 | Accent text on the platform colours | – | `KanteStyle.accentTextColor` in System / Kante Light lifts the system accent's lightness until it reads at 4.5:1 (`readable()`, `contrastOf()`) |
+| Edge of an unfilled control or mark | – | `KanteStyle.controlFrameColor`: the text colour at 60 %, 3:1 or more (WCAG 1.4.11) on the ground and a card; drawn by `KanteLevelPicker`, `KanteLevelDots` and `KanteProgressBar` (was `frameColor`, 1.4:1, or no edge). In System `focusColor` is moved until it reads at 3:1 there too (Breeze Light's 2.2:1). `readable(c, bg, ratio)` takes the ratio. Test `tst_kante_controlcontrast.qml` |
 | Empty check box, radio and switch edge | – | `KanteCheckSkin` draws it in `mutedTextColor` (was `frameColor`, 1.5:1) |
 | Line chart axis | – | `KanteLineChart` with `axis` rounds the scale to 1-2-5 steps and formats with `Qt.locale()` |
 | Dense list rows | – | `KanteListRow.Density.Dense` (24 px): opt-in for long navigation lists only, below the control heights |

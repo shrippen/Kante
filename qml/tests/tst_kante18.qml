@@ -39,7 +39,7 @@ TestCase {
         compare(KanteStyle.mapRouteColor, KanteStyle.accentColor)
         compare(KanteStyle.entityFallbackColor, KanteStyle.disabledTextColor)
         KanteStyle.kind = KanteStyle.Kind.System
-        compare(KanteStyle.mapMarkerColor, platform().focusColor)
+        compare(KanteStyle.mapMarkerColor, KanteStyle.focusColor)
         compare(KanteStyle.entityFallbackColor, platform().disabledTextColor)
     }
 

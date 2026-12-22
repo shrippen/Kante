@@ -72,6 +72,15 @@ Item {
         }
     }
 
+    // How far the whole goes, also where nothing is filled yet.
+    Rectangle {
+        anchors.fill: parent
+        visible: bar.segments === 0
+        color: "transparent"
+        border.width: KanteStyle.borderWidth
+        border.color: KanteStyle.controlFrameColor
+    }
+
     Row {
         anchors.fill: parent
         visible: bar.segments > 0
@@ -84,6 +93,8 @@ Item {
                 height: bar.height
                 readonly property bool lit: !bar.indeterminate && (index + 1) <= Math.round(bar.value * bar.segments)
                 color: lit ? bar.color : KanteStyle.sunkenColor
+                border.width: lit ? 0 : KanteStyle.borderWidth
+                border.color: KanteStyle.controlFrameColor
                 // A segment switches on like a lamp: dim, dimmer, full, in three hard steps.
                 onLitChanged: if (lit && KanteStyle.animate) lamp.restart()
                 SequentialAnimation {

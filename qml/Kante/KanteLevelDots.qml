@@ -37,7 +37,7 @@ Row {
             radius: KanteStyle.active ? 0 : width / 2
             color: filled ? dots.color : KanteStyle.sunkenColor
             border.width: filled ? 0 : KanteStyle.borderWidth
-            border.color: KanteStyle.frameColor
+            border.color: KanteStyle.controlFrameColor
         }
     }
 }
