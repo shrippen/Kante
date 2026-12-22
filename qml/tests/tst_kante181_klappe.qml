@@ -229,6 +229,58 @@ TestCase {
         p.close()
     }
 
+    function test_paletteAlso() {
+        const p = openPalette()
+        p.commands = [
+            { id: "save", text: "Speichern", also: "save" },
+            { id: "open", text: "Öffnen", also: ["open", "load"] },
+            { id: "help", text: "Hilfe" }
+        ]
+        type("LOAD")
+        compare(ids(p), ["open"], "a German text found by its English also")
+        compare(p.rows.filter(r => !r.header).map(r => r.command.text), ["Öffnen"], "also is not shown")
+        p.close()
+    }
+
+    function test_paletteFallback() {
+        const p = openPalette()
+        p.fallback = { id: "web", text: "Suche" }
+        compare(ids(p).length, 6, "empty search: the commands")
+        type("w")
+        compare(ids(p), ["wall"], "a hit: no fallback")
+        type("xyz")
+        compare(ids(p), ["web"], "no hit: the fallback only")
+        compare(p.current, 0)
+        compare(p.spoken, "Suche")
+        spy.target = p
+        spy.signalName = "triggered"
+        spy.clear()
+        keyClick(Qt.Key_Return)
+        compare(spy.count, 1)
+        compare(spy.signalArguments[0][0], "web")
+        tryVerify(() => !p.visible)
+        compare(p.query, "wxyz", "the text stays after the close")
+    }
+
+    function test_paletteFallbackNeedsASearch() {
+        const p = openPalette()
+        p.commands = []
+        p.fallback = { id: "web", text: "Suche" }
+        compare(ids(p), [], "empty search: no fallback")
+        keyClick(Qt.Key_Space)
+        compare(ids(p), [], "blank search: no fallback")
+        p.close()
+    }
+
+    function test_paletteNoFallbackKeepsEmptyText() {
+        const p = openPalette()
+        compare(p.fallback, null)
+        type("xyz")
+        compare(p.entries.length, 0)
+        compare(p.spoken, p.emptyText)
+        p.close()
+    }
+
     function test_paletteArrowsSkipDisabled() {
         const p = openPalette()
         type("ansicht")
