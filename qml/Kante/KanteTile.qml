@@ -158,13 +158,30 @@ FocusScope {
         }
     }
 
-    // Selected: cyan frame and a tick in a cyan square.
-    Rectangle {
+    // A 2 px frame over the card: square, on a stepped card along the stair.
+    component Frame: Rectangle {
+        id: frame
+        property color line
+        readonly property bool stepped: KanteOutline.stepped(KanteStyle.chamferSmall, 0)
         anchors.fill: parent
-        visible: tile.selected
         color: "transparent"
-        border.width: 2
-        border.color: KanteStyle.focusColor
+        border.width: stepped ? 0 : 2
+        border.color: line
+        Loader {
+            anchors.fill: parent
+            active: frame.stepped
+            sourceComponent: KantePolygon {
+                strokeColor: frame.line
+                strokeWidth: 2
+                cutTopRight: KanteStyle.chamferSmall
+            }
+        }
+    }
+
+    // Selected: cyan frame and a tick in a cyan square.
+    Frame {
+        visible: tile.selected
+        line: KanteStyle.focusColor
     }
     Rectangle {
         visible: tile.selected
@@ -194,18 +211,18 @@ FocusScope {
 
     KanteLiveLine {
         id: liveLine
+        // Between the stairs, where the card steps.
+        anchors.leftMargin: KanteOutline.reach(tile.width, tile.height, KanteStyle.chamferSmall)
+        anchors.rightMargin: anchors.leftMargin
         stale: tile.stale
         staleText: tile.staleText
         ageLift: KanteStyle.unit(28)
     }
 
     HoverHandler { id: hover }
-    Rectangle {
-        anchors.fill: parent
+    Frame {
         visible: hover.hovered && !tile.selected
-        color: "transparent"
-        border.width: 2
-        border.color: KanteStyle.frameColor
+        line: KanteStyle.frameColor
     }
     TapHandler { onTapped: { tile.forceActiveFocus(); tile.clicked() } }
 }

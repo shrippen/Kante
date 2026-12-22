@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import QtQuick.Controls as QQC2
 import Kante
 
 /** KanteStyle.corners: the stepped pixel corners of cut surfaces. Run: tools/check-qml.sh (offscreen). */
@@ -181,6 +182,158 @@ TestCase {
         compare(image.pixel(0, 0), ground)
         compare(image.pixel(2 * s, 0), KanteStyle.focusColor)
         compare(image.pixel(0, 2 * s), KanteStyle.focusColor)
+    }
+
+    // Every pixel outside the stair of the given corners of the w x h surface at (x0, y0)
+    // is the ground behind it, or what `behind` (a grab of the same page) showed there.
+    function notches(image, x0, y0, w, h, which, behind) {
+        const s = KanteStyle.cornerStep
+        for (const corner of which) {
+            for (let y = 0; y < 2 * s; y++) {
+                const wide = y < s ? 2 * s : s
+                for (let x = 0; x < wide; x++) {
+                    const px = x0 + (corner[1] === "l" ? x : w - 1 - x)
+                    const py = y0 + (corner[0] === "t" ? y : h - 1 - y)
+                    compare(String(image.pixel(px, py)), behind ? String(behind.pixel(px, py)) : ground,
+                            corner + " at " + x + "," + y)
+                }
+            }
+        }
+    }
+
+    // A white page with one component on it, `inner`.
+    function page(source, height) {
+        const box = createTemporaryQmlObject("import QtQuick; import QtQuick.Controls as QQC2; import Kante; "
+            + "Rectangle { width: 300; height: " + (height || 200) + "; color: '#ffffff'; property alias inner: inner; "
+            + source + " }", tc)
+        waitForRendering(box)
+        return box
+    }
+
+    function test_comboRows_data() {
+        return [{ tag: "first", row: 0, which: ["tl", "tr"] }, { tag: "last", row: 1, which: ["bl", "br"] }]
+    }
+
+    function test_comboRows(d) {
+        const box = page("KanteComboBox { id: inner; width: 200; model: ['Eins', 'Zwei'] }")
+        box.inner.currentIndex = d.row
+        // Some styles open the list over the box: only the page is left behind it.
+        box.inner.opacity = 0
+        box.inner.popup.open()
+        tryVerify(() => box.inner.popup.opened)
+        const list = box.inner.popup.contentItem
+        const card = list.parent
+        const at = card.mapToItem(box, 0, 0)
+        const image = grabImage(box)
+        notches(image, at.x, at.y, card.width, card.height, d.which)
+        verify(list.height >= list.contentHeight, "no row is cut off: " + list.height + " / " + list.contentHeight)
+        box.inner.popup.close()
+    }
+
+    function test_menuRows_data() {
+        return test_comboRows_data()
+    }
+
+    function test_menuRows(d) {
+        // The skin last: as a child of a menu it takes a place among the items.
+        const box = page("QQC2.Menu { id: inner; KanteMenuItem { text: 'Eins' } "
+            + "KanteMenuItem { text: 'Zwei' } KantePopupSkin { popup: inner } }")
+        box.inner.popup(20, 20)
+        tryVerify(() => box.inner.opened)
+        box.inner.currentIndex = d.row
+        verify(box.inner.itemAt(d.row).highlighted)
+        const card = box.inner.contentItem.parent
+        const at = card.mapToItem(box, 0, 0)
+        notches(grabImage(box), at.x, at.y, card.width, card.height, d.which)
+        box.inner.close()
+    }
+
+    function test_theFloatingHeadFrame_data() {
+        return [{ tag: "open", collapsed: false, which: ["tl", "tr"] },
+                { tag: "folded", collapsed: true, which: ["tl", "tr", "bl"] }]
+    }
+
+    function test_theFloatingHeadFrame(d) {
+        const box = page("KanteFloatingPanel { id: inner; width: 200; title: 'Werkzeug'; "
+            + "Rectangle { width: 40; height: 40 } }")
+        box.inner.collapsed = d.collapsed
+        waitForRendering(box)
+        const unfocused = grabImage(box)
+        const head = box.inner.children.find(c => c.activeFocusOnTab)
+        head.forceActiveFocus(Qt.TabFocusReason)
+        waitForRendering(box)
+        notches(grabImage(box), 0, 0, box.inner.width, box.inner.height, d.which, unfocused)
+    }
+
+    function test_theTileFrames_data() {
+        return [{ tag: "hover" }, { tag: "selected" }, { tag: "picked" }, { tag: "stale" }]
+    }
+
+    function test_theTileFrames(d) {
+        const box = page("KanteTile { id: inner; width: 180; height: implicitHeight; name: 'Bild' }")
+        const tile = box.inner
+        tile.selected = d.tag === "selected"
+        tile.picked = d.tag === "picked"
+        tile.stale = d.tag === "stale"
+        if (d.tag === "hover") {
+            mouseMove(tile, 90, 60)
+        }
+        waitForRendering(box)
+        notches(grabImage(box), 0, 0, tile.width, tile.height, ["tl", "tr", "bl", "br"])
+        mouseMove(box, 299, 199)
+    }
+
+    function test_theButtonAndItsRing() {
+        const s = KanteStyle.cornerStep
+        const box = page("KanteButton { id: inner; width: 160; text: 'Los'; emphasis: KanteButton.Emphasis.Primary }")
+        box.inner.forceActiveFocus(Qt.TabFocusReason)
+        verify(box.inner.visualFocus)
+        waitForRendering(box)
+        const image = grabImage(box)
+        notches(image, 0, 0, box.inner.width, box.inner.height, ["tl", "tr", "bl", "br"])
+
+        // The ring, 3 px in: along the top stair, not down a straight left side.
+        compare(String(image.pixel(2 * s + 3, 3)), String(box.inner.kanteInk))
+        compare(String(image.pixel(5, 5)), String(box.inner.kanteFill))
+    }
+
+    function test_theRunningLight() {
+        const box = page("Item { id: inner; width: 100; height: 60; "
+            + "KanteRunner { anchors.fill: parent; running: false; color: '#ff0000' } }")
+        const image = grabImage(box)
+        notches(image, 0, 0, 100, 60, ["tl"])
+        compare(image.pixel(20, 0), "#ff0000")
+    }
+
+    function test_theToastLifeLine() {
+        KanteStyle.motion = true
+        const box = page("KanteToast { id: inner; width: 280; title: 'Fertig'; text: 'Ja'; life: 600000 }")
+        box.inner.show()
+        wait(700)
+        const toast = box.inner
+        const image = grabImage(box)
+        compare(String(image.pixel(toast.x + 20, toast.y + toast.height - 1)), String(toast.tone))
+        notches(image, toast.x, toast.y, toast.width, toast.height, ["bl", "br"])
+    }
+
+    function test_theCompactHintBar() {
+        const box = page("KanteHintCard { id: inner; width: 280; compact: true; titleText: 'Tipp'; text: 'Ja' }")
+        const card = box.inner
+        const image = grabImage(box)
+        compare(String(image.pixel(0, card.height / 2)), String(card.tone))
+        notches(image, 0, 0, card.width, card.height, ["tl", "bl"])
+    }
+
+    function test_thePageMarker() {
+        const s = KanteStyle.cornerStep
+        const box = page("KantePageBar { id: inner; width: 300; model: ['Eins', 'Zwei'] }")
+        const marker = findChild(box.inner, "kantePageMarker")
+        const at = marker.parent.mapToItem(box, 0, 0)
+        const image = grabImage(box)
+        const focus = String(KanteStyle.focusColor)
+        compare(String(image.pixel(at.x + 2 * s + 1, at.y)), focus)
+        verify(String(image.pixel(at.x, at.y)) !== focus, "left notch")
+        verify(String(image.pixel(at.x + marker.parent.width - 1, at.y)) !== focus, "right notch")
     }
 
     function test_insetOutlineRunsParallel() {
