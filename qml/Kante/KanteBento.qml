@@ -90,7 +90,11 @@ Item {
     property string _held: ""
     property string _direct: ""
     property string _picked: ""
-    readonly property bool _covered: arrangeable && picking
+    readonly property bool _picks: arrangeable && picking
+    // `_picks`, set by `_cover`: the focus moves with it.
+    property bool _covered: false
+    // The tiles that have a lock.
+    property var _locks: []
     property bool _gliding: false
     property point _grip
     // Where the pointer is; kept when the press ends, as the handler forgets it.
@@ -100,7 +104,8 @@ Item {
     implicitWidth: KanteStyle.unit(360)
     implicitHeight: Math.max(0, rows * (cellHeight + spacing) - spacing)
 
-    on_CoveredChanged: _picked = ""
+    on_PicksChanged: _cover()
+    on_TilesChanged: _lockTiles()
     onArrangeableChanged: if (!arrangeable) cancelArranging()
     onVisibleChanged: if (!visible) cancelArranging()
     // The lifted tile is gone or hidden. Later: the plan is being worked out right now.
@@ -299,6 +304,37 @@ Item {
         moveTile(_picked, shownKeys.indexOf(key) - shownKeys.indexOf(_picked))
     }
 
+    // The tiles take no press and no key while they are picked. The focus goes to the cover of its
+    // tile, and back.
+    function _cover() {
+        const focused = _tiles.find(t => _hasFocus(t))
+        _picked = ""
+        _lockTiles()
+        _covered = _picks
+        if (focused) {
+            _focusable(focused).forceActiveFocus()
+        }
+    }
+
+    // In the tile, in a button of its own or on its cover.
+    function _hasFocus(tile) {
+        const cover = _focusable(tile)
+        for (let item = bento.Window.activeFocusItem; item; item = item.parent) {
+            if (item === tile || item === cover) {
+                return true
+            }
+        }
+        return false
+    }
+
+    // One lock per tile, for its life: a slot is made anew when tiles come or go.
+    function _lockTiles() {
+        if (!_picks) {
+            return
+        }
+        _locks = _tiles.map(t => _locks.includes(t) || lock.createObject(t, { target: t }) ? t : null)
+    }
+
     // What takes the focus for a tile: its cover while picking, else the tile.
     function _focusable(tile) {
         return _covered ? slots.itemAt(_tiles.indexOf(tile))?.cover ?? tile : tile
@@ -347,6 +383,16 @@ Item {
     Keys.onEscapePressed: event => {
         event.accepted = _held !== ""
         cancelArranging()
+    }
+
+    // Off, with the buttons in it; afterwards what the app says counts again.
+    Component {
+        id: lock
+        Binding {
+            property: "enabled"
+            value: false
+            when: bento._covered
+        }
     }
 
     Timer {
@@ -442,15 +488,20 @@ Item {
                         Accessible.checkable: true
                         onClicked: bento._tap(slot.key)
                         onPressAndHold: bento._lift(slot.tile)
-                        background: Rectangle {
-                            visible: cover.visualFocus
-                            color: "transparent"
-                            border.width: 2
-                            border.color: KanteStyle.focusColor
+                        background: Item {
+                            // Further in than the frame of the picked tile, which has its colour.
+                            Rectangle {
+                                objectName: "coverRing"
+                                anchors.fill: parent
+                                anchors.margins: KanteStyle.unit(5)
+                                visible: cover.visualFocus
+                                color: "transparent"
+                                border.width: 2
+                                border.color: KanteStyle.focusColor
+                            }
                         }
                     }
                 }
-                Binding { target: slot.tile; property: "activeFocusOnTab"; value: false; when: bento._covered }
                 // Only while arranging is allowed: a button whose pressAndHold is heard sends no click
                 // after a long press.
                 Loader {

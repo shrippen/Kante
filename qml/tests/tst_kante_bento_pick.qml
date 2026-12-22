@@ -181,9 +181,99 @@ TestCase {
         keyClick(Qt.Key_Left)
         keyClick(Qt.Key_Space)
         compare(b.shownKeys.join(), "sleep,weight,steps,mood")
-        verify(b._tiles.every(t => !t.activeFocus && !t.activeFocusOnTab))
+        verify(b._tiles.every(t => !t.activeFocus && !t.enabled))
         compare(p.opened.length, 0)
         b.picking = false
-        verify(b._tiles.every(t => t.activeFocusOnTab))
+        verify(b._tiles.every(t => t.enabled))
     }
+
+    // A page whose mode begins while a tile has the focus, with a button of its own in a tile.
+    Component {
+        id: plain
+        KanteBento {
+            id: b
+            property var opened: []
+            property alias list: list
+            width: 420
+            arrangeable: true
+            ListModel {
+                id: list
+                ListElement { name: "a" }
+                ListElement { name: "b" }
+            }
+            Repeater {
+                model: list
+                KanteBentoTile {
+                    id: t
+                    required property string name
+                    key: name
+                    text: name
+                    onClicked: b.opened.push(key)
+                    corner: KanteButton { text: "go"; onClicked: b.opened.push(t.key + "!") }
+                }
+            }
+        }
+    }
+
+    function test_focusMovesWithTheMode() {
+        failOnWarning(/activeFocusOnTab|Binding loop/)
+        const b = createTemporaryObject(plain, tc)
+        b._tiles[1].forceActiveFocus(Qt.TabFocusReason)
+        b.picking = true
+        keyClick(Qt.Key_Space)
+        compare(b.pickedKey, "b")
+        keyClick(Qt.Key_Left)
+        b.picking = false
+        verify(b._tiles[0].activeFocus, "back on the tile")
+        keyClick(Qt.Key_Space)
+        compare(b.opened.join(), "a")
+    }
+
+    function test_tabReachesNoTile() {
+        const b = createTemporaryObject(plain, tc, { picking: true })
+        b.list.append({ name: "c" })
+        wait(50)
+        b._focusable(b._tiles[0]).forceActiveFocus(Qt.TabFocusReason)
+        for (let i = 0; i < 8; i++) {
+            keyClick(i < 4 ? Qt.Key_Tab : Qt.Key_Backtab)
+            keyClick(Qt.Key_Space)
+        }
+        compare(b.opened.length, 0)
+        b.picking = false
+        wait(50)
+        verify(b._tiles.every(t => t.enabled))
+        tap(b, "a")
+        compare(b.opened.join(), "a")
+    }
+
+    // The app's own `enabled` counts again afterwards.
+    function test_enabledStaysTheApps() {
+        const b = createTemporaryObject(plain, tc)
+        b._tiles[0].enabled = false
+        b.picking = true
+        b.picking = false
+        compare(b._tiles.map(t => t.enabled).join(), "false,true")
+    }
+
+    function test_focusShowsOnThePicked() {
+        const p = createTemporaryObject(page, tc)
+        const b = p.bento
+        b._focusable(b._tiles.find(t => t.key === "steps")).forceActiveFocus(Qt.TabFocusReason)
+        keyClick(Qt.Key_Space)
+        const ring = findChild(b._focusable(b._tiles.find(t => t.key === "steps")), "coverRing")
+        verify(ring.visible)
+        const frame = 2
+        verify(ring.x > frame && ring.y > frame, "inside the picked frame")
+    }
+
+    function test_refusedSizeIsNotShown() {
+        const b = createTemporaryObject(plain, tc, { picking: true })
+        const panel = createTemporaryObject(lone, tc, { bento: b })
+        tap(b, "a")
+        const sizes = findChild(panel, "panelSizes")
+        sizes.forceActiveFocus()
+        keyClick(Qt.Key_Right)
+        compare(sizes.currentIndex, KanteBento.Size.Small)
+    }
+    Component { id: lone; KanteBentoPanel { y: 500; width: 420 } }
 }

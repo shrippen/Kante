@@ -81,7 +81,11 @@ Rectangle {
             Layout.fillWidth: true
             visible: panel._key !== ""
             model: panel.sizeTexts
-            onActivated: index => panel.sizeAsked(panel._key, index)
+            onActivated: index => {
+                panel.sizeAsked(panel._key, index)
+                // What the tile has, should the app say no.
+                currentIndex = panel.bento.sizeOf(panel._key)
+            }
         }
         // Not on the property itself: KanteSegmented writes it when tapped, which ends a binding.
         Binding {
