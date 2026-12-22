@@ -42,6 +42,7 @@ Farben, Flächen, Rahmen, Ecken und Schriften kommen aus Tabler-Klassen (`bg-yel
 | `kpu-map-pin` (Kit 0.7, `kit.map_pin`, Leaflet-`divIcon`) | Kartenmarker | Quadrat in `--knust-map-marker` (cyan), Rand im Seitengrund (Kante `.map-pin`) |
 | `kpu-map-area` (Kit 0.10, `KimaiPluginUi.MapList`) | Fläche auf einer Karte | Kreis in der Farbe des Eintrags, sonst `--knust-map-marker`; Deckkraft aus `--knust-map-area-*` |
 | `kpu-split` (Kit 0.10, `kit.split`) | Liste neben Karte | Grundform des Kits, aktive Zeile in `--knust-tint-hl` |
+| `kpu-ink` (Kit 0.11, `kit.ink`) | Bild aus Tinte auf Papier (Unterschrift) | Grundform des Kits: dunkel umgekehrt |
 | `kpu-select` (Kit-Checkbox in einer Zeile) | Zeile ausgewählt | ganze Zeile cyan getönt mit Balken, wie `multiCheckbox` |
 
 - Die Kennzeichnung kommt **zusätzlich** zu den Tabler-Klassen: `class="bg-orange text-orange-fg kpu-tier" data-kpu-tier="2"`.

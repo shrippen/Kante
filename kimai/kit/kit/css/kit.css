@@ -821,6 +821,11 @@ a.kpu-hint-card-title:hover {
 }
 
 @media print {
+    /* Gedruckt wird auf Weiß: Tinte bleibt, wie sie ist. */
+    [data-bs-theme=dark] .kpu-ink {
+        filter: none;
+    }
+
     .kpu-bulk,
     .kpu-period,
     .kpu-modebar,

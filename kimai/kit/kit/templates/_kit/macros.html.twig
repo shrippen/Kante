@@ -550,7 +550,8 @@
 {#
     ink(src, label)
     Bild aus Tinte auf Papier (seit 0.11), z. B. eine gespeicherte Unterschrift, im Rahmen. Im Dunkelmodus umgekehrt,
-    damit schwarze Tinte ohne weiße Fläche lesbar bleibt. Nicht für Fotos.
+    damit schwarze Tinte ohne weiße Fläche lesbar bleibt. Nicht für Fotos. Am besten durchsichtig (PNG):
+    ein Bild mit weißem Papier (JPEG) wird im Dunkelmodus zur schwarzen Fläche, die Tinte bleibt lesbar.
     Beispiel: {{ kit.ink(signature, 'Unterschrift') }}
 #}
 {% macro ink(src, label) -%}
