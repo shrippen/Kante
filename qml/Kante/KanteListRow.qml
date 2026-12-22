@@ -6,7 +6,7 @@ import "."
 /**
  * A row of a list: a leading figure (`leadingText`, e.g. a time), a marker (`marker`, e.g. a
  * KanteSwatch), the text with an optional `subtitle` line, a count badge and a meta figure.
- * Selected = cyan tint with a bar, hover = tint step 1, pressed = tint step 2, keyboard
+ * Selected = cyan tint with a bar, hover = tint step 1 with the bar growing in, pressed = tint step 2, keyboard
  * focus = a ring inside, `dropTarget` = cyan tint with a dashed cyan frame (something is
  * dragged over it). The badge (`count`) turns cyan with the selection; `countKind` Error makes
  * it red (e.g. failed jobs). `trailing` holds items after the meta figure (an arrow, an icon).
@@ -193,7 +193,19 @@ FocusScope {
              : row.pressed ? KanteStyle.tint2Color
              : (hover.hovered ? KanteStyle.tint1Color : "transparent")
     }
-    Rectangle { visible: row.selected; width: 3; height: parent.height; color: KanteStyle.focusColor }
+    // The stripe: on a selected row at once, under the pointer it grows from the middle.
+    Rectangle {
+        objectName: "listRowStripe"
+        property real grown: row.selected || hover.hovered ? 1 : 0
+        Behavior on grown {
+            enabled: !row.selected
+            NumberAnimation { duration: KanteStyle.durationFast; easing.type: Easing.OutCubic }
+        }
+        anchors.verticalCenter: parent.verticalCenter
+        width: 3
+        height: parent.height * grown
+        color: KanteStyle.focusColor
+    }
     Rectangle { visible: row.rule; anchors.bottom: parent.bottom; width: parent.width; height: 1; color: KanteStyle.ruleColor }
     KanteDropZone {
         anchors.fill: parent
