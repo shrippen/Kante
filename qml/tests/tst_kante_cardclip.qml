@@ -57,25 +57,6 @@ TestCase {
     }
 
     Component {
-        id: backdrop
-        QQC2.Page {
-            width: 200
-            height: 300
-            padding: 0
-            background: Rectangle { color: "blue" }
-            KanteScrollArea {
-                anchors.fill: parent
-                Rectangle {
-                    width: parent.width
-                    height: 300
-                    color: "transparent"
-                    Text { text: "x"; color: "white"; font.underline: true }
-                }
-            }
-        }
-    }
-
-    Component {
         id: backdropWindow
         Window {
             width: 200
