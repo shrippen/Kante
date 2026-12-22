@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import QtQuick.Controls as QQC2
 import Kante
 
 /** KanteSteps.reached and celebrate, KanteBanner.slim. Run: tools/check-qml.sh (offscreen). */
@@ -56,6 +57,54 @@ TestCase {
         compare(s.implicitHeight, before)
         compare(s.height, before)
         tryCompare(s, "cheer", "", 2000)
+    }
+
+    function onOverlay(item) {
+        for (let p = item; p; p = p.parent) {
+            if (p === QQC2.Overlay.overlay) {
+                return true
+            }
+        }
+        return false
+    }
+
+    Component {
+        id: laterSibling
+        Column {
+            width: 600
+            property alias steps: inner
+            KanteSteps { id: inner; width: 600; model: ["Name", "Origin"]; current: 0 }
+            Rectangle { width: 600; height: 200; color: "red" }
+        }
+    }
+    Component {
+        id: clipped
+        Flickable {
+            width: 600
+            height: 80
+            clip: true
+            property alias steps: inner
+            contentHeight: 400
+            KanteSteps { id: inner; width: 600; model: ["Name", "Origin"]; current: 0 }
+        }
+    }
+
+    // The card is a popup on the window's overlay: over a later sibling, and not cut by a
+    // clipping Flickable.
+    function test_cardIsOverTheLaterSiblingAndNotClipped() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        for (const comp of [laterSibling, clipped]) {
+            const host = createTemporaryObject(comp, tc)
+            host.steps.celebrate(0, "Sugoi!", "Tanaka")
+            const card = findChild(host.steps, "cheerCard")
+            tryVerify(() => card.visible, 1000)
+            verify(onOverlay(card.contentItem), "card is on the overlay")
+            verify(card.contentItem.height > 0)
+            // Its place is under the steps, outside the clipping parent's 80 px.
+            const at = card.contentItem.mapToItem(host, 0, 0)
+            verify(at.y >= host.steps.height - 1, "under the steps: " + at.y)
+            compare(host.steps.implicitHeight, findChild(host.steps, "step0").height)
+        }
     }
 
     // A reached step that is also the current one says both.
