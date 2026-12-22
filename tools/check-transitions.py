@@ -7,6 +7,7 @@
   - A chart in the page at load is whole once it has drawn itself.
   - An open fold does not clip what stands over its edge.
   - With reduced motion no animation runs at all and every change is there at once.
+  - The yellow surface of wrapped tabs covers the selected tab only, not every row.
   - Every surface with a bar around its corner is cut there (an uncut one would show a triangle).
 
 Usage: python3 tools/check-transitions.py
@@ -37,6 +38,10 @@ PAGE = f"""<!doctype html><html lang="en"><head><style>{CSS}</style><script>{JS}
   <svg class="chart" id="chart" viewBox="0 0 100 40" width="300"><rect class="bar" x="5" y="10" width="8" height="30"/><polyline class="line s1" points="20,30 90,5"/></svg>
 </section>
 <section class="section" id="two" style="height:2500px"><h2>Two</h2></section></body></html>"""
+
+WRAPPED = f"""<!doctype html><html lang="en"><head><style>{CSS}</style><script>{JS}</script></head><body>
+<div class="tabs" role="tablist"><button role="tab" id="first" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Releases</button><button role="tab" id="last" aria-selected="false">Settings</button></div>
+</body></html>"""
 
 RUNNING = "() => document.getAnimations().filter(a => a.playState === 'running' && !(a.timeline instanceof ScrollTimeline)).length"
 UNDER_LINK = """() => { const i = document.querySelector('.nav-ind').getBoundingClientRect(),
@@ -142,10 +147,28 @@ def cuts(browser):
     return check.failed
 
 
+def wrapped_tabs(browser):
+    """On a narrow screen the tabs stand in rows; the yellow surface covers its tab only."""
+    check = Checks("wrapped tabs")
+    page = browser.new_page(viewport={"width": 300, "height": 600})
+    page.set_content(WRAPPED)
+    for kante in ("", "gold"):
+        page.evaluate("k => { document.documentElement.dataset.kante = k }", kante)
+        for tab in ("first", "last"):
+            page.click(f"#{tab}")
+            page.wait_for_timeout(SETTLED_MS)
+            ind, box = page.locator(".tabs-ind").bounding_box(), page.locator(f"#{tab}").bounding_box()
+            bottom = lambda b: b["y"] + b["height"]
+            check.that(abs(bottom(ind) - bottom(box)) < POSITION_TOLERANCE and ind["y"] > box["y"] - POSITION_TOLERANCE,
+                       f"{kante or 'kante'}: the surface spans {ind['y']:.0f} to {bottom(ind):.0f}, its tab {box['y']:.0f} to {bottom(box):.0f}")
+    page.close()
+    return check.failed
+
+
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        failed = run(browser, "no-preference") + run(browser, "reduce") + cuts(browser)
+        failed = run(browser, "no-preference") + run(browser, "reduce") + cuts(browser) + wrapped_tabs(browser)
         browser.close()
     if failed:
         return 1

@@ -124,8 +124,7 @@
       tabs.classList.add('has-ind');
       var place = function () {
         var cur = tabs.querySelector('[aria-selected="true"],[aria-current="page"]');
-        ind.style.width = cur ? cur.offsetWidth + 'px' : '0';
-        ind.style.left = cur ? cur.offsetLeft + 'px' : '0';
+        ind.style.cssText = cur ? '--x:' + cur.offsetLeft + 'px;--y:' + cur.offsetTop + 'px;--w:' + cur.offsetWidth + 'px;--h:' + cur.offsetHeight + 'px' : '';
       };
       tabs.addEventListener('click', function (e) {
         var t = e.target.closest('[role="tab"]');

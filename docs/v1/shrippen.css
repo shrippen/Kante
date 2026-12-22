@@ -787,7 +787,7 @@ font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transfor
 .tabs :is(button,a)[aria-selected="true"],.tabs :is(button,a)[aria-current="page"]{background:var(--primary);color:var(--on-primary)}
 .tabs :is(button,a):focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--focus)}
 .tabs.has-ind :is(button,a)[aria-selected="true"],.tabs.has-ind :is(button,a)[aria-current="page"]{background:transparent}
-.tabs-ind{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--primary);--cut:var(--cut-m);clip-path:var(--cut-shape);pointer-events:none}
+.tabs-ind{position:absolute;top:var(--y,0);left:var(--x,0);width:var(--w,0);height:var(--h,0);background:var(--primary);--cut:var(--cut-m);clip-path:var(--cut-shape);pointer-events:none}
 .tabs .count{margin-left:.45rem}
 .check{position:relative;display:inline-flex;align-items:center;gap:.65rem;cursor:pointer;font-size:.92rem;color:var(--fg1)}
 .check input{position:absolute;opacity:0;width:1px;height:1px}
@@ -886,7 +886,7 @@ a.feat::after,.tile::after{transition:inset 220ms var(--ease-out),border-color v
 .check-box svg{transition:stroke-dashoffset 220ms ease-out 40ms}
 .check-dia::after{transition:transform 160ms var(--ease-snap)}
 .tabs :is(button,a){transition:color var(--dur),background var(--dur-fast)}
-.tabs-ind{transition:left 260ms cubic-bezier(.3,.9,.3,1),width 260ms cubic-bezier(.3,.9,.3,1)}
+.tabs-ind{transition:left 260ms cubic-bezier(.3,.9,.3,1),top 260ms cubic-bezier(.3,.9,.3,1),width 260ms cubic-bezier(.3,.9,.3,1)}
 .chip-pick,.chip-pick>span::before{transition:background-color var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
 .fold>summary::before{transition:transform var(--dur) var(--ease-snap),background-color var(--dur-fast)}
 .modebar>:is(button,a){transition:color var(--dur-fast),background-color var(--dur-fast)}
@@ -1932,7 +1932,7 @@ color:var(--fg3);font-family:var(--font-heading);font-weight:600;font-size:1.1re
 :root[data-kante="gold"] .tabs :is(button,a){background:transparent}
 :root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]){background:transparent;color:var(--yellow);box-shadow:inset 0 -2px 0 var(--yellow)}
 :root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]) .count{background:var(--yellow);color:var(--on-primary)}
-:root[data-kante="gold"] .tabs-ind{top:auto;height:2px;clip-path:none}
+:root[data-kante="gold"] .tabs-ind{top:calc(var(--y,0px) + var(--h,2px) - 2px);height:2px;clip-path:none}
 :root[data-kante="gold"] .tabs.has-ind :is(button,a):is([aria-selected="true"],[aria-current="page"]){box-shadow:none}
 :root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette,.login){--gc:var(--chamfer)}
 :root[data-kante="gold"] :is(.status,.tier-card,.hint-card,.menu,.bulk-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){--gc:var(--cut-m)}

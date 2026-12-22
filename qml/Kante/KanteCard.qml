@@ -4,7 +4,7 @@ import "."
 
 /**
  * Card surface: filled polygon with the top-right corner cut off and an
- * optional 4 px accent bar along the top edge. With chamfer 0 it is a plain
+ * optional 4 px accent bar along the top edge and down the cut. With chamfer 0 it is a plain
  * rectangle. `chamferBottom` adds the second cut bottom-left (dialogs, install
  * box); `mirrored` swaps left and right. `interactive` makes it a link card: under the pointer the cut opens
  * and the card lifts 3 px (Kante only). Used for Kante surfaces only; System
@@ -65,13 +65,20 @@ Item {
             PathLine { x: 0; y: 0 }
         }
 
-        // Accent bar, cut with the same corner; without a cut it ends with the card.
+        // Accent bar: along the top and on down the cut, equally thick; without a cut it ends
+        // with the card.
+        //   ━━━━━━━╲
+        //            ╲
         ShapePath {
+            id: bar
+            readonly property real cut: card.chamfer + card.grow
             fillColor: card.barColor
             strokeWidth: -1
             startX: 0; startY: 0
             PathLine { x: card.width - card.chamfer - card.grow; y: 0 }
-            PathLine { x: Math.min(card.width, card.width - card.chamfer - card.grow + card.barHeight); y: card.barHeight }
+            PathLine { x: card.width; y: bar.cut }
+            PathLine { x: card.width; y: bar.cut > 0 ? bar.cut + card.barHeight * Math.SQRT2 : card.barHeight }
+            PathLine { x: bar.cut > 0 ? card.width - bar.cut - card.barHeight * (Math.SQRT2 - 1) : card.width; y: card.barHeight }
             PathLine { x: 0; y: card.barHeight }
             PathLine { x: 0; y: 0 }
         }
