@@ -18,7 +18,7 @@ the module.
 | `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours; `tools/build-variables.py` fills them from the palette into `variables.css`. |
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
-| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts and loop split. |
+| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, loop split and the x of a time, on one grid for two staffs above each other. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
 | `qml/tests/`, `qml/demo/Gallery.qml` | A test and a gallery entry for every component. |
@@ -105,8 +105,8 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 - What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` keep their
   own `barLabel` and note search (the same text as in `KanteStaffFrame`, which they do not
   hold); `KanteBassStaff` and `KanteTabStaff` each have their own `computeLayout`,
-  `normalizeBars`, `layoutBeams`, `layoutSections` and `xOf`, which differ in the notation
-  (staff lines against strings, `sys` in the sections, other paddings).
+  `normalizeBars`, `layoutBeams` and `layoutSections`, which differ in the notation
+  (staff lines against strings, `sys` in the sections).
 - Tests and gallery are filed by version number, not by component
   (`AUDIT.md`, finding 6).
 - `css/components.css` writes the dark palette out again for the areas that stay

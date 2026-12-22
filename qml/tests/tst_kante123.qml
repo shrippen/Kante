@@ -311,6 +311,9 @@ TestCase {
         verify(name.height > small * 1.5, small + " → " + name.height)
         const column = name.parent.parent.parent
         verify(column.y + column.height <= g.height, "inside the gauge")
+        g.width = 340
+        g.noteName = "F♯/G♭"
+        verify(name.width + KanteStyle.unit(40) <= g.width, "inside the width: " + name.width)
     }
 
     // ── Level meter ──────────────────────────────────────────────────

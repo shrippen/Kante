@@ -206,6 +206,7 @@ Item {
     /** What the header and a bar's padding need by themselves (see KanteStaffFrame). */
     readonly property real ownHeaderWidth: Math.round(nameMetrics.width + ls * 2.6)
     readonly property real ownPadRight: ls * 0.8
+    readonly property var gridInputs: [ls, barList]
     readonly property real headerWidth: frame.sharedHeader
     readonly property real barWidth: (layoutSize.width - headerWidth) / perSystem
 
@@ -244,7 +245,7 @@ Item {
     readonly property var emptyLayout: ({ lines: [], frets: [], marks: [], rects: [], flags: [], heads: [],
                                           endings: [], sections: [], boxes: ({}) })
     readonly property var lineInputs: [layoutSize, perSystem, ls, systemHeight, headerWidth, barWidth, staffTop,
-                                       notes, barList, strings, lowStringOnTop, rhythm, alignTo ? alignTo.layoutSpacing : 0]
+                                       notes, barList, strings, lowStringOnTop, rhythm, frame.partnerInputs]
 
     KanteStaffFrame {
         id: frame

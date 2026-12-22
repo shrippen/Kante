@@ -76,6 +76,54 @@ TestCase {
         })
     }
 
+    // A new key on the notation moves its notes in a bar; the tablature's follow, also when the
+    // shared header stays as wide.
+    function test_drawnNotesFollowTheKey() {
+        const p = createTemporaryObject(pair, tc, {})
+        const plain = [{ time: 0 }, { time: 2 }, { time: 4, keyFifths: -3 }, { time: 6 }]
+        p.bass.bars = plain
+        p.tab.bars = plain
+        waitForRendering(p)
+        p.bass.keyFifths = -3
+        tryVerify(function () {
+            const lay = p.tab.lineCache[0]
+            return Math.abs(lay.boxes[6].x - p.bass.xOf(4, 2)) < 0.01
+        })
+    }
+
+    // The tablature grows in its room; the notation's notes follow its wider padding.
+    function test_drawnNotesFollowAGrownTab() {
+        const p = createTemporaryObject(pair, tc, {})
+        p.bass.keyFifths = 4
+        p.tab.maxGrow = 3
+        p.tab.fill = true
+        p.tab.height = 190
+        waitForRendering(p)
+        p.tab.height = 270
+        tryVerify(function () {
+            const lay = p.bass.lineCache[0]
+            return Math.abs(lay.marks[1].x - p.tab.xOf(0.5, 0)) < 0.01
+        })
+    }
+
+    // Notes past the length of the bar before, as in a slow ending: one last bar in both.
+    function test_slowEnding() {
+        const p = createTemporaryObject(pair, tc, {})
+        const slow = [0, 1, 2, 3, 4, 4.75, 5.5, 6.25].map(function (at, i) {
+            return { time: at, duration: i < 4 ? 1 : 0.75, beats: 1, midi: 40, string: 1, fret: 2 }
+        })
+        for (const s of [p.bass, p.tab]) {
+            s.bars = [{ time: 0 }, { time: 2 }, { time: 4 }]
+            s.notes = slow
+        }
+        waitForRendering(p)
+        compare(p.bass.barList.length, p.tab.barList.length)
+        for (const n of slow) {
+            const b = Math.min(2, Math.floor(n.time / 2))
+            compare(p.tab.xOf(n.time, b), p.bass.xOf(n.time, b), "time " + n.time)
+        }
+    }
+
     // Alone each staff keeps its own narrow header.
     function test_aloneKeepsItsHeader() {
         const p = createTemporaryObject(pair, tc, {})

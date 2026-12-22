@@ -45,12 +45,15 @@ QtObject {
     /** The staff's header and bar widths on a line, for loopX(). */
     property real headerWidth: 0
     property real barWidth: 0
-    /** The staff and the one it lines up with (1.86). Each has `ownHeaderWidth`, `padLeft(b)`
-     *  and `ownPadRight`: what its notation needs by itself. */
+    /** The staff and the one it lines up with (1.86). Each has `ownHeaderWidth`, `padLeft(b)`,
+     *  `ownPadRight` (what its notation needs by itself), `barList`, and
+     *  `gridInputs`, all that these depend on. */
     property var staff: null
     property var alignTo: null
     readonly property real sharedHeader: !staff ? 0
         : Math.max(staff.ownHeaderWidth, alignTo ? alignTo.ownHeaderWidth : 0)
+    /** What the partner's part of xOf() depends on, for the staff's `inputs`. */
+    readonly property var partnerInputs: alignTo ? alignTo.gridInputs : null
     /** Everything the layout of a line depends on; a new value lays all lines out again. */
     property var inputs: []
     /** function (first, per): the layout of the one line that starts at bar `first`. */
@@ -152,12 +155,26 @@ QtObject {
         const n = typeof o === "object" && o !== null ? o.number : undefined
         return n === undefined || n === null || String(n) === "" ? String(i + 1) : String(n)
     }
+    /** `bars` cut to the first `count`, the last one as long as all after it: a staff may add bars
+     *  for notes past the given ones, beside another staff both must show the same bars. */
+    function joinedEnd(bars, count) {
+        const keep = Math.max(1, count)
+        if (!alignTo || bars.length <= keep) {
+            return bars
+        }
+        const out = bars.slice(0, keep)
+        out[keep - 1].end = bars[bars.length - 1].end
+        return out
+    }
     /** x of time t in bar b of `bars` on its line, inside the bar's padding. */
     function xOf(bars, t, b) {
         const bar = bars[b]
         const left = Math.max(staff.padLeft(b), alignTo ? alignTo.padLeft(b) : 0)
         const right = Math.max(staff.ownPadRight, alignTo ? alignTo.ownPadRight : 0)
-        const share = (t - bar.time) / Math.max(1e-6, bar.end - bar.time)
+        // The last bar ends with the later of both staffs.
+        const twin = alignTo ? alignTo.barList[b] : undefined
+        const end = twin ? Math.max(bar.end, twin.end) : bar.end
+        const share = (t - bar.time) / Math.max(1e-6, end - bar.time)
         return headerWidth + ((b - firstBar) % perSystem) * barWidth + left
             + Math.max(0, Math.min(1, share)) * (barWidth - left - right)
     }

@@ -159,7 +159,7 @@ Item {
 
     readonly property real sp: Math.max(4, layoutSpacing)
     readonly property int currentIndex: frame.lastAtOrBefore(notes, position)
-    readonly property var barList: normalizeBars(bars, notes, rests, keyFifths)
+    readonly property var barList: frame.joinedEnd(normalizeBars(bars, notes, rests, keyFifths), bars ? bars.length : 0)
     /** Every chord symbol, from `chords` and the bars: [{time, text}] sorted by time. */
     readonly property var chordList: collectChords(chords, barList)
     readonly property bool hasChords: chordList.length > 0
@@ -167,6 +167,7 @@ Item {
     // Wide enough for the widest key a line can start with (with the naturals of a change).
     readonly property real ownHeaderWidth: sp * (4.2 + maxHeaderKey(barList) * 1.1 + 3.0)
     readonly property real ownPadRight: sp * 1.4
+    readonly property var gridInputs: [sp, barList]
     readonly property real headerWidth: frame.sharedHeader
     readonly property int perSystem: barsPerSystem > 0 ? barsPerSystem
         : Math.max(1, Math.floor((layoutSize.width - headerWidth) / Math.max(1, layoutMinBarWidth)))
@@ -210,7 +211,7 @@ Item {
     readonly property var emptyLayout: ({ rects: [], polys: [], ties: [], glyphs: [], marks: [], techniques: [],
                                           sections: [], boxes: ({}) })
     readonly property var lineInputs: [layoutSize, perSystem, sp, systemHeight, headerWidth, barWidth, staffTop,
-                                       notes, rests, barList, chordList, alignTo ? alignTo.layoutSpacing : 0]
+                                       notes, rests, barList, chordList, frame.partnerInputs]
 
     KanteStaffFrame {
         id: frame

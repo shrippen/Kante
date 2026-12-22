@@ -9,7 +9,7 @@ js/kante-wall.js	(anonymous)	length=156
 js/shrippen.js	(anonymous)	ccn=17
 js/shrippen.js	(anonymous)#2	length=572
 kimai/kit/kit/js/kit.js	(anonymous)	length=665
-qml/Kante/KanteBassStaff.qml	-	lines=1058
+qml/Kante/KanteBassStaff.qml	-	lines=1059
 qml/Kante/KanteBassStaff.qml	normalizeBars	ccn=41
 qml/Kante/KanteBassStaff.qml	spell	ccn=16 nesting=6
 qml/Kante/KanteCurveEditor.qml	Keys.onPressed	ccn=18 nesting=8
@@ -18,7 +18,7 @@ qml/Kante/KanteHeatGrid.qml	Keys.onPressed	nesting=6
 qml/Kante/KanteListRow.qml	underPopup	ccn=16
 qml/Kante/KanteScatterChart.qml	-	lines=846
 qml/Kante/KanteSplitHandle.qml	Keys.onPressed	ccn=18
-qml/Kante/KanteTabStaff.qml	-	lines=1006
+qml/Kante/KanteTabStaff.qml	-	lines=1007
 qml/Kante/KanteTabStaff.qml	normalizeBars	ccn=19
 qml/Kante/KanteTransportBar.qml	Keys.onPressed	ccn=19
 qml/demo/Gallery.qml	-	lines=1809

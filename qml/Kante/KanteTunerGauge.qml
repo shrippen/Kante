@@ -53,7 +53,8 @@ Item {
     property real maxNameGrow: 4
     readonly property font nameFont: KanteStyle.titleFont(KanteStyle.defaultFont.pointSize * 2.6)
     readonly property real nameRoom: height - cy - KanteStyle.unit(14) - valueText.height - hintProbe.height - KanteStyle.unit(8)
-    readonly property real nameGrow: Math.max(1, Math.min(maxNameGrow, nameRoom / Math.max(1, nameProbe.height)))
+    readonly property real nameGrow: Math.max(1, Math.min(maxNameGrow, nameRoom / Math.max(1, nameProbe.height),
+        (width - KanteStyle.unit(70)) / Math.max(1, nameProbe.advanceWidth(noteName))))
     FontMetrics { id: nameProbe; font: tuner.nameFont }
     FontMetrics { id: hintProbe; font: KanteStyle.labelFont() }
 
