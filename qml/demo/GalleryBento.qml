@@ -28,6 +28,41 @@ RowLayout {
             endAction: QQC2.Action { text: "Notiz" }
         }
     }
+    // The same page while it is arranged: tap a tile, then its place; size and hiding below.
+    ColumnLayout {
+        id: arranged
+        property var sizes: ({ day: KanteBento.Size.Wide })
+        property var hidden: ["light"]
+        Layout.preferredWidth: KanteStyle.unit(360)
+        Layout.alignment: Qt.AlignTop
+        spacing: KanteStyle.unit(8)
+        KanteBento {
+            id: picked
+            Layout.fillWidth: true
+            arrangeable: true
+            picking: true
+            onArranged: keys => order = keys
+            Repeater {
+                model: [["vfx", "VFX-Datenblatt"], ["finder", "Sucher"], ["day", "Drehtag"], ["light", "Licht"]]
+                KanteBentoTile {
+                    required property var modelData
+                    readonly property int size: arranged.sizes[key] ?? KanteBento.Size.Small
+                    key: modelData[0]
+                    text: modelData[1]
+                    columnSpan: size === KanteBento.Size.Small ? 1 : 2
+                    rowSpan: size === KanteBento.Size.Big ? 2 : 1
+                    shown: !arranged.hidden.includes(key)
+                }
+            }
+        }
+        KanteBentoPanel {
+            Layout.fillWidth: true
+            bento: picked
+            onSizeAsked: (key, size) => arranged.sizes = Object.assign({}, arranged.sizes, { [key]: size })
+            onHideAsked: key => arranged.hidden = [...arranged.hidden, key]
+            onShowAsked: key => arranged.hidden = arranged.hidden.filter(k => k !== key)
+        }
+    }
     // Four columns, a big tile with its own content, one whose values are still to come.
     KanteBento {
         Layout.preferredWidth: KanteStyle.unit(700)
