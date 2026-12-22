@@ -876,6 +876,7 @@ From Klappe: a caption halo for plans, an edge grip for a folded column, a scale
 | Picture comparison | `.versus` > `figure` (`.cover-art`, `figcaption`), `b` (the arrow), `figure` | – |
 | Path blocks | `.path-blocks` > `span` (`--c` colours its lower edge), `i` (the separator) | – |
 | Folder tree | `ul.dirtree` > `li` > `span.dir`, nested `ul` | – |
+| Goal line name and colour | – | `KanteBarChart.goalColor` (default the accent colour, as before) colours the dashed goal line; `goalLabel` (default none) writes a word above it at the right end, below it when the line is at the top, e.g. `Ziel 5 min`. Test `qml/tests/tst_kante_goalline.qml` |
 
 ### Added in Kante 1.85
 
