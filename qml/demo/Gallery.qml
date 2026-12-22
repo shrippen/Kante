@@ -110,6 +110,7 @@ Rectangle {
                 KanteSteps { model: ["Einlesen", "Erkennen", "Prüfen", "Übergeben"]; current: 2 }
                 // A skipped step shows a dash, not the check (1.49).
                 KanteSteps { model: ["Instrument", "Eingang", "Latenz", "Fertig"]; current: 3; skipped: [2] }
+                KanteSteps { model: ["Name", "Herkunft", "Beruf"]; current: 0; reached: [1]; Component.onCompleted: celebrate(1, "すごい!", "Tanaka") }
                 // Clickable steps, one failed (an error shows in shape and colour).
                 KanteSteps { model: ["Einlesen", "Erkennen", "Prüfen", "Übergeben"]; current: 2; clickable: true; errors: [1] }
                 // Page bar at the window's foot: busy dots by kind, a picture area (stage) and an action at the right end.
@@ -198,6 +199,7 @@ Rectangle {
                     }
                 }
                 KanteBanner { Layout.fillWidth: true; title: "Noch nicht fertig"; text: "Version 0.x" }
+                KanteBanner { Layout.fillWidth: true; slim: true; title: "Demo"; text: "aufgezeichnete Antworten ·"; linkText: "Tutor wählen →" }
                 KanteEmptyState {
                     Layout.fillWidth: true
                     title: "Noch keine Rolle"
