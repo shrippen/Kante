@@ -173,13 +173,17 @@ QtObject {
         }
         return out
     }
+    /** Bar b of the other staff; none alone or without the same bars, then each keeps its grid. */
+    function twinBar(bars, b) {
+        return alignTo && alignTo.barList.length === bars.length ? alignTo.barList[b] : null
+    }
     /** x of time t in bar b of `bars` on its line, inside the bar's padding. */
     function xOf(bars, t, b) {
         const bar = bars[b]
         const left = Math.max(staff.padLeft(b), alignTo ? alignTo.padLeft(b) : 0)
         const right = Math.max(staff.ownPadRight, alignTo ? alignTo.ownPadRight : 0)
-        // The last bar ends with the later of both staffs; without the same bars, each its own.
-        const twin = alignTo && alignTo.barList.length === bars.length ? alignTo.barList[b] : null
+        // The last bar ends with the later of both staffs.
+        const twin = twinBar(bars, b)
         const end = twin ? Math.max(bar.end, twin.end) : bar.end
         const share = (t - bar.time) / Math.max(1e-6, end - bar.time)
         return headerWidth + ((b - firstBar) % perSystem) * barWidth + left
@@ -195,7 +199,9 @@ QtObject {
         if (Math.abs(t - bar.time) < 1e-3) {
             return left
         }
-        if (Math.abs(t - bar.end) < 1e-3) {
+        // The staffs may end the last bar apart, by a note that rings on.
+        const twin = twinBar(bars, b)
+        if (Math.abs(t - bar.end) < 1e-3 || (twin && Math.abs(t - twin.end) < 1e-3)) {
             return left + barWidth
         }
         return xOf(t, b)
