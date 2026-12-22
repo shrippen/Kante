@@ -107,6 +107,18 @@ TestCase {
         }
     }
 
+    // Steps at the window's right edge: the card is pushed back inside the window, not cut.
+    function test_cardStaysInTheWindow() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        const s = createTemporaryObject(stepsComponent, tc, { x: tc.width - 80, width: 80 })
+        s.celebrate(0, "Sugoi! Sugoi! Sugoi!", "Tanaka")
+        const card = findChild(s, "cheerCard")
+        tryVerify(() => card.visible, 1000)
+        const at = card.contentItem.mapToItem(null, 0, 0)
+        verify(at.x + card.contentItem.width <= tc.Window.width + 0.5,
+               "right edge " + (at.x + card.contentItem.width) + " > " + tc.Window.width)
+    }
+
     // A reached step that is also the current one says both.
     function test_reachedCurrentSaysBoth() {
         const s = createTemporaryObject(stepsComponent, tc, { reached: [0] })
