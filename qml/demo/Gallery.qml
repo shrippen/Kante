@@ -1580,13 +1580,13 @@ Rectangle {
                         actual: [0.15, 0.2, 0.3, 0.45, 0.6, 0.75, 0.85, 0.9, 0.92]
                     }
                     KantePath {
-                        model: [
+                        connected: true; foldedText: "+ 1 gesperrt: Nach dem Weg fragen"; model: [
                             { title: "Begrüßung", meta: "N5-01", state: "done" },
                             { title: "Sich vorstellen", meta: "N5-02", state: "done" },
                             { title: "Wiederholung", meta: "8 fällig", state: "review" },
-                            { title: "An der Konbini", meta: "N5-03 · 2 von 4 Szenarien", state: "current" },
+                            { title: "An der Konbini", meta: "N5-03 · 2 von 4 Szenarien", state: "current", badge: "2 fällig", actions: [{ id: "a", text: "An der Kasse", emphasis: "primary" }] },
                             { title: "Im Café", meta: "N5-04", state: "open" },
-                            { title: "Nach dem Weg fragen", meta: "N5-05", state: "locked" }
+                            { title: "Nach dem Weg fragen", meta: "N5-05", state: "locked", folded: true }
                         ]
                     }
                 }
