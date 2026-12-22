@@ -83,4 +83,23 @@ TestCase {
         const img = grabImage(win.contentItem)
         compare(img.pixel(50, 50), Qt.rgba(0, 0, 1, 1))
     }
+
+    Component {
+        id: single
+        KanteCard {
+            width: 100
+            height: 100
+        }
+    }
+
+    // A card nobody sees keeps no layer: on the software renderer every hidden card held an image,
+    // and one shown or hidden while its window goes made Kirigami's Material theme read null.
+    function test_hiddenCardHasNoLayer() {
+        const card = createTemporaryObject(single, tc)
+        const shape = Array.from(card.children).find(c => String(c).startsWith("QQuickShape"))
+        verify(shape, "the card's shape")
+        tryVerify(() => shape.layer.enabled === (shape.GraphicsInfo.api === GraphicsInfo.Software))
+        card.visible = false
+        compare(shape.layer.enabled, false)
+    }
 }
