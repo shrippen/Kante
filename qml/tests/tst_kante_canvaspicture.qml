@@ -4,10 +4,12 @@ import Kante
 
 /**
  * KanteShapeCanvas: the picture of the shapes and the grid is the one the plain drawing gives.
- * `Reference` below draws a view the plain way (every grid line stroked whole, every shape traced
- * and stroked on its own, the code the canvas had before it was made fast); each scene is grabbed
- * from both and compared pixel by pixel. Captions are Text items and have their own tests: the
- * scenes carry none.
+ * `Reference` below draws a view the plain way with a Canvas (every grid line stroked whole, every
+ * shape traced and stroked on its own, the code the canvas had before it was made fast); each
+ * scene is grabbed from both and compared pixel by pixel. Since the shapes are drawn in Qt's scene
+ * graph, edges are smoothed by another rasteriser: a pixel may differ by up to `worstAllowed`, and
+ * up to `looseShare` of the drawn pixels by more than `tolerance`. Captions are Text items and have
+ * their own tests: the scenes carry none.
  */
 TestCase {
     id: tc
@@ -16,10 +18,12 @@ TestCase {
     height: 700
     when: windowShown
 
-    // Per channel, of 0..1: a blend rounded another way.
-    readonly property real tolerance: 3 / 255
-    // Pixels allowed to differ by more than the tolerance (antialiased overlaps).
-    readonly property int looseOnes: 0
+    // Per channel, of 0..1: an edge smoothed another way.
+    readonly property real tolerance: 24 / 255
+    // Share of the drawn pixels allowed to differ by more than the tolerance (edges, dash ends).
+    readonly property real looseShare: 0.04
+    // No pixel differs by more: a missing or misplaced shape, a wrong colour or width does.
+    readonly property real worstAllowed: 64 / 255
 
     property int kindBefore: KanteStyle.Kind.System
     function init() {
@@ -44,6 +48,8 @@ TestCase {
         Canvas {
             id: ref
             property var view
+            // The drawing's constants live in the canvas' KanteShapePlan (the parent of its layer).
+            readonly property var plan: view ? tc.findChild(view, "plan").parent : null
 
             function color(name) {
                 return KanteStyle.namedColor(name)
@@ -109,12 +115,12 @@ TestCase {
 
             function grid(ctx) {
                 const step = view.gridStep * view.zoom
-                if (view.gridStep <= 0 || step < view._minGridGap) {
+                if (view.gridStep <= 0 || step < plan._minGridGap) {
                     return
                 }
                 const w = view.contentWidth * view.zoom
                 const h = view.contentHeight * view.zoom
-                ctx.strokeStyle = Qt.alpha(KanteStyle.ruleColor, view._gridAlpha)
+                ctx.strokeStyle = Qt.alpha(KanteStyle.ruleColor, plan._gridAlpha)
                 ctx.lineWidth = 1
                 ctx.setLineDash([])
                 ctx.beginPath()
@@ -152,7 +158,7 @@ TestCase {
                     }
                     ctx.globalAlpha = Number.isFinite(s.opacity) ? Math.max(0, Math.min(1, s.opacity)) : 1
                     if (s.fill === "solid" || s.fill === "tint") {
-                        ctx.fillStyle = s.fill === "solid" ? color(s.label) : Qt.alpha(color(s.label), view._tintAlpha)
+                        ctx.fillStyle = s.fill === "solid" ? color(s.label) : Qt.alpha(color(s.label), plan._tintAlpha)
                         ctx.fill()
                     }
                     if (s.selected === true) {
@@ -175,16 +181,6 @@ TestCase {
         return tc.Window.contentItem
     }
 
-    // The canvas inside a view.
-    function canvasOf(item) {
-        for (let i = 0; i < item.children.length; i++) {
-            if (typeof item.children[i].getContext === "function") {
-                return item.children[i]
-            }
-        }
-        return null
-    }
-
     // The reference stands beside the view: a grab takes what the window shows there.
     // Pixels of the view that differ from the plain drawing by more than the tolerance, and the
     // largest difference of any channel.
@@ -192,11 +188,11 @@ TestCase {
         const view = createTemporaryObject(viewComponent, stage(), props)
         view.shapes = shapes
         const ref = createTemporaryObject(referenceComponent, stage(), { x: view.width + 10, width: view.width, height: view.height, view: view })
-        tryVerify(function () { return canvasOf(view).available && ref.available })
+        tryVerify(function () { return ref.available })
         ref.requestPaint()
         wait(100)
 
-        const a = tc.grabImage(canvasOf(view))
+        const a = tc.grabImage(view)
         const b = tc.grabImage(ref)
         let loose = 0
         let worst = 0
@@ -219,7 +215,8 @@ TestCase {
         const r = compareScene(props, shapes)
         console.log(name + ": ink " + r.ink + ", loose " + r.loose + ", worst " + (r.worst * 255).toFixed(1))
         verify(r.ink > 100, name + ": the scene draws something (" + r.ink + " pixels)")
-        verify(r.loose <= looseOnes, name + ": " + r.loose + " pixels differ, worst " + (r.worst * 255).toFixed(1) + "/255")
+        verify(r.loose <= looseShare * r.ink, name + ": " + r.loose + " of " + r.ink + " pixels differ")
+        verify(r.worst <= worstAllowed, name + ": a pixel differs by " + (r.worst * 255).toFixed(1) + "/255")
     }
 
     readonly property var mixed: [
@@ -252,12 +249,12 @@ TestCase {
 
     function test_gridPlanOutOfView() {
         const r = compareScene({ contentWidth: 20, contentHeight: 15, gridStep: 1, zoom: 10, panX: 900, panY: -500 }, [])
-        verify(r.loose <= looseOnes, "plan out of view: " + r.loose + " pixels differ")
+        verify(r.loose === 0, "plan out of view: " + r.loose + " pixels differ")
     }
 
     function test_gridTooDense() {
         const r = compareScene({ contentWidth: 20, contentHeight: 15, gridStep: 1, zoom: 2, panX: 10, panY: 10 }, [])
-        verify(r.loose <= looseOnes, "grid too dense: " + r.loose + " pixels differ")
+        verify(r.loose === 0, "grid too dense: " + r.loose + " pixels differ")
     }
 
     function test_shapes() {
@@ -270,7 +267,7 @@ TestCase {
 
     function test_shapesOutOfView() {
         const r = compareScene({ contentWidth: 40, contentHeight: 20, gridStep: 1, zoom: 9, panX: -1200, panY: 400 }, mixed)
-        verify(r.loose <= looseOnes, "shapes out of view: " + r.loose + " pixels differ")
+        verify(r.loose === 0, "shapes out of view: " + r.loose + " pixels differ")
     }
 
     // Many strokes of one style, on top of each other and crossing.

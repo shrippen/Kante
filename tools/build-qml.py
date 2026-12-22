@@ -31,6 +31,8 @@ def theme_tokens(theme):
         t["accent-brand"] = PALETTE["accent"]
         t.update(PALETTE.get("extra", {}))
         t.update({"revision-" + n: v for n, v in PALETTE["revision"]["dark"].items()})
+        t.update({"exposure-" + "".join("-" + c.lower() if c.isupper() else c for c in n): v
+                  for n, v in PALETTE["exposure"].items() if n != "usage"})
         return t
     light = PALETTE["light"]
     t = dict(theme_tokens("dark"))

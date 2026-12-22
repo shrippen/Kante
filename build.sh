@@ -4,21 +4,25 @@
 #   1. Kante for the web: docs/v1/shrippen.css, shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
-#      generated from tokens/palette.json (tools/build-qml.py)
+#      generated from tokens/palette.json (tools/build-qml.py); the shaders qml/Kante/*.frag.qsb from
+#      their .frag files when qsb is installed (tools/build-shaders.sh)
 #   3. Knust palette: docs/v1/knust-palette.css (--shr-* for the Kimai theme), copied unchanged
 #      into kimai/knust/Resources/public/css/ (tools/build-knust.py)
 #   4. Token check: no raw colours or fonts outside tokens/, variables.css is current with palette.json
-#      (tools/check-tokens.py); the landing pages' release lists (tools/check-changes.py); the structure limits (tools/structure-check.py); Knust's palette check (kimai/knust/bin/check-palette.sh), Knust test (kimai/knust/tests/assets.php)
+#      (tools/check-tokens.py); endless animations on the compositor only (tools/check-motion.py); the landing pages' release lists (tools/check-changes.py); the structure limits (tools/structure-check.py); Knust's palette check (kimai/knust/bin/check-palette.sh), Knust test (kimai/knust/tests/assets.php)
 #   5. QML module test: qml/tests, if qmltestrunner is installed (tools/check-qml.sh)
 #   6. Kimai plugin kit: assets.html.twig from kit.css/kit.js, self test (kimai/kit/bin/lint.sh)
 #   7. Knust plugin zip: dist/KnustBundle-<version>.zip from the committed files (tools/knust-zip.sh, checked by tools/knust-zip.test.sh)
-#   8. Union style (spike): union/ styles and KDE colour schemes from palette.json (tools/build-union.py),
-#      checked against Union's property list (tools/check-union.py)
-#   9. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
-#  10. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
+#   8. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
+#   9. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
-#  11. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
-#      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright)
+#  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
+#      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
+#      lets a mark stand over its edges (tools/check-overhang.py)
+#  11. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
+#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
+#  12. Busy buttons keep their focus ring above the marching stripes, in four themes
+#      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=docs/v1
@@ -41,9 +45,11 @@ cp fonts/*.ttf fonts/*.woff2 fonts/OFL.txt "$OUT/fonts/"
 cp css/fonts.css "$OUT/fonts.css"
 echo "built $OUT/shrippen.css ($(wc -c < "$OUT/shrippen.css") bytes), shrippen.js"
 python3 tools/build-qml.py
+tools/build-shaders.sh
 python3 tools/build-knust.py
 cp "$OUT/knust-palette.css" kimai/knust/Resources/public/css/knust-palette.css
 python3 tools/check-tokens.py
+python3 tools/check-motion.py
 python3 tools/check-changes.py
 pipx run tools/structure-check.py
 kimai/knust/bin/check-palette.sh
@@ -52,13 +58,19 @@ tools/check-qml.sh
 kimai/kit/bin/build-assets.sh >/dev/null
 kimai/kit/bin/lint.sh
 tools/knust-zip.test.sh
-python3 tools/build-union.py
-python3 tools/check-union.py
 python3 .design-sync/make-bundle.py
-KANTE_PY="${KANTE_PY:-$(realpath -m ../shrippen.github.io/demo/tools/.venv/bin/python)}"
+# -s keeps the venv's python link: resolved, it named the system Python, without Playwright
+KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/python)}"
 if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
+  "$KANTE_PY" tools/check-overhang.py
+  "$KANTE_PY" tools/check-js-speed.py
 else
-  echo "specimen and clip check skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, overhang and script speed checks skipped (no Playwright in \$KANTE_PY)"
+fi
+if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
+  "$KANTE_PY" tools/check-busy-focus.py
+else
+  echo "busy focus check skipped (no Playwright or Pillow in \$KANTE_PY)"
 fi

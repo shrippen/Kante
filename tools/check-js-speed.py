@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Checks the main-thread cost of shrippen.js where a page can make it large.
+
+  - Chart read-out: a pointer moving over a chart with three lines of 3000 points. Each move
+    finds the nearest point; parsing every line's points again on each move took about
+    1.4 ms a move; once per text, 0.1 ms.
+  - Teleprinter: 60 [data-type] labels at load. Reading each label's height right after
+    emptying the one before forced a layout per label.
+
+Usage: python3 tools/check-js-speed.py [--js path/to/shrippen.js]
+Needs Python with Playwright (Chromium); build.sh runs it when $KANTE_PY has it. Exit 1 over a budget.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+KANTE = Path(__file__).resolve().parent.parent
+DEFAULT_JS = "docs/v1/shrippen.js"
+POINTS = 3000
+MOVES = 200
+LABELS = 60
+MOVE_BUDGET_MS = 1.0
+LAYOUT_BUDGET = 10
+
+
+def chart_page(js):
+    """A chart with three long lines and a read-out."""
+    pts = " ".join(f"{i / 3},{50 + (i * 7919) % 40}" for i in range(POINTS))
+    labels = ",".join(str(i) for i in range(POINTS))
+    lines = "".join(f'<polyline class="line s{k}" points="{pts}" data-values="{labels}"/>' for k in range(1, 4))
+    return (f'<!doctype html><html><body><div class="chart-wrap" data-readout style="position:relative;width:1000px">'
+            f'<svg class="chart" viewBox="0 0 1000 100" width="1000" height="100" data-labels="{labels}">{lines}</svg>'
+            f'<div class="readout"></div></div><script>{js}</script></body></html>')
+
+
+def type_page(js):
+    """Teleprinter labels, with motion allowed."""
+    rows = "".join(f'<p data-type>Label number {i} types in</p>' for i in range(LABELS))
+    return f'<!doctype html><html><body>{rows}<script>{js}</script></body></html>'
+
+
+MOVE = """n => { const svg = document.querySelector('svg'), r = svg.getBoundingClientRect();
+  const t = performance.now();
+  for (let i = 0; i < n; i++) {
+    svg.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + (i * 37) % r.width, clientY: r.top + 50 }));
+    document.querySelector('.readout').offsetWidth;
+  }
+  return (performance.now() - t) / n }"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--js", default=DEFAULT_JS)
+    js = (KANTE / ap.parse_args().js).read_text()
+    bad = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(reduced_motion="no-preference")
+        page.set_content(chart_page(js))
+        page.evaluate(MOVE, 20)     # warm up
+        ms = min(page.evaluate(MOVE, MOVES) for _ in range(3))
+        print(f"check-js-speed: chart read-out {ms:.3f} ms a move (budget {MOVE_BUDGET_MS})")
+        if ms > MOVE_BUDGET_MS:
+            bad.append("chart read-out")
+
+        page = browser.new_page(reduced_motion="no-preference")
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Performance.enable")
+        page.set_content(type_page(js))
+        page.wait_for_timeout(200)
+        layouts = next(m["value"] for m in cdp.send("Performance.getMetrics")["metrics"] if m["name"] == "LayoutCount")
+        print(f"check-js-speed: {LABELS} teleprinter labels, {layouts:.0f} layouts at load (budget {LAYOUT_BUDGET})")
+        if layouts > LAYOUT_BUDGET:
+            bad.append("teleprinter")
+        browser.close()
+    if bad:
+        print("check-js-speed: over budget: " + ", ".join(bad))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -3,10 +3,12 @@ import QtTest
 import Kante
 
 /**
- * KanteShapeCanvas: captions must not slow the canvas paint. Drawn with fillText (about 45 us each)
- * 272 captions on 610 shapes quadrupled the paint; as Text items they cost the paint nothing. Compared
- * as a ratio (paint with captions over paint without, same shapes, runs interleaved, medians), so
- * machine load cancels out.
+ * KanteShapeCanvas: captions must not slow a pan. Drawn with fillText (about 45 us each) 272
+ * captions on 610 shapes quadrupled the canvas paint; as Text items they cost the drawing nothing,
+ * and since the shapes are in the scene graph a pan only moves layers. Each caption still checked
+ * whether it was in view on every pan step (three bindings); now it checks against a box that moves
+ * only when the view leaves it. Compared as a ratio (a pan step with captions over one without,
+ * same shapes, runs interleaved, medians), so machine load cancels out.
  */
 TestCase {
     id: tc
@@ -15,7 +17,7 @@ TestCase {
     height: 700
     when: windowShown
 
-    readonly property int paints: 10
+    readonly property int paints: 200
     readonly property int rounds: 7
     readonly property real maxRatio: 2.0
 
@@ -47,23 +49,11 @@ TestCase {
         return list
     }
 
-    function canvasOf(item) {
-        for (let i = 0; i < item.children.length; i++) {
-            if (typeof item.children[i].getContext === "function") {
-                return item.children[i]
-            }
-        }
-        return null
-    }
-
-    // Ms per paint handler run (the drawing is recorded, not rendered).
-    function msPaint(view) {
-        const canvas = canvasOf(view)
-        const rect = Qt.rect(0, 0, canvas.width, canvas.height)
+    // Ms per pan step: the bindings a pan sets off, without rendering.
+    function msPan(view) {
         const t0 = Date.now()
         for (let i = 0; i < paints; i++) {
             view.panX += 1
-            canvas.paint(rect)
         }
         return (Date.now() - t0) / paints
     }
@@ -86,25 +76,24 @@ TestCase {
         }
     }
 
-    function test_captionsKeepPaintCheap() {
+    function test_captionsKeepPanCheap() {
         const plain = createTemporaryObject(viewComponent, tc)
         const texted = createTemporaryObject(viewComponent, tc)
         plain.shapes = plan(false)
         texted.shapes = plan(true)
-        tryVerify(function () { return canvasOf(plain).available && canvasOf(texted).available })
-        msPaint(plain)
-        msPaint(texted)
+        msPan(plain)
+        msPan(texted)
 
         const without = []
         const withText = []
         for (let r = 0; r < rounds; r++) {
-            without.push(msPaint(plain))
-            withText.push(msPaint(texted))
+            without.push(msPan(plain))
+            withText.push(msPan(texted))
         }
         const ratio = median(withText) / median(without)
-        console.log("paint ms: plain " + median(without).toFixed(2) + ", captions "
-                    + median(withText).toFixed(2) + ", ratio " + ratio.toFixed(2))
-        verify(ratio <= maxRatio, "paint with captions " + ratio.toFixed(2) + "x the paint without (max "
+        console.log("pan ms: plain " + median(without).toFixed(3) + ", captions "
+                    + median(withText).toFixed(3) + ", ratio " + ratio.toFixed(2))
+        verify(ratio <= maxRatio, "pan with captions " + ratio.toFixed(2) + "x the pan without (max "
                + maxRatio + "x)")
     }
 }

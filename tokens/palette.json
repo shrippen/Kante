@@ -89,6 +89,20 @@
       "cherry": "#a3122f"
     }
   },
+  "exposure": {
+    "usage": "Named colours of camera makers' exposure (false colour) scales, in the order of a scale from under to over. The same in every theme, as they lie on a picture; the legend carries the meaning. Apps: KanteStyle.exposureColor(name), exposureInk(name).",
+    "purple": "#7e2fa6",
+    "blue": "#2a5bd7",
+    "teal": "#1fa3a3",
+    "green": "#3fbf3f",
+    "darkGrey": "#5a5a5a",
+    "lightGrey": "#b4b4b4",
+    "pink": "#f2a0c0",
+    "straw": "#e8d79a",
+    "yellow": "#f5e22a",
+    "orange": "#f08a24",
+    "red": "#d81e1e"
+  },
   "typography": {
     "heading": "Rajdhani",
     "headingWeights": [
@@ -247,6 +261,17 @@
       "revisionBuff": "revision-buff",
       "revisionSalmon": "revision-salmon",
       "revisionCherry": "revision-cherry",
+      "exposurePurple": "exposure-purple",
+      "exposureBlue": "exposure-blue",
+      "exposureTeal": "exposure-teal",
+      "exposureGreen": "exposure-green",
+      "exposureDarkGrey": "exposure-dark-grey",
+      "exposureLightGrey": "exposure-light-grey",
+      "exposurePink": "exposure-pink",
+      "exposureStraw": "exposure-straw",
+      "exposureYellow": "exposure-yellow",
+      "exposureOrange": "exposure-orange",
+      "exposureRed": "exposure-red",
       "warning": "orange",
       "card": [
         "bg1",
@@ -324,6 +349,17 @@
       "revisionBuff": "revision-buff",
       "revisionSalmon": "revision-salmon",
       "revisionCherry": "revision-cherry",
+      "exposurePurple": "exposure-purple",
+      "exposureBlue": "exposure-blue",
+      "exposureTeal": "exposure-teal",
+      "exposureGreen": "exposure-green",
+      "exposureDarkGrey": "exposure-dark-grey",
+      "exposureLightGrey": "exposure-light-grey",
+      "exposurePink": "exposure-pink",
+      "exposureStraw": "exposure-straw",
+      "exposureYellow": "exposure-yellow",
+      "exposureOrange": "exposure-orange",
+      "exposureRed": "exposure-red",
       "warning": "orange",
       "card": [
         "bg1",

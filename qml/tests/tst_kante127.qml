@@ -56,6 +56,23 @@ TestCase {
         verify(s.indicator.opacity > 0)
     }
 
+    // A box made as high as a finger needs has rows as high.
+    function test_comboRowsFollowATallBox() {
+        KanteStyle.kind = KanteStyle.Kind.Kante
+        for (const height of [0, 48, 160]) {
+            const combo = createTemporaryObject(comboComponent, tc, height > 0 ? { height: height } : {})
+            combo.popup.open()
+            tryVerify(function () { return combo.popup.opened })
+            tryVerify(function () { return combo.popup.contentItem.itemAtIndex(1) !== null })
+            const row = combo.popup.contentItem.itemAtIndex(1)
+            compare(row.height >= 48, height > 0, "box " + combo.height + ", row " + row.height)
+            verify(row.height <= Math.max(48, KanteStyle.unit(48)), "a box stretched by its layout: row " + row.height)
+            combo.popup.close()
+            tryVerify(function () { return !combo.popup.visible })
+        }
+        KanteStyle.kind = KanteStyle.Kind.System
+    }
+
     function test_comboListIsKante() {
         var c = createTemporaryObject(comboComponent, stage())
         var skin = skinOf(c, "invalid")

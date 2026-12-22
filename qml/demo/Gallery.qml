@@ -240,7 +240,7 @@ Rectangle {
                     KanteTile { name: "Jellyfin"; figure: "OK"; stale: true; staleText: "seit 12 min"; Rectangle { anchors.fill: parent; color: "#3c3836" } }
                     KanteTile { name: "Editiermodus"; figure: ""; editing: true; Rectangle { anchors.fill: parent; color: "#3c3836" } }
                     KanteTile { name: "Aufgenommen"; figure: ""; picked: true; Rectangle { anchors.fill: parent; color: "#3c3836" } }
-                    KanteTile { name: "Ohne Bild"; figure: "—" }
+                    KanteTile { name: "Ohne Bild"; figure: "50 mm"; tier: KanteTile.Tier.None }
                     KanteTile { Layout.preferredWidth: KanteStyle.unit(120); placeholder: true }
                     KanteFileDrop { Layout.preferredWidth: KanteStyle.unit(260); Layout.preferredHeight: KanteStyle.unit(84); hint: "Dateien hierher ziehen"; chooseText: "Auswählen" }
                     KanteDropZone { Layout.preferredWidth: KanteStyle.unit(100); Layout.preferredHeight: KanteStyle.unit(70) }
@@ -254,7 +254,7 @@ Rectangle {
                 title: "1.5 · daten und listen"
                 RowLayout {
                     spacing: KanteStyle.unit(20)
-                    KanteBarChart { Layout.preferredWidth: KanteStyle.unit(240); Layout.preferredHeight: KanteStyle.unit(110); values: [3, 5, 2, 6, 4]; labels: ["MO", "DI", "MI", "DO", "FR"]; goal: 4.5; highlight: 3 }
+                    KanteBarChart { Layout.preferredWidth: KanteStyle.unit(240); Layout.preferredHeight: KanteStyle.unit(110); values: [3, 5, 2, 6, 4]; labels: ["MO", "DI", "MI", "DO", "FR"]; goal: 4.5; goalLabel: "Ziel 4,5"; goalColor: KanteStyle.mutedTextColor; highlight: 3 }
                     KanteBarChart { Layout.preferredWidth: KanteStyle.unit(200); Layout.preferredHeight: KanteStyle.unit(110); values: [[2, 1], [3, 2], [1, 3]]; labels: ["A", "B", "C"] }
                     KanteLineChart { Layout.preferredWidth: KanteStyle.unit(240); Layout.preferredHeight: KanteStyle.unit(110); series: [[1, 3, 2, 5, 4], [2, 2, 3, 3, 4]]; labels: ["MO", "DI", "MI", "DO", "FR"]; unit: " h"; axis: true }
                     // Threshold line and axis captions, laid out by the chart.
@@ -1074,10 +1074,9 @@ Rectangle {
                             currentIndex: 4
                             onPicked: function (i) { currentIndex = i }
                         }
-                        KanteTableHeader {
+                        GallerySortHeader {
                             id: galleryTable
                             Layout.preferredWidth: KanteStyle.unit(300)
-                            columns: [{ title: "", width: KanteStyle.unit(14) }, { title: "Ziel", width: 0 }, { title: "Format", width: KanteStyle.unit(70) }]
                         }
                         Repeater {
                             model: [["Aufnahme", "1080p30"], ["Stream", "720p30"]]
@@ -1137,19 +1136,17 @@ Rectangle {
                                     onClicked: galleryRemoveDialog.open()
                                 }
                             }
-                            // 1.81: Ctrl+K in an editor.
-                            KanteButton {
-                                text: "Befehle …"
-                                onClicked: galleryPalette.open()
-                            }
+                            // 1.81: Ctrl+K in an editor. `also` finds a command by its English name; no hit offers the fallback.
+                            KanteButton { text: "Befehle …"; onClicked: galleryPalette.open() }
                             KanteCommandPalette {
                                 id: galleryPalette
                                 commands: [
-                                    { id: "save", text: "Speichern", group: "Datei", keys: "Strg+S" },
-                                    { id: "open", text: "Öffnen", group: "Datei", keys: "Strg+O" },
+                                    { id: "save", text: "Speichern", group: "Datei", also: "save", keys: "Strg+S" },
+                                    { id: "open", text: "Öffnen", group: "Datei", also: ["open", "load"], keys: "Strg+O" },
                                     { id: "grid", text: "Raster zeigen", group: "Ansicht", enabled: false },
-                                    { id: "fit", text: "Plan einpassen", group: "Ansicht", keys: "0" }
+                                    { id: "fit", text: "Plan einpassen", group: "Ansicht", also: "fit zoom", keys: "0" }
                                 ]
+                                fallback: ({ id: "web", text: "Im Netz suchen: „" + galleryPalette.query + "“" })
                             }
                             KanteButton {
                                 text: "Toast"
@@ -1215,7 +1212,7 @@ Rectangle {
                             rowSpacing: KanteStyle.unit(6)
                             KanteOptionTile { text: "Kamera"; hint: "Capture, Webcam"; icon.name: "camera-web"; checked: true }
                             KanteOptionTile { text: "Video"; hint: "Datei"; icon.name: "video-x-generic" }
-                            KanteOptionTile { text: "Stream"; hint: "HLS, RTMP"; icon.name: "network-wired" }
+                            KanteOptionTile { text: "Stream"; hint: "HLS, RTMP"; icon.name: "network-wired"; media: Rectangle { Layout.fillWidth: true; Layout.preferredHeight: KanteStyle.unit(24); color: KanteStyle.sunkenColor } }  // 1.86: `media` above name and hint
                         }
                         // 1.59, from Mitori: launch tiles with a glyph (a start menu).
                         RowLayout {
@@ -1581,13 +1578,17 @@ Rectangle {
                         actual: [0.15, 0.2, 0.3, 0.45, 0.6, 0.75, 0.85, 0.9, 0.92]
                     }
                     KantePath {
+                        connected: true
+                        foldedText: "+ 1 gesperrt: Nach dem Weg fragen"
+                        foldedOpenText: "Weniger anzeigen"
                         model: [
                             { title: "Begrüßung", meta: "N5-01", state: "done" },
                             { title: "Sich vorstellen", meta: "N5-02", state: "done" },
                             { title: "Wiederholung", meta: "8 fällig", state: "review" },
-                            { title: "An der Konbini", meta: "N5-03 · 2 von 4 Szenarien", state: "current" },
+                            { title: "An der Konbini", meta: "N5-03 · 2 von 4 Szenarien", state: "current", badge: "2 fällig",
+                              actions: [{ id: "a", text: "An der Kasse", emphasis: "primary" }] },
                             { title: "Im Café", meta: "N5-04", state: "open" },
-                            { title: "Nach dem Weg fragen", meta: "N5-05", state: "locked" }
+                            { title: "Nach dem Weg fragen", meta: "N5-05", state: "locked", folded: true }
                         ]
                     }
                 }
@@ -1727,6 +1728,18 @@ Rectangle {
                         { kind: "line", points: [6, 1, 11, 1], label: "warning", stroke: "dotted", key: "cable" }
                     ]
                 }
+                // 1.86: what the canvas draws, without input or captions: a small preview of the plan.
+                KanteShapePlan {
+                    Layout.preferredWidth: KanteStyle.unit(180)
+                    Layout.preferredHeight: KanteStyle.unit(120)
+                    contentWidth: 12
+                    contentHeight: 8
+                    gridStep: 1
+                    zoom: KanteStyle.unit(14)
+                    panX: KanteStyle.unit(6)
+                    panY: KanteStyle.unit(4)
+                    shapes: galleryPlan.shapes
+                }
             }
 
             Section {
@@ -1741,6 +1754,22 @@ Rectangle {
                             model: 12
                             KanteSwitch { Layout.fillWidth: true; text: "Einstellung " + (index + 1); checked: index % 3 === 0 }
                         }
+                    }
+                }
+            }
+
+            Section {
+                title: "1.86 · listenansicht"
+                KanteListView {
+                    Layout.preferredWidth: KanteStyle.unit(320)
+                    Layout.preferredHeight: KanteStyle.unit(180)
+                    model: 12
+                    delegate: KanteListRow {
+                        required property int index
+                        width: ListView.view.rowWidth
+                        text: "Szene " + (index + 1)
+                        meta: "0" + (index % 9 + 1) + ":14"
+                        selected: index === 1
                     }
                 }
             }
@@ -1772,6 +1801,7 @@ Rectangle {
                     KanteScaleBar { pixelsPerUnit: 400; locale: Qt.locale("de_DE") }
                 }
             }
+            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} } }
             GalleryKlang { }
         }
     }
