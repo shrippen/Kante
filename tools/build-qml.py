@@ -173,10 +173,11 @@ def write_plasma_button():
 
 
 def write_qmldir():
-    """qml/Kante/qmldir lists every Kante*.qml; the two singletons first."""
-    lines = ["module Kante", "singleton KanteStyle 1.0 KanteStyle.qml", "singleton KantePalette 1.0 KantePalette.qml"]
+    """qml/Kante/qmldir lists every Kante*.qml; the singletons first."""
+    lines = ["module Kante", "singleton KanteStyle 1.0 KanteStyle.qml", "singleton KantePalette 1.0 KantePalette.qml",
+             "singleton KanteOutline 1.0 KanteOutline.qml"]
     for f in sorted(MODULE.glob("Kante*.qml")):
-        if f.stem not in ("KanteStyle", "KantePalette"):
+        if f.stem not in ("KanteStyle", "KantePalette", "KanteOutline"):
             lines.append(f"{f.stem} 1.0 {f.name}")
     (MODULE / "qmldir").write_text("\n".join(lines) + "\n")
 

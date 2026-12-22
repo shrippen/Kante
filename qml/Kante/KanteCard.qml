@@ -7,7 +7,8 @@ import "."
  * optional 4 px accent bar along the top edge and down the cut. With chamfer 0 it is a plain
  * rectangle. `chamferBottom` adds the second cut bottom-left (dialogs, install
  * box); `mirrored` swaps left and right. `interactive` makes it a link card: under the pointer the cut opens
- * and the card lifts 3 px (Kante only). Used for Kante surfaces only; System
+ * and the card lifts 3 px (Kante only). With `KanteStyle.corners` Stepped all four corners
+ * step and the cut does not open. Used for Kante surfaces only; System
  * views keep their own Rectangles.
  */
 Item {
@@ -44,43 +45,36 @@ Item {
 
     Shape {
         anchors.fill: parent
-        antialiasing: true
+        antialiasing: !KanteOutline.stepped(card.chamfer, card.chamferBottom)
         // The software renderer draws a Shape outside the clip of its ancestors (a card out of
         // view in a scroll area showed over what lies below). As a layer it is an image and
         // clipped. Only the Shape: a layer around a scroll area's content turned its transparent
-        // parts black when the content held underlined text.
-        layer.enabled: GraphicsInfo.api === GraphicsInfo.Software
+        // parts black when the content held underlined text. A card nobody sees needs no image.
+        layer.enabled: visible && GraphicsInfo.api === GraphicsInfo.Software
         transform: Scale { xScale: card.mirrored ? -1 : 1; origin.x: card.width / 2 }
 
         ShapePath {
             fillColor: card.color
             strokeColor: card.borderColor
             strokeWidth: card.borderColor.a > 0 ? 1 : -1
-            startX: 0; startY: 0
-            PathLine { x: card.width - card.chamfer - card.grow; y: 0 }
-            PathLine { x: card.width; y: card.chamfer + card.grow }
-            PathLine { x: card.width; y: card.height }
-            PathLine { x: card.chamferBottom; y: card.height }
-            PathLine { x: 0; y: card.height - card.chamferBottom }
-            PathLine { x: 0; y: 0 }
+
+            // A border on a stair lies inside, on whole pixels.
+            PathPolyline {
+                readonly property bool inner: card.borderColor.a > 0
+                    && KanteOutline.stepped(card.chamfer, card.chamferBottom)
+                path: KanteOutline.points(card.width, card.height, inner ? 0.5 : 0, card.chamfer + card.grow,
+                                          card.chamferBottom, KanteOutline.Stepped.All)
+            }
         }
 
-        // Accent bar: along the top and on down the cut, equally thick; without a cut it ends
-        // with the card.
-        //   ━━━━━━━╲
-        //            ╲
+        // Accent bar: along the top and on down the cut; without a cut it ends with the card.
         ShapePath {
-            id: bar
-            readonly property real cut: card.chamfer + card.grow
             fillColor: card.barColor
             strokeWidth: -1
-            startX: 0; startY: 0
-            PathLine { x: card.width - card.chamfer - card.grow; y: 0 }
-            PathLine { x: card.width; y: bar.cut }
-            PathLine { x: card.width; y: bar.cut > 0 ? bar.cut + card.barHeight * Math.SQRT2 : card.barHeight }
-            PathLine { x: bar.cut > 0 ? card.width - bar.cut - card.barHeight * (Math.SQRT2 - 1) : card.width; y: card.barHeight }
-            PathLine { x: 0; y: card.barHeight }
-            PathLine { x: 0; y: 0 }
+            PathPolyline {
+                path: KanteOutline.bar(card.width, card.height, card.barHeight, card.chamfer + card.grow,
+                                       card.chamferBottom)
+            }
         }
     }
 }

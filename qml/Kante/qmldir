@@ -1,6 +1,7 @@
 module Kante
 singleton KanteStyle 1.0 KanteStyle.qml
 singleton KantePalette 1.0 KantePalette.qml
+singleton KanteOutline 1.0 KanteOutline.qml
 KanteAgenda 1.0 KanteAgenda.qml
 KanteAppear 1.0 KanteAppear.qml
 KanteAudioMeter 1.0 KanteAudioMeter.qml
@@ -10,6 +11,7 @@ KanteBarChart 1.0 KanteBarChart.qml
 KanteBarScope 1.0 KanteBarScope.qml
 KanteBassStaff 1.0 KanteBassStaff.qml
 KanteBento 1.0 KanteBento.qml
+KanteBentoPanel 1.0 KanteBentoPanel.qml
 KanteBentoTile 1.0 KanteBentoTile.qml
 KanteBrackets 1.0 KanteBrackets.qml
 KanteBulkBar 1.0 KanteBulkBar.qml
