@@ -1848,7 +1848,7 @@ input[type="color"]:focus-visible{outline:2px solid var(--focus);outline-offset:
 .bulk-bar,.editbar{--edge:var(--cyan)}
 a.link-tile,.launch{--edge:var(--c,var(--bg2))}
 :is(.launch[data-size="small"],.launch-grid[data-size="small"] .launch){--edge-w:2px}
-:root:not([data-kante="gold"]) :is(.feat,.tier-card,.hint-card,.callout,.toast,.dialog,.palette,.login,.status,.sheet:not(.is-side,.is-drawer),.flow-node,.faq details,.bulk-bar,.editbar:not(.has-menu),a.link-tile,.launch){
+:root:not([data-kante="gold"]) :is(.feat,.tier-card,.hint-card:not(.is-row),.callout,.toast,.dialog,.palette,.login,.status,.sheet:not(.is-side,.is-drawer),.flow-node,.faq details,.bulk-bar,.editbar:not(.has-menu),a.link-tile,.launch){
   --line:linear-gradient(to bottom left,var(--edge) 50%,transparent calc(50% + .5px));
   background-image:var(--line);background-repeat:no-repeat;background-origin:border-box;
   --deep:calc(var(--cut) + 1.4142 * var(--edge-w,4px));background-position:top right;background-size:var(--deep) var(--deep)}

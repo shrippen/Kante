@@ -4,8 +4,9 @@
   - Kante.leave removes (or hides) the element, Kante.enter shows it, and nothing keeps an offset.
   - A tab's panel comes from the side of the tab; the mark is gone afterwards.
   - The nav line stands under the link of the section being read.
-  - A chart in the page at load is whole once it has drawn itself.
+  - A chart in the page at load is whole once it has drawn itself; drawn anew it stands at once.
   - An open fold does not clip what stands over its edge.
+  - A second wipe during the first keeps its edge.
   - With reduced motion no animation runs at all and every change is there at once.
   - Every surface with a bar around its corner is cut there (an uncut one would show a triangle).
 
@@ -45,6 +46,12 @@ UNDER_LINK = """() => { const i = document.querySelector('.nav-ind').getBounding
 UNCUT = """() => [...document.querySelectorAll('*')].filter(e => { const s = getComputedStyle(e);
   return s.getPropertyValue('--line') && s.backgroundImage.includes('to left bottom') | s.backgroundImage.includes('to bottom left')
     && s.clipPath === 'none' && e.offsetWidth }).map(e => e.className)"""
+
+
+# The bar is the top border; only .feat draws it as ::before.
+NO_BAR = """() => [...document.querySelectorAll('*')].filter(e => { const s = getComputedStyle(e);
+  return s.backgroundImage.includes('to left bottom') | s.backgroundImage.includes('to bottom left')
+    && s.borderTopWidth === '0px' && !e.matches('.feat') && e.offsetWidth }).map(e => e.className)"""
 
 
 class Checks:
@@ -111,6 +118,33 @@ def nav_line(page, check):
     check.that(at and at[0] == "The second" and max(at[1:]) < POSITION_TOLERANCE, f"the nav line stands at {at}")
 
 
+def section_edge(page, check):
+    """The border of two sections crosses the read line and goes back: the one above is read again."""
+    for top in (400, 324, 332, 600):
+        page.evaluate("t => scrollTo({ top: document.getElementById('two').offsetTop - t, behavior: 'instant' })", top)
+        page.wait_for_timeout(FRAME_MS * 3)
+    link = page.evaluate("() => (document.querySelector('.nav-links a[aria-current]') || {}).textContent")
+    check.that(link == "One", f"back in the first section the nav marks {link}")
+
+
+def redrawn_chart(page, check):
+    """New marks in a chart that has drawn itself stand at once."""
+    page.evaluate("() => { const c = document.getElementById('chart'); c.innerHTML = c.innerHTML }")
+    runs = page.evaluate("() => document.getElementById('chart').getAnimations({ subtree: true }).length")
+    check.that(runs == 0, f"a redrawn chart runs {runs} animations")
+
+
+def second_wipe(page, check, moving):
+    """A wipe that replaces a running one keeps the 45 degree edge."""
+    if not moving:
+        return
+    page.evaluate("() => { Kante.wipe(() => {}); setTimeout(() => Kante.wipe(() => {}), 150) }")
+    page.wait_for_timeout(300)
+    check.that(page.evaluate("() => document.documentElement.classList.contains('is-wiping')"), "the second wipe lost its edge")
+    page.wait_for_timeout(SETTLED_MS)
+    check.that(not page.evaluate("() => document.documentElement.classList.contains('is-wiping')"), "is-wiping stays")
+
+
 def run(browser, motion):
     moving = motion == "no-preference"
     check = Checks(motion)
@@ -123,11 +157,14 @@ def run(browser, motion):
     clip = page.evaluate("() => getComputedStyle(document.querySelector('#chart .line')).clipPath")
     check.that(clip == "none", f"the chart's line stays clipped: {clip}")
 
+    redrawn_chart(page, check)
     rows(page, check, moving)
     overlays(page, check)
     tabs(page, check, moving)
     fold(page, check)
     nav_line(page, check)
+    section_edge(page, check)
+    second_wipe(page, check, moving)
     page.close()
     return check.failed
 
@@ -138,6 +175,8 @@ def cuts(browser):
     page.goto(SPECIMEN)
     uncut = page.evaluate(UNCUT)
     check.that(not uncut, f"a bar around a corner that is not cut: {uncut}")
+    no_bar = page.evaluate(NO_BAR)
+    check.that(not no_bar, f"a line around the corner without a bar on top: {no_bar}")
     page.close()
     return check.failed
 

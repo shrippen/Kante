@@ -6,8 +6,7 @@
 (function () {
   var d = document, h = d.documentElement;
   var K = window.Kante = window.Kante || {};
-  var EASE = 'cubic-bezier(.2,.8,.2,1)', LEAVE_MS = 160, GLIDE_MS = 240;
-  var READ_LINE = '-40% 0px -59% 0px'; // the line across the window that says which section is read
+  var EASE = 'cubic-bezier(.2,.8,.2,1)', LEAVE_MS = 160, GLIDE_MS = 240, wipes = 0;
 
   function moving() { return h.classList.contains('motion'); }
 
@@ -62,10 +61,22 @@
   // wipe(change): runs change (e.g. switches data-theme); the new look moves in behind the edge.
   K.wipe = function (change) {
     if (!moving() || !d.startViewTransition) { change(); return; }
+    wipes += 1;
     h.classList.add('is-wiping');
-    var end = function () { h.classList.remove('is-wiping'); };
+    // A second wipe ends the first; the class stays until the last is through.
+    var end = function () {
+      wipes -= 1;
+      if (!wipes) { h.classList.remove('is-wiping'); }
+    };
     d.startViewTransition(change).finished.then(end, end);
   };
+
+})();
+
+/* What the page does by itself: tab panels and the section marker. */
+(function () {
+  var d = document;
+  var READ_LINE = '-40% 0px -59% 0px'; // the line across the window that says which section is read
 
   // A tab with aria-controls: its panel comes from the side the tab lies on.
   function initPanels() {
@@ -91,7 +102,7 @@
     if (!box || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) { return; }
     var links = [].filter.call(box.querySelectorAll('a[href^="#"]'), function (a) { return a.hash.length > 1 && d.getElementById(a.hash.slice(1)); });
     if (!links.length) { return; }
-    var ind = d.createElement('span'), cur = null;
+    var ind = d.createElement('span'), cur = null, onLine = [];
     ind.className = 'nav-ind';
     ind.setAttribute('aria-hidden', 'true');
     box.appendChild(ind);
@@ -102,9 +113,12 @@
     };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        var link = links.find(function (a) { return a.hash.slice(1) === en.target.id; });
-        if (en.isIntersecting) { cur = link; } else if (cur === link) { cur = null; }
+        onLine = onLine.filter(function (s) { return s !== en.target; });
+        if (en.isIntersecting) { onLine.push(en.target); }
       });
+      // Two sections meet on the line: the one that came last is read, until it leaves again.
+      var read = onLine[onLine.length - 1];
+      cur = read ? links.find(function (a) { return a.hash.slice(1) === read.id; }) : null;
       links.forEach(function (a) {
         if (a === cur) { a.setAttribute('aria-current', 'location'); } else if (a.getAttribute('aria-current') === 'location') { a.removeAttribute('aria-current'); }
       });
@@ -116,14 +130,32 @@
     links.forEach(function (a) { ro.observe(a); });
   }
 
+  d.addEventListener('DOMContentLoaded', function () {
+    initPanels();
+    initSpy();
+  });
+})();
+
+(function () {
+  var d = document;
+
   // A chart in the page at load draws itself once in view; charts and data that come later stand at once.
   function initCharts() {
-    if (!moving()) { return; }
+    if (!d.documentElement.classList.contains('motion')) { return; }
+    // Drawn (or replaced meanwhile), it gives the marks back: what is put in later stands at once.
+    var draw = function (svg) {
+      svg.classList.add('is-in');
+      var runs = svg.getAnimations ? svg.getAnimations({ subtree: true }) : [];
+      Promise.allSettled(runs.map(function (a) { return a.finished; })).then(function () {
+        svg.removeAttribute('data-entrance');
+        svg.classList.remove('is-in');
+      });
+    };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) { return; }
         io.unobserve(en.target);
-        en.target.classList.add('is-in');
+        draw(en.target);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     [].forEach.call(d.querySelectorAll('svg.chart:not(.curve)'), function (svg) {
@@ -133,9 +165,5 @@
     });
   }
 
-  d.addEventListener('DOMContentLoaded', function () {
-    initPanels();
-    initSpy();
-    initCharts();
-  });
+  d.addEventListener('DOMContentLoaded', initCharts);
 })();
