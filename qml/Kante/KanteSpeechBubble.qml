@@ -5,9 +5,9 @@ import "."
 
 /**
  * A card with a tail towards who speaks (for Kaiwa; web: none). Any content, stacked; the
- * card hugs its implicit width and is never wider than the item. Content that wraps (text,
- * KanteRubyText) takes `Layout.fillWidth`: it gets the item's room, not the card's, so it
- * grows again with that room. The tail sits near the start of `side`, inside the item:
+ * card hugs its implicit width and is never wider than the item. Content that wraps takes
+ * `Layout.fillWidth`, a KanteRubyText also `Layout.preferredWidth: lineWidth`, so it grows
+ * again with its room. The tail sits near the start of `side`, inside the item:
  *
  *   Left   ┌──────        Cut      cut top right, a smooth triangle
  *         ◄│ text         Stepped  stairs on the corners and on the tail
@@ -117,9 +117,7 @@ Item {
         id: body
         x: bubble._cardX + bubble._padding
         y: bubble._cardY + bubble._padding
-        // The item's room, not the card's: a Flow reports the width it wrapped to and would
-        // never grow again.
-        width: bubble.width - 2 * bubble._padding - (bubble._sideways ? bubble._depth : 0)
+        width: bubble._cardWidth - 2 * bubble._padding
         spacing: KanteStyle.unit(4)
     }
 }

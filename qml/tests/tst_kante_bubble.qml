@@ -163,7 +163,7 @@ TestCase {
     // A Flow reports the width it wrapped to; the bubble must grow again with its room.
     function test_rubyTextGrowsAgain() {
         const box = page("KanteSpeechBubble { id: inner; width: 390; "
-            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; "
+            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth; "
             + "markup: '今日はいい天気ですね。散歩に行きませんか。' } }")
         const b = box.inner
         const words = findChild(b, "words")
@@ -178,7 +178,7 @@ TestCase {
 
     function test_rubyTextGrowsWithLongerWords() {
         const box = page("KanteSpeechBubble { id: inner; width: 390; "
-            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; markup: 'はい' } }")
+            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth; markup: 'はい' } }")
         const words = findChild(box.inner, "words")
         waitForRendering(box)
         const oneLine = words.height
@@ -186,6 +186,29 @@ TestCase {
         waitForRendering(box)
         compare(words.height, oneLine)
         tryVerify(() => box.inner.implicitWidth > 200)
+    }
+
+    // In a wider item, aligned and filling content stays on the card.
+    function test_contentStaysOnTheCard_data() {
+        return [{ tag: "right", inner: "QQC2.Label { text: 'Hallo'; Layout.alignment: Qt.AlignRight }" },
+                { tag: "centre", inner: "QQC2.Label { text: 'Hallo'; Layout.alignment: Qt.AlignHCenter }" },
+                { tag: "button", inner: "KanteButton { text: 'Ja'; Layout.fillWidth: true }" },
+                { tag: "line", inner: "Rectangle { implicitHeight: 1; Layout.fillWidth: true }" }]
+    }
+
+    function test_contentStaysOnTheCard(d) {
+        for (const side of ["Left", "Right"]) {
+            const box = page("KanteSpeechBubble { id: inner; width: 300; side: KanteSpeechBubble.Side." + side
+                + "; QQC2.Label { text: 'Guten Abend' } " + d.inner + " }")
+            waitForRendering(box)
+            const b = box.inner
+            const stack = b.content[1].parent
+            const start = side === "Left" ? 2 * step + pad : 300 - b.implicitWidth + pad
+            const last = b.content[1]
+            compare(stack.x, start)
+            verify(last.width > 0)
+            verify(stack.x + last.x + last.width <= start + b.implicitWidth - 2 * step - 2 * pad, side)
+        }
     }
 
     function test_contentStacks() {
