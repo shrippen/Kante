@@ -9,6 +9,9 @@ import "."
  * in the cell's top right ("muted", "accent", "negative", "warning", "positive", "focus").
  * `rangeFrom`..`rangeTo` (day numbers, 0 = none) tint a stretch of days, such as those a
  * view shows.
+ * With `sweepable` a drag over days picks a stretch: they are tinted meanwhile, and
+ * `daysSwept(from, to)` comes on release, the earlier day first. A plain tap stays a tap,
+ * and a finger still scrolls the page.
  */
 Item {
     id: cal
@@ -24,7 +27,24 @@ Item {
     property var dots: ({})
     property int rangeFrom: 0
     property int rangeTo: 0
+    /** Whether a drag over the days picks a stretch of them. */
+    property bool sweepable: false
     signal dayClicked(int day)
+    signal daysSwept(int from, int to)
+
+    // The day a running sweep began on and the one it is over; 0 without.
+    property int sweepStart: 0
+    property int sweepEnd: 0
+    readonly property int sweepFrom: Math.min(sweepStart, sweepEnd)
+    readonly property int sweepTo: Math.max(sweepStart, sweepEnd)
+
+    /** The day at a point of the grid of cells; beside the month its first or last day. */
+    function dayAt(x, y) {
+        const column = Math.max(0, Math.min(6, Math.floor(x / (width / 7))))
+        const rowHeight = (width - 12) / 7 * 0.85 + grid.spacing
+        const row = Math.max(0, Math.floor(y / rowHeight))
+        return Math.max(1, Math.min(days, row * 7 + column - offset + 1))
+    }
 
     /** Colours of a day's dots, at most three. */
     function dotColors(day) {
@@ -76,6 +96,38 @@ Item {
         y: header.height
         columns: 7
         spacing: 2
+
+        DragHandler {
+            enabled: cal.sweepable
+            target: null
+            // Not by finger: there a drag scrolls the page.
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
+            onActiveChanged: {
+                if (active) {
+                    const from = centroid.pressPosition
+                    cal.sweepStart = cal.dayAt(from.x, from.y)
+                    cal.sweepEnd = cal.dayAt(centroid.position.x, centroid.position.y)
+                    return
+                }
+                const [first, last] = [cal.sweepFrom, cal.sweepTo]
+                cal.sweepStart = 0
+                cal.sweepEnd = 0
+                if (first > 0) {
+                    cal.daysSwept(first, last)
+                }
+            }
+            onCentroidChanged: {
+                if (active) {
+                    cal.sweepEnd = cal.dayAt(centroid.position.x, centroid.position.y)
+                }
+            }
+            // Taken away by another handler: no stretch.
+            onCanceled: {
+                cal.sweepStart = 0
+                cal.sweepEnd = 0
+            }
+        }
+
         Repeater {
             model: cal.offset + cal.days
             delegate: Item {
@@ -87,7 +139,8 @@ Item {
                 readonly property bool weekend: (index % 7) >= 5
                 readonly property bool holiday: real && cal.holidays.indexOf(day) >= 0
                 readonly property bool absent: real && cal.absences.indexOf(day) >= 0
-                readonly property bool inRange: real && cal.rangeFrom > 0 && day >= cal.rangeFrom && day <= cal.rangeTo
+                readonly property bool swept: real && cal.sweepFrom > 0 && day >= cal.sweepFrom && day <= cal.sweepTo
+                readonly property bool inRange: swept || (real && cal.rangeFrom > 0 && day >= cal.rangeFrom && day <= cal.rangeTo)
                 width: (cal.width - 12) / 7
                 height: width * 0.85
 
