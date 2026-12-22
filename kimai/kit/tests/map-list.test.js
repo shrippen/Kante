@@ -15,6 +15,8 @@ function element(id) {
         getAttribute: () => id,
         closest: () => (id ? el : null),
         contains: (other) => other === el,
+        matches: () => true, // :focus-visible
+        top: 500, getBoundingClientRect() { return { top: this.top }; },
         click() { el.clicks++; },
         scrollIntoView(options) { el.scrolls.push(options); },
     };
@@ -54,7 +56,7 @@ class ResizeObserver {
 
     observe() {}
 }
-const window = { L, KimaiPluginUi: {}, matchMedia: () => ({ matches: true }) };
+const window = { L, KimaiPluginUi: {}, matchMedia: () => ({ matches: true }), getComputedStyle: () => ({ scrollMarginTop: '288px' }) };
 vm.runInNewContext(source, {
     window, document: page, ResizeObserver, CSS: { escape: (s) => s }, Map, String, Boolean,
     setTimeout: (fn, ms) => timers.push({ fn, ms }), clearTimeout: () => { timers = []; },
@@ -78,6 +80,10 @@ list.on.mouseover({ target: rows[1] });
 assert.ok(active(area.node) && active(rows[1]) && pin.open, 'Zeile hebt die Fläche nicht hervor');
 assert.strictEqual(timers.length, 0, 'Maus in der Liste scrollt');
 list.on.focusin({ target: rows[2] });
+assert.strictEqual(rows[2].scrolls.pop()?.block, 'nearest', 'Tastaturfokus holt nicht in Sicht');
+rows[2].top = 100; // hinter der klebenden Karte
+list.on.focusin({ target: rows[2] });
+assert.strictEqual(rows[2].scrolls.pop()?.block, 'start', 'Tastaturfokus bleibt hinter der Karte');
 assert.ok(!active(area.node) && active(groups[2].layers[0].node), 'Fokus wechselt die Fläche nicht');
 list.on.mouseleave();
 assert.ok(!active(rows[2]), 'Verlassen der Liste hebt nicht auf');
