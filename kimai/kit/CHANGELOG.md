@@ -2,6 +2,12 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.11.0] — 2026-12-22
+
+### Neu
+- `ink(src, label)` (`kpu-ink`): Bild aus Tinte auf Papier, z. B. eine Unterschrift. Im Dunkelmodus umgekehrt statt auf
+  weißer Fläche; schwarze Tinte wird hell, blaue bleibt blau.
+
 ## [0.10.0] — 2026-12-22
 
 ### Neu

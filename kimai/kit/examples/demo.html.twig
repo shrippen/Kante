@@ -276,6 +276,12 @@
         </div>
     </div>
 
+    {# ---------- Seit 0.11: Tinte auf Papier, z. B. eine Unterschrift ---------- #}
+    {% set demo_ink %}<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" fill="none" stroke="black" stroke-width="3"><path d="M10 40c20-40 30-40 25-5s20-30 30-20-5 30 15 15 20-20 30-5 20 5 55-10"/></svg>{% endset %}
+    <div class="card mb-3">
+        <div class="card-body">{{ kit.ink('data:image/svg+xml,' ~ demo_ink|url_encode, 'Unterschrift') }}</div>
+    </div>
+
     {# ---------- Seit 0.10: Liste neben Karte (Zeichnen und Verknüpfen: Skript im javascripts-Block, braucht Leaflet) ---------- #}
     {% set demo_places = [
         {id: 1, label: 'Studio Adlershof', lat: 52.4343, lng: 13.5406, radius: 250, color: 'var(--knust-d3, var(--tblr-purple))'},

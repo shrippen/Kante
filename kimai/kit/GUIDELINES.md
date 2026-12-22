@@ -469,6 +469,7 @@ Grundform aus dem Kit.
 | `kpu-field-group` (+ `kpu-field-group-label`) (seit 0.7, `kit.field_group`) | Formularzeilen eines Plugin-Objekts (z. B. Drehzettel-Felder im Zeiteintrag) | lila Balken links, leichte lila Tönung |
 | `kpu-map-pin` (seit 0.7, `kit.map_pin`, Leaflet `divIcon({className: 'kpu-map-pin'})`) | Marker auf einer Karte | Quadrat in `--knust-map-marker`, Rand im Seitengrund |
 | `kpu-map-area` + `data-kpu-active`, `data-kpu-provisional` (seit 0.10, zeichnet `KimaiPluginUi.MapList`) | Fläche auf einer Karte: normal, hervorgehoben, vorläufig | Kreis in `--kpu-area-color`, sonst `--knust-map-marker`; hervorgehoben dickerer Rand und stärkere Füllung, vorläufig gestrichelt |
+| `kpu-ink` (seit 0.11, `kit.ink`) | Bild aus Tinte auf Papier (Unterschrift), kein Foto | im Dunkelmodus umgekehrt, Farbton bleibt; nie `bg-white` dahinter |
 | `kpu-split` (+ `kpu-split-list`, `kpu-split-map`, Zeilen `data-kpu-map-id`) (seit 0.10, `kit.split`) | Liste neben Karte, verknüpft | ab 1200 px zwei Spalten, darunter die Karte oben; Karte und Tabellenkopf kleben (der Kopf nur, wenn die Tabelle in ihre Spalte passt) |
 | `kpu-status` + `data-kpu-status="<key>"` (seit 0.7) | Bearbeitungsstand (3.3) | Tabler-Soft-Badge |
 
@@ -552,6 +553,7 @@ Grundform aus dem Kit.
 | Zahl, Stufe, Farbpunkt für Themes | Kimai-Spaltenklassen `col_*` | `kpu-num`, `kpu-tier`/`data-kpu-tier`, `kpu-mark` (8.1) |
 | Farbpunkt mit Herkunft, Veränderung | `widgets.label_dot` | `mark(color, label, src)`, `delta(text, direction, good)` (8.1) |
 | Kalendertag, Kartenmarker, Feldgruppe | – | `calendar_day(number, options)`, `map_pin(label, color)`, `field_group(label, body)` (8.1) |
+| Unterschrift, Tinte auf Papier | – | `ink(src, label)` (8.1) |
 | Liste neben Karte | – | `split(list, map)`, `KimaiPluginUi.MapList` (8.1) |
 | Einstellungszeile, aufklappbarer Abschnitt | FormTypes | `setting(label, control, options)`, `fold(title, body, options)` (8.1) |
 | Mehrfachfilter, Art/Modus mit Anzahl | Toolbar-Formular | `chip_pick(name, value, label, options)`, `modebar(items, label)` (8.1) |

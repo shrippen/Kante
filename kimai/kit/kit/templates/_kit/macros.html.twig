@@ -548,6 +548,16 @@
 {%- endmacro %}
 
 {#
+    ink(src, label)
+    Bild aus Tinte auf Papier (seit 0.11), z. B. eine gespeicherte Unterschrift, im Rahmen. Im Dunkelmodus umgekehrt,
+    damit schwarze Tinte ohne weiße Fläche lesbar bleibt. Nicht für Fotos.
+    Beispiel: {{ kit.ink(signature, 'Unterschrift') }}
+#}
+{% macro ink(src, label) -%}
+    <span class="d-inline-block mw-100 border rounded p-2"><img src="{{ src }}" alt="{{ label }}" class="img-fluid kpu-ink"></span>
+{%- endmacro %}
+
+{#
     split(list, map)
     Liste neben Karte (seit 0.10): ab xl nebeneinander, darunter die Karte über der Liste; Karte und Tabellenkopf bleiben
     beim Scrollen stehen. Die Karte füllt ihre Spalte (eigene Höhen am Karten-Element weglassen).
