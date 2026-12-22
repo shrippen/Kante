@@ -92,8 +92,9 @@ TestCase {
         }
     }
 
-    // A card nobody sees keeps no layer: on the software renderer every hidden card held an image,
-    // and one shown or hidden while its window goes made Kirigami's Material theme read null.
+    // A hidden card (`visible: false`, also through a parent) keeps no layer, and has it again when
+    // shown. Hidden ones held an image; Mitori's change of style warned about them (Kirigami's
+    // Material theme read null while the window went).
     function test_hiddenCardHasNoLayer() {
         const card = createTemporaryObject(single, tc)
         const shape = Array.from(card.children).find(c => String(c).startsWith("QQuickShape"))
@@ -101,5 +102,7 @@ TestCase {
         tryVerify(() => shape.layer.enabled === (shape.GraphicsInfo.api === GraphicsInfo.Software))
         card.visible = false
         compare(shape.layer.enabled, false)
+        card.visible = true
+        compare(shape.layer.enabled, shape.GraphicsInfo.api === GraphicsInfo.Software)
     }
 }
