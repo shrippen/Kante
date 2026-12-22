@@ -90,7 +90,7 @@
     }
   },
   "strip": {
-    "usage": "Stripboard colours of a shooting schedule, the trade's classic four: INT/day white, EXT/day yellow, INT/night blue, EXT/night green. Surfaces: the whole strip takes the colour and carries two lines of text, ink and the quieter ink-dim, each at 4.5:1 or more on all four (WCAG 1.4.3). Dark theme: deeper papers that do not glare. Always write INT/EXT and day/night on the strip: colour is never the only sign. Web: --strip-<name>, data-strip. Apps: KanteStyle.strips, stripColor(name), stripInk, stripInkDim.",
+    "usage": "Stripboard colours of a shooting schedule, the trade's classic four: INT/day white, EXT/day yellow, INT/night blue, EXT/night green. Surfaces: the whole strip takes the colour and carries two lines of text, ink and the quieter ink-dim, each at 4.5:1 or more on all four (WCAG 1.4.3). Dark theme: deeper papers that do not glare. Always write INT/EXT and day/night on the strip: colour is never the only sign. Part the strips by a line or a gap: white has no edge on a light ground. Web: --strip-<name>, data-strip. Apps: KanteStyle.strips, stripColor(name), stripInk, stripInkDim.",
     "dark": {
       "int-day": "#d9d3c3",
       "ext-day": "#d2b255",

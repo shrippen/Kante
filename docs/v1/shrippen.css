@@ -1303,7 +1303,7 @@ label.field{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;t
 :is(.fact,.progress-bar>i)[data-revision="salmon"]{--l:var(--rev-salmon)}
 :is(.fact,.progress-bar>i)[data-revision="cherry"]{--l:var(--rev-cherry)}
 /* Stripboard (shooting schedule): the whole strip takes the colour; write INT/EXT and day/night on it */
-[data-strip]{color:var(--strip-ink)}[data-strip] small{color:var(--strip-ink-dim)}
+[data-strip]{color:var(--strip-ink)}[data-strip] small{color:var(--strip-ink-dim)}[data-strip] a{color:inherit;text-decoration:underline}
 [data-strip="int-day"]{background:var(--strip-int-day)}
 [data-strip="ext-day"]{background:var(--strip-ext-day)}
 [data-strip="int-night"]{background:var(--strip-int-night)}
