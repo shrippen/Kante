@@ -36,8 +36,12 @@
 .nav-brand img{width:24px;height:24px}
 .nav-brand::before{content:"";width:6px;height:18px;background:var(--yellow);transform:scaleY(0);transform-origin:bottom}
 .nav.brand-on .nav-brand::before,html:not(.js) .nav-brand::before{transform:none}
-/* Scroll meter (A20): a cyan line under the nav; shrippen.js sets --scroll (0–1) */
-.nav-meter{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--scroll,0) * 100%);background:var(--cyan);pointer-events:none}
+/* Scroll meter (A20): a cyan line under the nav; follows the page's scroll timeline, so scrolling
+   costs the main thread nothing; where a browser has none, shrippen.js sets --scroll (0–1). It shows a
+   position and never moves on its own, so it stays with reduced motion */
+.nav-meter{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(var(--scroll,0));transform-origin:left;background:var(--cyan);pointer-events:none}
+@supports (animation-timeline:scroll(root)){.nav-meter{animation:k-meter linear both;animation-timeline:scroll(root)}}
+@keyframes k-meter{from{transform:scaleX(0)}to{transform:none}}
 .nav.brand-on .nav-brand,html:not(.js) .nav-brand{opacity:1;transform:none;pointer-events:auto}
 .nav-links{display:flex;align-items:center;gap:1.8rem;margin-left:auto}
 .nav-links a{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
