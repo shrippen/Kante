@@ -24,6 +24,13 @@ TestCase {
     }
     Component { id: rowPart; KanteListRow { width: 200; text: "Row" } }
 
+    property int kindBefore
+    function init() {
+        kindBefore = KanteStyle.kind
+        KanteStyle.kind = KanteStyle.Kind.Kante
+    }
+    function cleanup() { KanteStyle.kind = kindBefore }
+
     function test_barFollowsTheCut() {
         const g = createTemporaryObject(ground, tc)
         const bar = g.card.barHeight
@@ -55,5 +62,18 @@ TestCase {
         tryCompare(stripe, "height", 0)
         row.selected = true
         compare(stripe.height, row.height)
+    }
+
+    // System looks like a plain Kirigami view: hover is the tint only.
+    function test_noStripeOnHoverInSystem() {
+        KanteStyle.kind = KanteStyle.Kind.System
+        const row = createTemporaryObject(rowPart, tc)
+        const stripe = findChild(row, "listRowStripe")
+        mouseMove(row, 50, 10)
+        wait(50)
+        compare(stripe.height, 0)
+        row.selected = true
+        compare(stripe.height, row.height)
+        mouseMove(tc, 280, 190)
     }
 }
