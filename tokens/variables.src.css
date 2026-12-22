@@ -59,6 +59,14 @@
   --rev-buff: {{dark.rev-buff}};
   --rev-salmon: {{dark.rev-salmon}};
   --rev-cherry: {{dark.rev-cherry}};
+
+  /* Stripboard surfaces and their ink (data-strip) */
+  --strip-int-day: {{dark.strip-int-day}};
+  --strip-ext-day: {{dark.strip-ext-day}};
+  --strip-int-night: {{dark.strip-int-night}};
+  --strip-ext-night: {{dark.strip-ext-night}};
+  --strip-ink: {{dark.strip-ink}};
+  --strip-ink-dim: {{dark.strip-ink-dim}};
   /* The dark values stay available for surfaces that are dark in every theme (.stage, .strip button) */
   --rev-dark-white: {{dark.rev-white}};
   --rev-dark-blue: {{dark.rev-blue}};
@@ -208,6 +216,12 @@
   --rev-buff: {{light.rev-buff}};
   --rev-salmon: {{light.rev-salmon}};
   --rev-cherry: {{light.rev-cherry}};
+  --strip-int-day: {{light.strip-int-day}};
+  --strip-ext-day: {{light.strip-ext-day}};
+  --strip-int-night: {{light.strip-int-night}};
+  --strip-ext-night: {{light.strip-ext-night}};
+  --strip-ink: {{light.strip-ink}};
+  --strip-ink-dim: {{light.strip-ink-dim}};
 }
 
 /*
@@ -266,6 +280,12 @@
   --rev-buff: {{kanteLight.rev-buff}};
   --rev-salmon: {{kanteLight.rev-salmon}};
   --rev-cherry: {{kanteLight.rev-cherry}};
+  --strip-int-day: {{kanteLight.strip-int-day}};
+  --strip-ext-day: {{kanteLight.strip-ext-day}};
+  --strip-int-night: {{kanteLight.strip-int-night}};
+  --strip-ext-night: {{kanteLight.strip-ext-night}};
+  --strip-ink: {{kanteLight.strip-ink}};
+  --strip-ink-dim: {{kanteLight.strip-ink-dim}};
 }
 
 @media (prefers-color-scheme: dark) {
@@ -312,6 +332,12 @@
     --rev-buff: {{kanteLightDark.rev-buff}};
     --rev-salmon: {{kanteLightDark.rev-salmon}};
     --rev-cherry: {{kanteLightDark.rev-cherry}};
+    --strip-int-day: {{kanteLightDark.strip-int-day}};
+    --strip-ext-day: {{kanteLightDark.strip-ext-day}};
+    --strip-int-night: {{kanteLightDark.strip-int-night}};
+    --strip-ext-night: {{kanteLightDark.strip-ext-night}};
+    --strip-ink: {{kanteLightDark.strip-ink}};
+    --strip-ink-dim: {{kanteLightDark.strip-ink-dim}};
   }
 }
 

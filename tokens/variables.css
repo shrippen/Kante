@@ -59,6 +59,14 @@
   --rev-buff: #d4b483;
   --rev-salmon: #f78670;
   --rev-cherry: #ee5a72;
+
+  /* Stripboard surfaces and their ink (data-strip) */
+  --strip-int-day: #d9d3c3;
+  --strip-ext-day: #d2b255;
+  --strip-int-night: #8da9c9;
+  --strip-ext-night: #98b37c;
+  --strip-ink: #1d2021;
+  --strip-ink-dim: #3c3836;
   /* The dark values stay available for surfaces that are dark in every theme (.stage, .strip button) */
   --rev-dark-white: #f2efe6;
   --rev-dark-blue: #6e9df0;
@@ -208,6 +216,12 @@
   --rev-buff: #8a6f3f;
   --rev-salmon: #bf4c36;
   --rev-cherry: #a3122f;
+  --strip-int-day: #fbf8ee;
+  --strip-ext-day: #f3d877;
+  --strip-int-night: #aac4e0;
+  --strip-ext-night: #b5cd98;
+  --strip-ink: #282828;
+  --strip-ink-dim: #504945;
 }
 
 /*
@@ -266,6 +280,12 @@
   --rev-buff: #8a6f3f;
   --rev-salmon: #bf4c36;
   --rev-cherry: #a3122f;
+  --strip-int-day: #fbf8ee;
+  --strip-ext-day: #f3d877;
+  --strip-int-night: #aac4e0;
+  --strip-ext-night: #b5cd98;
+  --strip-ink: #282828;
+  --strip-ink-dim: #504945;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -312,6 +332,12 @@
     --rev-buff: #d4b483;
     --rev-salmon: #f78670;
     --rev-cherry: #ee5a72;
+    --strip-int-day: #d9d3c3;
+    --strip-ext-day: #d2b255;
+    --strip-int-night: #8da9c9;
+    --strip-ext-night: #98b37c;
+    --strip-ink: #1d2021;
+    --strip-ink-dim: #3c3836;
   }
 }
 

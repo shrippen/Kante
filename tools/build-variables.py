@@ -36,6 +36,11 @@ def revision(palette, scheme):
     return {"rev-" + n: v for n, v in palette["revision"][scheme].items()}
 
 
+def strip(palette, scheme):
+    """Custom property name -> hex of the stripboard colours (strip-int-day, strip-ink, ...)."""
+    return {"strip-" + n: v for n, v in palette["strip"][scheme].items()}
+
+
 def dark(palette):
     """The default theme: bright and neutral (-n) semantic colours, plus the extras."""
     colours = {"accent": palette["accent"]}
@@ -43,6 +48,7 @@ def dark(palette):
     colours.update(palette["foregrounds"])
     colours.update(palette["extra"])
     colours.update(revision(palette, "dark"))
+    colours.update(strip(palette, "dark"))
     for name, shades in palette["semantic"].items():
         colours[name] = shades["bright"]
         colours[name + "-n"] = shades["neutral"]
@@ -54,9 +60,9 @@ def themes(palette):
     kante_light = palette["kanteLight"]
     return {
         "dark": dark(palette),
-        "light": {**flat(palette["light"]), **revision(palette, "light")},
-        "kanteLight": {**flat(kante_light["light"]), **revision(palette, "light")},
-        "kanteLightDark": {**flat(kante_light["dark"]), **revision(palette, "dark")},
+        "light": {**flat(palette["light"]), **revision(palette, "light"), **strip(palette, "light")},
+        "kanteLight": {**flat(kante_light["light"]), **revision(palette, "light"), **strip(palette, "light")},
+        "kanteLightDark": {**flat(kante_light["dark"]), **revision(palette, "dark"), **strip(palette, "dark")},
         "gold": flat(palette["gold"]),
     }
 
