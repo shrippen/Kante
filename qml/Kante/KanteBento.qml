@@ -314,6 +314,7 @@ Item {
         const ring = bento.Window.activeFocusItem?.visualFocus ?? false
         _picked = ""
         _lockTiles()
+        _focusKey = ""
         _covered = _picks
         if (focused) {
             _focus(_focusable(focused), ring)

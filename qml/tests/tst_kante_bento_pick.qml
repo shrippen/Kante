@@ -281,6 +281,17 @@ TestCase {
         verify(!b._tiles.some(t => b._hasFocus(t)))
     }
 
+    // "Arrange" pressed a second time keeps the focus it has.
+    function test_modeTakesNoFocus() {
+        const b = createTemporaryObject(plain, tc, { picking: true })
+        const button = createTemporaryObject(plain, tc)._tiles[0]
+        b._focusable(b._tiles[0]).forceActiveFocus(Qt.TabFocusReason)
+        b.picking = false
+        button.forceActiveFocus(Qt.TabFocusReason)
+        b.picking = true
+        verify(button.activeFocus)
+    }
+
     // The app's own `enabled` counts again afterwards.
     function test_enabledStaysTheApps() {
         const b = createTemporaryObject(plain, tc)
