@@ -128,6 +128,7 @@ KanteSkeleton 1.0 KanteSkeleton.qml
 KanteSliderSkin 1.0 KanteSliderSkin.qml
 KanteSongMap 1.0 KanteSongMap.qml
 KanteSparkline 1.0 KanteSparkline.qml
+KanteSpeechBubble 1.0 KanteSpeechBubble.qml
 KanteSpinBox 1.0 KanteSpinBox.qml
 KanteSplitHandle 1.0 KanteSplitHandle.qml
 KanteStaffFrame 1.0 KanteStaffFrame.qml
