@@ -246,6 +246,41 @@ TestCase {
         compare(b.opened.join(), "a")
     }
 
+    function test_enterPicks_data() { return [{ tag: "Return", key: Qt.Key_Return }, { tag: "Enter", key: Qt.Key_Enter }] }
+    function test_enterPicks(data) {
+        const b = createTemporaryObject(plain, tc, { picking: true })
+        b._focusable(b._tiles[0]).forceActiveFocus(Qt.TabFocusReason)
+        keyClick(data.key)
+        compare(b.pickedKey, "a")
+    }
+
+    // Shown where it was shown: a focus by key keeps its ring, one by a tap has none.
+    function test_ringMovesWithTheMode_data() {
+        return [{ tag: "key", reason: Qt.TabFocusReason, ring: true }, { tag: "tap", reason: Qt.MouseFocusReason, ring: false }]
+    }
+    function test_ringMovesWithTheMode(data) {
+        const b = createTemporaryObject(plain, tc)
+        b._tiles[1].forceActiveFocus(data.reason)
+        b.picking = true
+        compare(b._focusable(b._tiles[1]).visualFocus, data.ring)
+        b.picking = false
+        compare(b._tiles[1].visualFocus, data.ring)
+    }
+
+    function test_focusStaysWhenATileComes() {
+        const b = createTemporaryObject(plain, tc, { picking: true })
+        b._focusable(b._tiles[0]).forceActiveFocus(Qt.TabFocusReason)
+        b.list.append({ name: "c" })
+        wait(50)
+        verify(b._focusable(b._tiles[0]).visualFocus)
+        // Gone elsewhere by itself: a further tile does not call it back.
+        createTemporaryObject(plain, tc)._tiles[0].forceActiveFocus()
+        wait(50)
+        b.list.append({ name: "d" })
+        wait(50)
+        verify(!b._tiles.some(t => b._hasFocus(t)))
+    }
+
     // The app's own `enabled` counts again afterwards.
     function test_enabledStaysTheApps() {
         const b = createTemporaryObject(plain, tc)

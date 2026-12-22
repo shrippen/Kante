@@ -93,6 +93,9 @@ Item {
     readonly property bool _picks: arrangeable && picking
     // `_picks`, set by `_cover`: the focus moves with it.
     property bool _covered: false
+    // The tile whose cover has the focus, and whether it shows its ring.
+    property string _focusKey: ""
+    property bool _focusRing: false
     // The tiles that have a lock.
     property var _locks: []
     property bool _gliding: false
@@ -308,11 +311,24 @@ Item {
     // tile, and back.
     function _cover() {
         const focused = _tiles.find(t => _hasFocus(t))
+        const ring = bento.Window.activeFocusItem?.visualFocus ?? false
         _picked = ""
         _lockTiles()
         _covered = _picks
         if (focused) {
-            _focusable(focused).forceActiveFocus()
+            _focus(_focusable(focused), ring)
+        }
+    }
+
+    // A button shows its ring after a key only.
+    function _focus(item, ring) {
+        item.forceActiveFocus(ring ? Qt.TabFocusReason : Qt.OtherFocusReason)
+    }
+
+    // A new tile makes all covers anew: later, when they are there, the key is still known.
+    function _forgetFocus() {
+        if (!_tiles.some(t => _hasFocus(t))) {
+            _focusKey = ""
         }
     }
 
@@ -486,6 +502,27 @@ Item {
                         checked: bento._picked === slot.key
                         Accessible.role: Accessible.Button
                         Accessible.checkable: true
+                        // Space alone clicks by itself.
+                        Keys.onReturnPressed: cover.click()
+                        Keys.onEnterPressed: cover.click()
+                        onVisualFocusChanged: {
+                            if (activeFocus) {
+                                bento._focusRing = visualFocus
+                            }
+                        }
+                        onActiveFocusChanged: {
+                            if (!activeFocus) {
+                                Qt.callLater(bento._forgetFocus)
+                                return
+                            }
+                            bento._focusKey = slot.key
+                            bento._focusRing = visualFocus
+                        }
+                        Component.onCompleted: {
+                            if (bento._focusKey === slot.key) {
+                                bento._focus(cover, bento._focusRing)
+                            }
+                        }
                         onClicked: bento._tap(slot.key)
                         onPressAndHold: bento._lift(slot.tile)
                         background: Item {
