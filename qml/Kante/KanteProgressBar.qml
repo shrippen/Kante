@@ -30,6 +30,9 @@ Item {
         anchors.fill: parent
         visible: bar.segments === 0
         color: KanteStyle.sunkenColor
+        // How far the whole goes; what is filled lies over it.
+        border.width: KanteStyle.borderWidth
+        border.color: KanteStyle.controlFrameColor
 
         Row {
             visible: !bar.indeterminate && bar.parts.length > 0
@@ -70,15 +73,6 @@ Item {
             gapColor: KanteStyle.sunkenColor
             stripe: KanteStyle.unit(8)
         }
-    }
-
-    // How far the whole goes, also where nothing is filled yet.
-    Rectangle {
-        anchors.fill: parent
-        visible: bar.segments === 0
-        color: "transparent"
-        border.width: KanteStyle.borderWidth
-        border.color: KanteStyle.controlFrameColor
     }
 
     Row {

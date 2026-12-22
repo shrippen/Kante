@@ -82,12 +82,17 @@ TestCase {
         const empty = framed(dots).filter(d => !d.filled)
         compare(empty.length, 3)
         check(empty[0].border.color, "an open dot")
+        const filled = framed(dots).filter(d => d.filled)
+        compare(filled.length, 1)
+        check(filled[0].border.color, "a filled dot")
 
         const bar = createTemporaryObject(barComponent, stage())
-        const edges = framed(bar)
-        verify(edges.length > 0)
-        // The edge lies on top; a Rectangle without a border of its own says black, 1 px.
-        check(edges[edges.length - 1].border.color, "the rest of the bar")
+        compare(framed(bar)[0].width, bar.width)
+        check(framed(bar)[0].border.color, "the rest of the bar")
+        bar.segments = 4
+        const dark = framed(bar).filter(s => s.lit === false)
+        compare(dark.length, 3)
+        check(dark[0].border.color, "a dark segment")
 
         check(KanteStyle.focusColor, "the focus")
     }
