@@ -13,6 +13,12 @@ Item {
         KanteCalendarGrid { year: 2026; month: 10 }
     }
 
+    Component {
+        id: otherWindow
+        // Of its own: a child window leaves the focus with its parent.
+        Window { width: 100; height: 100; transientParent: null }
+    }
+
     // A page that takes a longer drag for itself.
     Component {
         id: greedyPage
@@ -104,6 +110,46 @@ Item {
             mouseMove(c, 130, 120, -1, Qt.LeftButton)
             mouseRelease(c, 130, 120)
             compare(swept.count, 0)
+        }
+
+        // Begins a sweep, lets `interrupt` happen, lets go; then a whole one counts once.
+        function interrupted(interrupt) {
+            const c = createTemporaryObject(calendar, stage, { width: 280, sweepable: true })
+            const swept = createTemporaryObject(sweepSpy, stage, { target: c, signalName: "daysSwept" })
+            const drag = () => {
+                mousePress(c, 60, 80)
+                mouseMove(c, 90, 100, -1, Qt.LeftButton)
+                mouseMove(c, 120, 120, -1, Qt.LeftButton)
+            }
+            drag()
+            verify(findChild(c, "calendarCell10").inRange)
+            interrupt(c)
+            compare(swept.count, 0)
+            verify(!findChild(c, "calendarCell10").inRange)
+            mouseRelease(c, 120, 120)
+            compare(swept.count, 0)
+
+            c.sweepable = true
+            drag()
+            mouseRelease(c, 120, 120)
+            compare(swept.count, 1)
+        }
+
+        function test_losingTheWindowEndsTheSweep() {
+            // Only a window that has the focus can lose it.
+            stage.Window.window.requestActivate()
+            tryCompare(stage.Window.window, "active", true)
+            interrupted(() => {
+                const other = createTemporaryObject(otherWindow, stage)
+                other.show()
+                other.requestActivate()
+                tryCompare(other, "active", true)
+                other.close()
+            })
+        }
+
+        function test_switchedOffEndsTheSweep() {
+            interrupted(c => c.sweepable = false)
         }
 
         function test_calendarGridSweepsOnlyWhenAsked() {

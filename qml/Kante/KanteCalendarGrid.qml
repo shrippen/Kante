@@ -38,9 +38,10 @@ Item {
     readonly property int _sweepFrom: Math.min(_sweepStart, _sweepEnd)
     readonly property int _sweepTo: Math.max(_sweepStart, _sweepEnd)
 
-    // Its days are those of the month it began in.
+    // Its days are those of the month it began in; switched off, it is over.
     onYearChanged: _endSweep()
     onMonthChanged: _endSweep()
+    onSweepableChanged: _endSweep()
 
     function _endSweep() {
         _sweepStart = 0
@@ -118,14 +119,15 @@ Item {
                     cal._sweepEnd = cal._dayAt(centroid.position.x, centroid.position.y)
                 }
             }
-            // Let go is a release; a sweep another handler takes over picks nothing.
-            onGrabChanged: transition => {
+            // Only letting go picks the days: not another handler taking over, nor the window
+            // losing the focus, which ungrabs as well.
+            onGrabChanged: (transition, point) => {
                 if (active) {
                     return
                 }
                 const [first, last] = [cal._sweepFrom, cal._sweepTo]
                 cal._endSweep()
-                if (first > 0 && transition === PointerDevice.UngrabExclusive) {
+                if (first > 0 && transition === PointerDevice.UngrabExclusive && point.state === EventPoint.Released) {
                     cal.daysSwept(first, last)
                 }
             }
