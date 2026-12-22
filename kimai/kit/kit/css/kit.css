@@ -743,17 +743,23 @@ a.kpu-hint-card-title:hover {
     width: 100%;
     height: 100%;
 }
-/* overflow: auto hielte den klebenden Kopf fest */
-.kpu-split-list .table-responsive {
+/* Ein Rollbereich hielte den klebenden Kopf fest; data-kpu-fits setzt MapList, wenn die Tabelle in die Spalte passt */
+.kpu-split-list {
+    overflow-x: auto;
+}
+.kpu-split-list[data-kpu-fits],
+.kpu-split-list[data-kpu-fits] .table-responsive {
     overflow: visible;
 }
-.kpu-split-list thead th {
+.kpu-split-list[data-kpu-fits] thead th {
     position: sticky;
     top: var(--kpu-split-head-top);
     z-index: 2;
     background-color: var(--tblr-bg-surface);
 }
-.kpu-split-list [data-kpu-map-id] {
+/* auch für Fokussierbares darin: Der Browser holt den Knopf in Sicht, nicht die Zeile */
+.kpu-split-list [data-kpu-map-id],
+.kpu-split-list [data-kpu-map-id] :is(a, button, input, select) {
     scroll-margin-top: calc(var(--kpu-split-head-top) + 3rem); /* 3rem: Tabellenkopf */
     scroll-margin-bottom: 1rem;
 }

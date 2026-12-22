@@ -31,11 +31,13 @@ window.KimaiPluginUi.MapList = window.KimaiPluginUi.MapList || class {
         this.active = null;
         this.touch = false;
         this.timer = null;
+        this.held = false; // eine Fläche hat die Liste gescrollt, die Maus stand seither still
 
         // große Flächen zuerst, damit kleine darüber liegen und erreichbar bleiben
         [...items].sort((a, b) => (b.radius || 0) - (a.radius || 0)).forEach((item) => this.draw(item));
         this.bindList();
         this.bindMap();
+        this.watchWidth();
     }
 
     draw(item) {
@@ -64,6 +66,9 @@ window.KimaiPluginUi.MapList = window.KimaiPluginUi.MapList || class {
         [...elements, this.row(id)].filter(Boolean).forEach((element) => {
             if (item.color) { element.style.setProperty('--kpu-area-color', item.color); }
         });
+        // Knust bis 1.5 färbt Pins nur über --kpu-pin-color
+        const mark = pin.getElement();
+        if (item.color && mark) { mark.style.setProperty('--kpu-pin-color', item.color); }
     }
 
     bindList() {
@@ -87,14 +92,47 @@ window.KimaiPluginUi.MapList = window.KimaiPluginUi.MapList || class {
         this.map.on('click', () => this.activate(null));
     }
 
+    // Eine zu breite Tabelle braucht ihren waagerechten Rollbalken; nur ohne ihn kann der Tabellenkopf an der Seite kleben.
+    watchWidth() {
+        const table = this.list.querySelector('table');
+        if (!table) { return; }
+        const measure = () => this.list.toggleAttribute('data-kpu-fits', table.offsetWidth <= this.list.clientWidth);
+        const observer = new ResizeObserver(measure);
+        observer.observe(this.list);
+        observer.observe(table);
+        measure();
+    }
+
     fromArea(id) {
-        if (this.touch) { return; }
+        if (this.touch || this.held) { return; }
         this.activate(id);
-        this.timer = setTimeout(() => this.reveal(id), this.scrollDelay);
+        this.timer = setTimeout(() => {
+            this.hold();
+            this.reveal(id);
+        }, this.scrollDelay);
+    }
+
+    // Klebt die Karte noch nicht, scrollt sie mit der Liste unter der stehenden Maus weg. Das ist kein Verlassen der
+    // Fläche: Erst die nächste Bewegung zählt wieder.
+    hold() {
+        this.held = true;
+        const release = (event) => {
+            if (!event.movementX && !event.movementY) { return; } // vom Scrollen ausgelöst
+            document.removeEventListener('mousemove', release);
+            this.held = false;
+            if (this.list.contains(event.target)) { return; } // die Zeile hat sich schon gemeldet
+            const under = [...this.shapes].find(([, shape]) => shape.elements.some((element) => element.contains(event.target)));
+            if (!under) {
+                this.activate(null);
+            } else if (under[0] !== this.active) {
+                this.fromArea(under[0]);
+            }
+        };
+        document.addEventListener('mousemove', release);
     }
 
     leaveArea() {
-        if (!this.touch) { this.activate(null); }
+        if (!this.touch && !this.held) { this.activate(null); }
     }
 
     clickArea(id) {

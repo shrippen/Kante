@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Selbsttest des Kits (ohne Kimai): JS-Syntax, keine festen Farben im CSS, XLIFF wohlgeformt, de/en gleicher Key-Bestand,
-# assets.html.twig aktuell, kit.js-Tests (tests/kit.test.js), kein innerHTML in kit.js. Twig-Syntax prüft Kimai: bin/console lint:twig <bundle>/Resources/views/_kit
+# assets.html.twig aktuell, JS-Tests (tests/*.test.js), kein innerHTML in kit/js. Twig-Syntax prüft Kimai: bin/console lint:twig <bundle>/Resources/views/_kit
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"

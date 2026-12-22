@@ -14,7 +14,7 @@ function element(id) {
         toggleAttribute(name, on) { if (on) { el.flags.add(name); } else { el.flags.delete(name); } },
         getAttribute: () => id,
         closest: () => (id ? el : null),
-        contains: () => false,
+        contains: (other) => other === el,
         click() { el.clicks++; },
         scrollIntoView(options) { el.scrolls.push(options); },
     };
@@ -23,7 +23,9 @@ function element(id) {
 
 const rows = { 1: element('1'), 2: element('2') };
 const list = element('');
-list.querySelector = (selector) => rows[selector.match(/"(.*)"/)[1]] || null;
+const table = { offsetWidth: 500 };
+list.clientWidth = 600;
+list.querySelector = (selector) => (selector === 'table' ? table : rows[selector.match(/"(.*)"/)[1]] || null);
 const container = element('');
 container.closest = () => ({ querySelector: () => list });
 const map = { on(name, fn) { container.on['map:' + name] = fn; }, getContainer: () => container };
@@ -42,9 +44,19 @@ const L = {
     },
 };
 let timers = [];
+let resized = null;
+const page = {
+    createElement: () => ({}), move: null,
+    addEventListener(name, fn) { this.move = fn; }, removeEventListener() { this.move = null; },
+};
+class ResizeObserver {
+    constructor(fn) { resized = fn; }
+
+    observe() {}
+}
 const window = { L, KimaiPluginUi: {}, matchMedia: () => ({ matches: true }) };
 vm.runInNewContext(source, {
-    window, document: { createElement: () => ({}) }, CSS: { escape: (s) => s }, Map, String, Boolean,
+    window, document: page, ResizeObserver, CSS: { escape: (s) => s }, Map, String, Boolean,
     setTimeout: (fn, ms) => timers.push({ fn, ms }), clearTimeout: () => { timers = []; },
 });
 
@@ -77,12 +89,26 @@ assert.strictEqual(timers[0].ms, 150);
 timers[0].fn();
 assert.strictEqual(rows[1].scrolls[0].block, 'nearest');
 assert.strictEqual(rows[1].scrolls[0].behavior, 'auto', 'scrollt weich trotz prefers-reduced-motion');
+
+// die Karte rutscht beim Scrollen unter der stehenden Maus weg: bleibt hervorgehoben bis zur nächsten Bewegung
 groups[1].mouseout();
+groups[2].mouseover();
+page.move({ movementX: 0, movementY: 0 });
+assert.ok(active(rows[1]) && !active(rows[2]), 'Hervorhebung geht beim Scrollen verloren');
+page.move({ movementX: 1, movementY: 0, target: {} });
+assert.ok(!active(rows[1]) && page.move === null, 'Bewegung hebt nicht auf');
+
 groups[2].mouseover();
 groups[2].mouseout();
 assert.strictEqual(timers.length, 0, 'Darüberwischen scrollt');
 groups[1].click();
 assert.strictEqual(rows[1].clicks, 1, 'Klick öffnet nicht');
+
+// zu breite Tabelle: behält ihren Rollbalken
+assert.ok(list.flags.has('data-kpu-fits'));
+table.offsetWidth = 900;
+resized();
+assert.ok(!list.flags.has('data-kpu-fits'), 'zu breite Tabelle gilt als passend');
 
 // Tippen: der erste Tipp hebt hervor, der zweite öffnet, ein Tipp daneben hebt auf
 container.on.pointerdown({ pointerType: 'touch' });
