@@ -216,6 +216,44 @@ TestCase {
         compare(ring.color, KanteStyle.focusColor)
     }
 
+    // Tabbing along, the learner still sees which one is chosen.
+    function test_focusDoesNotHideTheSelection() {
+        const tile = make().tile
+        tile.selected = true
+        tile.forceActiveFocus(Qt.TabFocusReason)
+        const ring = part(tile, "ring")
+        const inner = part(tile, "innerRing")
+        compare(ring.color, KanteStyle.mutedTextColor)
+        verify(inner.visible)
+        compare(inner.color, KanteStyle.focusColor)
+        const shot = part(tile, "pictureFrame").mapToItem(tile, 0, 0)
+        verify(inner.mapToItem(tile, 0, 0).x + inner.thickness <= shot.x, "clear of the picture")
+        tile.selected = false
+        verify(!inner.visible)
+    }
+
+    function test_hoverShowsAFrame() {
+        const tile = make().tile
+        const ring = part(tile, "ring")
+        mouseMove(tile, tile.width / 2, 20)
+        tryCompare(ring, "visible", true)
+        compare(ring.color, KanteStyle.frameColor)
+        mouseMove(tc, tc.width - 1, tc.height - 1)
+        tryCompare(ring, "visible", false)
+    }
+
+    function test_aLongBadgeStaysOnThePicture() {
+        const tile = make().tile
+        tile.width = 160
+        tile.badge = "12 Wiederholungen fällig"
+        waitForRendering(tile)
+        tryVerify(() => part(tile, "pictureFrame").width < 160)
+        const badge = part(tile, "badge")
+        const shot = part(tile, "pictureFrame")
+        tryVerify(() => badge.mapToItem(shot, 0, 0).x >= border)
+        verify(badge.mapToItem(shot, 0, 0).x + badge.width <= shot.width - border)
+    }
+
     function test_keysAndMouseClickWithoutSelecting_data() {
         return [{ tag: "Space", key: Qt.Key_Space }, { tag: "Return", key: Qt.Key_Return },
                 { tag: "Enter", key: Qt.Key_Enter }]

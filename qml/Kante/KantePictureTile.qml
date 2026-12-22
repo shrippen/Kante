@@ -20,9 +20,11 @@ import "."
  *   tone       colour of the 4 px frame; it follows `KanteStyle.corners`
  *   title      wraps
  *   meta       a small line under it, in `metaColor`
- *   badge      a pill at the picture's top right, `badgeState` a `KantePill.State`; none when empty
+ *   badge      a pill at the picture's top right, `badgeState` a `KantePill.State`; none when
+ *              empty, elided when wider than the picture
  *   dimmed     a scrim over the picture, the title muted (say why in `meta`)
- *   selected   a frame around picture and words; the tile never sets it itself
+ *   selected   a frame around picture and words; the tile never sets it itself. Keyboard focus:
+ *              the frame in the focus colour, further in on a selected tile; hover: a faint one
  *   reading    what a screen reader hears: title, meta and badge unless set
  * Space, Return and Enter click; `doubleClicked` as any button.
  */
@@ -50,6 +52,7 @@ T.AbstractButton {
     implicitWidth: KanteStyle.unit(200)
     implicitHeight: implicitContentHeight + topPadding + bottomPadding
     focusPolicy: Qt.StrongFocus
+    hoverEnabled: true
 
     Keys.onReturnPressed: event => KanteStyle.pressByKey(tile, event)
     Keys.onEnterPressed: event => KanteStyle.pressByKey(tile, event)
@@ -84,8 +87,18 @@ T.AbstractButton {
         Band {
             objectName: "ring"
             anchors.fill: parent
-            visible: tile.selected || tile.visualFocus
-            color: tile.visualFocus ? KanteStyle.focusColor : KanteStyle.mutedTextColor
+            visible: tile.selected || tile.visualFocus || tile.hovered
+            color: tile.selected ? KanteStyle.mutedTextColor
+                 : tile.visualFocus ? KanteStyle.focusColor : KanteStyle.frameColor
+            thickness: tile.ringWidth
+            cut: KanteStyle.chamferSmall
+        }
+        Band {
+            objectName: "innerRing"
+            anchors.fill: parent
+            anchors.margins: 2 * tile.ringWidth
+            visible: tile.selected && tile.visualFocus
+            color: KanteStyle.focusColor
             thickness: tile.ringWidth
             cut: KanteStyle.chamferSmall
         }
@@ -126,12 +139,13 @@ T.AbstractButton {
                 anchors.right: slot.right
                 anchors.margins: tile.frameWidth
                 visible: tile.badge !== ""
-                width: pill.width
+                width: Math.min(pill.implicitWidth, slot.width - 2 * tile.frameWidth)
                 height: pill.height
                 color: KanteStyle.backgroundColor
 
                 KantePill {
                     id: pill
+                    width: parent.width
                     status: tile.badgeState
                     text: tile.badge
                     Accessible.ignored: true
