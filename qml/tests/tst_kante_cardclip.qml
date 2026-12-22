@@ -83,4 +83,26 @@ TestCase {
         const img = grabImage(win.contentItem)
         compare(img.pixel(50, 50), Qt.rgba(0, 0, 1, 1))
     }
+
+    Component {
+        id: single
+        KanteCard {
+            width: 100
+            height: 100
+        }
+    }
+
+    // A hidden card (`visible: false`, also through a parent) keeps no layer, and has it again when
+    // shown. Hidden ones held an image; Mitori's change of style warned about them (Kirigami's
+    // Material theme read null while the window went).
+    function test_hiddenCardHasNoLayer() {
+        const card = createTemporaryObject(single, tc)
+        const shape = Array.from(card.children).find(c => String(c).startsWith("QQuickShape"))
+        verify(shape, "the card's shape")
+        tryVerify(() => shape.layer.enabled === (shape.GraphicsInfo.api === GraphicsInfo.Software))
+        card.visible = false
+        compare(shape.layer.enabled, false)
+        card.visible = true
+        compare(shape.layer.enabled, shape.GraphicsInfo.api === GraphicsInfo.Software)
+    }
 }
