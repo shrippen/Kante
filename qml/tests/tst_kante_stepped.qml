@@ -248,6 +248,29 @@ TestCase {
         box.inner.close()
     }
 
+    // A menu fits its items again after the corners change, also with one more item.
+    function test_menuHeightFollowsTheCorners() {
+        const box = page("QQC2.Menu { id: inner; property Component more: KanteMenuItem { text: 'Drei' } "
+            + "KanteMenuItem { text: 'Eins' } KanteMenuItem { text: 'Zwei' } KantePopupSkin { popup: inner } }", 400)
+        const open = () => {
+            box.inner.popup(20, 20)
+            tryVerify(() => box.inner.opened)
+            const height = box.inner.height
+            box.inner.close()
+            tryVerify(() => !box.inner.visible)
+            return height
+        }
+        KanteStyle.corners = KanteStyle.Corners.Cut
+        const cut = open()
+        KanteStyle.corners = KanteStyle.Corners.Stepped
+        // Some styles have room for the stair already.
+        verify(open() >= cut)
+        KanteStyle.corners = KanteStyle.Corners.Cut
+        compare(open(), cut)
+        box.inner.addItem(box.inner.more.createObject(box.inner.contentItem))
+        verify(open() > cut, "the third item has room")
+    }
+
     function test_theFloatingHeadFrame_data() {
         return [{ tag: "open", collapsed: false, which: ["tl", "tr"] },
                 { tag: "folded", collapsed: true, which: ["tl", "tr", "bl"] }]

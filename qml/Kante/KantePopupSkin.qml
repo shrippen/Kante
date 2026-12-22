@@ -79,6 +79,8 @@ Item {
         when: skin.bottomRoom > 0
         restoreMode: Binding.RestoreBindingOrValue
     }
+    // A menu sizes itself, and a height once written to it would stay.
+    readonly property bool comboList: !!popup && !!popup.parent && popup.parent.popup === popup
     // Some styles size a combo's list from its rows alone: add the room, or the last row is cut.
     Binding {
         target: skin.popup
@@ -93,8 +95,8 @@ Item {
             return Math.min(list.implicitHeight + p.topPadding + p.bottomPadding,
                             win.height - Math.max(0, p.topMargin) - Math.max(0, p.bottomMargin))
         }
-        when: (skin.topRoom > 0 || skin.bottomRoom > 0) && skin.popup.contentItem !== null
-              && skin.popup.contentItem.Window.window !== null
+        when: skin.comboList && (skin.topRoom > 0 || skin.bottomRoom > 0)
+              && skin.popup.contentItem !== null && skin.popup.contentItem.Window.window !== null
         restoreMode: Binding.RestoreBindingOrValue
     }
 
