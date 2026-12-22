@@ -15,6 +15,9 @@ import QtQuick
  *               changed. `layoutLine(first, per)` is the staff's own layout of one line;
  *               `lineModel` holds the line indexes on show.
  *   loop        cutLoop() cuts the loop range into lines; `headerWidth`, `barWidth` locate a bar.
+ *   grid        xOf(): x of a time in a bar. `alignTo` (1.86) names a second staff with the same
+ *               bars: header and bar padding are then the wider of both, so a time has the
+ *               same x in both.
  *   time        lastAtOrBefore(), barAt(), barLabel(), loopX(): what the staffs ask of a time.
  */
 QtObject {
@@ -42,6 +45,12 @@ QtObject {
     /** The staff's header and bar widths on a line, for loopX(). */
     property real headerWidth: 0
     property real barWidth: 0
+    /** The staff and the one it lines up with (1.86). Each has `ownHeaderWidth`, `padLeft(b)`
+     *  and `ownPadRight`: what its notation needs by itself. */
+    property var staff: null
+    property var alignTo: null
+    readonly property real sharedHeader: !staff ? 0
+        : Math.max(staff.ownHeaderWidth, alignTo ? alignTo.ownHeaderWidth : 0)
     /** Everything the layout of a line depends on; a new value lays all lines out again. */
     property var inputs: []
     /** function (first, per): the layout of the one line that starts at bar `first`. */
@@ -142,6 +151,15 @@ QtObject {
     function barLabel(o, i) {
         const n = typeof o === "object" && o !== null ? o.number : undefined
         return n === undefined || n === null || String(n) === "" ? String(i + 1) : String(n)
+    }
+    /** x of time t in bar b of `bars` on its line, inside the bar's padding. */
+    function xOf(bars, t, b) {
+        const bar = bars[b]
+        const left = Math.max(staff.padLeft(b), alignTo ? alignTo.padLeft(b) : 0)
+        const right = Math.max(staff.ownPadRight, alignTo ? alignTo.ownPadRight : 0)
+        const share = (t - bar.time) / Math.max(1e-6, bar.end - bar.time)
+        return headerWidth + ((b - firstBar) % perSystem) * barWidth + left
+            + Math.max(0, Math.min(1, share)) * (barWidth - left - right)
     }
     /**
      * x of a loop edge at time t in bar b: on the bar line at a bar start or end, else
