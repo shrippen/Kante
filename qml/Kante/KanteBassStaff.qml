@@ -159,7 +159,7 @@ Item {
 
     readonly property real sp: Math.max(4, layoutSpacing)
     readonly property int currentIndex: frame.lastAtOrBefore(notes, position)
-    readonly property var barList: frame.joinedEnd(normalizeBars(bars, notes, rests, keyFifths), bars ? bars.length : 0)
+    readonly property var barList: normalizeBars(bars, notes, rests, keyFifths)
     /** Every chord symbol, from `chords` and the bars: [{time, text}] sorted by time. */
     readonly property var chordList: collectChords(chords, barList)
     readonly property bool hasChords: chordList.length > 0
@@ -389,7 +389,7 @@ Item {
         for (let p = 0; p < out.length; p++) {
             out[p].part = out[p].section !== "" ? out[p].section : (p > 0 ? out[p - 1].part : "")
         }
-        return out
+        return frame.joinedEnd(out, list ? list.length : 0, ns, rs, lastEnd)
     }
     function clampKey(k) {
         return Math.max(-7, Math.min(7, Math.round(Number(k) || 0)))
@@ -457,7 +457,8 @@ Item {
         return frame.cutLoop(first, per, nsys, w, bl, from, to, xOf)
     }
     function padLeft(b) {
-        var bar = barList[b]
+        // The other staff may ask before both have their new bars.
+        var bar = barList[Math.min(b, barList.length - 1)]
         var midLine = (b - firstBar) % perSystem !== 0 && b !== firstBar
         var showTime = bar.changed && midLine
         var keyCount = bar.keyChanged && midLine ? keySigns(bar.fromKey, bar.key).length : 0

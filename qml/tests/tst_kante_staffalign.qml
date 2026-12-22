@@ -124,6 +124,46 @@ TestCase {
         }
     }
 
+    function eighths(lastBeats) {
+        const list = []
+        for (let i = 0; i < 24; i++) {
+            list.push({ time: i * 0.25, duration: i < 23 ? 0.25 : lastBeats / 2, beats: i < 23 ? 0.5 : lastBeats,
+                        midi: 40, string: 1, fret: 2 })
+        }
+        return list
+    }
+    // Review #287: a last note a little too long made the last bar twice as long in the staff;
+    // its notes stood in the left half, four to a beam.
+    function test_longLastNoteKeepsTheBar() {
+        const p = createTemporaryObject(pair, tc, {})
+        const seen = [0.5, 0.7].map(function (beats) {
+            for (const s of [p.bass, p.tab]) {
+                s.bars = [{ time: 0 }, { time: 2 }, { time: 4 }]
+                s.notes = eighths(beats)
+            }
+            waitForRendering(p)
+            compare(p.bass.barList.length, 3)
+            compare(p.tab.xOf(5.75, 2), p.bass.xOf(5.75, 2))
+            return { x: p.bass.xOf(5.75, 2), bar: p.bass.barList[2].end }
+        })
+        compare(seen[1].bar, seen[0].bar)
+        verify(Math.abs(seen[1].x - seen[0].x) < p.bass.barWidth * 0.06, seen[1].x + " against " + seen[0].x)
+    }
+    // Without given bars there is no common grid: each staff keeps its own.
+    function test_withoutBarsEachKeepsItsOwn() {
+        const p = createTemporaryObject(pair, tc, {})
+        for (const s of [p.bass, p.tab]) {
+            s.bars = []
+            s.notes = eighths(0.5)
+        }
+        waitForRendering(p)
+        compare(p.bass.barList.length, 3)
+        const joined = p.bass.xOf(1.75, 0)
+        p.bass.alignTo = null
+        p.tab.alignTo = null
+        verify(Math.abs(p.bass.xOf(1.75, 0) - joined) < p.bass.barWidth * 0.1)
+    }
+
     // Alone each staff keeps its own narrow header.
     function test_aloneKeepsItsHeader() {
         const p = createTemporaryObject(pair, tc, {})

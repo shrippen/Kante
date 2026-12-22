@@ -155,15 +155,22 @@ QtObject {
         const n = typeof o === "object" && o !== null ? o.number : undefined
         return n === undefined || n === null || String(n) === "" ? String(i + 1) : String(n)
     }
-    /** `bars` cut to the first `count`, the last one as long as all after it: a staff may add bars
-     *  for notes past the given ones, beside another staff both must show the same bars. */
-    function joinedEnd(bars, count) {
-        const keep = Math.max(1, count)
-        if (!alignTo || bars.length <= keep) {
+    /** True when an entry of `list` (sorted by `time`) starts at t or later. */
+    function startsPast(list, t) {
+        return !!list && list.length > 0 && Number(list[list.length - 1].time) >= t - 1e-3
+    }
+    /** `bars` cut to the `count` given ones: a staff may add bars for notes past them, beside
+     *  another staff both must show the same bars. A note that starts past the last given bar
+     *  (a slow ending) stretches it to `soundEnd`; one that only rings on does not. */
+    function joinedEnd(bars, count, notes, rests, soundEnd) {
+        if (!alignTo || count < 1 || bars.length <= count) {
             return bars
         }
-        const out = bars.slice(0, keep)
-        out[keep - 1].end = bars[bars.length - 1].end
+        const out = bars.slice(0, count)
+        const last = out[count - 1]
+        if (startsPast(notes, last.end) || startsPast(rests, last.end)) {
+            last.end = soundEnd
+        }
         return out
     }
     /** x of time t in bar b of `bars` on its line, inside the bar's padding. */
@@ -171,8 +178,8 @@ QtObject {
         const bar = bars[b]
         const left = Math.max(staff.padLeft(b), alignTo ? alignTo.padLeft(b) : 0)
         const right = Math.max(staff.ownPadRight, alignTo ? alignTo.ownPadRight : 0)
-        // The last bar ends with the later of both staffs.
-        const twin = alignTo ? alignTo.barList[b] : undefined
+        // The last bar ends with the later of both staffs; without the same bars, each its own.
+        const twin = alignTo && alignTo.barList.length === bars.length ? alignTo.barList[b] : null
         const end = twin ? Math.max(bar.end, twin.end) : bar.end
         const share = (t - bar.time) / Math.max(1e-6, end - bar.time)
         return headerWidth + ((b - firstBar) % perSystem) * barWidth + left
