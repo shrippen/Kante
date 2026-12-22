@@ -56,6 +56,8 @@ jobs:
           pipx run tools/structure-check.py
       - name: Tokens
         run: python3 tools/check-tokens.py
+      - name: Endless motion
+        run: python3 tools/check-motion.py
       - name: Release lists
         run: python3 tools/check-changes.py
       - name: QML tests
@@ -77,9 +79,26 @@ jobs:
         continue-on-error: true
         run: tools/qmllint.sh || { echo "::warning::qmllint has findings (see this step); fix them in Kante"; exit 1; }
 
-  # Also runs when qml failed or was cancelled, so Gitea never keeps a stale "pending".
+  # The web components in a real browser. The pictures of the specimen are for the eye and stay
+  # local (build.sh).
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/web"
+          "$RUNNER_TEMP/web/bin/pip" install -q playwright==1.63.0 pillow==13.0.0
+          "$RUNNER_TEMP/web/bin/playwright" install --with-deps chromium-headless-shell
+      - name: Web components
+        run: |
+          for check in clip overhang js-speed busy-focus; do
+            "$RUNNER_TEMP/web/bin/python" "tools/check-$check.py"
+          done
+
+  # Also runs when qml or web failed or was cancelled, so Gitea never keeps a stale "pending".
   report:
-    needs: qml
+    needs: [qml, web]
     if: always()
     timeout-minutes: 5
     runs-on: ubuntu-latest
@@ -97,6 +116,7 @@ jobs:
             -H "Authorization: token $GITEA_TOKEN" -H "Content-Type: application/json" \
             -d "{\"state\":\"$state\",\"context\":\"github / test\",\"description\":\"$desc\",\"target_url\":\"$RUN_URL\"}"
         env:
-          RESULT: ${{ needs.qml.result }}
+          # The first of the two that did not succeed, else success.
+          RESULT: ${{ needs.qml.result != 'success' && needs.qml.result || needs.web.result }}
           STARTED: ${{ needs.qml.outputs.started }}
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}

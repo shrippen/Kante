@@ -18,9 +18,10 @@ from PIL import Image
 
 from playwright.sync_api import sync_playwright
 
+from variants import VARIANTS
+
 KANTE = Path(__file__).resolve().parent.parent
 DEFAULT_CSS = "docs/v1/shrippen.css"
-VARIANTS = {"dark": (None, None), "leinen": ("light", None), "kante-light": (None, "light"), "gold": ("dark", "gold")}
 BUTTONS = ("btn btn-accent", "btn btn-outline", "btn btn-ghost")
 # Per channel, of 0..255: anti-aliasing at the ring's edge
 TOLERANCE = 40
