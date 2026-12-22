@@ -99,19 +99,19 @@
   }
 
   function initMeter(nav) {
-    // Scroll meter under the nav (A20).
-    if (nav) {
-      var meter = d.createElement('span');
-      meter.className = 'nav-meter';
-      meter.setAttribute('aria-hidden', 'true');
-      nav.appendChild(meter);
-      var onScroll = function () {
-        var max = d.documentElement.scrollHeight - innerHeight;
-        nav.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
+    // Scroll meter under the nav (A20): CSS moves it; the listener is for browsers without scroll timelines.
+    if (!nav) { return; }
+    var meter = d.createElement('span');
+    meter.className = 'nav-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    nav.appendChild(meter);
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll(root)')) { return; }
+    var onScroll = function () {
+      var max = h.scrollHeight - innerHeight;
+      meter.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   function initTabs() {

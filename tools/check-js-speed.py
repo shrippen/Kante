@@ -6,8 +6,10 @@
     1.4 ms a move; once per text, 0.1 ms.
   - Teleprinter: 60 [data-type] labels at load. Reading each label's height right after
     emptying the one before forced a layout per label.
+  - Scroll meter: 60 frames of scrolling. The line under the nav changed its width, a layout
+    in every frame; along the scroll timeline it takes none.
 
-Usage: python3 tools/check-js-speed.py [--js path/to/shrippen.js]
+Usage: python3 tools/check-js-speed.py [--js path/to/shrippen.js] [--css path/to/shrippen.css]
 Needs Python with Playwright (Chromium); build.sh runs it when $KANTE_PY has it. Exit 1 over a budget.
 """
 import argparse
@@ -18,11 +20,14 @@ from playwright.sync_api import sync_playwright
 
 KANTE = Path(__file__).resolve().parent.parent
 DEFAULT_JS = "docs/v1/shrippen.js"
+DEFAULT_CSS = "docs/v1/shrippen.css"
 POINTS = 3000
 MOVES = 200
 LABELS = 60
 MOVE_BUDGET_MS = 1.0
 LAYOUT_BUDGET = 10
+SCROLL_FRAMES = 60
+SCROLL_BUDGET = 5
 
 
 def chart_page(js):
@@ -41,6 +46,21 @@ def type_page(js):
     return f'<!doctype html><html><body>{rows}<script>{js}</script></body></html>'
 
 
+def scroll_page(js, css):
+    """A nav over a page some screens long."""
+    return (f'<!doctype html><html><head><style>{css}</style><script>{js}</script></head><body>'
+            f'<nav class="nav"></nav><div style="height:6000px"></div></body></html>')
+
+
+def layout_count(cdp):
+    metrics = cdp.send("Performance.getMetrics")["metrics"]
+    return next(m["value"] for m in metrics if m["name"] == "LayoutCount")
+
+
+SCROLL = """n => new Promise(done => { let i = 0;
+  const step = () => { scrollTo({ top: i * 20, behavior: 'instant' }); ++i < n ? requestAnimationFrame(step) : done() };
+  step() })"""
+
 MOVE = """n => { const svg = document.querySelector('svg'), r = svg.getBoundingClientRect();
   const t = performance.now();
   for (let i = 0; i < n; i++) {
@@ -53,7 +73,10 @@ MOVE = """n => { const svg = document.querySelector('svg'), r = svg.getBoundingC
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--js", default=DEFAULT_JS)
-    js = (KANTE / ap.parse_args().js).read_text()
+    ap.add_argument("--css", default=DEFAULT_CSS)
+    args = ap.parse_args()
+    js = (KANTE / args.js).read_text()
+    css = (KANTE / args.css).read_text()
     bad = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -70,10 +93,22 @@ def main():
         cdp.send("Performance.enable")
         page.set_content(type_page(js))
         page.wait_for_timeout(200)
-        layouts = next(m["value"] for m in cdp.send("Performance.getMetrics")["metrics"] if m["name"] == "LayoutCount")
+        layouts = layout_count(cdp)
         print(f"check-js-speed: {LABELS} teleprinter labels, {layouts:.0f} layouts at load (budget {LAYOUT_BUDGET})")
         if layouts > LAYOUT_BUDGET:
             bad.append("teleprinter")
+
+        page = browser.new_page()
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Performance.enable")
+        page.set_content(scroll_page(js, css))
+        page.wait_for_timeout(200)
+        before = layout_count(cdp)
+        page.evaluate(SCROLL, SCROLL_FRAMES)
+        layouts = layout_count(cdp) - before
+        print(f"check-js-speed: {SCROLL_FRAMES} frames of scrolling, {layouts:.0f} layouts (budget {SCROLL_BUDGET})")
+        if layouts > SCROLL_BUDGET:
+            bad.append("scroll meter")
         browser.close()
     if bad:
         print("check-js-speed: over budget: " + ", ".join(bad))
