@@ -177,10 +177,13 @@ Item {
                 readonly property real blockHeight: Math.max(signDrop + signSize, labelDrop + label.implicitHeight)
                 /** Vertical: the space over sign and label, more when a low step is clickable. */
                 readonly property real blockTop: Math.max(KanteStyle.unit(8), (height - blockHeight) / 2)
+                // Horizontal: the label under the sign. Not read from the label, whose y depends on
+                // the height when vertical: turning the steps would loop.
+                readonly property real rowLabelTop: KanteStyle.unit(12) + signSize + KanteStyle.unit(2)
                 width: !steps._vertical ? (named ? namedWidth : signSize + KanteStyle.unit(20))
                      : (steps.width > 0 ? steps.width : steps.fullWidth)
                 height: !steps._vertical
-                    ? Math.max(KanteStyle.unit(60), label.y + label.implicitHeight + KanteStyle.unit(8))
+                    ? Math.max(KanteStyle.unit(60), rowLabelTop + label.implicitHeight + KanteStyle.unit(8))
                     : Math.max(steps.clickable ? KanteStyle.unit(44) : 0, blockHeight + 2 * KanteStyle.unit(8))
 
                 /** The word for a state; a failed current step says both, "aktuell, Fehler". */
@@ -294,7 +297,7 @@ Item {
                     id: label
                     visible: step.named
                     x: step.labelLeft
-                    y: steps._vertical ? step.blockTop + step.labelDrop : sign.y + sign.height + KanteStyle.unit(2)
+                    y: steps._vertical ? step.blockTop + step.labelDrop : step.rowLabelTop
                     // Horizontal: its own width, so the step grows with it.
                     width: steps._vertical ? Math.max(0, step.width - x - KanteStyle.unit(10)) : undefined
                     wrapMode: steps._vertical ? Text.Wrap : Text.NoWrap

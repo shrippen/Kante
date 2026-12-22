@@ -166,6 +166,19 @@ TestCase {
         compare(parts(z, 1).label.lineCount, 1)
     }
 
+    // A layout may turn the steps while they show.
+    function test_turnedAtRunTime() {
+        failOnWarning(/.*/)
+        const s = make({ width: 230 })
+        const tall = s.implicitHeight
+        s.orientation = Qt.Horizontal
+        waitForRendering(s)
+        compare(step(s, 1).y, 0)
+        verify(s.implicitHeight < tall)
+        s.orientation = Qt.Vertical
+        tryCompare(s, "implicitHeight", tall)
+    }
+
     function test_statesAndOutline() {
         const s = make({ current: 2, skipped: [1], errors: [3], reached: [] })
         const names = ["erledigt", "übersprungen", "aktuell", "Fehler"]
