@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 
 ### Neu
 - `split(list, map)` (`kpu-split`): Liste neben Karte. Ab 1200 px nebeneinander, darunter die Karte über der Liste; Karte
-  und Tabellenkopf bleiben beim Scrollen stehen.
+  und Tabellenkopf bleiben beim Scrollen stehen (der Kopf, solange die Tabelle in ihre Spalte passt).
 - `kpu-map-area`: Fläche auf einer Karte (Leaflet-Kreis), hervorgehoben mit `data-kpu-active`, vorläufig gestrichelt mit
   `data-kpu-provisional`. Farbe `--kpu-area-color`, sonst `--knust-map-marker`; Deckkraft `--knust-map-area-fill` und
   `--knust-map-area-fill-active` (Knust).
