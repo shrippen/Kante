@@ -270,9 +270,17 @@ Column {
 
         Accessible.role: Accessible.Button
         Accessible.name: foldLabel.text
-        Accessible.expandable: true
-        Accessible.expanded: path.foldedOpen
         Accessible.onPressAction: path.foldedOpen = !path.foldedOpen
+        // `expandable` and `expanded` came after Qt 6.10; bound, the whole type would not load there.
+        readonly property bool opened: path.foldedOpen
+        function tellOpened() {
+            if (Accessible.expanded !== undefined) {
+                Accessible.expandable = true
+                Accessible.expanded = opened
+            }
+        }
+        onOpenedChanged: tellOpened()
+        Component.onCompleted: tellOpened()
         Keys.onReturnPressed: path.foldedOpen = !path.foldedOpen
         Keys.onSpacePressed: path.foldedOpen = !path.foldedOpen
 

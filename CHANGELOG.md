@@ -62,6 +62,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 
 #### Fixed
+- `KantePath` loads on Qt 6.10 again; there a screen reader does not hear whether the folded row is open.
 - An unpicked field of `KanteLevelPicker`, the dots of `KanteLevelDots` and the rest of a `KanteProgressBar` have an edge that reads at 3:1 (`KanteStyle.controlFrameColor`); before, they stood out at 1.4:1 or less and were hard to see in daylight. In System the keyboard focus reads at 3:1 as well (Breeze Light had 2.2:1).
 - A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the card draws its Shape as a layer on the software renderer.
 - `KanteDialog`: the buttons keep the dialog's padding below them also where the platform's button box sets a vertical padding of its own (Material, on Android); they stood on the lower edge.
@@ -126,6 +127,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 
 #### Behoben
+- `KantePath` lädt wieder mit Qt 6.10; dort hört ein Screenreader nicht, ob die eingeklappte Zeile offen ist.
 - Ein nicht gewähltes Feld von `KanteLevelPicker`, die Punkte von `KanteLevelDots` und der Rest eines `KanteProgressBar` haben eine Kante mit 3:1 Kontrast (`KanteStyle.controlFrameColor`); vorher hoben sie sich mit höchstens 1,4:1 ab und waren bei Tageslicht kaum zu sehen. In System ist auch der Tastaturfokus mit 3:1 zu sehen (Breeze hell hatte 2,2:1).
 - Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: die Karte zeichnet ihre Shape beim Software-Renderer als Ebene.
 - `KanteDialog`: Unter den Schaltflächen bleibt der Abstand des Dialogs auch dort, wo die Schaltflächenleiste der Plattform einen eigenen senkrechten Abstand setzt (Material, auf Android); sie standen auf der unteren Kante.
