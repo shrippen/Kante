@@ -196,14 +196,13 @@ FocusScope {
     // The stripe: on a selected row at once, under the pointer it grows from the middle (not in System).
     Rectangle {
         objectName: "listRowStripe"
-        property real grown: row.selected || (hover.hovered && KanteStyle.active) ? 1 : 0
+        property real grown: hover.hovered && KanteStyle.active ? 1 : 0
         Behavior on grown {
-            enabled: !row.selected
             NumberAnimation { duration: KanteStyle.durationFast; easing.type: Easing.OutCubic }
         }
         anchors.verticalCenter: parent.verticalCenter
         width: 3
-        height: parent.height * grown
+        height: parent.height * (row.selected ? 1 : grown)
         color: KanteStyle.focusColor
     }
     Rectangle { visible: row.rule; anchors.bottom: parent.bottom; width: parent.width; height: 1; color: KanteStyle.ruleColor }
