@@ -74,6 +74,19 @@ TestCase {
         compare(f.Accessible.name, "+ 2 gesperrt: Café, Bahnhof")
     }
 
+    // A connected line runs on from the open row to the first opened node, without a gap.
+    function test_open_row_line_reaches_the_next_node() {
+        const p = make({ model: model, connected: true, foldedText: "+ 2", foldedOpen: true })
+        const f = fold(p)
+        let bar = null
+        for (let i = 0; i < f.children.length; i++) {
+            if (f.children[i].width === KanteStyle.unit(4)) { bar = f.children[i] }
+        }
+        verify(bar !== null)
+        const next = nodes(p)[2]
+        compare(f.y + bar.y + bar.height, next.y)
+    }
+
     function test_focus_stays_on_the_row_and_tab_reaches_the_first_opened_node() {
         const p = make({ model: [
             { title: "A", state: "current" },
