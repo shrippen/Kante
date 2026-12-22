@@ -5,8 +5,9 @@ import Kante
 /**
  * Kante 1.22: KanteUpdateCheck. Version comparison, reading versions.json (format 1 only,
  * https links only), the hint after a newer version, dismissing it until the next one, and
- * the remembered answer that keeps a restart from asking again. No network: enabled is
- * false or the answer is fed through receive(). Run: kante/tools/check-qml.sh.
+ * the remembered answer that keeps a restart from asking again. No outside network: enabled
+ * is false, the answer is fed through receive(), or the request goes to a closed local port.
+ * Run: kante/tools/check-qml.sh.
  */
 TestCase {
     id: tc
@@ -107,5 +108,14 @@ TestCase {
         second.check(false)
         compare(second._request, null, "no request after a restart")
         verify(second.available)
+    }
+
+    /** An unreadable answer (a Wi-Fi login page) keeps the version already known. */
+    function test_unreadable_answer_keeps_hint() {
+        const c = make()
+        c.enabled = true
+        c.receive(file)
+        c.receive("<html>login</html>")
+        verify(c.available)
     }
 }

@@ -70,7 +70,7 @@ QtObject {
         return 0
     }
 
-    /** Ask now; without `force` only when the last answer is older than `interval` or for another version. */
+    /** Ask now; without `force` only when the last request is older than `interval` or for another version. */
     function check(force) {
         if (!enabled || project === "" || version === "" || _request !== null)
             return
@@ -93,7 +93,7 @@ QtObject {
         xhr.send()
     }
 
-    /** Take a versions.json text (also for tests); anything unexpected counts as "no update". */
+    /** Take a versions.json text (also for tests); an unknown format or entry counts as "no update". */
     function receive(text) {
         var latest = null
         try {
@@ -102,7 +102,7 @@ QtObject {
             if (entry && entry.version && /^https:\/\//.test(entry.url || ""))
                 latest = { version: String(entry.version), date: String(entry.date || ""), url: String(entry.url) }
         } catch (e) {
-            latest = null
+            latest = _latest // unreadable: a failed request, what was known stays
         }
         _latest = latest
         _write({ at: Date.now(), from: version, latest: latest, dismissed: _read().dismissed })
