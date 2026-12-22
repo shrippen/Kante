@@ -123,6 +123,7 @@
   --line-border: 1px;    /* borders and grid lines */
   --line-mark:   2px;    /* lines that mark: today, the picked day, the now line, underlines */
   --line-edge:   3px;    /* the colour edge of an entry (a calendar's or project's colour) */
+  --line-hatch:  6px;    /* stripe and gap of a hatched fill (i.rest); half of it for a small key */
   --level-wash:   6%;    /* tint levels of a data colour, for color-mix(): a tray */
   --level-fill:   12%;   /* free time, a draft */
   --level-strong: 22%;   /* a planned block */

@@ -1136,19 +1136,17 @@ Rectangle {
                                     onClicked: galleryRemoveDialog.open()
                                 }
                             }
-                            // 1.81: Ctrl+K in an editor.
-                            KanteButton {
-                                text: "Befehle …"
-                                onClicked: galleryPalette.open()
-                            }
+                            // 1.81: Ctrl+K in an editor. `also` finds a command by its English name; no hit offers the fallback.
+                            KanteButton { text: "Befehle …"; onClicked: galleryPalette.open() }
                             KanteCommandPalette {
                                 id: galleryPalette
                                 commands: [
-                                    { id: "save", text: "Speichern", group: "Datei", keys: "Strg+S" },
-                                    { id: "open", text: "Öffnen", group: "Datei", keys: "Strg+O" },
+                                    { id: "save", text: "Speichern", group: "Datei", also: "save", keys: "Strg+S" },
+                                    { id: "open", text: "Öffnen", group: "Datei", also: ["open", "load"], keys: "Strg+O" },
                                     { id: "grid", text: "Raster zeigen", group: "Ansicht", enabled: false },
-                                    { id: "fit", text: "Plan einpassen", group: "Ansicht", keys: "0" }
+                                    { id: "fit", text: "Plan einpassen", group: "Ansicht", also: "fit zoom", keys: "0" }
                                 ]
+                                fallback: ({ id: "web", text: "Im Netz suchen: „" + galleryPalette.query + "“" })
                             }
                             KanteButton {
                                 text: "Toast"
@@ -1804,6 +1802,7 @@ Rectangle {
                 }
             }
             Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} } }
+            GalleryKlang { }
         }
     }
 }
