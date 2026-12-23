@@ -45,7 +45,7 @@ QQC2.TextField {
         }
     }
 
-    KantePlatformText { owner: control; text: control.placeholderText }
+    KantePlatformText { owner: control }
 
     Binding {
         target: control.background

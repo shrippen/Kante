@@ -5,7 +5,7 @@ Qt guesses the format of a text; a name with "<img src=…>" in it would load th
   - qml/Kante draws text with KanteText or KanteLabel, never with a bare Text or Label;
   - a tool tip, which the app's style draws, gets its text through KanteStyle.tipText();
   - a heading or label of Kirigami or Plasma names its textFormat;
-  - a file that builds on a control whose text the style draws has a KantePlatformText;
+  - a file has a KantePlatformText for each control whose text the style draws;
   - markup is switched on only in the files of MARKUP.
 
 Usage: python3 tools/check-plain-text.py [folder with Kante/ and KantePlasma/] (default qml;
@@ -51,8 +51,9 @@ def blank(match):
 def findings(path):
     code = COMMENT.sub(blank, path.read_text())
     rules = list(RULES)
-    if path.name not in SELF_DRAWN and not GUARD.search(code):
-        rules.append((CONTROL, "guard the style's label with a KantePlatformText"))
+    controls = len(CONTROL.findall(code))
+    if path.name not in SELF_DRAWN and len(GUARD.findall(code)) < controls:
+        rules.append((CONTROL, "guard the style's label with a KantePlatformText, one per control"))
     if path.name not in MARKUP:
         rules.append((FORMAT, "text is plain; an app's switch for markup belongs into MARKUP"))
     for rule, advice in rules:

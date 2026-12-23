@@ -321,7 +321,7 @@ language by loading its own `.qm` with the same contexts (the file names). A Pla
 load a translator: it sets the properties with `i18n()`. `tools/build-words.sh` updates the files,
 `tools/check-words.py` fails on a text without German.
 
-**Text from outside:** components show text as it is, never as HTML (`KanteText`, `KanteLabel`; `tools/check-plain-text.py`). `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` allow markup. Tool tips go through `KanteStyle.tipText()`. The label or placeholder that the app's style draws for a control guesses the format; `KantePlatformText { owner: control }` inside the control keeps it from reading markup (a picture in a button's text crashes Qt 6.12). Kante's controls have it, a `QQC2` control of the app's own needs it. Checked with the styles Basic and Fusion.
+**Text from outside:** components show text as it is, never as HTML (`KanteText`, `KanteLabel`; `tools/check-plain-text.py`). `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` allow markup. Tool tips go through `KanteStyle.tipText()`. The label or placeholder that the app's style draws for a control guesses the format; `KantePlatformText { owner: control }` inside the control keeps it from reading markup (a picture in a button's text crashes Qt 6.12). Kante's controls have it, a `QQC2` control of the app's own needs it. In a `QQC2.ComboBox` of the app's own it belongs into the delegate; `KanteComboBox` has it. Checked with the styles Basic and Fusion.
 
 ### Compile the module ahead of time
 

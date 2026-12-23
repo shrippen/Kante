@@ -8,18 +8,21 @@ import "."
  * app (Qt 6.12).
  *
  *   KantePlatformText { owner: button }
- *   KantePlatformText { owner: field; text: field.placeholderText }
+ *   KantePlatformText { owner: field }     guards the placeholder; what is typed is plain anyway
  *
  * A button's label (IconLabel) has no format to set, its text is made harmless; any other label
- * that shows `text` gets the plain format. A contentItem of the app's own stays as it is.
+ * that shows `text` and leaves its format to a guess gets the plain one. A contentItem of the
+ * app's own keeps a text of its own and a format it names.
  */
 QtObject {
     id: guard
 
     required property Item owner
-    property string text: owner.text
+    property string text: owner.placeholderText !== undefined ? owner.placeholderText : owner.text
 
-    readonly property IconLabel _iconLabel: owner.contentItem instanceof IconLabel ? owner.contentItem : null
+    readonly property Item _content: owner.contentItem ?? null
+    // The style's own label of a button: told by its text, before the guard changes that.
+    property IconLabel _iconLabel: null
 
     readonly property Binding _harmless: Binding {
         target: guard._iconLabel
@@ -27,12 +30,28 @@ QtObject {
         value: KanteStyle.platformText(guard.text)
         when: guard._iconLabel !== null
     }
-    // The format stays when the label shows another text for a moment, on its way to a new one.
-    readonly property Binding _plain: Binding {
-        target: KanteStyle.labelShowing(guard.owner, guard.text)
-        property: "textFormat"
-        value: Text.PlainText
-        when: guard._iconLabel === null
-        restoreMode: Binding.RestoreNone
+
+    Component.onCompleted: _find()
+    on_ContentChanged: _find()
+    // A style may build its label only once there is a text.
+    onTextChanged: Qt.callLater(_find)
+
+    function _find() {
+        if (_content !== null && _content === _iconLabel) {
+            return
+        }
+        _iconLabel = _content instanceof IconLabel && _content.text === text ? _content : null
+        if (!(_content instanceof IconLabel)) {
+            _makePlain(owner)
+        }
+    }
+
+    function _makePlain(item) {
+        if (item instanceof Text && item.text === text && item.textFormat === Text.AutoText) {
+            item.textFormat = Text.PlainText
+        }
+        for (const child of item.children) {
+            _makePlain(child)
+        }
     }
 }
