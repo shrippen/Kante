@@ -44,4 +44,13 @@ TestCase {
         const tile = createTemporaryObject(wideTileComponent, tc)
         compare(tile.implicitHeight, 360 / 1.5 + KanteStyle.unit(34))
     }
+
+    // Qt sends the press action to a disabled item too.
+    function test_aDisabledTileIsNotPressed() {
+        const tile = createTemporaryObject(goodTileComponent, tc, { enabled: false })
+        let presses = 0
+        tile.clicked.connect(() => presses++)
+        tile.Accessible.pressAction()
+        compare(presses, 0)
+    }
 }
