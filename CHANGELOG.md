@@ -69,7 +69,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - Web: pages load less. `shrippen.css` is served without its comments (57 KB → 35 KB gzipped; the commented sources stay in `css/` and `tokens/`), and the offline fonts come as WOFF2 (960 KB → 118 KB for the four files; the TTF files stay as the fallback; Rajdhani as WOFF2 has no Devanagari). The line under the navigation that shows the scroll position no longer costs a layout per frame.
 
 #### Fixed
-- A disabled `KanteTile` ignores the screen reader's press action. The badge of a `KantePath` node is read once. QML only.
+- A disabled `KanteTile` and a disabled step of `KanteSteps` ignore the screen reader's press action. The badge of a `KantePath` node is read once. QML only.
 - An unpicked field of `KanteLevelPicker`, the dots of `KanteLevelDots` and the rest of a `KanteProgressBar` have an edge that reads at 3:1 (`KanteStyle.controlFrameColor`); before, they stood out at 1.4:1 or less and were hard to see in daylight. In System the keyboard focus reads at 3:1 as well (Breeze Light had 2.2:1).
 - A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the card draws its Shape as a layer on the software renderer.
 - `KanteDialog`: the buttons keep the dialog's padding below them also where the platform's button box sets a vertical padding of its own (Material, on Android); they stood on the lower edge.
@@ -141,7 +141,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - Web: Seiten laden weniger. `shrippen.css` wird ohne seine Kommentare ausgeliefert (57 KB → 35 KB gepackt; die kommentierten Quellen bleiben in `css/` und `tokens/`), und die Schriften für den Betrieb ohne Netz kommen als WOFF2 (960 KB → 118 KB für die vier Dateien; die TTF-Dateien bleiben als Ersatz; Rajdhani als WOFF2 enthält kein Devanagari). Der Strich unter der Navigation, der die Leseposition zeigt, kostet kein Layout je Bild mehr.
 
 #### Behoben
-- Eine deaktivierte `KanteTile` ignoriert die Drück-Aktion des Screenreaders. Die Marke eines `KantePath`-Knotens wird nur einmal vorgelesen. Nur QML.
+- Eine deaktivierte `KanteTile` und ein deaktivierter Schritt von `KanteSteps` ignorieren die Drück-Aktion des Screenreaders. Die Marke eines `KantePath`-Knotens wird nur einmal vorgelesen. Nur QML.
 - Ein nicht gewähltes Feld von `KanteLevelPicker`, die Punkte von `KanteLevelDots` und der Rest eines `KanteProgressBar` haben eine Kante mit 3:1 Kontrast (`KanteStyle.controlFrameColor`); vorher hoben sie sich mit höchstens 1,4:1 ab und waren bei Tageslicht kaum zu sehen. In System ist auch der Tastaturfokus mit 3:1 zu sehen (Breeze hell hatte 2,2:1).
 - Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: die Karte zeichnet ihre Shape beim Software-Renderer als Ebene.
 - `KanteDialog`: Unter den Schaltflächen bleibt der Abstand des Dialogs auch dort, wo die Schaltflächenleiste der Plattform einen eigenen senkrechten Abstand setzt (Material, auf Android); sie standen auf der unteren Kante.

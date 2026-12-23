@@ -195,7 +195,8 @@ Item {
 
                 activeFocusOnTab: steps.clickable
                 function choose() {
-                    if (steps.clickable) {
+                    // Qt sends the press action to a disabled item too.
+                    if (steps.clickable && steps.enabled) {
                         steps.activated(index)
                     }
                 }
