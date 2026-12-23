@@ -1,7 +1,7 @@
 # QML and token checks (decision G-06 from Kaiwa's question bundle 2).
 # Runs in an Arch Linux container: current Qt 6, Kirigami and libplasma from the packages,
 # so tst_kanteplasma runs too. A second job runs the checks of the web components in Chromium,
-# on the built docs/v1/ as it is checked in.
+# after it has made sure that every generated file matches its source.
 #
 # Public mirror: Gitea pushes every branch and tag here on each commit. This runs the checks
 # and reports them back to the commit on Gitea as the status "github / test", where the pull
@@ -86,6 +86,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Generated files are current
+        # Without qsb here the compiled shaders stay as they are.
+        run: |
+          tools/build-files.sh
+          git status --short
+          test -z "$(git status --porcelain)" || { echo "::error::Run ./build.sh and commit the generated files"; exit 1; }
       - name: Browser
         run: |
           python3 -m venv "$RUNNER_TEMP/web"
