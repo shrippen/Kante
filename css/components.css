@@ -381,9 +381,9 @@ a.feat:focus-visible::after{inset:6px;background:var(--brk)}
    misleading), so they restore the dark values locally (the colour labels' --red, --aqua … and the
    revision colours too, so data-label and data-revision inside a stage read on it; QML: KanteStyle.stageLabelColor). Group colours:
    green = --aqua, yellow = --yellow, red = --red; status is never colour alone. */
-.stage,.tile-img,.strip button{--bg0:#282828;--bg1:#3c3836;--bg2:#504945;--bg-hard:#1d2021;--bg-void:#141312;
-  --fg2:#d5c4a1;--fg3:#a89984;--aqua:#8ec07c;--yellow:#fabd2f;--red:#fb4934;--danger:var(--red);--warn:var(--orange);--info:var(--cyan);--blue:#83a598;--purple:#d3869b;--orange:#fe8019;--cyan:#5ccfc4;--cyan-tint:#1e2b2a;
-  --scrim:rgba(20,19,18,.62);--grid:rgba(251,241,199,.22);
+.stage,.tile-img,.strip button{--bg0:var(--dark-bg0);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--bg-hard:var(--dark-bg-hard);--bg-void:var(--dark-bg-void);
+  --fg2:var(--dark-fg2);--fg3:var(--dark-fg3);--aqua:var(--dark-aqua);--yellow:var(--dark-yellow);--red:var(--dark-red);--danger:var(--red);--warn:var(--orange);--info:var(--cyan);--blue:var(--dark-blue);--purple:var(--dark-purple);--orange:var(--dark-orange);--cyan:var(--dark-cyan);--cyan-tint:var(--dark-cyan-tint);
+  --scrim:var(--dark-scrim);--grid:var(--dark-grid);
   --rev-white:var(--rev-dark-white);--rev-blue:var(--rev-dark-blue);--rev-pink:var(--rev-dark-pink);--rev-yellow:var(--rev-dark-yellow);--rev-green:var(--rev-dark-green);--rev-goldenrod:var(--rev-dark-goldenrod);--rev-buff:var(--rev-dark-buff);--rev-salmon:var(--rev-dark-salmon);--rev-cherry:var(--rev-dark-cherry)}
 
 /* 0 · Buttons: see "Buttons" above; they work as <a> and <button>. */
@@ -2348,7 +2348,7 @@ details.help.is-right>.help-text{left:auto;right:-.5rem}
 
 /* Album hero: the cover lights the head. The stage is dark in both themes, so the text roles are
    set to their dark values here. The wash over the glow keeps text above 4.5:1 even on a white cover. */
-.hero-album{--bg-void:#141312;--bg-hard:#1d2021;--bg1:#3c3836;--bg2:#504945;--fg0:#fbf1c7;--fg1:#ebdbb2;--fg3:#a89984;--cyan:#5ccfc4;--focus:var(--cyan);--scrim:rgba(20,19,18,.62);
+.hero-album{--bg-void:var(--dark-bg-void);--bg-hard:var(--dark-bg-hard);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--fg0:var(--dark-fg0);--fg1:var(--dark-fg1);--fg3:var(--dark-fg3);--cyan:var(--dark-cyan);--focus:var(--cyan);--scrim:var(--dark-scrim);
   position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
 .hero-album>.hero-glow{position:absolute;inset:-30%;z-index:-2;filter:blur(48px) saturate(1.4)}
 .hero-glow>.cover-art{height:100%;aspect-ratio:auto}
