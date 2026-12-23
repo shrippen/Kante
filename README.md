@@ -856,6 +856,7 @@ From klang (an experimental music player): a card that stays inside a scroll are
 | Legend: marker shapes | – | `KanteLegend.marker` (from klang): the shape of every key, `"fill"` (default, as before), `"ring"` (an outline in the item's colour, `lineWidth` thick: a range, a hollow point), `"line"` (a short line, `lineWidth` thick, 1.5 key sizes long: a line series) or `"hatch"` (a small `KanteHatch`: the rest, the unknown share; colour default `frameColor`). An item sets its own `marker` in the model, so one legend tells a ring from a filled point. Test `qml/tests/tst_kante_klang.qml` |
 | Talk control, shared | – | `KanteTalkBase` (no look): what `KanteTalkButton` and `KanteTalkRound` share: `talkState`, `mode`, `level`, the words (`titles`, `hints`, `hint`), what a press means, Space and Enter, the signals. An app uses the two buttons |
 | Wheel ground, shared | – | `KanteWheelGround`: the dark ground of `KanteDetentWheel` and `KanteZoomWheel` with the frame, or the focus ring (`focused`) in its place. An app uses the two wheels |
+| Note words, shared | – | `KanteNoteWords` (non-visual): the words of the note views (states, techniques and their results, cents, rehearsal marks). `KanteStyle` holds the one instance and hands every name on; an app sets and reads them there (`KanteStyle.noteStateNames`) |
 
 ### Added in Kante 1.86
 

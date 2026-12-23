@@ -89,6 +89,7 @@ KanteMessageSkin 1.0 KanteMessageSkin.qml
 KanteMonoLayer 1.0 KanteMonoLayer.qml
 KanteNoteMark 1.0 KanteNoteMark.qml
 KanteNoteState 1.0 KanteNoteState.qml
+KanteNoteWords 1.0 KanteNoteWords.qml
 KanteOdometer 1.0 KanteOdometer.qml
 KanteOptionTile 1.0 KanteOptionTile.qml
 KanteOverlayButton 1.0 KanteOverlayButton.qml
