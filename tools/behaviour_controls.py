@@ -22,8 +22,8 @@ FIELDS = """<input class="input" id="sup"><p class="field-suggest" data-suggest-
 <button type="button" class="field-suggest-pick">Never</button></p>"""
 
 LONG = "A short explanation that takes a few lines on a phone, so its box is as wide as it may be. " * 2
-HELP = "".join(f"""<p style="margin:0;padding-left:{left}">Term
-<details class="help {side}"><summary aria-label="Help">?</summary><span class="help-text">{LONG}</span></details></p>"""
+HELP = "".join(f"""<div style="padding-left:{left}">Term
+<details class="help {side}"><summary aria-label="Help">?</summary><span class="help-text">{LONG}</span></details></div>"""
                for left, side in (("0", ""), ("60vw", ""), ("85vw", ""), ("0", "is-right"), ("85vw", "is-right")))
 
 # What the app's own handlers hear, e.g. "input:sup=Kabelwerk".
@@ -189,18 +189,31 @@ def curve(page, js):
 
 
 def help_text(page, js):
-    """An explanation stays inside the window wherever its "?" stands, also after turning the phone."""
+    """An explanation stays inside the window wherever its "?" stands, also after turning the phone.
+    The page stays as wide as the phone: a wider one zooms out and carries fixed bars out of sight."""
     inside = """n => { const r = document.querySelectorAll('.help-text')[n].getBoundingClientRect();
       return r.width > 0 && r.left >= 0 && r.right <= document.documentElement.clientWidth }"""
-    page.set_viewport_size(PHONE)
-    open_page(page, js, HELP)
-    for n in range(page.locator("details.help").count()):
-        page.locator("details.help > summary").nth(n).click()
-        expect(page, inside, f"explanation {n + 1} sticks out of the window", n)
-        page.set_viewport_size({"width": PHONE["height"], "height": PHONE["width"]})
-        page.set_viewport_size(PHONE)
-        expect(page, inside, f"explanation {n + 1} sticks out after turning the phone", n)
-        page.locator("details.help > summary").nth(n).click()
+    turned = {"width": PHONE["height"], "height": PHONE["width"]}
+    phone = page.context.browser.new_context(viewport=PHONE, is_mobile=True, has_touch=True).new_page()
+    try:
+        open_page(phone, js, HELP)
+        for n in range(phone.locator("details.help").count()):
+            mark = phone.locator("details.help > summary").nth(n)
+
+            # opened on its side, then upright: there is less room than it was moved for
+            phone.set_viewport_size(turned)
+            mark.click()
+            expect(phone, inside, f"explanation {n + 1} sticks out of the phone on its side", n)
+            phone.set_viewport_size(PHONE)
+            expect(phone, inside, f"explanation {n + 1} sticks out after turning the phone", n)
+            mark.click()
+
+            mark.click()
+            expect(phone, inside, f"explanation {n + 1} sticks out of the window", n)
+            expect(phone, "width => innerWidth === width", f"explanation {n + 1} widens the page", PHONE["width"])
+            mark.click()
+    finally:
+        phone.context.close()
     return ""
 
 

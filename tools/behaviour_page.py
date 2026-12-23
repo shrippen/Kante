@@ -38,7 +38,8 @@ def open_page(page, js, body, stubs=()):
     def render(route):
         text = body() if callable(body) else body
         route.fulfill(content_type="text/html; charset=utf-8", body=(
-            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{css}</style>'
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><style>{css}</style>'
             f"<script>{js}</script></head><body>{text}</body></html>"))
 
     page.route("**/*", serve)

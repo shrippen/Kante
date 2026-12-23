@@ -581,15 +581,15 @@
   const EDGE = 8;
   function fit(help) {
     const text = help.querySelector('.help-text');
-    if (!text) return;
+    if (!text) { return; }
     text.style.removeProperty('--help-shift');
     const r = text.getBoundingClientRect(), right = document.documentElement.clientWidth - EDGE;
     const shift = Math.max(EDGE - r.left, Math.min(0, right - r.right));
-    if (shift) text.style.setProperty('--help-shift', shift + 'px');
+    if (shift) { text.style.setProperty('--help-shift', shift + 'px'); }
   }
   // toggle does not bubble: listen while capturing.
   document.addEventListener('toggle', function (e) {
-    if (e.target.matches('details.help[open]')) fit(e.target);
+    if (e.target.matches('details.help[open]')) { fit(e.target); }
   }, true);
   addEventListener('resize', function () { document.querySelectorAll('details.help[open]').forEach(fit); });
 })();
