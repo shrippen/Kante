@@ -11,6 +11,7 @@ import "."
  *                text colour. On and off differ by the knob's side, not by colour alone.
  *                Focus is a cyan ring, the label takes the Kante text colour.
  *   Kante Light  the platform's switch, as every control there.
+ * In every style a label longer than its room wraps (the platforms cut it).
  * Same API as QQC2.Switch (text, checked, toggled()).
  */
 QQC2.Switch {
@@ -19,5 +20,18 @@ QQC2.Switch {
     KanteCheckSkin {
         control: toggle
         shape: KanteCheckSkin.Shape.Switch
+    }
+
+    Binding {
+        target: toggle.contentItem
+        when: toggle.contentItem instanceof Text
+        property: "wrapMode"
+        value: Text.WordWrap
+    }
+    Binding {
+        target: toggle.contentItem
+        when: toggle.contentItem instanceof Text
+        property: "elide"
+        value: Text.ElideNone
     }
 }

@@ -74,7 +74,9 @@ FocusScope {
                                           : (density === KanteListRow.Density.Comfortable ? KanteStyle.heightLarge : KanteStyle.heightMedium)
 
     implicitWidth: KanteStyle.unit(320)
-    implicitHeight: Math.max(densityHeight, texts.implicitHeight + (stacked ? body.spacing + tail.implicitHeight : 0)
+    // As high as its texts with room around them, and never lower than an item beside them.
+    implicitHeight: Math.max(densityHeight, markerSlot.implicitHeight, stacked ? 0 : tail.implicitHeight,
+                             texts.implicitHeight + (stacked ? body.spacing + tail.implicitHeight : 0)
                              + KanteStyle.unit(density === KanteListRow.Density.Dense ? 4 : 12))
     activeFocusOnTab: true
 
