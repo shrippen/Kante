@@ -28,7 +28,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 #### Note
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
-- A `QQC2` button, switch, check box or text field of the app's own still guesses the format: put a `KantePlatformText { owner: … }` into it if it shows text from outside, or an image tag can crash the app. In a list box it goes into the row (`delegate`), or take `KanteComboBox`. The styles Basic and Fusion are checked, the desktop's (Breeze) is not.
+- A `QQC2` button, switch, check box or text field of the app's own still guesses the format: put a `KantePlatformText { owner: … }` into it if it shows text from outside, or an image tag can crash the app. In a list box it goes into the row (`delegate`), or take `KanteComboBox`. The styles Basic, Fusion and Material are checked, the desktop's (Breeze) is not.
 
 ### Deutsch
 
@@ -51,7 +51,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 #### Hinweis
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
-- Ein eigener `QQC2`-Knopf, -Schalter oder ein eigenes Kontroll- oder Textfeld der App rät das Format weiter: `KantePlatformText { owner: … }` hineinsetzen, wenn es Text von außen zeigt, sonst kann ein Bild-Element die App abstürzen lassen. Bei einer Auswahlliste gehört es in die Zeile (`delegate`), oder `KanteComboBox` nehmen. Geprüft sind die Stile Basic und Fusion, der des Desktops (Breeze) nicht.
+- Ein eigener `QQC2`-Knopf, -Schalter oder ein eigenes Kontroll- oder Textfeld der App rät das Format weiter: `KantePlatformText { owner: … }` hineinsetzen, wenn es Text von außen zeigt, sonst kann ein Bild-Element die App abstürzen lassen. Bei einer Auswahlliste gehört es in die Zeile (`delegate`), oder `KanteComboBox` nehmen. Geprüft sind die Stile Basic, Fusion und Material, der des Desktops (Breeze) nicht.
 
 ## [1.86.0] — 2026-12-23
 

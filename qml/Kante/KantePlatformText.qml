@@ -14,7 +14,8 @@ import "."
  * made harmless. Any other label gets the plain format.
  *
  * A contentItem of the app's own keeps its text and a format it names. One that shows `text`
- * when it is built and leaves the format to a guess counts as the style's.
+ * when it is built and leaves the format to a guess counts as the style's; two empty
+ * texts are the same.
  * Not covered:
  *   - A style that builds its label only after the text is set (Basic, Fusion and Material do not).
  *   - A button whose contentItem the app exchanges at run time for an IconLabel showing `text`,
