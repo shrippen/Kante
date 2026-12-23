@@ -18,7 +18,8 @@
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
 #  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
-#      lets a mark stand over its edges (tools/check-overhang.py)
+#      lets a mark stand over its edges (tools/check-overhang.py); nothing sticks out of a landing
+#      page from phone to laptop (tools/check-narrow.py)
 #  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright); transitions, moving and
 #      with reduced motion (tools/check-transitions.py)
@@ -63,6 +64,7 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
   "$KANTE_PY" tools/check-overhang.py
+  "$KANTE_PY" tools/check-narrow.py
   "$KANTE_PY" tools/check-js-speed.py
   "$KANTE_PY" tools/check-transitions.py
 else

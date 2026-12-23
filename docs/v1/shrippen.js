@@ -700,6 +700,8 @@
         if (a === cur) { a.setAttribute('aria-current', 'location'); } else if (a.getAttribute('aria-current') === 'location') { a.removeAttribute('aria-current'); }
       });
       place();
+      // A menu wider than its row: bring the entry to its middle.
+      if (cur) { box.scrollTo({ left: cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2, behavior: d.documentElement.classList.contains('motion') ? 'smooth' : 'auto' }); }
     }, { rootMargin: READ_LINE });
     links.forEach(function (a) { io.observe(d.getElementById(a.hash.slice(1))); });
     // The language switch and a late font change the widths.
