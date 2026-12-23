@@ -573,3 +573,23 @@
     initEntrances();
   });
 })();
+
+(function () {
+  // ── Explanation behind a "?" (details.help) ──────────────────────────
+  // It hangs at its "?", wherever that stands. Where it would stick out of the window, it moves
+  // in: --help-shift, used by CSS. Again when the window changes while it is open.
+  const EDGE = 8;
+  function fit(help) {
+    const text = help.querySelector('.help-text');
+    if (!text) { return; }
+    text.style.removeProperty('--help-shift');
+    const r = text.getBoundingClientRect(), right = document.documentElement.clientWidth - EDGE;
+    const shift = Math.max(EDGE - r.left, Math.min(0, right - r.right));
+    if (shift) { text.style.setProperty('--help-shift', shift + 'px'); }
+  }
+  // toggle does not bubble: listen while capturing.
+  document.addEventListener('toggle', function (e) {
+    if (e.target.matches('details.help[open]')) { fit(e.target); }
+  }, true);
+  addEventListener('resize', function () { document.querySelectorAll('details.help[open]').forEach(fit); });
+})();
