@@ -43,6 +43,38 @@ TestCase {
         }
     }
 
+    Component {
+        id: pageComponent
+        Item {
+            property alias map: hiddenMap
+            KanteSongMap {
+                id: hiddenMap
+                width: 300
+                values: Array.from({ length: 120 }, () => 0.5)
+            }
+        }
+    }
+
+    Component {
+        id: mirroredComponent
+        Item {
+            property alias list: mirroredList
+            width: 300
+            height: 200
+            LayoutMirroring.enabled: true
+            LayoutMirroring.childrenInherit: true
+            KanteListView {
+                id: mirroredList
+                anchors.fill: parent
+                model: 20
+                delegate: Rectangle {
+                    width: ListView.view.rowWidth
+                    height: 50
+                }
+            }
+        }
+    }
+
     function init() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         KanteStyle.motion = false
@@ -94,6 +126,24 @@ TestCase {
         map.values = [1, 0.5]
         tryVerify(() => !bar.visible)
         compare(map.implicitHeight, map.barHeight + map.labelHeight)
+    }
+
+    // A page behind another tab: hiding it changes no height, or what lies below jumps.
+    function test_songMapHidden() {
+        const page = make(pageComponent)
+        const high = page.map.implicitHeight
+        verify(high > page.map.barHeight + page.map.labelHeight)
+        page.visible = false
+        compare(page.map.implicitHeight, high)
+    }
+
+    // Right to left the rows still lie beside the bar.
+    function test_mirroredList() {
+        const list = make(mirroredComponent).list
+        tryVerify(() => list.scrollable)
+        const bar = findChild(list, "kanteScrollBar")
+        const row = list.itemAtIndex(0)
+        verify(row.x + row.width <= bar.x || bar.x + bar.width <= row.x, "row " + row.x + ".." + (row.x + row.width) + ", bar at " + bar.x)
     }
 
     function test_heatGrid() {

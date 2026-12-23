@@ -46,6 +46,8 @@ ListView {
         parent: view
         z: 1
         visible: view.scrollable
+        // The rows start at the left also when mirrored: the bar stays at the right, beside them.
+        LayoutMirroring.enabled: false
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.topMargin: view.barTop
