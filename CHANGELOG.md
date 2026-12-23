@@ -89,6 +89,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
 
 All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
+- `KanteScatterChart` loads on Qt 6.10 again: a name in it is a reserved word there. QML only.
 
 ### Deutsch
 
@@ -171,6 +172,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
+- `KanteScatterChart` lädt wieder mit Qt 6.10: ein Name darin ist dort ein reserviertes Wort. Nur QML.
 
 ## [1.85.0] — 2026-11-27
 
