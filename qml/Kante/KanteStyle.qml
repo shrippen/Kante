@@ -696,16 +696,20 @@ QtObject {
         return String(text ?? "").replace(/[<&]/g, "$&\u200b")
     }
 
-    /** Every text the app's style draws below `item` shows as it is; the style leaves the format to a guess. */
-    function setPlain(item) {
+    /**
+     * The label below `item` that shows `text` takes it as it is; the app's style leaves the
+     * format to a guess. It does not read textFormat: a binding that calls this would then
+     * depend on what it sets.
+     */
+    function setPlain(item, text) {
         if (!item) {
             return
         }
-        if (item.textFormat !== undefined) {
+        if (item instanceof Text && item.text === text) {
             item.textFormat = Text.PlainText
         }
         for (const child of item.children) {
-            setPlain(child)
+            setPlain(child, text)
         }
     }
 
