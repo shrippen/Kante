@@ -68,4 +68,13 @@ TestCase {
         tile.focus = false
         tryVerify(() => items(tile) === atRest, 1000, "the brackets go after their fade")
     }
+
+    // Qt sends the press action to a disabled item too.
+    function test_aDisabledTileIsNotPressed() {
+        const tile = createTemporaryObject(goodTileComponent, tc, { enabled: false })
+        let presses = 0
+        tile.clicked.connect(() => presses++)
+        tile.Accessible.pressAction()
+        compare(presses, 0)
+    }
 }
