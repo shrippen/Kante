@@ -62,7 +62,7 @@ QtObject {
     function decimalsOf(x, slack = math.tolerance) {
         for (let d = 0; d < maxDecimals; d++) {
             const scale = Math.pow(10, d)
-            if (Math.abs(x * scale - Math.round(x * scale)) <= slack) {
+            if (Math.abs(x - Math.round(x * scale) / scale) <= slack) {
                 return d
             }
         }
