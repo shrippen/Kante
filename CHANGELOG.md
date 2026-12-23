@@ -5,9 +5,11 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
-## [Unreleased]
+## [1.87.0] — 2026-12-23
 
 ### English
+
+Kante shows foreign text as text: charts, messages and components no longer read markup in it or load an address from it. Take this version soon if your page or app shows names, titles or messages of others.
 
 #### New
 - `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
@@ -28,8 +30,14 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
 - What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
+- The template for landing pages allows scripts only from the page's own site and the visitor counter. A page that takes the line over moves scripts written into it to a file.
+
+![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
+![A timing histogram in dark Kante: the names Mean +12 ms and Target +10…+30 ms stand in two rows above the bars, over their dashed lines](https://shrippen.github.io/Kante/shots/release-1.87-histogram.png)
 
 ### Deutsch
+
+Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen darin keine Auszeichnung mehr und laden keine Adresse daraus. Diese Version bald übernehmen, wenn eine Seite oder App Namen, Titel oder Nachrichten anderer zeigt.
 
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
@@ -50,6 +58,10 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
 - Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.
+- Die Vorlage für Landing Pages erlaubt Skripte nur von der eigenen Seite und dem Besucherzähler. Eine Seite, die die Zeile übernimmt, legt hineingeschriebene Skripte in eine Datei.
+
+![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
+![A timing histogram in dark Kante: the names Mean +12 ms and Target +10…+30 ms stand in two rows above the bars, over their dashed lines](https://shrippen.github.io/Kante/shots/release-1.87-histogram.png)
 
 ## [1.86.0] — 2026-12-23
 

@@ -133,6 +133,67 @@
 <section class="section" id="changes">
   <h2 lang="en">Changes</h2><h2 lang="de">Änderungen</h2>
   <ol class="changelog">
+    <li class="release" id="v1.87.0">
+      <div class="release-head"><b class="release-version">1.87.0</b><time datetime="2026-12-23">23 Dec 2026</time></div>
+      <div class="release-body">
+        <p class="release-lead" lang="en">Kante shows foreign text as text: charts, messages and components no longer read markup in it or load an address from it. Take this version soon if your page or app shows names, titles or messages of others.</p>
+        <p class="release-lead" lang="de">Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen darin keine Auszeichnung mehr und laden keine Adresse daraus. Diese Version bald übernehmen, wenn eine Seite oder App Namen, Titel oder Nachrichten anderer zeigt.</p>
+        <div class="release-group" data-kind="new"><h3><span lang="en">New</span><span lang="de">Neu</span></h3>
+          <ul lang="en">
+            <li><code>KanteLevelMeter.showLegend</code>: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in &quot;too quiet&quot; while &quot;good&quot; was marked. <code>KanteLegend</code> takes the markers <code>bar</code> and <code>tick</code>. QML only.</li>
+          </ul>
+          <ul lang="de">
+            <li><code>KanteLevelMeter.showLegend</code>: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. <code>KanteLegend</code> kennt die Marker <code>bar</code> und <code>tick</code>. Nur QML.</li>
+          </ul>
+        </div>
+        <div class="release-group" data-kind="improved"><h3><span lang="en">Improved</span><span lang="de">Verbessert</span></h3>
+          <ul lang="en">
+            <li>Times with tenths take the decimal point of the language: &quot;1:23.4&quot; in English, &quot;1:23,4&quot; in German. <code>KanteTransportBar</code> always wrote a comma, <code>KanteTrackTimeline</code> always a point. <code>locale</code> sets another language than the system&#x27;s.</li>
+          </ul>
+          <ul lang="de">
+            <li>Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. <code>KanteTransportBar</code> schrieb immer ein Komma, <code>KanteTrackTimeline</code> immer einen Punkt. <code>locale</code> stellt eine andere Sprache als die des Systems ein.</li>
+          </ul>
+        </div>
+        <div class="release-group" data-kind="fixed"><h3><span lang="en">Fixed</span><span lang="de">Behoben</span></h3>
+          <ul lang="en">
+            <li>Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.</li>
+            <li>Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. <code>KanteUpdateCheck</code> takes only versions made of digits, dots and the usual suffixes.</li>
+            <li><code>KanteMessage</code> with formatted text opens only web and mail links; a link to a file or another program does nothing.</li>
+            <li>A tile dropped into place (<code>Kante.settle</code>) glides there in Kante Gold; it went past its place, as everywhere else, though Gold has no overshoot.</li>
+            <li><code>KantePalette.version</code> and the head of <code>knust-palette.css</code> name the release; they said 1.15.0 since October. <code>palette.json</code> has no <code>meta.version</code> any more, and Gold&#x27;s durations there are numbers in ms, like the others.</li>
+            <li>A warning in the line under a board card&#x27;s name (<code>.board-meta .is-warn</code>) has the warning colour; it was as grey as the text beside it.</li>
+            <li><code>KanteTimingHistogram</code>: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the &quot;0&quot;, which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.</li>
+          </ul>
+          <ul lang="de">
+            <li>Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.</li>
+            <li>Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. <code>KanteUpdateCheck</code> nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen.</li>
+            <li><code>KanteMessage</code> mit formatiertem Text öffnet nur Web- und Mail-Links; ein Link auf eine Datei oder ein anderes Programm tut nichts.</li>
+            <li>Eine abgelegte Kachel (<code>Kante.settle</code>) gleitet in Kante Gold an ihren Platz; sie schoss wie überall sonst darüber hinaus, obwohl Gold kein Überschwingen hat.</li>
+            <li><code>KantePalette.version</code> und der Kopf von <code>knust-palette.css</code> nennen das Release; dort stand seit Oktober 1.15.0. <code>palette.json</code> hat kein <code>meta.version</code> mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.</li>
+            <li>Eine Warnung in der Zeile unter dem Namen einer Board-Karte (<code>.board-meta .is-warn</code>) hat die Warnfarbe; sie war so grau wie der Text daneben.</li>
+            <li><code>KanteTimingHistogram</code>: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.</li>
+          </ul>
+        </div>
+        <div class="release-group" data-kind="note"><h3><span lang="en">Note</span><span lang="de">Hinweis</span></h3>
+          <ul lang="en">
+            <li><code>KanteBassStaff</code> and <code>KanteTabStaff</code> have no <code>layout</code> and <code>loopParts</code> any more; they described a page nothing drew. <code>loopLayout()</code> takes no number of lines, <code>yOf()</code> no line.</li>
+            <li>An app that passes HTML to a component sees it as text now. <code>KanteMessage.textFormat</code> and <code>KanteSectionLabel.textFormat</code> turn it on; the other components have no switch.</li>
+            <li>What the platform&#x27;s own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.</li>
+            <li>The template for landing pages allows scripts only from the page&#x27;s own site and the visitor counter. A page that takes the line over moves scripts written into it to a file.</li>
+          </ul>
+          <ul lang="de">
+            <li><code>KanteBassStaff</code> und <code>KanteTabStaff</code> haben kein <code>layout</code> und kein <code>loopParts</code> mehr; sie beschrieben eine Seite, die nichts zeichnete. <code>loopLayout()</code> nimmt keine Zeilenzahl, <code>yOf()</code> keine Zeile.</li>
+            <li>Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. <code>KanteMessage.textFormat</code> und <code>KanteSectionLabel.textFormat</code> schalten es ein; die übrigen Bausteine haben keinen Schalter.</li>
+            <li>Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.</li>
+            <li>Die Vorlage für Landing Pages erlaubt Skripte nur von der eigenen Seite und dem Besucherzähler. Eine Seite, die die Zeile übernimmt, legt hineingeschriebene Skripte in eine Datei.</li>
+          </ul>
+        </div>
+        <div class="release-shots">
+          <figure><img src="shots/release-1.87-level-legend.png" alt="A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both" loading="lazy"><figcaption><span lang="en">KanteLevelMeter with its key</span><span lang="de">KanteLevelMeter mit Legende</span></figcaption></figure>
+          <figure><img src="shots/release-1.87-histogram.png" alt="A timing histogram in dark Kante: the names Mean +12 ms and Target +10…+30 ms stand in two rows above the bars, over their dashed lines" loading="lazy"><figcaption><span lang="en">The names stand above the bars</span><span lang="de">Die Namen stehen über den Balken</span></figcaption></figure>
+        </div>
+      </div>
+    </li>
     <li class="release" id="v1.86.0">
       <div class="release-head"><b class="release-version">1.86.0</b><time datetime="2026-12-23">23 Dec 2026</time></div>
       <div class="release-body">
@@ -377,6 +438,9 @@
         <a class="release-notes" href="https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-185"><span lang="en">All changes</span><span lang="de">Alle Änderungen</span></a>
       </div>
     </li>
+  </ol>
+  <details class="changelog-more"><summary><span lang="en">Older releases</span><span lang="de">Ältere Versionen</span></summary>
+  <ol class="changelog">
     <li class="release" id="v1.83.0">
       <div class="release-head"><b class="release-version">1.83.0</b><time datetime="2026-11-19">19 Nov 2026</time></div>
       <div class="release-body">
@@ -397,9 +461,6 @@
         <a class="release-notes" href="https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-183"><span lang="en">All changes</span><span lang="de">Alle Änderungen</span></a>
       </div>
     </li>
-  </ol>
-  <details class="changelog-more"><summary><span lang="en">Older releases</span><span lang="de">Ältere Versionen</span></summary>
-  <ol class="changelog">
     <li class="release" id="v1.82.0">
       <div class="release-head"><b class="release-version">1.82.0</b><time datetime="2026-11-17">17 Nov 2026</time></div>
       <div class="release-body">
@@ -2068,7 +2129,7 @@
         <a href="https://github.com/shrippen/Kante">GitHub</a><a href="https://github.com/shrippen/Kante/issues">Issues</a></div>
     </nav>
   </div>
-  <div class="foot-meta"><p>MIT · shrippen · <a href="#changes">v1.86.0</a></p></div>
+  <div class="foot-meta"><p>MIT · shrippen · <a href="#changes">v1.87.0</a></p></div>
 </footer>
 
 <script src="gold-toggle.js"></script>
