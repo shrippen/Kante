@@ -25,7 +25,8 @@ import "."
  *                    (default false; keys [ and ]); markerStepRequested(-1 | 1) asks for the
  *                    jump, the app knows where the markers are
  *   timeFormat       "m:ss" (default) or "mm:ss,d" (tenths of a second, for a cut): the format
- *                    of the position when `positionText` is not set
+ *                    of the position when `positionText` is not set; the decimal point is
+ *                    that of `locale` (default: the system's), "01:05.3" in English
  *
  * Keyboard: Tab moves between the controls, Space or Enter presses the focused one.
  * Anywhere in the bar: K play/pause, L loop, M metronome, C count-in, Home rewind,
@@ -49,6 +50,8 @@ FocusScope {
     property bool frameStep: false
     property bool markersVisible: false
     property string timeFormat: "m:ss"
+    /** Decimal point of the tenths. */
+    property var locale: Qt.locale()
     property string markerBackText: qsTr("Previous marker")
     property string markerOnText: qsTr("Next marker")
     property string frameBackText: qsTr("Frame back")
@@ -81,7 +84,7 @@ FocusScope {
     readonly property int speedPercent: Math.round(speed * 100)
 
     function time(s) {
-        return timeFormat !== "mm:ss,d" ? KanteTimeMath.minutesSeconds(s) : KanteTimeMath.paddedTenths(s)
+        return timeFormat !== "mm:ss,d" ? KanteTimeMath.minutesSeconds(s) : KanteTimeMath.paddedTenths(s, locale)
     }
     /** The words of a fixed tempo: "25 %" for 0.25. */
     function speedLabel(step) {

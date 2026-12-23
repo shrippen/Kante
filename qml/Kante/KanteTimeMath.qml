@@ -8,8 +8,8 @@ import "."
  *
  *   hoursMinutes(7.5)   -> "7:30"      hours, rounded to the minute
  *   minutesSeconds(65)  -> "1:05"      cut off
- *   paddedTenths(59.99) -> "00:59,9"   cut off
- *   dottedTenths(59.99) -> "0:59.9"    cut off
+ *   paddedTenths(59.99, locale) -> "00:59,9", in English "00:59.9"   cut off
+ *   shortTenths(59.99, locale)  -> "0:59,9", in English "0:59.9"     cut off
  *   rulerTime(45)       -> "45", rulerTime(65) -> "1:05"
  */
 QtObject {
@@ -29,21 +29,18 @@ QtObject {
         return Math.floor(whole / secondsPerMinute) + ":" + _two(whole % secondsPerMinute)
     }
     /**
-     * Seconds as mm:ss,d. All parts come from one count of whole tenths:
-     * 59.99 s is 00:59,9, never 01:00,0 early.
+     * Seconds as mm:ss,d with the locale's decimal point. All parts come from one count of
+     * whole tenths: 59.99 s is 00:59,9, never 01:00,0 early.
      */
-    function paddedTenths(seconds) {
+    function paddedTenths(seconds, locale) {
         const tenths = KanteStyle.wholeTenths(seconds)
         const whole = Math.floor(tenths / KanteStyle.tenthsPerSecond)
         return _two(Math.floor(whole / secondsPerMinute)) + ":" + _two(whole % secondsPerMinute)
-            + "," + tenths % KanteStyle.tenthsPerSecond
+            + locale.decimalPoint + tenths % KanteStyle.tenthsPerSecond
     }
-    /** Seconds as m:ss.d, cut off like a timecode (59.96 -> 0:59.9). */
-    function dottedTenths(seconds) {
-        const tenths = KanteStyle.wholeTenths(seconds)
-        const perMinute = secondsPerMinute * KanteStyle.tenthsPerSecond
-        const rest = (tenths % perMinute) / KanteStyle.tenthsPerSecond
-        return Math.floor(tenths / perMinute) + ":" + (rest < 10 ? "0" : "") + rest.toFixed(1)
+    /** The same with a bare minute, m:ss,d: 59.96 -> 0:59,9. */
+    function shortTenths(seconds, locale) {
+        return paddedTenths(seconds, locale).replace(/^0(?=\d:)/, "")
     }
     /** A mark of a time ruler: bare seconds below a minute, else m:ss. */
     function rulerTime(seconds) {

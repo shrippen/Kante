@@ -614,7 +614,7 @@ TestCase {
     }
 
     function test_barTimeFormat() {
-        const bar = createTemporaryObject(barComponent, stage(), { position: 65.37, duration: 3725 })
+        const bar = createTemporaryObject(barComponent, stage(), { position: 65.37, duration: 3725, locale: Qt.locale("de_DE") })
         compare(bar.positionText, "1:05 / 62:05", "m:ss unchanged")
         bar.timeFormat = "mm:ss,d"
         compare(bar.time(65.37), "01:05,3")
@@ -633,7 +633,7 @@ TestCase {
     }
 
     function test_barTimeTenthsFloat() {
-        const bar = createTemporaryObject(barComponent, stage(), { timeFormat: "mm:ss,d" })
+        const bar = createTemporaryObject(barComponent, stage(), { timeFormat: "mm:ss,d", locale: Qt.locale("de_DE") })
         // 1.2 - 1 is 0.19999999999999996 in floating point.
         compare(bar.time(1.2), "00:01,2")
         compare(bar.time(0.3), "00:00,3")

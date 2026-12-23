@@ -715,6 +715,7 @@ TestCase {
 
     function test_dragLineShowsTheTime() {
         const t = dragTimeline()
+        t.locale = Qt.locale("en_US")
         const y = lane(t, 0)
         const line = findChild(t, "dragLine")
         const text = findChild(t, "dragText")
