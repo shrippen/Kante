@@ -113,9 +113,9 @@ TestCase {
 
         staff.position = 0
         compare(staff.currentBar, 0)
-        verify(staff.Accessible.description.indexOf("Teil Intro") >= 0, "the first bar's part before the start")
+        verify(staff.Accessible.description.indexOf("Part Intro") >= 0, "the first bar's part before the start")
         staff.position = 6
-        verify(staff.Accessible.description.indexOf("Teil A") >= 0)
+        verify(staff.Accessible.description.indexOf("Part A") >= 0)
     }
 
     function test_lineFades_data() {
