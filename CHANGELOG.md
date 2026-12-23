@@ -12,6 +12,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 #### New
 - `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
 
+#### Improved
+- Times with tenths take the decimal point of the language: "1:23.4" in English, "1:23,4" in German. `KanteTransportBar` always wrote a comma, `KanteTrackTimeline` always a point. `locale` sets another language than the system's.
+
 #### Fixed
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
@@ -30,6 +33,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
+
+#### Verbessert
+- Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. `KanteTransportBar` schrieb immer ein Komma, `KanteTrackTimeline` immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein.
 
 #### Behoben
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.

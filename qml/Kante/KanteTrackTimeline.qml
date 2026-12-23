@@ -30,7 +30,8 @@ import "."
  * there to show a snapped time. Nothing moves on its own: the app changes `tracks` on `done`.
  *
  *   draggable   false: nothing can be grabbed
- *   formatTime  function(seconds) -> text for the drag line; null: "m:ss.d"
+ *   formatTime  function(seconds) -> text for the drag line; null: "m:ss.d", in German "m:ss,d"
+ *   locale      decimal point of that text; default: the system's
  *   dragSeconds the time of the drag line; dragging says whether one is held
  *   markDragged(track, marker, seconds, done, shift)
  *   edgeDragged(track, segment, edge, seconds, done, shift)
@@ -77,6 +78,7 @@ FocusScope {
 
     property bool draggable: false
     property var formatTime: null
+    property var locale: Qt.locale()
     property real dragSeconds: 0
     readonly property bool dragging: _grab !== null
     // The held thing while dragging: { track, index, edge ("" for a marker), seconds }.
@@ -583,7 +585,7 @@ FocusScope {
                 id: stamp
                 objectName: "dragText"
                 anchors.centerIn: parent
-                text: root.formatTime ? root.formatTime(root.dragSeconds) : KanteTimeMath.dottedTenths(root.dragSeconds)
+                text: root.formatTime ? root.formatTime(root.dragSeconds) : KanteTimeMath.shortTenths(root.dragSeconds, root.locale)
                 font: KanteStyle.smallFont
                 color: KanteStyle.textColor
             }

@@ -57,10 +57,12 @@ TestCase {
         ]
     }
     function test_transportTexts(data) {
-        const bar = make(transport, { position: data.seconds, duration: 60 })
+        const bar = make(transport, { position: data.seconds, duration: 60, locale: Qt.locale("de_DE") })
         compare(bar.positionText, data.whole + " / 1:00")
         bar.timeFormat = "mm:ss,d"
         compare(bar.positionText, data.tenths + " / 01:00,0")
+        bar.locale = Qt.locale("en_US")
+        compare(bar.positionText, data.tenths.replace(",", ".") + " / 01:00.0")
     }
 
     function test_dragTexts_data() {
@@ -75,9 +77,19 @@ TestCase {
         ]
     }
     function test_dragTexts(data) {
-        const t = make(tracks, { duration: 60 })
+        const t = make(tracks, { duration: 60, locale: Qt.locale("en_US") })
         t.dragSeconds = data.seconds
         compare(findChild(t, "dragText").text, data.text)
+        t.locale = Qt.locale("de_DE")
+        compare(findChild(t, "dragText").text, data.text.replace(".", ","))
+    }
+
+    // Without a locale of their own both follow the system's.
+    function test_tenthsFollowTheSystem() {
+        const point = Qt.locale().decimalPoint
+        compare(make(transport, { timeFormat: "mm:ss,d" }).time(1.2), "00:01" + point + "2")
+        const t = make(tracks, { duration: 60, dragSeconds: 1.2 })
+        compare(findChild(t, "dragText").text, "0:01" + point + "2")
     }
 
     // The ruler: bare seconds below a minute, m:ss above.
