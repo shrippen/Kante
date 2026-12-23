@@ -31,7 +31,7 @@
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 #
-# Without $KANTE_PY's Playwright, or without php, the last line names what did not run.
+# The last lines name what did not run, e.g. without Playwright, PHP, Node or qmltestrunner.
 set -euo pipefail
 cd "$(dirname "$0")"
 missing=()
