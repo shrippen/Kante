@@ -1,7 +1,7 @@
 /* Kante v1 — language switch, nav brand reveal, copy button, motion.
  * Load synchronously in <head> so the stored language applies before first paint.
- * Motion (entrances, counters, typing, sliding tabs, scroll meter) only runs when
- * the reader has not asked for reduced motion; html.motion marks that. */
+ * Motion (entrances, counters, typing, sliding tabs) only runs when the reader has not
+ * asked for reduced motion; html.motion marks that. The scroll meter always follows. */
 (function () {
   var d = document, h = d.documentElement, KEY = 'shrippen-lang';
   h.classList.add('js');
@@ -99,19 +99,19 @@
   }
 
   function initMeter(nav) {
-    // Scroll meter under the nav (A20).
-    if (nav) {
-      var meter = d.createElement('span');
-      meter.className = 'nav-meter';
-      meter.setAttribute('aria-hidden', 'true');
-      nav.appendChild(meter);
-      var onScroll = function () {
-        var max = d.documentElement.scrollHeight - innerHeight;
-        nav.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
+    // Scroll meter under the nav (A20): CSS moves it; the listener is for browsers without scroll timelines.
+    if (!nav) { return; }
+    var meter = d.createElement('span');
+    meter.className = 'nav-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    nav.appendChild(meter);
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll(root)')) { return; }
+    var onScroll = function () {
+      var max = h.scrollHeight - innerHeight;
+      meter.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   function initTabs() {

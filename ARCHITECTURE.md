@@ -26,7 +26,7 @@ the module.
 | `kimai/knust/` | Knust: the Kimai plug-in that gives Kimai Kante's look. Released on its own (`knust-v*`). |
 | `kimai/kit/` | The UI kit (`kpu-*`) that every shrippen Kimai plug-in copies in. |
 | `templates/` | The starting point for a landing page. |
-| `tools/build-*.py`, `tools/build-shaders.sh`, `build.sh` | The build: generates everything below from the sources above (the shaders' `qml/Kante/*.qsb` from their `.frag`, kept when `qsb` is missing). `tools/knust-zip.sh` packs Knust's release. |
+| `tools/build-*.py`, `tools/build-shaders.sh`, `build.sh` | The build: generates everything below from the sources above (the shaders' `qml/Kante/*.qsb` from their `.frag`, kept when `qsb` is missing). `tools/build-web-fonts.sh`, run by hand, packs the fonts for the web. `tools/knust-zip.sh` packs Knust's release. |
 | `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: tokens, endless motion on the compositor, release lists, QML tests, structure limits (a synced copy). `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
 | `tools/specimen.html`, `tools/shoot-specimen.py` | One page with every web component, and its pictures in each theme. |
 | `tools/clip-fixture.html`, `tools/check-clip.py`, `tools/clip-expected.json` | The cut corner's test: one instance of every cut surface, its computed `clip-path` in four variants at two widths against the expectation. |
