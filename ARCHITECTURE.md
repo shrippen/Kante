@@ -47,7 +47,6 @@ the module.
 | `tools/clip-fixture.html`, `tools/check-clip.py`, `tools/clip-expected.json` | The cut corner's test: one instance of every cut surface, its computed `clip-path` in four variants at two widths against the expectation. |
 | `docs/v1/` | The built web files. `shrippen.github.io` copies them and serves them to every page. Generated. |
 | `docs/` (rest), `proposals/`, `README.md` | Kante's and Knust's own pages; design proposals by date, kept as record; the catalogue of every token and component. |
-| `.design-sync/` | The bundle for Claude Design, built from the same sources. |
 | `tools/release-notes.sh`, `tools/sync-release-notes.sh` | The release-notes tool of all projects and its distribution. |
 
 ## Layers

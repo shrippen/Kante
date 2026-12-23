@@ -3,7 +3,6 @@
 
 /* ── Motion ────────────────────────────────────────────────────────────
    Warm and mechanical: keys, tubes, counters, tabs, lamps. No glitch.
-   Everything lives here, only for prefers-reduced-motion: no-preference.
    Entrances need html.motion (set by shrippen.js) and .is-in (set when the
    element scrolls into view), so without the script nothing is hidden. */
 @media (prefers-reduced-motion:no-preference){
