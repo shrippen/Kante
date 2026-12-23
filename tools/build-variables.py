@@ -25,6 +25,7 @@ OUT = KANTE / "tokens/variables.css"
 PLACEHOLDER = re.compile(r"\{\{(\w+)\.([\w-]+)\}\}")
 # A whole family on its own line, e.g. "  {{light.rev-*}}" -> "  --rev-white: #717171;" and so on
 FAMILY = re.compile(r"^( *)\{\{(\w+)\.([\w-]+)-\*\}\}$", re.M)
+OPEN = re.compile(r"\{\{[^}\n]*\}*")
 GROUPS = ("backgrounds", "foregrounds", "semantic", "extra")
 
 
@@ -97,6 +98,8 @@ def render():
         return "\n".join(f"{indent}--{family}-{n}: {v};" for n, v in found.items())
 
     text = PLACEHOLDER.sub(value, FAMILY.sub(lines, SRC.read_text()))
+    # Neither form, e.g. a family line with a comment behind it
+    missing += [m for m in OPEN.findall(text) if m not in missing]
     if missing:
         sys.exit("tokens/variables.src.css: not in tokens/palette.json: " + ", ".join(missing))
     return text

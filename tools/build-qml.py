@@ -65,7 +65,7 @@ def resolve(value, tokens):
 
 def camel(name):
     head, *rest = name.split("-")
-    return head + "".join(p.capitalize() for p in rest)
+    return head + "".join(p[:1].upper() + p[1:] for p in rest)
 
 
 def roles_block(theme):
