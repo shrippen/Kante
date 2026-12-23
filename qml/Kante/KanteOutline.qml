@@ -73,6 +73,14 @@ QtObject {
         return list
     }
 
+    /** The part of a stepped outline `inset` px in that lies `width` px from `x` on (both measured
+     *  inside the inset), in the part's own coordinates: a segment's fill within a frame. */
+    function slice(w, h, inset, cut, x, width) {
+        const from = inset + x
+        return points(w, h, inset, cut, 0, KanteOutline.Stepped.All)
+            .map(p => Qt.point(Math.max(0, Math.min(width, p.x - from)), p.y - inset))
+    }
+
     /**
      * A card's accent bar. Stepped: the top `barHeight` px of its outline. Cut: along the top and
      * on down the slant, equally thick; without a cut it ends with the card.
