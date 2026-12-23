@@ -8,7 +8,7 @@ OUT=docs/v1
 mkdir -p "$OUT"
 python3 tools/build-variables.py
 python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
-cp js/shrippen.js "$OUT/shrippen.js"
+cat js/shrippen.js js/shrippen-motion.js > "$OUT/shrippen.js"
 # Vector maps: kante-map.js and the map libraries it loads on first use (map/)
 cp js/kante-map.js "$OUT/kante-map.js"
 # Wall display transitions (Kante.wall)

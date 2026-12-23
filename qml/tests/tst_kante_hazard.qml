@@ -48,4 +48,19 @@ TestCase {
         h.offset = 4
         compare(first.mapToItem(h, 0, 0).x, at + 4)
     }
+
+    Component {
+        id: barComponent
+        KanteProgressBar { width: 300; value: 0.4 }
+    }
+
+    // A bar that knows its value, or a tile that is not stale, carries no stripes.
+    function test_hiddenBuildsNoStripes() {
+        const bar = createTemporaryObject(barComponent, tc)
+        compare(stripes(bar).length, 0)
+        bar.indeterminate = true
+        verify(stripes(bar).length > 0)
+        bar.indeterminate = false
+        compare(stripes(bar).length, 0)
+    }
 }
