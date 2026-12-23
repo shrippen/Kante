@@ -49,7 +49,7 @@
 (function (window, document) {
     'use strict';
 
-    var VERSION = '0.9.1';
+    var VERSION = '0.11.0';
     if (window.KimaiPluginUi && window.KimaiPluginUi.version) {
         return; // bereits von einem anderen Plugin auf dieser Seite geladen
     }
@@ -605,25 +605,26 @@
         }
     }
 
-    /** neueste Version {version, date, url} oder null; höchstens eine Anfrage pro Projekt und Tag */
+    /** neueste Version {version, date, url} oder null; höchstens eine Anfrage pro Projekt und Tag, vorab gemerkt: auch gescheitert oder abgebrochen zählt sie */
     function latestVersion(project, current, url) {
         var key = UPDATE_STORAGE + project;
-        var cached = storageGet(key);
-        if (cached && cached.from === current && Date.now() - cached.at < UPDATE_INTERVAL) {
+        var cached = storageGet(key) || { latest: null };
+        if (cached.from === current && Date.now() - cached.at < UPDATE_INTERVAL) {
             return Promise.resolve(cached.latest);
         }
         if (typeof window.fetch !== 'function') {
             return Promise.resolve(null);
         }
+        storageSet(key, { at: Date.now(), from: current, latest: cached.latest });
         return window.fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (response) {
-            return response.ok ? response.json() : null;
+            return response.ok ? response.json() : Promise.reject(response);
         }).then(function (data) {
             var entry = data && data.format === 1 && data.projects ? data.projects[project] : null;
             var latest = entry && entry.version && /^https:\/\//.test(entry.url || '') ? { version: String(entry.version), date: String(entry.date || ''), url: entry.url } : null;
             storageSet(key, { at: Date.now(), from: current, latest: latest });
             return latest;
         }).catch(function () {
-            return null; // offline, gesperrt, kaputte Datei: kein Hinweis, kein Fehler
+            return cached.latest; // offline, gesperrt, kaputte Datei: was schon bekannt war, kein Fehler
         });
     }
 

@@ -2,6 +2,32 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.11.0] — 2026-12-22
+
+### Neu
+- `ink(src, label)` (`kpu-ink`): Bild aus Tinte auf Papier, z. B. eine Unterschrift. Im Dunkelmodus umgekehrt statt auf
+  weißer Fläche; schwarze Tinte wird hell, blaue bleibt blau.
+
+## [0.10.0] — 2026-12-22
+
+### Neu
+- `split(list, map)` (`kpu-split`): Liste neben Karte. Ab 1200 px nebeneinander, darunter die Karte über der Liste; Karte
+  und Tabellenkopf bleiben beim Scrollen stehen (der Kopf, solange die Tabelle in ihre Spalte passt).
+- `kpu-map-area`: Fläche auf einer Karte (Leaflet-Kreis), hervorgehoben mit `data-kpu-active`, vorläufig gestrichelt mit
+  `data-kpu-provisional`. Farbe `--kpu-area-color`, sonst `--knust-map-marker`; Deckkraft `--knust-map-area-fill` und
+  `--knust-map-area-fill-active` (Knust).
+- `KimaiPluginUi.MapList(map, items)`: zeichnet Flächen und Pins und verknüpft sie mit den Zeilen
+  (`data-kpu-map-id`): Hervorheben in beide Richtungen, auch bei Tastaturfokus; die Zeile kommt in Sicht. Klick auf eine
+  Fläche öffnet wie die Zeile, beim Tippen erst der zweite Tipp. `MapList.bounds(items)` für `fitBounds`.
+  Leaflet bringt weiter das Plugin mit.
+
+## [0.9.2] — 2026-12-22
+
+### Behoben
+- `update_hint`: Auch eine gescheiterte Anfrage (kein Netz, unlesbare Antwort, abgebrochen) zählt für den Tag. Bisher
+  fragte dann jeder Seitenaufruf erneut nach `versions.json`. Eine schon bekannte neue Version bleibt dabei
+  sichtbar, auch nach einem HTTP-Fehler.
+
 ## [0.9.1] — 2026-10-29
 
 ### Behoben

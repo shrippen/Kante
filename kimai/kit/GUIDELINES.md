@@ -468,6 +468,9 @@ Grundform aus dem Kit.
 | `kpu-day` + `data-kpu-day="holiday absence weekend entity"`, `aria-current="date"`, `aria-selected` (seit 0.7, `kit.calendar_day`) | Tag im Monats-/Wochenraster (`kpu-days`); `entity` = der Tag gehört einem Plugin-Objekt (Drehtag) | heute gelber Rahmen, Feiertag oranger, Abwesenheit cyan Balken, Wochenende abgesenkt, ausgewählt getönt mit Rahmen, Entität lila getönt |
 | `kpu-field-group` (+ `kpu-field-group-label`) (seit 0.7, `kit.field_group`) | Formularzeilen eines Plugin-Objekts (z. B. Drehzettel-Felder im Zeiteintrag) | lila Balken links, leichte lila Tönung |
 | `kpu-map-pin` (seit 0.7, `kit.map_pin`, Leaflet `divIcon({className: 'kpu-map-pin'})`) | Marker auf einer Karte | Quadrat in `--knust-map-marker`, Rand im Seitengrund |
+| `kpu-map-area` + `data-kpu-active`, `data-kpu-provisional` (seit 0.10, zeichnet `KimaiPluginUi.MapList`) | Fläche auf einer Karte: normal, hervorgehoben, vorläufig | Kreis in `--kpu-area-color`, sonst `--knust-map-marker`; hervorgehoben dickerer Rand und stärkere Füllung, vorläufig gestrichelt |
+| `kpu-ink` (seit 0.11, `kit.ink`) | Bild aus Tinte auf Papier (Unterschrift), am besten durchsichtig, kein Foto | im Dunkelmodus umgekehrt, Farbton bleibt; nie `bg-white` dahinter |
+| `kpu-split` (+ `kpu-split-list`, `kpu-split-map`, Zeilen `data-kpu-map-id`) (seit 0.10, `kit.split`) | Liste neben Karte, verknüpft | ab 1200 px zwei Spalten, darunter die Karte oben; Karte und Tabellenkopf kleben (der Kopf nur, wenn die Tabelle in ihre Spalte passt) |
 | `kpu-status` + `data-kpu-status="<key>"` (seit 0.7) | Bearbeitungsstand (3.3) | Tabler-Soft-Badge |
 
 - Fehlt eine Kennzeichnung, kommt sie erst ins Kit, dann ihre Gestaltung nach Knust, dann ins Plugin (`agent.md`).
@@ -481,6 +484,8 @@ Grundform aus dem Kit.
   Was einem Plugin-Objekt gehört (Drehtag, Drehzettel-Felder), ist lila (Kantes Farbe für Tags und Entitäten):
   `entity` am Kalendertag, `field_group` im Formular; nicht Gelb, das ist Kantes Farbe für „läuft“ und Wertung.
   Kartenrouten nehmen `--knust-map-route` (Knust gelb), Marker `kpu-map-pin` bzw. `--knust-map-marker` (cyan).
+  Orte mit Umkreis neben ihrer Liste zeigt `split` mit `MapList`; die Farbe je Art kommt aus einer Theme-Rolle, und
+  dieselbe Farbe trägt das Symbol der Art in der Liste (sie ist die Legende). Farbe ist nie das einzige Merkmal.
   `update_hint` steht nur auf der Einstellungs- oder Übersichtsseite des Plugins, ist im Demo-Modus aus (`enabled: false`)
   und lässt sich in den Plugin-Einstellungen abschalten; die README des Plugins nennt, was gesendet wird
   (ein Abruf von `shrippen.github.io/versions.json` ohne Parameter und Cookies, höchstens einmal am Tag).
@@ -548,6 +553,8 @@ Grundform aus dem Kit.
 | Zahl, Stufe, Farbpunkt für Themes | Kimai-Spaltenklassen `col_*` | `kpu-num`, `kpu-tier`/`data-kpu-tier`, `kpu-mark` (8.1) |
 | Farbpunkt mit Herkunft, Veränderung | `widgets.label_dot` | `mark(color, label, src)`, `delta(text, direction, good)` (8.1) |
 | Kalendertag, Kartenmarker, Feldgruppe | – | `calendar_day(number, options)`, `map_pin(label, color)`, `field_group(label, body)` (8.1) |
+| Unterschrift, Tinte auf Papier | – | `ink(src, label)` (8.1) |
+| Liste neben Karte | – | `split(list, map)`, `KimaiPluginUi.MapList` (8.1) |
 | Einstellungszeile, aufklappbarer Abschnitt | FormTypes | `setting(label, control, options)`, `fold(title, body, options)` (8.1) |
 | Mehrfachfilter, Art/Modus mit Anzahl | Toolbar-Formular | `chip_pick(name, value, label, options)`, `modebar(items, label)` (8.1) |
 | Hinweis/Befund | `alert` | `hint_card(title, options)` (8.1) |
