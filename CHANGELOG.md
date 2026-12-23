@@ -13,6 +13,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
 - `KanteMessage` with formatted text opens only web and mail links; a link to a file or another program does nothing.
+- A warning in the line under a board card's name (`.board-meta .is-warn`) has the warning colour; it was as grey as the text beside it.
 
 #### Note
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
@@ -24,6 +25,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
 - Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen.
 - `KanteMessage` mit formatiertem Text öffnet nur Web- und Mail-Links; ein Link auf eine Datei oder ein anderes Programm tut nichts.
+- Eine Warnung in der Zeile unter dem Namen einer Board-Karte (`.board-meta .is-warn`) hat die Warnfarbe; sie war so grau wie der Text daneben.
 
 #### Hinweis
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
