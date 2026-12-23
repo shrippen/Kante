@@ -93,6 +93,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
 - `KanteListRow`: a marker or trailing item higher than the row stuck out over its neighbours; the row is now as high as the item. `KanteSwitch`: a label longer than its room was cut with "…"; now it wraps.
 - `KanteScatterChart` loads on Qt 6.10 again: a name in it is a reserved word there. QML only.
+- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already. The bars are lower by that row. QML only.
 
 #### Note
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
@@ -182,6 +183,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 - `KanteListRow`: Ein Marker oder Trailing-Element, höher als die Zeile, ragte über die Nachbarn; jetzt ist die Zeile so hoch wie das Element. `KanteSwitch`: Eine Beschriftung, länger als ihr Platz, war mit „…“ abgeschnitten; jetzt bricht sie um.
 - `KanteScatterChart` lädt wieder mit Qt 6.10: ein Name darin ist dort ein reserviertes Wort. Nur QML.
+- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht. Die Balken sind um diese Zeile niedriger. Nur QML.
 
 #### Hinweis
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
