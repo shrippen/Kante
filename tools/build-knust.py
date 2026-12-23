@@ -19,7 +19,7 @@ import json
 import re
 from pathlib import Path
 
-from themes import dark, flat
+from themes import dark, flat, released
 
 KANTE = Path(__file__).resolve().parent.parent
 REPO = KANTE
@@ -114,7 +114,7 @@ def roles_block():
     return "\n".join(lines)
 
 
-css = (HEADER.format(version=PALETTE["meta"]["version"])
+css = (HEADER.format(version=released())
        + "\n:root,\n[data-bs-theme=light] {\n" + theme_block("light") + "\n}\n"
        + "\n[data-bs-theme=dark] {\n" + theme_block("dark") + "\n}\n"
        + "\n:root,\n[data-bs-theme] {\n" + roles_block() + "\n}\n")
