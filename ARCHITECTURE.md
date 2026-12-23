@@ -29,6 +29,7 @@ the module.
 | `qml/Kante/KanteOutline.qml` | The outline of every cut surface (slant or pixel stair, `KanteStyle.corners`), for the components and for an app's own shapes. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
 | `qml/tests/`, `qml/demo/Gallery.qml` | A test and a gallery entry for every component. |
+| `qml/perf/` | Time measurements of single components with a budget, run by hand; timings flicker too much for the test suite. |
 | `qml/tests-de/` | The tests of the German words, run with `kante_de.qm` loaded. |
 | `kimai/knust/` | Knust: the Kimai plug-in that gives Kimai Kante's look. Released on its own (`knust-v*`). |
 | `kimai/kit/` | The UI kit (`kpu-*`) that every shrippen Kimai plug-in copies in. |
@@ -110,15 +111,20 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 
 ## Known deviations
 
+A finding is named by its title and the date of its audit; the numbers change with every
+`AUDIT.md`, older ones are in Git.
+
 - The bass and tablature staffs are still over 800 lines each, and `normalizeBars` and
   the note spelling in the bass staff are over the limits; the layout itself is already
-  split into lines, beams, rests, chords and the rest (`AUDIT.md`, finding 9).
-- What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` each keep the
+  split into lines, beams, rests, chords and the rest (audit of 14.11.2026,
+  "Bestandsliste").
+- What is left of "Die Notensysteme für Bass und Tabulatur führen dasselbe Gerüst
+  zweimal" (audit of 14.11.2026): `KanteTabLane` and `KanteKeyLane` each keep the
   search for the next note (`firstAtOrAfter`); `KanteBassStaff` and `KanteTabStaff` each
   have their own `computeLayout`, `normalizeBars`, `layoutBeams` and `layoutSections`,
   which differ in the notation (staff lines against strings, `sys` in the sections).
 - Tests and gallery are filed by version number, not by component
-  (`AUDIT.md`, finding 6).
+  (audit of 14.11.2026, "Tests und Galerie sind nach Versionsnummer geordnet").
 - `css/components.css` holds a few raw `rgba()` colours, which the token check does not
   see outside custom properties (not in `AUDIT.md`).
 - Not every component has a gallery entry (skins, helpers such as `KantePolygon`,
@@ -126,4 +132,5 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
   (not in `AUDIT.md`).
 - Two components read `KantePalette` directly (`KanteSticker`, `KanteRehearsalMark`;
   not in `AUDIT.md`).
-- The release-notes tool of all projects lives here (`AUDIT.md`, finding 8).
+- The release-notes tool of all projects lives here (audit of 14.11.2026, "Das Werkzeug
+  für die Release-Notizen aller Projekte liegt im Design System").
