@@ -7,6 +7,7 @@
     writes out no colour, rgba() included: surfaces that stay dark use var(--dark-…).
   - Every colour of a family (revision, strip) has its rule wherever css/components.css lists
     them one by one, and every family role the QML asks for is in KantePalette.
+  - Every var(--name) without a second value names something that is defined.
   - font-family always comes from a token: var(--font-heading|--font-sans|--font-mono|--font-control) or inherit.
   - A fill that marks "active / chosen / working" uses --primary, never --yellow: in Leinen and
     Kante Light --yellow is a text colour (ochre, orange). Only the brand marks in YELLOW_FILL_OK
@@ -37,7 +38,12 @@ CUSTOM_RGB = re.compile(r"--[\w-]+\s*:[^;{}]*\brgba?\(")
 # One rule per colour, e.g. `.x[data-strip="int-day"]{background:var(--strip-int-day)}`
 FAMILY_RULE = re.compile(r'([^{}\n]*)\[data-(revision|strip)="([\w-]+)"\]\{[^}]*?var\(--(?:rev|strip)-([\w-]+)\)')
 DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes the dark revisions
-FAMILY_VAR = re.compile(r"var\(--((?:rev|strip)-[\w-]+)\)")
+COMMENT = re.compile(r"/\*.*?\*/", re.S)
+# var(--x) without a second value: --x has to stand somewhere. With one, the page may set it.
+NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
+# These the page sets on the element, always: place on a bar, columns and rows of a grid
+PAGE_VARS = {"--t", "--b", "--at", "--cols", "--from", "--to", "--p", "--rows"}
+SET_VAR = re.compile(r"(--[\w-]+)\s*:|setProperty\(\s*['\"](--[\w-]+)")
 FAMILY_ROLE = re.compile(r"\b(?:dark|light|palette)\.((?:revision|strip|exposure)[A-Z]\w*)")
 YELLOW_FILL = re.compile(r"background(?:-color)?\s*:\s*var\(--yellow\)")
 # Brand marks on the landing page, the "today" mark (a data colour, as its yellow text), the crop
@@ -130,15 +136,23 @@ def check_families():
         for name in sorted(names[family] ^ found):
             yield f"css/components.css {place}: {family} colour {name} is missing or not in the palette"
 
-    built = (KANTE / "tokens/variables.css").read_text()
-    for name in sorted(set(FAMILY_VAR.findall(css))):
-        if f"--{name}:" not in built:
-            yield f"css/components.css: var(--{name}) is not in tokens/variables.css"
-
     roles = set(re.findall(r"property color (\w+):", (KANTE / "qml/Kante/KantePalette.qml").read_text()))
     for path in sorted(KANTE.glob("qml/**/*.qml")):
         for role in sorted(set(FAMILY_ROLE.findall(path.read_text())) - roles):
             yield f"{path.relative_to(KANTE)}: {role} is not in KantePalette"
+
+
+def check_names():
+    """A misspelt name draws nothing, or what the element inherits, without an error."""
+    sources = [KANTE / "tokens/variables.css", *KANTE.glob("css/*.css"), *KANTE.glob("js/*.js")]
+    names = PAGE_VARS | {a or b for f in sources for a, b in SET_VAR.findall(COMMENT.sub("", f.read_text()))}
+    for path in files:
+        text = css_regions(path, path.read_text())
+        rel = path.relative_to(REPO) if path.is_relative_to(REPO) else path
+        own = names | {a or b for a, b in SET_VAR.findall(path.read_text())}
+        for m in NEEDED_VAR.finditer(text):
+            if m.group(1) not in own:
+                yield f"{rel}:{text.count(chr(10), 0, m.start()) + 1}: {m.group(1)} is defined nowhere"
 
 
 def render_variables():
@@ -151,6 +165,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)
