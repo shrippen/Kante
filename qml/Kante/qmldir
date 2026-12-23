@@ -9,6 +9,7 @@ KanteBandEditor 1.0 KanteBandEditor.qml
 KanteBanner 1.0 KanteBanner.qml
 KanteBarChart 1.0 KanteBarChart.qml
 KanteBarScope 1.0 KanteBarScope.qml
+KanteBarTimes 1.0 KanteBarTimes.qml
 KanteBassStaff 1.0 KanteBassStaff.qml
 KanteBento 1.0 KanteBento.qml
 KanteBentoPanel 1.0 KanteBentoPanel.qml
