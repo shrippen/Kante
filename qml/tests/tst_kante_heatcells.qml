@@ -122,4 +122,22 @@ TestCase {
         compare(cursor.Accessible.name, "G-Saite, Bund 1: #3")
         compare(g.legendModel[4].text, "#7")
     }
+
+    // For apps only: the grid itself does not call these any more.
+    function test_functionsForApps() {
+        const g = make({ rowLabels: ["G", "D"], columnLabels: ["1", "2"], cells: [[0, 4], [8, 2]] })
+        g.moveTo(0, 0)
+        g.step(0, 0, 1, 0)
+        compare([g.currentRow, g.currentColumn], [1, 0])
+        g.step(1, 0, 1, 0)
+        compare([g.currentRow, g.currentColumn], [1, 0], "no row below")
+
+        compare([g.pick(["Eins"], ["1", "2"], 0), g.pick(["Eins"], ["1", "2"], 1), g.pick([], [], 0)], ["Eins", "2", ""])
+        compare([g.legendText(0), g.legendText(4)], ["0", "8"])
+
+        for (const level of [0, 4]) {
+            const fill = g.fillOf(level)
+            verify(KanteStyle.contrastOf(g.inkOf(fill), fill) >= 4.5, "text on level " + level)
+        }
+    }
 }
