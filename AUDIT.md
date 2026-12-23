@@ -33,6 +33,8 @@ Nur der App-Teil:
 ## Funde
 
 ### 1. Beide Notensysteme berechnen ihre Seite ein zweites Mal, und viele Tests prüfen nur diese zweite Fassung
+Behoben: #339
+
 Gezeichnet wird seit dem Umbau auf einzelne Zeilen aus einem Zwischenspeicher je Zeile. Die alte Berechnung der ganzen Seite blieb daneben stehen, ebenso die alte Berechnung der Schleifenteile. Kein Baustein liest sie mehr, sie läuft trotzdem bei jeder Änderung mit. Acht Testdateien fragen an 42 Stellen diese alten Werte ab. Ein Fehler, der nur in den gezeichneten Zeilen steckt, fällt dort also nicht auf. Wer die Anordnung der Noten ändert, muss außerdem den Fall „mehrere Zeilen auf einmal“ mitdenken, den nur noch diese Reste brauchen. Vorschlag: die Tests auf die gezeichneten Zeilen umstellen, danach die alte Seitenberechnung und den Mehrzeilen-Fall entfernen. Das README nennt `loopParts` als Eigenschaft; vor dem Entfernen ist zu prüfen, ob eine App `layout` oder `loopParts` liest. Aufwand mittel (erst Tests, dann Code). Risiko gering bis mittel: Es gibt viele Tests, aber gerade sie müssen umgestellt werden. Beleg: `qml/Kante/KanteTabStaff.qml:213`, `qml/Kante/KanteTabStaff.qml:216`, `qml/Kante/KanteTabStaff.qml:268`, `qml/Kante/KanteTabStaff.qml:485`, `qml/Kante/KanteBassStaff.qml:181`, `qml/Kante/KanteBassStaff.qml:183`, `qml/Kante/KanteBassStaff.qml:234`, `qml/Kante/KanteBassStaff.qml:572`, `qml/tests/tst_kante123.qml:175`, `qml/tests/tst_kante128.qml:251`, `README.md:738`.
 
 ### 2. Datumsfeld, Zeitfeld und Suchfeld bauen denselben Rahmen dreimal
