@@ -48,13 +48,14 @@
 }
 
 /* ── Help: a small "?" beside a label that opens a short explanation (term, unit, where to find a value).
-   details.help > summary (the "?", aria-label) + .help-text. Opens on click or keyboard, closes on a second click. ── */
+   details.help > summary (the "?", aria-label) + .help-text. Opens on click or keyboard, closes on a second click.
+   shrippen.js moves it in (--help-shift) where it would stick out of the window. ── */
 details.help{position:relative;display:inline-block;vertical-align:middle;margin-left:.3rem;text-transform:none;letter-spacing:0}
 details.help>summary{display:inline-grid;place-items:center;width:var(--h-mark);height:var(--h-mark);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--font-mono);font-size:.68rem;line-height:1;cursor:pointer;list-style:none}
 details.help>summary::-webkit-details-marker{display:none}
 details.help>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 details.help[open]>summary{background:var(--cyan-tint)}
-details.help>.help-text{position:absolute;z-index:25;top:calc(100% + 6px);left:-.5rem;width:max-content;max-width:min(20rem,80vw);background:var(--bg-panel);border-top:2px solid var(--cyan);padding:.6rem .8rem;
+details.help>.help-text{translate:var(--help-shift,0);position:absolute;z-index:25;top:calc(100% + 6px);left:-.5rem;width:max-content;max-width:min(20rem,80vw);background:var(--bg-panel);border-top:2px solid var(--cyan);padding:.6rem .8rem;
   font-family:var(--font-sans);font-size:.82rem;line-height:1.4;color:var(--fg1);border-inline:1px solid var(--bg2);border-bottom:1px solid var(--bg2)}
 details.help.is-right>.help-text{left:auto;right:-.5rem}
 

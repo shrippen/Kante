@@ -24,6 +24,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KantePalette.version` and the head of `knust-palette.css` name the release; they said 1.15.0 since October. `palette.json` has no `meta.version` any more, and Gold's durations there are numbers in ms, like the others.
 - A warning in the line under a board card's name (`.board-meta .is-warn`) has the warning colour; it was as grey as the text beside it.
 - `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
+- An explanation behind a "?" (`details.help`) stays inside the window; on a phone it stuck out on the right. Needs `shrippen.js`.
 
 #### Note
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
@@ -47,6 +48,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KantePalette.version` und der Kopf von `knust-palette.css` nennen das Release; dort stand seit Oktober 1.15.0. `palette.json` hat kein `meta.version` mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.
 - Eine Warnung in der Zeile unter dem Namen einer Board-Karte (`.board-meta .is-warn`) hat die Warnfarbe; sie war so grau wie der Text daneben.
 - `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
+- Eine Erklärung hinter „?“ (`details.help`) bleibt im Fenster; am Handy ragte sie rechts hinaus. Braucht `shrippen.js`.
 
 #### Hinweis
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.

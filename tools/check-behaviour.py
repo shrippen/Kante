@@ -5,7 +5,7 @@
     somebody typed, such as "<img ...>", stays text and makes no element.
   - Content policy of the landing pages and their template: Kante's script runs, a script from
     another address or written into the page does not.
-  - Phone menu, filter panel, suggestions under a field, copy button, curve editor, counting up,
+  - Phone menu, filter panel, suggestions under a field, copy button, curve editor, explanation behind a "?", counting up,
     edit mode, folds kept by the app: behaviour_controls.py and behaviour_app.py.
   - Map (kante-map.js) and wall display (kante-wall.js): one each, in behaviour_app.py.
 
