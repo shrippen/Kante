@@ -20,15 +20,15 @@ Kante holds the shrippen design system and its Kimai parts:
 - Kante is the source of every shrippen GUI. Every project generates its GUI from Kante, not inspired by it; see [`AGENT-RULE.md`](AGENT-RULE.md) for the rule as it goes into each project's `RULES.md` (through `rules/gui-kante.md` in the rules repository).
 - A missing element is added here first (CSS or QML, README, catalogue in `proposals/`), then used by the projects. Do not let a project solve it locally.
 - Kimai plugins are the exception: they use Knust (`kimai/knust/`), Kante's spinoff, and the kit (`kimai/kit/`). Keep Knust's tokens, shapes and roles in step with Kante.
-- Kintsugi is the second exception: it uses Kante Gold (`data-kante="gold"`), a variant inside Kante. Gold changes go into the Gold tokens in `tokens/` and the "Kante Gold" block of `css/components.css`.
+- Kintsugi is the second exception: it uses Kante Gold (`data-kante="gold"`), a variant inside Kante. Gold changes go into the Gold tokens in `tokens/` and `css/kante-gold.css`.
 - No raw colours or fonts in `css/`; `tools/check-tokens.py` enforces it.
 
 ## Working here
 
 - Run `./build.sh` after every change and commit the generated files: `docs/v1/`, `qml/Kante/` (`KantePalette.qml`, `qmldir`, `KantePlasmaButton.qml`), `tokens/palette.qml`, `tokens/variables.css` and `kimai/knust/Resources/public/css/knust-palette.css`. It also runs every check (tokens, structure limits, QML tests, Knust palette, kit lint) and writes `dist/KnustBundle-<version>.zip`.
 - `shrippen.github.io` copies `docs/v1/` in its own build; after a change here run its `./build.sh` too, so `https://shrippen.github.io/v1/` follows.
-- Colours live only in `tokens/palette.json`. It stays JSON despite the YAML rule (owner, 19.11.2026): other projects copy it as an exchange file (e.g. hansei's TUI). `build.sh` writes the colours into `tokens/variables.css` (never edit that file) from `tokens/variables.src.css`, where the roles, sizes and motion are written by hand. Lines and levels stand in both and must match (`check-tokens.py`).
-- New motion goes into the `prefers-reduced-motion: no-preference` block at the end of `components.css` and follows `KanteStyle.motion` in QML.
+- Colours live only in `tokens/palette.json`. It stays JSON despite the YAML rule (owner, 19.11.2026): other projects copy it as an exchange file (e.g. hansei's TUI). Durations and curves of motion stand there too (`motion`). `build.sh` writes both into `tokens/variables.css` (never edit that file) from `tokens/variables.src.css`, where the roles and sizes are written by hand. Lines and levels stand in both and must match (`check-tokens.py`).
+- New motion goes into the `prefers-reduced-motion: no-preference` block of `css/motion.css` and follows `KanteStyle.motion` in QML.
 - Every new QML component gets a test in `qml/tests` and an entry in `qml/demo/Gallery.qml`.
 - QML lint: `tools/qmllint.sh` (also in CI, reports without blocking). Fix a finding here first, then the apps take Kante over.
 - **`var` in blocks (review when you touch a file):** Qt 6.12's qmllint reports every `var` inside a block (`block-scope-var-declaration`, about 260 in Kante, October 2026); the rule is off in `tools/qmllint.sh`. The code works as written, so there was no blind switch. When you change a file anyway, switch its `var`s to `let`/`const` there, but check each one first: if the variable is read after its block (or in a closure that relies on the function scope), `let` breaks it at runtime only. Run the QML tests and look at the component in the gallery afterwards. To list a file's cases: `/usr/lib/qt6/bin/qmllint -I qml --json - <file>`.
