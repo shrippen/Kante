@@ -17,6 +17,7 @@ import shutil
 from pathlib import Path
 
 from families import exposure, strips, themed
+from themes import dark, flat
 
 KANTE = Path(__file__).resolve().parent.parent
 PALETTE = json.loads((KANTE / "tokens/palette.json").read_text())
@@ -29,23 +30,17 @@ FAMILIES = ("revision-", "strip-", "exposure-")
 def theme_tokens(theme):
     """Token name -> hex for one theme ("dark" or "light")."""
     if theme == "dark":
-        t = dict(PALETTE["backgrounds"])
-        t.update(PALETTE["foregrounds"])
-        t.update({name: v["bright"] for name, v in PALETTE["semantic"].items()})
-        t["accent-brand"] = PALETTE["accent"]
-        t.update(PALETTE.get("extra", {}))
+        t = dark(PALETTE)
+        t["accent-brand"] = t.pop("accent")
         t.update({"revision-" + n: v for n, v in themed(PALETTE, "revision", "dark").items()})
         t.update({"strip-" + n: v for n, v in themed(PALETTE, "strip", "dark").items()})
         t.update({"exposure-" + "".join("-" + c.lower() if c.isupper() else c for c in n): v
                   for n, v in exposure(PALETTE).items()})
         return t
-    light = PALETTE["light"]
+    light = flat(PALETTE["light"])
     t = dict(theme_tokens("dark"))
-    t.update(light["backgrounds"])
-    t.update(light["foregrounds"])
-    t.update(light["semantic"])
-    t["accent-brand"] = light["accent"]
-    t.update(light.get("extra", {}))
+    t["accent-brand"] = light.pop("accent")
+    t.update(light)
     t.update({"revision-" + n: v for n, v in themed(PALETTE, "revision", "light").items()})
     t.update({"strip-" + n: v for n, v in themed(PALETTE, "strip", "light").items()})
     return t
