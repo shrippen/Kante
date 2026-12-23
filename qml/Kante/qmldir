@@ -97,6 +97,7 @@ KantePageDots 1.0 KantePageDots.qml
 KantePageTitle 1.0 KantePageTitle.qml
 KantePath 1.0 KantePath.qml
 KantePickedFrame 1.0 KantePickedFrame.qml
+KantePictureTile 1.0 KantePictureTile.qml
 KantePill 1.0 KantePill.qml
 KantePitchCurve 1.0 KantePitchCurve.qml
 KantePolygon 1.0 KantePolygon.qml
