@@ -62,15 +62,16 @@ TestCase {
     function test_cutLoop() {
         const f = createTemporaryObject(frameComp, tc, { perSystem: 2, firstBar: 0, headerWidth: 50, barWidth: 100 })
         const xOf = function (t, b) { return 50 + (b % 2) * 100 + (t - bars()[b].time) * 10 }
-        compare(f.cutLoop(0, 2, 2, 0, bars(), 1, 5, xOf).length, 0, "no width: nothing")
-        compare(f.cutLoop(0, 2, 2, 400, bars(), -1, 5, xOf).length, 0, "no loop: nothing")
+        compare(f.cutLoop(0, 2, 0, bars(), 1, 5, xOf).length, 0, "no width: nothing")
+        compare(f.cutLoop(0, 2, 400, bars(), -1, 5, xOf).length, 0, "no loop: nothing")
+        compare(f.cutLoop(4, 2, 400, bars(), 1, 5, xOf).length, 0, "no bars: nothing")
 
-        const parts = f.cutLoop(0, 2, 2, 400, bars(), 1, 5, xOf)
-        compare(parts.length, 2)
-        compare(parts[0].sys, 0)
-        verify(parts[0].left && !parts[0].right, "starts on the first line, runs on")
-        compare(parts[1].sys, 1)
-        verify(!parts[1].left && parts[1].right, "runs in, ends on the second line")
+        const top = f.cutLoop(0, 2, 400, bars(), 1, 5, xOf)
+        compare(top.length, 1)
+        verify(top[0].left && !top[0].right, "starts on the first line, runs on")
+        const next = f.cutLoop(2, 2, 400, bars(), 1, 5, xOf)
+        compare(next.length, 1)
+        verify(!next[0].left && next[0].right, "runs in, ends on the second line")
     }
 
     function test_roomSettles() {

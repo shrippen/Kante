@@ -177,9 +177,6 @@ TestCase {
                 for (const f of L.frets) {
                     verify(f.y >= top - 1 && f.y <= bottom + 1, "line " + k + ": fret at " + f.y + " outside " + top + "–" + bottom)
                 }
-                for (const i in L.boxes) {
-                    compare(L.boxes[i].sys, 0, "line " + k + " band")
-                }
             }
         }
         check()
@@ -192,8 +189,9 @@ TestCase {
         waitForRendering(staff)
         for (const k in staff.lineCache) {
             const L = staff.lineCache[k]
-            for (const i in L.boxes) {
-                compare(L.boxes[i].sys, 0, "line " + k)
+            // Heads, accidentals and dots of the notes.
+            for (const g of L.glyphs.filter(function (g) { return g.index !== undefined })) {
+                verify(g.y > 0 && g.y < staff.systemHeight, "line " + k + ": note at " + g.y)
             }
             for (const m of L.marks) {
                 verify(m.y < staff.systemHeight, "line " + k + ": mark at " + m.y)
