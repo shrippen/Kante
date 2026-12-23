@@ -1578,7 +1578,7 @@ if (!window.KimaiPluginUi.checkUpdates) {
     window.KimaiPluginUi.checkUpdates = checkUpdates;
 
     // kit.js hat schon gestartet; sonst prüft sein Start (DOMContentLoaded, kimai.initialized). Ein kit.js vor 0.8,
-    // das ein anderes Plugin zuerst geladen hat, kennt die Prüfung nicht: dort bleibt der Hinweis aus wie bisher.
+    // das ein anderes Plugin zuerst geladen hat, startet die Prüfung nicht: lädt die Seite noch, bleibt der Hinweis aus.
     if (document.readyState !== 'loading') {
         checkUpdates();
     }
