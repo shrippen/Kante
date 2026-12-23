@@ -432,6 +432,16 @@ TestCase {
 
     // Exposure colours
 
+    function test_exposure_values() {
+        const values = { purple: "#7e2fa6", blue: "#2a5bd7", teal: "#1fa3a3", green: "#3fbf3f", darkGrey: "#5a5a5a", lightGrey: "#b4b4b4", pink: "#f2a0c0", straw: "#e8d79a", yellow: "#f5e22a", orange: "#f08a24", red: "#d81e1e" }
+        for (const name in values) {
+            compare(String(KanteStyle.exposureColor(name)), values[name], name)
+        }
+        for (const name of ["Red", "DarkGrey", "dark-grey", "usage", "", undefined]) {
+            verify(Qt.colorEqual(KanteStyle.exposureColor(name), KanteStyle.stageTextColor), String(name))
+        }
+    }
+
     function test_exposure_colors() {
         const names = ["purple", "blue", "teal", "green", "darkGrey", "lightGrey", "pink", "straw", "yellow", "orange", "red"]
         const seen = {}

@@ -24,6 +24,28 @@ TestCase {
         compare(String(KanteStyle.stripColor("nope")), "transparent")
     }
 
+    function test_every_value_data() {
+        return [
+            { tag: "dark", light: false, values: { "int-day": "#d9d3c3", "ext-day": "#d2b255", "int-night": "#8da9c9", "ext-night": "#98b37c" } },
+            { tag: "light", light: true, values: { "int-day": "#fbf8ee", "ext-day": "#f3d877", "int-night": "#aac4e0", "ext-night": "#b5cd98" } }
+        ]
+    }
+
+    function test_every_value(data) {
+        KanteStyle.preferDark = !data.light
+        KanteStyle.preferLight = data.light
+        for (const name in data.values) {
+            compare(String(KanteStyle.stripColor(name)), data.values[name], name)
+        }
+        KanteStyle.preferLight = false
+    }
+
+    function test_unknown_names() {
+        for (const name of ["Int-day", "ink", "ink-dim", "IntDay", "", undefined]) {
+            compare(String(KanteStyle.stripColor(name)), "transparent", String(name))
+        }
+    }
+
     function test_themes() {
         KanteStyle.preferDark = true
         compare(String(KanteStyle.stripColor("int-night")), "#8da9c9")
