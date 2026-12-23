@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Writes every generated file that is checked in, from its source (steps 0 to 3 of build.sh, and
 # the kit's template). CI runs it and fails when a file changes: then ./build.sh was forgotten.
+# Without qsb the compiled shaders stay as they are, so CI does not see a stale one.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=docs/v1
@@ -12,6 +13,7 @@ cp js/shrippen.js "$OUT/shrippen.js"
 cp js/kante-map.js "$OUT/kante-map.js"
 # Wall display transitions (Kante.wall)
 cp js/kante-wall.js "$OUT/kante-wall.js"
+rm -rf "$OUT/map" "$OUT/fonts"      # a source that is gone leaves no copy
 mkdir -p "$OUT/map"
 cp js/map/* "$OUT/map/"
 # Offline fonts: fonts.css plus the font files next to it (opt-in, apps that must work without Google Fonts)
