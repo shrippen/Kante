@@ -1,8 +1,7 @@
 # Code-Audit Kante, 23.12.2026, Stand 5b76641
 
-Zwei Agenten haben geprüft: einer den App-Teil (`qml/`), einer alles andere. „Fund 5 oben“ und
-ähnliche Verweise meinen die Nummer im eigenen Teil; Nummern dieses Berichts stehen in Klammern
-in der Überschrift des Teils.
+Zwei Agenten haben geprüft: einer den App-Teil (`qml/`), einer alles andere. Funde 1 bis 9
+gehören zum App-Teil, 10 bis 19 zum Rest.
 
 ## Urteil
 
@@ -32,8 +31,6 @@ Nur der App-Teil:
 | Testdateien, davon nach Version benannt | 123, davon 52 | 134, davon 52 |
 
 ## Funde
-
-App-Teil: Funde 1 bis 9 (dieselben Nummern). Web, Werkzeuge, Kimai: Funde 10 bis 19 (dort 1 bis 10).
 
 ### 1. Beide Notensysteme berechnen ihre Seite ein zweites Mal, und viele Tests prüfen nur diese zweite Fassung
 Gezeichnet wird seit dem Umbau auf einzelne Zeilen aus einem Zwischenspeicher je Zeile. Die alte Berechnung der ganzen Seite blieb daneben stehen, ebenso die alte Berechnung der Schleifenteile. Kein Baustein liest sie mehr, sie läuft trotzdem bei jeder Änderung mit. Acht Testdateien fragen an 42 Stellen diese alten Werte ab. Ein Fehler, der nur in den gezeichneten Zeilen steckt, fällt dort also nicht auf. Wer die Anordnung der Noten ändert, muss außerdem den Fall „mehrere Zeilen auf einmal“ mitdenken, den nur noch diese Reste brauchen. Vorschlag: die Tests auf die gezeichneten Zeilen umstellen, danach die alte Seitenberechnung und den Mehrzeilen-Fall entfernen. Das README nennt `loopParts` als Eigenschaft; vor dem Entfernen ist zu prüfen, ob eine App `layout` oder `loopParts` liest. Aufwand mittel (erst Tests, dann Code). Risiko gering bis mittel: Es gibt viele Tests, aber gerade sie müssen umgestellt werden. Beleg: `qml/Kante/KanteTabStaff.qml:213`, `qml/Kante/KanteTabStaff.qml:216`, `qml/Kante/KanteTabStaff.qml:268`, `qml/Kante/KanteTabStaff.qml:485`, `qml/Kante/KanteBassStaff.qml:181`, `qml/Kante/KanteBassStaff.qml:183`, `qml/Kante/KanteBassStaff.qml:234`, `qml/Kante/KanteBassStaff.qml:572`, `qml/tests/tst_kante123.qml:175`, `qml/tests/tst_kante128.qml:251`, `README.md:738`.
@@ -84,7 +81,7 @@ Die Werkzeuge für Web, Apps und Knust lesen dieselbe Farbquelle, bauen daraus a
 Die Farben, die Kimai für Kunden, Projekte und Tätigkeiten anbietet, stehen als 17 feste Werte im Programmcode von Knust. `ARCHITECTURE.md` verbietet Farbwerte außerhalb der Farbquelle. Heute stimmen alle 17 noch überein. Ändert sich eine Farbe, bietet Kimai weiter die alte an, und keine Prüfung meldet es, denn sie liest nur das Stylesheet von Knust. Vorschlag: Der Build erzeugt die Liste, oder die Prüfung von Knust vergleicht sie mit der Farbquelle. Aufwand klein. Risiko gering; die Auswahl selbst hat keinen Test. Beleg: `kimai/knust/DependencyInjection/KnustExtension.php:28`, `kimai/knust/bin/check-palette.sh:15`, `ARCHITECTURE.md:73`.
 
 ### 17. Große Teile des Webseiten-Skripts haben keinen Test
-Geprüft werden Geschwindigkeit, Übergänge, Reiter und die Navigation. Für das Menü auf dem Handy, die Filterleiste, Vorschläge unter Feldern, den Kopierknopf, den Kurveneditor, das Hochzählen geänderter Werte, den Bearbeitungsmodus und gemerkte Aufklappzustände fand ich keinen Test; ebenso für die Karte und die Wandanzeige. Alle Landing Pages und mehrere Apps laden dieses Skript direkt. Jeder Umbau daran ist deshalb riskanter als nötig, auch der aus Fund 4. Vorschlag: eine Browser-Prüfung nach dem Muster der Übergänge, die je Verhalten einen Klick und sein Ergebnis prüft, beginnend mit Menü, Filter und Vorschlägen. Aufwand mittel. Risiko keines, es kommen nur Tests dazu. Beleg: `js/shrippen.js:38`, `js/shrippen.js:64`, `js/shrippen.js:141`, `js/shrippen.js:297`, `js/shrippen.js:376`, `js/shrippen.js:457`, `js/kante-map.js:12`, `js/kante-wall.js:17`, `tools/check-transitions.py:1`.
+Geprüft werden Geschwindigkeit, Übergänge, Reiter und die Navigation. Für das Menü auf dem Handy, die Filterleiste, Vorschläge unter Feldern, den Kopierknopf, den Kurveneditor, das Hochzählen geänderter Werte, den Bearbeitungsmodus und gemerkte Aufklappzustände fand ich keinen Test; ebenso für die Karte und die Wandanzeige. Alle Landing Pages und mehrere Apps laden dieses Skript direkt. Jeder Umbau daran ist deshalb riskanter als nötig, auch der aus Fund 13. Vorschlag: eine Browser-Prüfung nach dem Muster der Übergänge, die je Verhalten einen Klick und sein Ergebnis prüft, beginnend mit Menü, Filter und Vorschlägen. Aufwand mittel. Risiko keines, es kommen nur Tests dazu. Beleg: `js/shrippen.js:38`, `js/shrippen.js:64`, `js/shrippen.js:141`, `js/shrippen.js:297`, `js/shrippen.js:376`, `js/shrippen.js:457`, `js/kante-map.js:12`, `js/kante-wall.js:17`, `tools/check-transitions.py:1`.
 
 ### 18. Das Paket für Claude Design ist ein zweiter, veralteter Katalog von Hand
 Das Paket soll aus denselben Quellen entstehen. Stylesheet und Skript werden auch kopiert, aber 26 Bausteine sind mit Beispiel und Beschreibung von Hand in das Werkzeug geschrieben. Diese Texte sind stehen geblieben: Der Warnkasten heißt dort gelb und ist orange, der normale Hinweis blau und ist cyan, und die Plaketten tragen andere Farben als im README. Viele spätere App-Bausteine fehlen ganz. Wer Claude Design nutzt, bekommt damit falsche Vorgaben. Eine Zeile im Werkzeug (`MARK_UNUSED`) benutzt niemand. Vorschlag: Der Eigentümer entscheidet, ob er das Paket noch braucht. Wenn ja, die Beispiele aus der vorhandenen Musterseite nehmen und die Beschreibungen aus dem README; wenn nein, entfernen. Aufwand klein beim Entfernen, sonst mittel. Risiko gering, kein Produkt hängt daran. Beleg: `.design-sync/make-bundle.py:24`, `.design-sync/make-bundle.py:86`, `.design-sync/make-bundle.py:98`, `.design-sync/make-bundle.py:100`, `css/components.css:375`, `css/components.css:377`, `README.md:1003`, `tools/specimen.html:1`.
@@ -118,7 +115,7 @@ mit fremden Texten tun. Eine echte Kimai-Instanz lief dabei nicht.
 
 **Web, Werkzeuge, Kimai.** Geprüft am Code, nur dieser Teil. Die Funde 2, 4, 5, 6 und 8 (#292, #293, #304, #305, #307) sowie das Wärmeraster aus Fund 10 (#306) liegen in `qml/` und gehören zum zweiten Bericht.
 
-- **Fund 1 (Prüfungen nicht automatisch, #291): für die genannten Prüfungen behoben.** Die vier Browser-Prüfungen und die Prüfung der Dauerbewegungen laufen automatisch, die vier Farbvarianten stehen an einer Stelle. Weitere Prüfungen fehlen, siehe neuer Fund 1 (`.github/workflows/qml.yml:102`, `tools/variants.py:1`).
+- **Fund 1 (Prüfungen nicht automatisch, #291): für die genannten Prüfungen behoben.** Die vier Browser-Prüfungen und die Prüfung der Dauerbewegungen laufen automatisch, die vier Farbvarianten stehen an einer Stelle. Weitere Prüfungen fehlen, siehe Fund 10 (`.github/workflows/qml.yml:102`, `tools/variants.py:1`).
 - **Fund 3 (Farbfamilien von Hand, #299): behoben.** Der Build schreibt die Farben im Web und in den Apps aus der Farbquelle, und dunkle Flächen verweisen auf benannte dunkle Werte. Im Stylesheet steht weiter eine Regel je Farbe, die Prüfung meldet jetzt aber eine fehlende (`tools/families.py:1`, `tools/check-tokens.py:134`, `css/components.css:420`).
 - **Fund 7 (README nach Versionen, #309): für das README behoben,** es hat jetzt einen Katalog nach Bausteinen (`README.md:389`). Offen bleiben Tests und Galerie: 52 Testdateien heißen weiter nach einer Version, die Galerie hat 1809 Zeilen. `ARCHITECTURE.md` nennt das als bekannte Abweichung.
 - **Fund 9 (Verweise in `ARCHITECTURE.md`, #308): behoben.** Abweichungen stehen mit Titel und Datum, der Ordner der Zeitmessungen ist aufgenommen (`ARCHITECTURE.md:32`, `ARCHITECTURE.md:112`).
