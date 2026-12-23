@@ -696,7 +696,9 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | `KanteTextFieldWithPopup` | – | A `KanteTextField` with a popup, for the date, time and search field: button inside it, Escape; the popup's place for date and time. Not for apps |
 | `KanteNoteWords` | – | Words of the views; set through `KanteStyle` |
 | `KanteBarTimes` | – | Bar start, number, part in effect, for lanes and staffs |
-| `KanteStaffFrame` | – | Room, line layouts, transitions, loop split and time lookups shared by the staffs |
+| `KanteStaffFrame` | – | Room, line layouts, transitions, loop split, rehearsal mark places and time lookups shared by the staffs |
+| `KanteStaffLines` | – | The list of lines of the staffs, without notation: a `KanteStaffLines.Line` grows and shrinks with the room |
+| `KanteLoopBracket` | – | The loop range of the staffs and lanes: tint and bracket edges, `flow` Across or Up, `atStart`, `atEnd` |
 
 ##### Notes in the four views
 

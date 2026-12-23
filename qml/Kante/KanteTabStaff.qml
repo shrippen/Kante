@@ -461,18 +461,7 @@ Item {
     }
     /** Rehearsal marks. */
     function layoutSections(c) {
-        const first = c.first, ls = c.ls, bl = c.bl, L = c.L, last = c.last
-        // Rehearsal marks (1.50): over the first bar of a part, as wide as the room up to the
-        // next mark on the line (or the line's end).
-        for (let mb = last, mRight = headerWidth + (last - first + 1) * barWidth; mb >= first; mb--) {
-            if (bl[mb].section === "") {
-                continue
-            }
-            let mx = headerWidth + (mb - first) * barWidth + ls * 0.2
-            L.sections.push({ x: mx, text: bl[mb].section, maxW: mRight - mx - ls * 0.5 })
-            mRight = mx
-        }
-        L.sections.reverse()
+        c.L.sections = frame.sections(c.bl, c.first, c.last, c.ls * 0.2, c.ls * 0.5)
     }
     /** Volta brackets. */
     function layoutEndings(c) {
@@ -618,74 +607,27 @@ Item {
 
     KanteRehearsalMark { id: markProbe; visible: false; text: "A"; pixelSize: staff.baseLs; Accessible.ignored: true }
 
-    // The lines shown, one delegate each, kept while they stay in view. A page turn builds only
-    // the line that comes in; the others move up, the top one fades out (A2). Lines that come
-    // or go when the room changes fade in or out, the rest move to their place (A1).
-    ListView {
+    // The lines shown, each with its notation (see KanteStaffLines).
+    KanteStaffLines {
         id: lineView
-        objectName: "staffLines"
-        anchors.fill: parent
-        interactive: false
-        currentIndex: -1
-        model: frame.lineModel
-        add: frame.lineAdd
-        remove: frame.lineRemove
-        displaced: frame.lineDisplaced
-        delegate: Item {
+        owner: staff
+        room: frame
+        unit: staff.ls
+        delegate: KanteStaffLines.Line {
             id: line
-            required property int lineIndex
-            readonly property var lay: staff.lineRevision >= 0 && staff.lineCache[lineIndex] ? staff.lineCache[lineIndex] : staff.emptyLayout
-            readonly property var loops: staff.loopLayout(lineIndex * staff.perSystem, staff.perSystem, staff.layoutSize.width,
-                                                          staff.barList, staff.loopStart, staff.loopEnd)
-            width: lineView.width
-            height: staff.systemHeight
+            view: lineView
 
-            // A new spacing (the room changed, a line came or went) grows or shrinks the line
-            // from its old size instead of jumping (A1); its slot moves along.
-            property real shownLs: 0
-            property real zoom: 1
-            Component.onCompleted: shownLs = staff.ls
-            onLayChanged: {
-                if (KanteStyle.animate && staff.grown && shownLs > 0 && Math.abs(shownLs - staff.ls) > 0.01) {
-                    zoomAnim.from = shownLs / staff.ls
-                    zoomAnim.restart()
-                }
-                shownLs = staff.ls
-            }
-            NumberAnimation { id: zoomAnim; target: line; property: "zoom"; to: 1; duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-            Behavior on height {
-                enabled: KanteStyle.animate && staff.grown && line.shownLs > 0
-                NumberAnimation { duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-            }
-            // Up or down only: the width stays, a sideways slide read as a jerk (Kontra 12.11.).
-            transform: Scale { yScale: line.zoom }
-
-            // Loop range (1.35): a tint with bracket edges ([ and ]) as on KanteTabLane, not colour
-            // alone; as high as the cursor, behind the staff so frets stay readable.
+            // Loop range (1.35), as high as the cursor, behind the staff so frets stay readable.
             Repeater {
                 model: line.loops
-                delegate: Item {
-                    id: loopPart
+                delegate: KanteLoopBracket {
                     required property var modelData
                     x: modelData.x
                     y: staff.staffTop - staff.ls * 0.8
                     width: modelData.w
                     height: staff.staffHeight + staff.ls * 1.6
-                    Rectangle { anchors.fill: parent; color: KanteStyle.tintHighlightColor }
-                    Repeater {
-                        model: [loopPart.modelData.left, loopPart.modelData.right]
-                        delegate: Item {
-                            required property int index
-                            required property var modelData
-                            visible: modelData === true
-                            x: index === 0 ? 0 : loopPart.width - width
-                            width: KanteStyle.unit(8)
-                            height: loopPart.height
-                            Rectangle { x: parent.index === 0 ? 0 : parent.width - width; width: 2; height: parent.height; color: KanteStyle.focusColor }
-                            Rectangle { width: parent.width; height: 2; color: KanteStyle.focusColor }
-                            Rectangle { y: parent.height - 2; width: parent.width; height: 2; color: KanteStyle.focusColor }
-                        }
-                    }
+                    atStart: modelData.left
+                    atEnd: modelData.right
                 }
             }
 
@@ -958,7 +900,7 @@ Item {
             // Cursor at `position`.
             Rectangle {
                 readonly property int bar: staff.currentBar
-                visible: staff.cursor && Math.floor(bar / staff.perSystem) === line.lineIndex && staff.barList.length > 0
+                visible: line.holdsBar && staff.cursor
                 x: visible ? Math.round(staff.xOf(staff.position, bar)) : 0
                 y: staff.staffTop - staff.ls * 0.8
                 width: Math.max(2, KanteStyle.unit(2))
