@@ -25,7 +25,8 @@
 #      page from phone to laptop (tools/check-narrow.py)
 #  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright); transitions, moving and
-#      with reduced motion (tools/check-transitions.py)
+#      with reduced motion (tools/check-transitions.py); one action per behaviour of the script
+#      (tools/check-behaviour.py)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
@@ -50,8 +51,9 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/check-narrow.py
   "$KANTE_PY" tools/check-js-speed.py
   "$KANTE_PY" tools/check-transitions.py
+  "$KANTE_PY" tools/check-behaviour.py
 else
-  echo "specimen, clip, overhang, narrow page, script speed and transition checks skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, overhang, narrow page, script speed, transition and behaviour checks skipped (no Playwright in \$KANTE_PY)"
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py

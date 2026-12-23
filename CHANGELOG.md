@@ -10,11 +10,13 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 ### English
 
 #### Fixed
+- Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
 
 ### Deutsch
 
 #### Behoben
+- Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
 - `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
 
 ## [1.86.0] — 2026-12-23
