@@ -89,7 +89,7 @@ Knust ist Kantes Ableger für Kimai (Regel in [`AGENT-RULE.md`](../../AGENT-RULE
 | `.delta` (+ `data-good`), `.swatch[data-src]`, `.setting`, `.chip-pick`, `.fold`, `.modebar`, `.hint-card` | Kit-Kennzeichnungen `kpu-delta`, `kpu-mark[data-kpu-src]`, `kpu-setting`, `kpu-chip-pick`, `kpu-fold`, `kpu-modebar`, `kpu-hint-card` |
 | `.cal` (heute gelb, Feiertag orange, Abwesenheit cyan, Auswahl cyan) | `kpu-day`; Kimais Tagesrollen `--kimai-*` (Balken statt Fläche, Wochenende abgesenkt) |
 | Lila für Tags und Entitäten | `kpu-field-group`, `kpu-day[data-kpu-day~=entity]` |
-| `.map-pin`, `--map-route`, `--map-marker`, `.map-frame` | `kpu-map-pin`, `--knust-map-route`, `--knust-map-marker`, Leaflet-Steuerelemente |
+| `.map-pin`, `--map-route`, `--map-marker`, `.map-frame` | `kpu-map-pin`, `kpu-map-area`, `--knust-map-route`, `--knust-map-marker`, Leaflet-Steuerelemente |
 
 Nicht übernommen:
 

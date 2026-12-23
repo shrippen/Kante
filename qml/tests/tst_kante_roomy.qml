@@ -21,6 +21,16 @@ TestCase {
         id: markerRow
         KanteListRow { width: 300; text: "Row"; Rectangle { width: 40; height: tc.tall } }
     }
+    Component {
+        id: stackedRow
+        KanteListRow {
+            width: 260
+            minTextWidth: 200
+            text: "Row"
+            Rectangle { objectName: "mark"; width: 40; height: 70 }
+            trailing: Rectangle { objectName: "end"; width: 80; height: 40 }
+        }
+    }
     Component { id: plainRow; KanteListRow { width: 300; text: "Row" } }
     Component { id: switches; KanteSwitch { text: "Keep the screen on while practising with a video" } }
 
@@ -35,6 +45,23 @@ TestCase {
             const row = createTemporaryObject(c, tc)
             tryVerify(() => row.implicitHeight >= tc.tall, 1000, "" + row.implicitHeight)
         }
+    }
+
+    // Under the texts the item starts below the marker, not below the shorter text.
+    function test_a_stacked_row_holds_its_items() {
+        const row = createTemporaryObject(stackedRow, tc)
+        verify(row.stacked)
+        row.height = Qt.binding(() => row.implicitHeight)
+        const end = findChild(row, "end")
+        tryVerify(() => end.mapToItem(row, 0, end.height).y <= row.height, 1000, "in the row: " + row.height)
+        verify(findChild(row, "mark").mapToItem(row, 0, 0).y >= 0)
+    }
+
+    // One word wider than its room breaks instead of running out of the switch.
+    function test_a_long_word_stays_inside() {
+        const narrow = createTemporaryObject(switches, tc, { width: 160, text: "Bildschirmhelligkeitsanpassung" })
+        const label = narrow.contentItem
+        tryVerify(() => label.contentWidth <= label.width - label.leftPadding - label.rightPadding, 1000, "" + label.contentWidth)
     }
 
     function test_a_label_wraps_data() {

@@ -2,8 +2,11 @@
 """Checks that the design system's sources use tokens instead of raw values.
 
   - No raw hex colours outside tokens/variables.css. The only exception is a custom
-    property that re-sets a token locally (e.g. `.stage{--bg1:#3c3836}`), and its value
-    must be one of the hex values defined in tokens/variables.css.
+    property that a page re-sets locally (HTML only, e.g. `.x{--bg1:#3c3836}`), and its value
+    must be one of the hex values defined in tokens/variables.css. In css/ such a property
+    writes out no colour, rgba() included: surfaces that stay dark use var(--dark-…).
+  - Every colour of a family (revision, strip) has its rule wherever css/components.css lists
+    them one by one, and every family role the QML asks for is in KantePalette.
   - font-family always comes from a token: var(--font-heading|--font-sans|--font-mono|--font-control) or inherit.
   - A fill that marks "active / chosen / working" uses --primary, never --yellow: in Leinen and
     Kante Light --yellow is a text colour (ochre, orange). Only the brand marks in YELLOW_FILL_OK
@@ -16,9 +19,12 @@ and fill/stroke/color attributes). Exits 1 on any finding.
 Usage: python3 tools/check-tokens.py [page.html ...]   (build.sh runs it; shrippen.github.io passes its overview)
 """
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
+
+from families import strips, themed
 
 KANTE = Path(__file__).resolve().parent.parent
 REPO = KANTE
@@ -27,6 +33,12 @@ TOKEN_HEX = {h.lower() for h in HEX.findall((KANTE / "tokens/variables.css").rea
 FONT = re.compile(r"font-family\s*:\s*([^;}\"]+)", re.I)
 FONT_OK = re.compile(r"^(var\(--font-(heading|sans|mono|control)\)|inherit)$")
 CUSTOM_PROP = re.compile(r"\s*--[\w-]+\s*:")
+CUSTOM_RGB = re.compile(r"--[\w-]+\s*:[^;{}]*\brgba?\(")
+# One rule per colour, e.g. `.x[data-strip="int-day"]{background:var(--strip-int-day)}`
+FAMILY_RULE = re.compile(r'([^{}\n]*)\[data-(revision|strip)="([\w-]+)"\]\{[^}]*?var\(--(?:rev|strip)-([\w-]+)\)')
+DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes the dark revisions
+FAMILY_VAR = re.compile(r"var\(--((?:rev|strip)-[\w-]+)\)")
+FAMILY_ROLE = re.compile(r"\b(?:dark|light|palette)\.((?:revision|strip|exposure)[A-Z]\w*)")
 YELLOW_FILL = re.compile(r"background(?:-color)?\s*:\s*var\(--yellow\)")
 # Brand marks on the landing page, the "today" mark (a data colour, as its yellow text), the crop
 # handles on the always-dark image stage, and Kante Gold
@@ -59,11 +71,14 @@ def check(path):
     for m in HEX.finditer(text):
         before = text[max(0, text.rfind(";", 0, m.start()), text.rfind("{", 0, m.start())) + 1:m.start()]
         if CUSTOM_PROP.match(before):
-            if m.group(0).lower() in TOKEN_HEX:
-                continue
-            yield f"{rel}:{line(m.start())}: {m.group(0)} is not a value from tokens/variables.css"
+            if path.suffix == ".css":
+                yield f"{rel}:{line(m.start())}: {m.group(0)} written out, use var() (dark surfaces: --dark-…)"
+            elif m.group(0).lower() not in TOKEN_HEX:
+                yield f"{rel}:{line(m.start())}: {m.group(0)} is not a value from tokens/variables.css"
         else:
             yield f"{rel}:{line(m.start())}: raw colour {m.group(0)}, use a token via var()"
+    for m in CUSTOM_RGB.finditer(text) if path.suffix == ".css" else ():
+        yield f"{rel}:{line(m.start())}: rgba() written out, use var() (dark surfaces: --dark-…)"
     for m in YELLOW_FILL.finditer(text):
         selector = text[max(text.rfind("}", 0, m.start()), 0):m.start()]
         if not YELLOW_FILL_OK.search(selector):
@@ -84,7 +99,6 @@ def css_block(text, selector):
 
 def check_shared_palette():
     """palette.json (apps, QML) and variables.css (web) must not drift apart in lines and levels."""
-    import json
     palette = json.loads((KANTE / "tokens/palette.json").read_text())
     built = (KANTE / "tokens/variables.css").read_text()
     if built != render_variables():
@@ -101,6 +115,32 @@ def check_shared_palette():
             yield f"tokens/palette.json {name} = {value} but tokens/variables.css has {dark.get(name)}"
 
 
+def check_families():
+    """A family colour missing in a place that names them one by one would show nothing there."""
+    palette = json.loads((KANTE / "tokens/palette.json").read_text())
+    names = {"revision": set(themed(palette, "revision", "dark")), "strip": set(strips(palette))}
+    sheet = KANTE / "css/components.css"
+    css = css_regions(sheet, sheet.read_text())
+    places = {("revision", "--rev-…:var(--rev-dark-…)"): set(DARK_REV.findall(css))}
+    for selector, family, name, prop in FAMILY_RULE.findall(css):
+        places.setdefault((family, f"{selector}[data-{family}]"), set())
+        if name == prop:
+            places[(family, f"{selector}[data-{family}]")].add(name)
+    for (family, place), found in places.items():
+        for name in sorted(names[family] ^ found):
+            yield f"css/components.css {place}: {family} colour {name} is missing or not in the palette"
+
+    built = (KANTE / "tokens/variables.css").read_text()
+    for name in sorted(set(FAMILY_VAR.findall(css))):
+        if f"--{name}:" not in built:
+            yield f"css/components.css: var(--{name}) is not in tokens/variables.css"
+
+    roles = set(re.findall(r"property color (\w+):", (KANTE / "qml/Kante/KantePalette.qml").read_text()))
+    for path in sorted(KANTE.glob("qml/**/*.qml")):
+        for role in sorted(set(FAMILY_ROLE.findall(path.read_text())) - roles):
+            yield f"{path.relative_to(KANTE)}: {role} is not in KantePalette"
+
+
 def render_variables():
     """variables.css as tools/build-variables.py would write it now, without writing it."""
     spec = importlib.util.spec_from_file_location("build_variables", KANTE / "tools/build-variables.py")
@@ -111,6 +151,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)

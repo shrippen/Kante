@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Erzeugt kit/templates/_kit/assets.html.twig aus kit/css/kit.css und kit/js/kit.js.
+# Erzeugt kit/templates/_kit/assets.html.twig aus kit/css/kit.css, kit/js/kit.js und kit/js/map-list.js.
 # Aufruf: bin/build-assets.sh   (sync.sh ruft es automatisch auf)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CSS="$ROOT/kit/css/kit.css"
 JS="$ROOT/kit/js/kit.js"
+MAP_JS="$ROOT/kit/js/map-list.js"
 OUT="$ROOT/kit/templates/_kit/assets.html.twig"
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 
-for f in "$CSS" "$JS"; do
+for f in "$CSS" "$JS" "$MAP_JS"; do
     if grep -q 'endverbatim' "$f"; then
         echo "Fehler: $f enthält 'endverbatim'" >&2
         exit 1
@@ -19,7 +20,7 @@ done
 {
 cat <<EOF
 {#
-    kimai-plugin-ui kit $VERSION – GENERIERT von bin/build-assets.sh aus kit/css/kit.css und kit/js/kit.js.
+    kimai-plugin-ui kit $VERSION – GENERIERT von bin/build-assets.sh aus kit/css und kit/js.
     Nicht von Hand ändern.
 
     Einbinden (einmal pro Seite, CSS im Kopf, JS am Seitenende):
@@ -40,7 +41,7 @@ cat <<'EOF'
 <script data-kpu-version="VERSION_PLACEHOLDER">
 {% verbatim %}
 EOF
-cat "$JS"
+cat "$JS" "$MAP_JS"
 cat <<'EOF'
 {% endverbatim %}
 </script>

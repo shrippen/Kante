@@ -26,6 +26,28 @@ TestCase {
         compare(String(KanteStyle.revisionColor("nope")), "transparent")
     }
 
+    function test_every_value_data() {
+        return [
+            { tag: "dark", light: false, values: { white: "#f2efe6", blue: "#6e9df0", pink: "#f58fb5", yellow: "#f2dc4a", green: "#6fd072", goldenrod: "#e0a21a", buff: "#d4b483", salmon: "#f78670", cherry: "#ee5a72" } },
+            { tag: "light", light: true, values: { white: "#717171", blue: "#2b66c0", pink: "#c03d7c", yellow: "#8f7400", green: "#2f7f35", goldenrod: "#9a6500", buff: "#8a6f3f", salmon: "#bf4c36", cherry: "#a3122f" } }
+        ]
+    }
+
+    function test_every_value(data) {
+        KanteStyle.preferDark = !data.light
+        KanteStyle.preferLight = data.light
+        for (const name in data.values) {
+            compare(String(KanteStyle.revisionColor(name)), data.values[name], name)
+        }
+        KanteStyle.preferLight = false
+    }
+
+    function test_unknown_names() {
+        for (const name of ["Blue", "white ", "", undefined]) {
+            compare(String(KanteStyle.revisionColor(name)), "transparent", String(name))
+        }
+    }
+
     function test_dark() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         KanteStyle.preferDark = true

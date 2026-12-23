@@ -50,33 +50,33 @@
   --cyan-n:   {{dark.cyan-n}};   /* quiet lines only (4.4:1 on cards) */
 
   /* Script revision colours in their fixed order (data-revision) */
-  --rev-white: {{dark.rev-white}};
-  --rev-blue: {{dark.rev-blue}};
-  --rev-pink: {{dark.rev-pink}};
-  --rev-yellow: {{dark.rev-yellow}};
-  --rev-green: {{dark.rev-green}};
-  --rev-goldenrod: {{dark.rev-goldenrod}};
-  --rev-buff: {{dark.rev-buff}};
-  --rev-salmon: {{dark.rev-salmon}};
-  --rev-cherry: {{dark.rev-cherry}};
+  {{dark.rev-*}}
 
   /* Stripboard surfaces and their ink (data-strip) */
-  --strip-int-day: {{dark.strip-int-day}};
-  --strip-ext-day: {{dark.strip-ext-day}};
-  --strip-int-night: {{dark.strip-int-night}};
-  --strip-ext-night: {{dark.strip-ext-night}};
-  --strip-ink: {{dark.strip-ink}};
-  --strip-ink-dim: {{dark.strip-ink-dim}};
-  /* The dark values stay available for surfaces that are dark in every theme (.stage, .strip button) */
-  --rev-dark-white: {{dark.rev-white}};
-  --rev-dark-blue: {{dark.rev-blue}};
-  --rev-dark-pink: {{dark.rev-pink}};
-  --rev-dark-yellow: {{dark.rev-yellow}};
-  --rev-dark-green: {{dark.rev-green}};
-  --rev-dark-goldenrod: {{dark.rev-goldenrod}};
-  --rev-dark-buff: {{dark.rev-buff}};
-  --rev-dark-salmon: {{dark.rev-salmon}};
-  --rev-dark-cherry: {{dark.rev-cherry}};
+  {{dark.strip-*}}
+
+  /* The dark values stay available for surfaces that are dark in every theme
+     (.stage, .strip button, .hero-album); no theme re-sets them */
+  {{dark.rev-dark-*}}
+  --dark-bg-void:   {{dark.bg-void}};
+  --dark-bg-hard:   {{dark.bg-hard}};
+  --dark-bg0:       {{dark.bg0}};
+  --dark-bg1:       {{dark.bg1}};
+  --dark-bg2:       {{dark.bg2}};
+  --dark-fg0:       {{dark.fg0}};
+  --dark-fg1:       {{dark.fg1}};
+  --dark-fg2:       {{dark.fg2}};
+  --dark-fg3:       {{dark.fg3}};
+  --dark-blue:      {{dark.blue}};
+  --dark-aqua:      {{dark.aqua}};
+  --dark-yellow:    {{dark.yellow}};
+  --dark-orange:    {{dark.orange}};
+  --dark-red:       {{dark.red}};
+  --dark-purple:    {{dark.purple}};
+  --dark-cyan:      {{dark.cyan}};
+  --dark-cyan-tint: {{dark.cyan-tint}};
+  --dark-scrim:     rgba(20,19,18,.62);
+  --dark-grid:      rgba(251,241,199,.22); /* thirds grid on a picture */
 
   /* ── Roles (follow the theme; see Light theme below) ── */
   --field:    var(--bg-hard); /* input fields, nested surfaces */
@@ -89,7 +89,7 @@
   --danger:   var(--red);     /* errors, destructive actions */
   --danger-text: var(--red-text); /* error text, critical labels and counts (not fills) */
   --on-state: var(--bg-void); /* text on a filled state colour (danger button, counters) */
-  --scrim:    rgba(20,19,18,.62); /* dimmed area behind dialogs and outside a crop */
+  --scrim:    var(--dark-scrim); /* dimmed area behind dialogs and outside a crop */
   --primary:  var(--yellow);  /* primary action, pressed segment, switch on, focus ring */
   --on-primary: var(--bg-void); /* text on --primary */
   --map-marker: var(--focus);   /* pins on a map (QML mapMarkerColor) */
@@ -207,21 +207,8 @@
   --yellow-hi: {{light.yellow-hi}};
   --yellow-lo: {{light.yellow-lo}};
   --on-state: {{light.on-state}};
-  --rev-white: {{light.rev-white}};
-  --rev-blue: {{light.rev-blue}};
-  --rev-pink: {{light.rev-pink}};
-  --rev-yellow: {{light.rev-yellow}};
-  --rev-green: {{light.rev-green}};
-  --rev-goldenrod: {{light.rev-goldenrod}};
-  --rev-buff: {{light.rev-buff}};
-  --rev-salmon: {{light.rev-salmon}};
-  --rev-cherry: {{light.rev-cherry}};
-  --strip-int-day: {{light.strip-int-day}};
-  --strip-ext-day: {{light.strip-ext-day}};
-  --strip-int-night: {{light.strip-int-night}};
-  --strip-ext-night: {{light.strip-ext-night}};
-  --strip-ink: {{light.strip-ink}};
-  --strip-ink-dim: {{light.strip-ink-dim}};
+  {{light.rev-*}}
+  {{light.strip-*}}
 }
 
 /*
@@ -271,21 +258,8 @@
   --yellow-hi: {{kanteLight.yellow-hi}};
   --yellow-lo: {{kanteLight.yellow-lo}};
   --on-state: {{kanteLight.on-state}};
-  --rev-white: {{kanteLight.rev-white}};
-  --rev-blue: {{kanteLight.rev-blue}};
-  --rev-pink: {{kanteLight.rev-pink}};
-  --rev-yellow: {{kanteLight.rev-yellow}};
-  --rev-green: {{kanteLight.rev-green}};
-  --rev-goldenrod: {{kanteLight.rev-goldenrod}};
-  --rev-buff: {{kanteLight.rev-buff}};
-  --rev-salmon: {{kanteLight.rev-salmon}};
-  --rev-cherry: {{kanteLight.rev-cherry}};
-  --strip-int-day: {{kanteLight.strip-int-day}};
-  --strip-ext-day: {{kanteLight.strip-ext-day}};
-  --strip-int-night: {{kanteLight.strip-int-night}};
-  --strip-ext-night: {{kanteLight.strip-ext-night}};
-  --strip-ink: {{kanteLight.strip-ink}};
-  --strip-ink-dim: {{kanteLight.strip-ink-dim}};
+  {{kanteLight.rev-*}}
+  {{kanteLight.strip-*}}
 }
 
 @media (prefers-color-scheme: dark) {
@@ -323,21 +297,8 @@
     --yellow-hi: {{kanteLightDark.yellow-hi}};
     --yellow-lo: {{kanteLightDark.yellow-lo}};
     --on-state: {{kanteLightDark.on-state}};
-    --rev-white: {{kanteLightDark.rev-white}};
-    --rev-blue: {{kanteLightDark.rev-blue}};
-    --rev-pink: {{kanteLightDark.rev-pink}};
-    --rev-yellow: {{kanteLightDark.rev-yellow}};
-    --rev-green: {{kanteLightDark.rev-green}};
-    --rev-goldenrod: {{kanteLightDark.rev-goldenrod}};
-    --rev-buff: {{kanteLightDark.rev-buff}};
-    --rev-salmon: {{kanteLightDark.rev-salmon}};
-    --rev-cherry: {{kanteLightDark.rev-cherry}};
-    --strip-int-day: {{kanteLightDark.strip-int-day}};
-    --strip-ext-day: {{kanteLightDark.strip-ext-day}};
-    --strip-int-night: {{kanteLightDark.strip-int-night}};
-    --strip-ext-night: {{kanteLightDark.strip-ext-night}};
-    --strip-ink: {{kanteLightDark.strip-ink}};
-    --strip-ink-dim: {{kanteLightDark.strip-ink-dim}};
+    {{kanteLightDark.rev-*}}
+    {{kanteLightDark.strip-*}}
   }
 }
 
