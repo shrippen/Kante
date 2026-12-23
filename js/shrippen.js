@@ -379,7 +379,7 @@
     // fresh(el)        new data arrived: a 2px line runs along the bottom edge of the tile
     // stale(el, on, t) data is old: the tile dims, warning stripes sit on its bottom edge, t is the age
     // edit(box, on)    edit mode: tier bars turn cyan, brackets appear one after the other
-    // settle(el, from) after a drop: the element glides from `from` (a DOMRect) into place with a small overshoot
+    // settle(el, from) after a drop: the element glides from `from` (a DOMRect) into place with a small overshoot (Gold: none)
     var K = window.Kante = window.Kante || {};
     K.fresh = function (el) {
       if (!moving || !el) return;
@@ -424,7 +424,7 @@
       var dx = from.left - to.left, dy = from.top - to.top;
       if (!dx && !dy) return;
       el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
-                 { duration: 380, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() });
     };
     return K;
   }

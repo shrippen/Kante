@@ -13,6 +13,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
 - `KanteMessage` with formatted text opens only web and mail links; a link to a file or another program does nothing.
+- A tile dropped into place (`Kante.settle`) glides there in Kante Gold; it went past its place, as everywhere else, though Gold has no overshoot.
 - A warning in the line under a board card's name (`.board-meta .is-warn`) has the warning colour; it was as grey as the text beside it.
 - `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
 
@@ -26,6 +27,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
 - Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen.
 - `KanteMessage` mit formatiertem Text öffnet nur Web- und Mail-Links; ein Link auf eine Datei oder ein anderes Programm tut nichts.
+- Eine abgelegte Kachel (`Kante.settle`) gleitet in Kante Gold an ihren Platz; sie schoss wie überall sonst darüber hinaus, obwohl Gold kein Überschwingen hat.
 - Eine Warnung in der Zeile unter dem Namen einer Board-Karte (`.board-meta .is-warn`) hat die Warnfarbe; sie war so grau wie der Text daneben.
 - `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
 

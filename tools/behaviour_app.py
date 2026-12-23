@@ -51,6 +51,25 @@ SWITCHED = """() => window.ran && !document.querySelector('.wall-blade') && !doc
   && !document.getElementById('a').offsetWidth"""
 
 
+DROP = """<div id="d" style="width:100px;height:40px">Tile</div>"""
+# The furthest a tile glides past its place, in px, when it comes from 100 px to the left.
+PAST = """() => { const d = document.getElementById('d'), at = d.getBoundingClientRect();
+  Kante.settle(d, new DOMRect(at.x - 100, at.y, at.width, at.height));
+  const run = d.getAnimations()[0], all = run.effect.getComputedTiming().duration; run.pause();
+  const past = Math.max(...[...Array(40).keys()].map(i => { run.currentTime = all * i / 40; return d.getBoundingClientRect().x - at.x }));
+  run.cancel(); return past }"""
+
+
+def drop(page, js):
+    """A dropped tile snaps into place a little past it; Kante Gold glides and never does."""
+    open_page(page, js, DROP)
+    if page.evaluate(PAST) < 1:
+        return "a dropped tile does not snap"
+    page.evaluate("() => { document.documentElement.dataset.kante = 'gold' }")
+    past = page.evaluate(PAST)
+    return f"in Gold a dropped tile went {past:.1f} px past its place" if past > .1 else ""
+
+
 def counting(page, js):
     """A new value counts up and ends at exactly what the app sent."""
     open_page(page, js, COUNT)
@@ -110,4 +129,4 @@ def wall(page, js):
     return ""
 
 
-CHECKS = {"counting up": counting, "edit mode": edit_mode, "folds": folds, "map": vector_map, "wall": wall}
+CHECKS = {"drop": drop, "counting up": counting, "edit mode": edit_mode, "folds": folds, "map": vector_map, "wall": wall}
