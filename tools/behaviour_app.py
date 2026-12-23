@@ -12,7 +12,8 @@ RECORD = """() => { const v = document.getElementById('v'); window.seen = [];
   new MutationObserver(() => window.seen.push(v.textContent)).observe(v, { childList: true, characterData: true, subtree: true }) }"""
 COUNTED = """() => { const on = window.seen.slice(0, -1), n = t => Number(t.replace(/\\D/g, ''));
   return on.length > 3 && on.every((t, i) => /^\\d( \\d{3})? €$/.test(t) && n(t) > 1200 && n(t) <= 9876
-    && (!i || n(t) >= n(on[i - 1]))) && window.seen.at(-1) === '9 876 €' }"""
+    && (!i || n(t) >= n(on[i - 1])))
+    && on.some(t => n(t) < 9876) && window.seen.at(-1) === '9 876 €' }"""
 
 EDIT = """<button onclick="Kante.edit(document.getElementById('g'))">Edit</button>
 <div class="tiles" id="g"><div class="tile">One</div><div class="tile">Two</div></div>"""
