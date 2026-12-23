@@ -2,6 +2,10 @@
 #   ──► lint ──► build KnustBundle-X.Y.Z.zip (tools/knust-zip.sh) ──► release with notes from kimai/knust/CHANGELOG.md
 #   (the tag's section; the job fails without one), zip attached.
 #
+# Two jobs: "build" runs the repository's code and may only read; "publish" may write releases and
+# runs nothing but gh. Actions stand at a fixed commit, so their tag cannot be moved under us.
+# PHP is the one ubuntu-latest brings.
+#
 # GitHub only: GitHub is the public channel and the only one with release files. Gitea runs the
 # checks and gets the release without files (rule "Gitea prüft, GitHub veröffentlicht"); the job
 # condition keeps it off Gitea even where Gitea reads .github/workflows.
@@ -12,20 +16,14 @@ on:
     tags: ['knust-v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          coverage: none
-          tools: composer:v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check version
         run: |
@@ -56,10 +54,31 @@ jobs:
         # The tag's section in kimai/knust/CHANGELOG.md; no section, no release (tools/release-notes.sh).
         run: tools/release-notes.sh "$VERSION" kimai/knust/CHANGELOG.md > notes.md
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: |
+            ${{ env.ZIP }}
+            notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release
+
       - name: Publish on GitHub
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          VERSION="${GITHUB_REF_NAME#knust-v}"
+          ZIP="KnustBundle-$VERSION.zip"
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Knust $VERSION" --notes-file notes.md
           fi
