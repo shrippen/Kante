@@ -30,5 +30,5 @@ This is the one rule about GUIs that applies to **all** shrippen repositories. T
 
 - **"Generated" means taken over.** Changing how something looks is a change to Kante (then every project gets it), not to the project.
 - **Knust** stays a spinoff: it follows Kante's shapes, sizes, roles and motion where Kimai's own style allows and departs from them only to fit Kimai. Elements a Kimai plugin needs that Knust lacks are added to Knust. Where such an element would also help elsewhere, add it to Kante as well.
-- **Kante Gold** is not a spinoff: it lives in Kante (tokens, one block in `components.css`) like Kante Light, so Kintsugi gets every Kante change. Gold details that other projects could use (the seam, the thread) are plain Kante components.
+- **Kante Gold** is not a spinoff: it lives in Kante (tokens, `css/kante-gold.css`) like Kante Light, so Kintsugi gets every Kante change. Gold details that other projects could use (the seam, the thread) are plain Kante components.
 - **Checks.** `tools/check-tokens.py` fails on raw colours and fonts in the design system itself; projects should run the same idea over their own CSS and QML (no hex values outside vendored Kante files).

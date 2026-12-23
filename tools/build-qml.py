@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 from families import exposure, strips, themed
-from themes import dark, flat
+from themes import dark, flat, released
 
 KANTE = Path(__file__).resolve().parent.parent
 PALETTE = json.loads((KANTE / "tokens/palette.json").read_text())
@@ -77,6 +77,7 @@ def write_palette_module():
     shape = PALETTE["shape"]
     levels = PALETTE["levels"]
     typo = PALETTE["typography"]
+    motion = PALETTE["motion"]
     text = f"""{HEADER}
 pragma Singleton
 import QtQuick
@@ -87,7 +88,7 @@ import QtQuick
  * translucent or blurred platform ground shows through.
  */
 QtObject {{
-    readonly property string version: "{PALETTE['meta']['version']}"
+    readonly property string version: "{released()}"
 
     readonly property QtObject dark: QtObject {{
 {roles_block('dark')}
@@ -128,6 +129,12 @@ QtObject {{
     readonly property real levelEdge: {levels['edge']}
     readonly property real levelDone: {levels['done']}
     readonly property real levelDim: {levels['dim']}
+
+    // Motion: durations in ms, overshoot of Easing.OutBack.
+    readonly property int motionFast: {motion['fast']}
+    readonly property int motionBase: {motion['base']}
+    readonly property int motionSlow: {motion['slow']}
+    readonly property real motionOvershoot: {motion['overshoot']}
 
     // Type
     readonly property string headingFamily: "{typo['heading']}"
