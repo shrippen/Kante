@@ -31,7 +31,7 @@ VARIABLES = (KANTE / "tokens/variables.css").read_text()
 RENAME = {"bg-void": "void", "bg-hard": "hard", "bg-panel": "panel"}
 
 # Theme colours of the web that Knust has no use for
-WEB_ONLY = ("accent", "blue-hover")
+WEB_ONLY = re.compile(r"accent$|.*-hover$")
 
 # Roles that follow the theme through var(); taken from variables.css as they are
 ROLES = ["hl", "focus", "link", "info", "warn", "danger", "score",
@@ -67,7 +67,7 @@ def theme_colours(theme):
     # Leinen: its own steps and inks; the quiet neutrals (-n) are the dark ones
     if theme == "light":
         values.update(flat(PALETTE["light"]))
-    return [(n, v) for n, v in values.items() if n not in WEB_ONLY]
+    return [(n, v) for n, v in values.items() if not WEB_ONLY.match(n)]
 
 
 def scrim(theme):
