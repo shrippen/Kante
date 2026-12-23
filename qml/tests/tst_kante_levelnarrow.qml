@@ -108,6 +108,40 @@ TestCase {
         compare(m.Accessible.name, "Input level")
     }
 
+    function test_peakMoves_data() {
+        return [{ tag: "System", kind: KanteStyle.Kind.System }, { tag: "Kante", kind: KanteStyle.Kind.Kante }]
+    }
+
+    // A meter in use: the peak walks through every zone and back, without warnings, and shows
+    // what a new meter would.
+    function test_peakMoves(data) {
+        failOnWarning(/Binding loop/)
+        KanteStyle.kind = data.kind
+        const states = [{ peakDb: -12, clipped: false }, { peakDb: -2, clipped: false }, { peakDb: -2, clipped: true },
+                        { peakDb: -50, clipped: false }, { peakDb: -2, clipped: false }, { peakDb: -12, clipped: false },
+                        { peakDb: -50, clipped: false }]
+        const texts = m => labels(m).map(l => l.text).join(", ")
+        const used = createTemporaryObject(meterComponent, tc, { peakDb: -50 })
+
+        // 60..480, every pixel where labels come and go (140..210), else in steps: keeps it short.
+        for (let width = 60; width <= 480; width += width < 140 ? 10 : width < 210 ? 1 : 15) {
+            used.width = width
+            const fresh = {}
+            for (const state of states) {
+                used.peakDb = state.peakDb
+                used.clipped = state.clipped
+                const key = state.peakDb + " " + state.clipped
+                if (fresh[key] === undefined) {
+                    const m = meterComponent.createObject(tc, { width: width, peakDb: state.peakDb, clipped: state.clipped })
+                    fresh[key] = texts(m)
+                    m.destroy()
+                }
+                compare(texts(used), fresh[key], "width " + width + ", " + key)
+            }
+        }
+        KanteStyle.kind = KanteStyle.Kind.Kante
+    }
+
     function test_rightToLeft() {
         const holder = createTemporaryObject(mirroredComponent, tc, { width: 400, height: 100 })
         const m = holder.meter

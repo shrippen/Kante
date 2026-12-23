@@ -184,10 +184,6 @@ Item {
             return Math.max(0, Math.min(room - word.width, (meter.xOf(from) + meter.xOf(to) - word.width) / 2))
         }
         readonly property real end: start + word.width
-        function isClearOf(other) {
-            // Itself: `active` may name this label a moment before `on` does.
-            return other === zone || !other.shown || end + KanteStyle.unit(6) <= other.start || other.end + KanteStyle.unit(6) <= start
-        }
 
         x: start
         width: word.width
@@ -220,7 +216,24 @@ Item {
         y: track.y + track.height + KanteStyle.unit(6)
         width: meter.trackWidth
         height: zoneMetrics.height + KanteStyle.unit(4)
-        readonly property ZoneLabel active: quietZone.on ? quietZone : goodZone.on ? goodZone : loudZone
+        // Which of quiet, good, loud show. One binding over zone and places: labels that read
+        // each other's `shown` looped while the zone changed.
+        readonly property var fits: {
+            const labels = [quietZone, goodZone, loudZone]
+            const peak = meter.zone === "quiet" ? 0 : meter.zone === "good" ? 1 : 2
+            const gap = KanteStyle.unit(6)
+            const taken = [labels[peak]]
+            return labels.map((label, i) => {
+                if (i === peak) {
+                    return true
+                }
+                const clear = taken.every(o => label.end + gap <= o.start || o.end + gap <= label.start)
+                if (clear) {
+                    taken.push(label)
+                }
+                return clear
+            })
+        }
         TextMetrics { id: zoneMetrics; font: KanteStyle.labelFont(); text: "Ag" }
         ZoneLabel {
             id: quietZone
@@ -228,7 +241,7 @@ Item {
             to: meter.quietDb
             text: meter.quietText
             on: meter.zone === "quiet"
-            shown: on || isClearOf(zones.active)
+            shown: zones.fits[0]
         }
         ZoneLabel {
             id: goodZone
@@ -236,7 +249,7 @@ Item {
             to: meter.loudDb
             text: meter.goodText
             on: meter.zone === "good"
-            shown: on || (isClearOf(zones.active) && isClearOf(quietZone))
+            shown: zones.fits[1]
         }
         ZoneLabel {
             id: loudZone
@@ -244,7 +257,7 @@ Item {
             to: 0
             text: meter.loudText
             on: meter.zone === "loud" || meter.zone === "clip"
-            shown: on || (isClearOf(zones.active) && isClearOf(quietZone) && isClearOf(goodZone))
+            shown: zones.fits[2]
         }
     }
 
