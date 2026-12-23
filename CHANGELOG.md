@@ -13,6 +13,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 
 #### New
 - `KanteStyle.corners`: apps can end Kante's cut surfaces as a pixel stair on all four corners (`Stepped`) instead of the slant (`Cut`, the default, unchanged). Two steps of `KanteStyle.cornerStep`, one on a low surface; tabs only on top. `KanteOutline` gives the outline to a shape of the app's own. QML only.
+- Stepped corners reach the controls too: text fields, text area, combo, spin, date, time and search field, tag picker, segmented control, chip, `KanteMessage` and `KanteSteps`. `Cut` is unchanged. A stepped `KanteSpeechBubble` starts its tail clear of the corner stair, so a very small one is a little larger. QML only.
 - `KanteCalendarGrid.sweepable`: a drag over days picks a stretch, tinted meanwhile; `daysSwept(from, to)` comes on release, the earlier day first. A tap stays a tap, a finger still scrolls the page. Off by default.
 - Stripboard colours for a shooting schedule: INT/day white, EXT/day yellow, INT/night blue, EXT/night green as surfaces with two inks, as `KanteStyle.stripColor(name)`, `stripInk` and `stripInkDim`, and on the web as `data-strip` and `--strip-<name>`. Both inks read at 4.5:1 or more on all four in dark and light. Write INT/EXT and day/night on every strip.
 - `KanteTabBar.signs`: an optional list with a Component per tab (a `KanteGear`), drawn before the label like an icon, in the tab's ink. A tab icon needs an icon theme, which Android and Windows may lack; a drawn sign does not. Give such a tab an empty label and its name in `names`.
@@ -68,6 +69,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - Web: pages load less. `shrippen.css` is served without its comments (57 KB → 35 KB gzipped; the commented sources stay in `css/` and `tokens/`), and the offline fonts come as WOFF2 (960 KB → 118 KB for the four files; the TTF files stay as the fallback; Rajdhani as WOFF2 has no Devanagari). The line under the navigation that shows the scroll position no longer costs a layout per frame.
 
 #### Fixed
+- A disabled `KanteTile` and a disabled step of `KanteSteps` ignore the screen reader's press action. The badge of a `KantePath` node is read once. QML only.
 - An unpicked field of `KanteLevelPicker`, the dots of `KanteLevelDots` and the rest of a `KanteProgressBar` have an edge that reads at 3:1 (`KanteStyle.controlFrameColor`); before, they stood out at 1.4:1 or less and were hard to see in daylight. In System the keyboard focus reads at 3:1 as well (Breeze Light had 2.2:1).
 - A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the card draws its Shape as a layer on the software renderer.
 - `KanteDialog`: the buttons keep the dialog's padding below them also where the platform's button box sets a vertical padding of its own (Material, on Android); they stood on the lower edge.
@@ -84,6 +86,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 
 #### Neu
 - `KanteStyle.corners`: Apps können Kantes geschnittene Flächen an allen vier Ecken als Pixeltreppe enden lassen (`Stepped`) statt als Schräge (`Cut`, Vorgabe, unverändert). Zwei Stufen von `KanteStyle.cornerStep`, auf niedrigen Flächen eine; Reiter nur oben. `KanteOutline` gibt die Kontur an eigene Formen der App. Nur QML.
+- Die Pixeltreppe gilt jetzt auch für die Bedienelemente: Textfelder, Textbereich, Auswahl-, Zahlen-, Datums-, Zeit- und Suchfeld, Tag-Auswahl, Segmentschalter, Chip, `KanteMessage` und `KanteSteps`. `Cut` bleibt unverändert. Eine `KanteSpeechBubble` mit Treppen setzt den Zipfel deutlich hinter die Ecktreppe, eine sehr kleine wird dadurch etwas größer. Nur QML.
 - `KanteSpeechBubble`: eine Karte mit Zipfel zum Sprecher (`side` Left, Right, Top oder Bottom), für beliebigen Inhalt, nie breiter als der Platz, den sie bekommt. Der Zipfel folgt `KanteStyle.corners`. `KanteRubyText.lineWidth()` nennt die Breite von Rubytext in einer Zeile, damit er mit dem Platz wieder wächst. Nur QML.
 - `KantePictureTile`: eine wählbare Kachel aus gerahmtem Bild (2:1) mit Titel und kleiner Zeile darunter, auf Wunsch mit Marke, gedimmt für Geschlossenes. Der Rahmen folgt `KanteStyle.corners`. Nur QML.
 - `KantePill`: schmaler als ihr Text endet sie mit „…“ statt überzulaufen; `decorative` verbirgt sie vor Screenreadern, wo ihr Text schon gesagt wird. Nur QML.
@@ -138,6 +141,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - Web: Seiten laden weniger. `shrippen.css` wird ohne seine Kommentare ausgeliefert (57 KB → 35 KB gepackt; die kommentierten Quellen bleiben in `css/` und `tokens/`), und die Schriften für den Betrieb ohne Netz kommen als WOFF2 (960 KB → 118 KB für die vier Dateien; die TTF-Dateien bleiben als Ersatz; Rajdhani als WOFF2 enthält kein Devanagari). Der Strich unter der Navigation, der die Leseposition zeigt, kostet kein Layout je Bild mehr.
 
 #### Behoben
+- Eine deaktivierte `KanteTile` und ein deaktivierter Schritt von `KanteSteps` ignorieren die Drück-Aktion des Screenreaders. Die Marke eines `KantePath`-Knotens wird nur einmal vorgelesen. Nur QML.
 - Ein nicht gewähltes Feld von `KanteLevelPicker`, die Punkte von `KanteLevelDots` und der Rest eines `KanteProgressBar` haben eine Kante mit 3:1 Kontrast (`KanteStyle.controlFrameColor`); vorher hoben sie sich mit höchstens 1,4:1 ab und waren bei Tageslicht kaum zu sehen. In System ist auch der Tastaturfokus mit 3:1 zu sehen (Breeze hell hatte 2,2:1).
 - Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: die Karte zeichnet ihre Shape beim Software-Renderer als Ebene.
 - `KanteDialog`: Unter den Schaltflächen bleibt der Abstand des Dialogs auch dort, wo die Schaltflächenleiste der Plattform einen eigenen senkrechten Abstand setzt (Material, auf Android); sie standen auf der unteren Kante.

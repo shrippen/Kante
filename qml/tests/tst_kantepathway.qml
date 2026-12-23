@@ -147,4 +147,15 @@ TestCase {
         verify(!fold(p).visible)
         compare(p.connected, false)
     }
+
+    // The node's description says the badge; its pill must not say it again.
+    function test_aBadgeIsReadOnce() {
+        const path = createTemporaryQmlObject("import Kante; KantePath { "
+            + "model: [{ title: 'A', state: 'current', badge: '2 due' }] }", tc)
+        const texts = item => (item.text !== undefined && item.Accessible.name === "2 due" ? [item] : [])
+            .concat(...Array.from(item.children).map(texts))
+        const badge = texts(path).filter(t => t.font !== undefined)
+        verify(badge.length > 0)
+        verify(badge.every(t => t.Accessible.ignored), "the badge is read twice")
+    }
 }

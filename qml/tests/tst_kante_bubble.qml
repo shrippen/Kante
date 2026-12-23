@@ -116,14 +116,16 @@ TestCase {
         KanteStyle.corners = KanteStyle.Corners.Stepped
         const b = bubble("Left").inner
         const image = grabImage(b.parent)
-        const tip = pad + step
+        // Two steps of straight edge below the corner stair.
+        const start = 4 * step
+        const tip = start + step
         // Base column x = step..2 step spans four steps, the tip x = 0..step the middle two.
         compare(String(image.pixel(0, tip)), fill)
         compare(String(image.pixel(0, tip - 1)), ground)
-        compare(String(image.pixel(step, pad)), fill)
-        compare(String(image.pixel(step, pad - 1)), ground)
-        compare(String(image.pixel(step, pad + 4 * step - 1)), fill)
-        compare(String(image.pixel(step, pad + 4 * step)), ground)
+        compare(String(image.pixel(step, start)), fill)
+        compare(String(image.pixel(step, start - 1)), ground)
+        compare(String(image.pixel(step, start + 4 * step - 1)), fill)
+        compare(String(image.pixel(step, start + 4 * step)), ground)
         for (let x = 0; x < b.width; x++) {
             for (let y = 0; y < b.height; y++) {
                 const c = String(image.pixel(x, y))
@@ -236,5 +238,32 @@ TestCase {
             + "Item { implicitWidth: 80; implicitHeight: 30 } }")
         verify(box.inner.implicitHeight >= 50 + 2 * pad)
         compare(box.inner.implicitWidth, 80 + 2 * pad + 2 * step)
+    }
+
+    // A stepped tail stands clear of the corner stairs: straight edge between them, even on
+    // the lowest card.
+    function test_theTailClearsTheStairs_data() {
+        return [{ tag: "Left" }, { tag: "Right" }, { tag: "Top" }, { tag: "Bottom" }]
+    }
+
+    function test_theTailClearsTheStairs(d) {
+        KanteStyle.corners = KanteStyle.Corners.Stepped
+        const b = createTemporaryQmlObject("import QtQuick; import Kante; "
+            + "KanteSpeechBubble { side: KanteSpeechBubble.Side." + d.tag
+            + "; Item { implicitWidth: 6; implicitHeight: 6 } }", tc)
+        waitForRendering(b)
+        const reach = 2 * step, depth = 2 * step
+        const sideways = d.tag === "Left" || d.tag === "Right"
+        const along = p => sideways ? p.y : p.x
+        const length = sideways ? b.height : b.width
+        const edge = d.tag === "Left" ? depth : d.tag === "Right" ? b.width - depth
+            : d.tag === "Top" ? depth : b.height - depth
+        const away = p => sideways ? p.x : p.y
+        // The tail: every point beyond the card's edge.
+        const tail = b._outline().filter(p => d.tag === "Left" || d.tag === "Top" ? away(p) < edge : away(p) > edge)
+            .map(along)
+        verify(tail.length > 0)
+        verify(Math.min(...tail) - reach >= depth, "edge before the tail: " + (Math.min(...tail) - reach))
+        verify(length - reach - Math.max(...tail) >= step, "edge after the tail: " + (length - reach - Math.max(...tail)))
     }
 }

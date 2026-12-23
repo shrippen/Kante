@@ -365,4 +365,98 @@ TestCase {
         compare(points[0], Qt.point(3, 3 + 2 * s))
         compare(points[4], Qt.point(3 + 2 * s, 3))
     }
+
+    // Controls that are square with Cut: corner pixels of `inner` (or of its item `part`).
+    function test_boxes_data() {
+        return [
+            { tag: "textField", source: "KanteTextField { id: inner; width: 200 }" },
+            { tag: "textArea", source: "KanteTextArea { id: inner; width: 200 }" },
+            { tag: "comboBox", source: "KanteComboBox { id: inner; width: 200; model: ['Eins'] }" },
+            { tag: "spinBox", source: "KanteSpinBox { id: inner; width: 200 }" },
+            { tag: "dateField", source: "KanteDateField { id: inner; width: 200 }", part: "field" },
+            { tag: "tagPicker", source: "KanteTagPicker { id: inner; width: 200 }" },
+            { tag: "segmented first", source: "KanteSegmented { id: inner; model: ['Eins', 'Zwei'] }" },
+            { tag: "segmented last", source: "KanteSegmented { id: inner; model: ['Eins', 'Zwei']; currentIndex: 1 }" },
+            { tag: "message", source: "KanteMessage { id: inner; width: 280; text: 'Ja' }", bar: "left" },
+            { tag: "own message", source: "KanteMessage { id: inner; width: 280; from: KanteMessage.From.Own; text: 'Ja' }" },
+            { tag: "chip", source: "KanteChip { id: inner; text: 'Laut'; checkable: true }" },
+            { tag: "checked chip", source: "KanteChip { id: inner; text: 'Laut'; checkable: true; checked: true }" },
+            { tag: "steps", source: "KanteSteps { id: inner; width: 280; model: ['Eins'] }", part: "step" },
+            { tag: "vertical steps", source: "KanteSteps { id: inner; width: 280; orientation: Qt.Vertical; model: ['Eins'] }" },
+            { tag: "callout", source: "KanteCallout { id: inner; width: 280; text: 'Ja' }", cut: "topRight" }
+        ]
+    }
+
+    // The pixels at the four corners of `item`, and the size of `inner`.
+    function cornersOf(box, d) {
+        waitForRendering(box)
+        let item = box.inner
+        if (d.part === "field") {
+            item = findType(box.inner, "KanteTextField")
+        }
+        if (d.part === "step") {
+            item = findChild(box.inner, "step0")
+        }
+        const at = item.mapToItem(box, 0, 0)
+        const own = item === box.inner && d.tag.indexOf("message") >= 0
+        const left = at.x + (own ? item.children[0].x : 0)
+        const image = grabImage(box)
+        const right = at.x + item.width - 1, bottom = at.y + item.height - 1
+        return { size: [box.inner.implicitWidth, box.inner.implicitHeight, box.inner.width, box.inner.height],
+                 pixels: [[left, at.y], [right, at.y], [left, bottom], [right, bottom]]
+                     .map(p => String(image.pixel(p[0], p[1]))) }
+    }
+
+    function findType(item, name) {
+        if (String(item).indexOf(name) === 0) {
+            return item
+        }
+        for (const child of item.children) {
+            const found = findType(child, name)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    function test_boxes(d) {
+        const box = page(d.source)
+        KanteStyle.corners = KanteStyle.Corners.Cut
+        const cut = cornersOf(box, d)
+        KanteStyle.corners = KanteStyle.Corners.Stepped
+        const stepped = cornersOf(box, d)
+
+        // Cut: square, but for the callout's slant at the top right.
+        cut.pixels.forEach((c, i) => verify(d.cut && i === 1 ? c === ground : c !== ground, "cut corner " + i + ": " + c))
+        stepped.pixels.forEach((c, i) => compare(c, ground, "stepped corner " + i))
+        compare(stepped.size, cut.size)
+    }
+
+    function test_systemBoxesStaySquare() {
+        KanteStyle.kind = KanteStyle.Kind.System
+        const box = page("KanteSegmented { id: inner; model: ['Eins', 'Zwei'] }")
+        verify(cornersOf(box, { tag: "" }).pixels.every(c => c !== ground))
+    }
+
+    function test_theEndSegmentFillFollowsTheStairs() {
+        const s = KanteStyle.cornerStep
+        const box = page("KanteSegmented { id: inner; model: ['Eins', 'Zwei'] }")
+        const image = grabImage(box)
+        compare(String(image.pixel(2 * s + 1, 1)), String(KanteStyle.accentColor))
+        compare(String(image.pixel(1, 2 * s + 1)), String(KanteStyle.accentColor))
+        // The frame's own stair stays in its colour.
+        const frame = String(image.pixel(0, 2 * s + 1))
+        verify(frame !== String(KanteStyle.accentColor) && frame !== ground, frame)
+        verify(String(image.pixel(1, 1)) !== String(KanteStyle.accentColor))
+    }
+
+    function test_theSideBarEndsBetweenTheStairs() {
+        const s = KanteStyle.cornerStep
+        const box = page("KanteMessage { id: inner; width: 280; text: 'Ja' }")
+        const image = grabImage(box)
+        compare(String(image.pixel(0, 2 * s)), String(KanteStyle.infoColor))
+        compare(String(image.pixel(0, box.inner.height - 2 * s - 1)), String(KanteStyle.infoColor))
+        verify(String(image.pixel(s, s)) !== String(KanteStyle.infoColor))
+    }
 }
