@@ -17,18 +17,17 @@
 #      (tools/check-qml.sh)
 #   6. Kimai plugin kit: assets.html.twig from kit.css and kit/js, self test (kimai/kit/bin/lint.sh)
 #   7. Knust plugin zip: dist/KnustBundle-<version>.zip from the committed files (tools/knust-zip.sh, checked by tools/knust-zip.test.sh)
-#   8. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
-#   9. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
+#   8. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
-#  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
+#   9. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
 #      lets a mark stand over its edges (tools/check-overhang.py); nothing sticks out of a landing
 #      page from phone to laptop (tools/check-narrow.py)
-#  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
+#  10. Script speed: chart read-out, teleprinter and scroll meter under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright); transitions, moving and
 #      with reduced motion (tools/check-transitions.py); one action per behaviour of the script
 #      (tools/check-behaviour.py)
-#  12. Busy buttons keep their focus ring above the marching stripes, in four themes
+#  11. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 #
 # The last lines name what did not run, e.g. without Playwright, PHP, Node or qmltestrunner.
@@ -47,7 +46,6 @@ command -v /usr/lib/qt6/bin/qmltestrunner qmltestrunner-qt6 qmltestrunner >/dev/
 kimai/kit/bin/lint.sh
 command -v node >/dev/null || missing+=("Kimai kit scripts (no node)")
 tools/knust-zip.test.sh
-python3 .design-sync/make-bundle.py
 # -s keeps the venv's python link: resolved, it named the system Python, without Playwright
 KANTE_PY="${KANTE_PY:-$(realpath -ms ../shrippen.github.io/demo/tools/.venv/bin/python)}"
 if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
