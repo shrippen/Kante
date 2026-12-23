@@ -77,6 +77,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - Pages with many `KanteTile` or `KanteProgressBar` open faster: warning stripes and focus brackets are made when they show, not with every tile and bar. A tile takes half the time to create, a wide progress bar about a tenth.
 - Web: the chart read-out follows the pointer with a tenth of the work on long lines (1.4 ms a move → 0.1 ms with 9000 points), and pages with typewriter labels load without a layout per label.
 - Web: pages load less. `shrippen.css` is served without its comments (57 KB → 35 KB gzipped; the commented sources stay in `css/` and `tokens/`), and the offline fonts come as WOFF2 (960 KB → 118 KB for the four files; the TTF files stay as the fallback; Rajdhani as WOFF2 has no Devanagari). The line under the navigation that shows the scroll position no longer costs a layout per frame.
+- `KanteHeatGrid`, `KanteSongMap` and `KanteSearchCombo` scroll with Kante's bar instead of the platform style's: always in sight while there is more to see, the handle drags, a click on the track pages. A song map that scrolls is a few pixels higher; rows of the search list end before the bar.
 
 #### Fixed
 - Web: tabs that wrap into rows on a narrow screen mark only the selected tab; the yellow surface spanned every row.
@@ -165,6 +166,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - Seiten mit vielen `KanteTile` oder `KanteProgressBar` öffnen schneller: Warnstreifen und Fokusklammern entstehen erst, wenn sie zu sehen sind, nicht mit jeder Kachel und jedem Balken. Eine Kachel entsteht in der halben Zeit, ein breiter Fortschrittsbalken in etwa einem Zehntel.
 - Web: Die Ablesehilfe in Diagrammen folgt dem Zeiger bei langen Linien mit einem Zehntel der Arbeit (1,4 ms je Bewegung → 0,1 ms bei 9000 Punkten), und Seiten mit Schreibmaschinen-Beschriftungen laden ohne ein Layout je Beschriftung.
 - Web: Seiten laden weniger. `shrippen.css` wird ohne seine Kommentare ausgeliefert (57 KB → 35 KB gepackt; die kommentierten Quellen bleiben in `css/` und `tokens/`), und die Schriften für den Betrieb ohne Netz kommen als WOFF2 (960 KB → 118 KB für die vier Dateien; die TTF-Dateien bleiben als Ersatz; Rajdhani als WOFF2 enthält kein Devanagari). Der Strich unter der Navigation, der die Leseposition zeigt, kostet kein Layout je Bild mehr.
+- `KanteHeatGrid`, `KanteSongMap` und `KanteSearchCombo` scrollen mit Kantes Leiste statt mit der des Plattform-Stils: immer zu sehen, solange es mehr gibt, der Griff lässt sich ziehen, ein Klick auf die Bahn blättert. Eine Song-Übersicht, die scrollt, ist ein paar Pixel höher; die Zeilen der Suchliste enden vor der Leiste.
 
 #### Behoben
 - Web: Reiter, die auf schmalen Schirmen in mehrere Reihen umbrechen, markieren nur den gewählten; die gelbe Fläche ging über alle Reihen.
