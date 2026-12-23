@@ -89,6 +89,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - The bar of a `KanteCard` without a cut corner (System) ends with the card; it stood out by 4 px on the right.
 - Labels in capitals write "Größe" as "GRÖSSE", not "GRÖßE", which looked like "GRÖBE" in Kante's fonts. `KanteStyle.caps(text, font)` does it for section labels, buttons, tabs, headings, dialogs and the other components that draw capitals; screen readers keep the original text.
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
+- `KanteListRow`: a marker or trailing item higher than the row stuck out over its neighbours; the row is now as high as the item. `KanteSwitch`: a label longer than its room was cut with "…"; now it wraps.
 - `KanteScatterChart` loads on Qt 6.10 again: a name in it is a reserved word there. QML only.
 
 All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
@@ -174,6 +175,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - Der Balken einer `KanteCard` ohne geschnittene Ecke (System) endet mit der Karte; er ragte rechts 4 px hinaus.
 - Beschriftungen in Großbuchstaben schreiben „Größe“ als „GRÖSSE“, nicht „GRÖßE“, das in den Schriften von Kante wie „GRÖBE“ aussah. `KanteStyle.caps(text, font)` erledigt das für Abschnittsüberschriften, Schaltflächen, Reiter, Überschriften, Dialoge und die übrigen Komponenten, die Großbuchstaben zeichnen; Screenreader behalten den Originaltext.
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
+- `KanteListRow`: Ein Marker oder Trailing-Element, höher als die Zeile, ragte über die Nachbarn; jetzt ist die Zeile so hoch wie das Element. `KanteSwitch`: Eine Beschriftung, länger als ihr Platz, war mit „…“ abgeschnitten; jetzt bricht sie um.
 - `KanteScatterChart` lädt wieder mit Qt 6.10: ein Name darin ist dort ein reserviertes Wort. Nur QML.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
