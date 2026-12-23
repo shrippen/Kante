@@ -238,7 +238,7 @@ Item {
     Accessible.name: accessibleName
     Accessible.description: {
         let d = barText.arg(barList.length ? barList[currentBar].number : 1).arg(barList.length)
-        const part = barList.length ? barList[currentBar].part : ""
+        const part = frame.times.partOf(barList, currentBar)
         if (part !== "") {
             d += ", " + KanteStyle.partText.arg(part)
         }
@@ -380,7 +380,7 @@ Item {
         }
         // The part in effect: this bar's section or the last one before it (1.50).
         for (let p = 0; p < out.length; p++) {
-            out[p].part = out[p].section !== "" ? out[p].section : (p > 0 ? out[p - 1].part : "")
+            out[p].part = frame.times.partAt(out, p, out[p].section)
         }
         return out
     }
@@ -834,18 +834,9 @@ Item {
         interactive: false
         currentIndex: -1
         model: frame.lineModel
-        add: Transition {
-            enabled: KanteStyle.animate && staff.grown
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: KanteStyle.duration }
-        }
-        remove: Transition {
-            enabled: KanteStyle.animate && staff.grown
-            NumberAnimation { property: "opacity"; to: 0; duration: KanteStyle.durationFast }
-        }
-        displaced: Transition {
-            enabled: KanteStyle.animate && staff.grown
-            NumberAnimation { property: "y"; duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-        }
+        add: frame.lineAdd
+        remove: frame.lineRemove
+        displaced: frame.lineDisplaced
         delegate: Item {
             id: line
             required property int lineIndex

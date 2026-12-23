@@ -18,7 +18,8 @@ the module.
 | `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours; `tools/build-variables.py` fills them from the palette into `variables.css`. |
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
-| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts and loop split. |
+| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, line transitions and loop split. |
+| `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
@@ -93,6 +94,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
@@ -106,9 +108,8 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 - The bass and tablature staffs are still over 800 lines each, and `normalizeBars` and
   the note spelling in the bass staff are over the limits; the layout itself is already
   split into lines, beams, rests, chords and the rest (`AUDIT.md`, finding 9).
-- What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` keep their
-  own `barLabel` and note search (the same text as in `KanteStaffFrame`, which they do not
-  hold); `KanteBassStaff` and `KanteTabStaff` each have their own `computeLayout`,
+- What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` each keep the
+  search for the next note (`firstAtOrAfter`); `KanteBassStaff` and `KanteTabStaff` each have their own `computeLayout`,
   `normalizeBars`, `layoutBeams`, `layoutSections` and `xOf`, which differ in the notation
   (staff lines against strings, `sys` in the sections, other paddings).
 - Tests and gallery are filed by version number, not by component
