@@ -691,6 +691,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | `KanteKeyboard` | – | Piano keys `low`..`high`: `noteNames`, `middleCOctave`, `keyNames` CKeys / WhiteKeys / None, `markers` [{midi, role, label, cents}] (roles as fretboard, or note states); `interactive`: arrows, Home / End, Enter or click → `activated(midi)` (`focusKey`); `roleNames`, `markerText` |
 | `KanteNoteState` | – | State, cents and technique result per note, shared by the four views: `setNoteState()`, `setTechniqueResult()`, `resetStates()`, `revision`, `stateCounts`, `techniqueCounts`, `shownState(i, revision)`, `shownTechniqueResult()`, `techniqueSummary()`, `centsSuffix()`, for the lanes `firstAtOrAfter()`, `summary()`, `drawnNotes`; an app uses the views' functions |
 | `KanteLaneNote` | – | A note of the two lanes: its changed state, and whether its mark still moves |
+| `KanteTextFieldWithPopup` | – | A `KanteTextField` with a popup, for the date, time and search field: button inside it, Escape; the popup's place for date and time. Not for apps |
 | `KanteNoteWords` | – | Words of the views; set through `KanteStyle` |
 | `KanteBarTimes` | – | Bar start, number, part in effect, for lanes and staffs |
 | `KanteStaffFrame` | – | Room, line layouts, transitions, loop split and time lookups shared by the staffs |
