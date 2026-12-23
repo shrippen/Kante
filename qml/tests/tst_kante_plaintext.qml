@@ -168,6 +168,41 @@ TestCase {
         compare(createTemporaryObject(ownInField, tc).note.textFormat, Text.AutoText)
     }
 
+    Component { id: ownCheckText; QQC2.CheckBox { id: q; KantePlatformText { owner: q } } }
+    Component { id: ownRadioText; QQC2.RadioButton { id: r; KantePlatformText { owner: r } } }
+    Component { id: ownSwitch; KanteSwitch { property alias own: own; contentItem: Text { id: own } } }
+
+    // Fusion and Material draw these with a bare Text: also from no text to markup, and back.
+    function test_startsEmpty_data() {
+        const rows = []
+        const parts = { "switch": toggle, "check box": ownCheckText, "radio button": ownRadioText, "button": button, "tool button": toolButton }
+        for (const name in parts) {
+            for (const kind of [KanteStyle.Kind.System, KanteStyle.Kind.Kante]) {
+                rows.push({ tag: name + " " + kind, part: parts[name], kind: kind })
+            }
+        }
+        return rows
+    }
+
+    function test_startsEmpty(data) {
+        failOnWarning(/none\.png|Binding loop/)
+        KanteStyle.kind = data.kind
+        const item = createTemporaryObject(data.part, tc)
+        waitForRendering(item)
+        for (const text of [tc.markup, "", tc.markup]) {
+            item.text = text
+            wait(30)
+        }
+        KanteStyle.kind = KanteStyle.Kind.System
+    }
+
+    function test_ownSwitchText() {
+        const item = createTemporaryObject(ownSwitch, tc)
+        item.text = "Name"
+        item.own.text = "<b>Own</b>"
+        compare(item.own.textFormat, Text.AutoText)
+    }
+
     // Back from markup the label shows the new text; an exchanged one gets no markup back.
     function test_labelExchanged() {
         const item = createTemporaryObject(button, tc, { text: tc.markup })
