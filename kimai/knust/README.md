@@ -54,7 +54,7 @@ Container ─► KnustExtension::prepend
 
 ## Palette aus Kante
 
-Die Farben schreibt niemand in Knust von Hand. `./build.sh` im Repo-Wurzelverzeichnis erzeugt sie aus `tokens/palette.json`:
+Die Farben schreibt niemand in Knust von Hand, außer der Farbauswahl für Kimai (`DependencyInjection/KnustExtension.php`). `./build.sh` im Repo-Wurzelverzeichnis erzeugt sie aus `tokens/palette.json`:
 
 ```
 tokens/palette.json ─► ./build.sh (tools/build-knust.py) ─► docs/v1/knust-palette.css
@@ -65,7 +65,7 @@ kimai/knust/bin/check-palette.sh   keine Hex-Werte in knust.css, jedes --shr-* d
 ```
 
 Von Hand bleibt nur das Tabler-Mapping in `knust.css` (Abschnitt 3 ff.). Eine Farbe ändert sich in Kante, dann
-`./build.sh` und beides zusammen committen.
+`./build.sh` und beides zusammen committen; steht sie auch in der Farbauswahl, nennt sie der Build, bis sie dort nachgezogen ist.
 
 ## Abgleich mit Kante
 
