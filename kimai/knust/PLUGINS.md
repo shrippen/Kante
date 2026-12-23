@@ -40,6 +40,9 @@ Farben, Flächen, Rahmen, Ecken und Schriften kommen aus Tabler-Klassen (`bg-yel
 | `kpu-day` + `data-kpu-day="holiday absence weekend entity"`, `aria-current="date"`, `aria-selected` (Kit 0.7, `kit.calendar_day`) | Tag im Kalenderraster `kpu-days` | Mono; heute gelber Rahmen, Feiertag oranger, Abwesenheit cyan Balken, Wochenende abgesenkt, ausgewählt cyan getönt mit Rahmen, `entity` (Tag eines Plugin-Objekts, z. B. Drehtag) lila getönt (Kante `.cal`) |
 | `kpu-field-group` (+ `kpu-field-group-label`) (Kit 0.7, `kit.field_group`) | Formularzeilen eines Plugin-Objekts (z. B. Drehzettel-Felder) | lila Balken links, leichte lila Tönung, Beschriftung in Mono-Versalien lila (Kantes Farbe für Tags und Entitäten) |
 | `kpu-map-pin` (Kit 0.7, `kit.map_pin`, Leaflet-`divIcon`) | Kartenmarker | Quadrat in `--knust-map-marker` (cyan), Rand im Seitengrund (Kante `.map-pin`) |
+| `kpu-map-area` (Kit 0.10, `KimaiPluginUi.MapList`) | Fläche auf einer Karte | Kreis in der Farbe des Eintrags, sonst `--knust-map-marker`; Deckkraft aus `--knust-map-area-*` |
+| `kpu-split` (Kit 0.10, `kit.split`) | Liste neben Karte | Grundform des Kits, aktive Zeile in `--knust-tint-hl` |
+| `kpu-ink` (Kit 0.11, `kit.ink`) | Bild aus Tinte auf Papier (Unterschrift) | Grundform des Kits: dunkel umgekehrt |
 | `kpu-select` (Kit-Checkbox in einer Zeile) | Zeile ausgewählt | ganze Zeile cyan getönt mit Balken, wie `multiCheckbox` |
 
 - Die Kennzeichnung kommt **zusätzlich** zu den Tabler-Klassen: `class="bg-orange text-orange-fg kpu-tier" data-kpu-tier="2"`.
@@ -74,6 +77,7 @@ funktioniert:
 | `--knust-map-filter` | `none` | invertiert, warm | Kartenkacheln (Leaflet, OSM) |
 | `--knust-map-route` | Gelb `#fabd2f` | Gelb `#fabd2f` | Route/Spur auf einer Karte (Kante `--map-route`, ab 1.4) |
 | `--knust-map-marker` | Cyan `#0f6b66` | Cyan `#5ccfc4` | Marker auf einer Karte, wenn nicht `kpu-map-pin` (Kante `--map-marker`, ab 1.4) |
+| `--knust-map-area-fill`, `--knust-map-area-fill-active` | `.14`, `.36` | dito | Deckkraft einer Fläche auf der Karte, normal und hervorgehoben (ab 1.6) |
 | `--knust-focus`, `--knust-hl` | Cyan `#0f6b66` | Cyan `#5ccfc4` | Fokusring, aktuelle Auswahl (ab 1.3) |
 | `--knust-cyan-tint` | `#d9ebe4` | `#1e2b2a` | Grund einer ausgewählten Zeile, eines fokussierten Felds |
 | `--knust-warn` | Orange | Orange | Warnhinweis (Callout, Banner); Tablers `warning` bleibt gelb |

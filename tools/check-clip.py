@@ -18,15 +18,14 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from variants import VARIANTS
+
 KANTE = Path(__file__).resolve().parent.parent
 FIXTURE = KANTE / "tools/clip-fixture.html"
 EXPECTED = KANTE / "tools/clip-expected.json"
 DEFAULT_CSS = "docs/v1/shrippen.css"
 WIDTHS = (1200, 390)
 SETTLE_MS = 300
-
-# Root attributes per variant: (data-theme, data-kante)
-VARIANTS = {"dark": (None, None), "leinen": ("light", None), "kante-light": (None, "light"), "gold": ("dark", "gold")}
 
 STILL = "*,*::before,*::after{transition:none!important;animation:none!important}"
 SET_VARIANT = """([t, k]) => { const r = document.documentElement;

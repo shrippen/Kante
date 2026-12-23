@@ -14,11 +14,12 @@ Gemeinsamer UI-Leitfaden und kleines UI-Kit für die Kimai-2.67-Plugins **Drehze
 kit/templates/_kit/macros.html.twig   Makros: period_nav, kpi_bar, status_badge, group_header, empty_state,
                                       result_callout(s), context_line, bulk_bar, bulk_checkbox, bulk_select_all,
                                       bulk_select_group, mark, delta, setting, chip_pick, fold, modebar, hint_card, update_hint,
-                                      calendar_day, map_pin
+                                      calendar_day, map_pin, split, ink
 kit/templates/_kit/assets.html.twig   CSS + JS inline (generiert aus kit/css und kit/js)
 kit/css/kit.css                       Klassen .kpu-*, nur var(--tblr-…)
 kit/js/kit.js                         window.KimaiPluginUi: Sammelauswahl (auch je Gruppe), Sofort-Aktionen
                                       (data-kpu-post), Rückgängig-Toast, Events kpu:selection-change u. a.
+kit/js/map-list.js                    KimaiPluginUi.MapList: Flächen auf einer Leaflet-Karte, verknüpft mit der Liste daneben
 kit/translations/kpu.{de,en}.xlf      Übersetzungsdomain "kpu"
 bin/sync.sh                           Kit in ein Plugin kopieren
 bin/build-assets.sh                   assets.html.twig neu erzeugen
@@ -156,6 +157,8 @@ für die Knust noch keine Kennzeichnung hatte:
 <div class="kpu-days">{{ kit.calendar_day(3, {holiday: true, label: 'Tag der Deutschen Einheit', weekend: true}) }}…</div>
 {% set fields %}{{ form_row(form.drehzettel) }}{% endset %}{{ kit.field_group('Drehzettel', fields) }}
 {{ kit.map_pin('Studio Adlershof') }}   {# Leaflet: L.divIcon({className: 'kpu-map-pin', iconSize: [14, 14]}) #}
+{{ kit.ink(signature, 'Unterschrift') }}   {# 0.11: im Dunkelmodus umgekehrt #}
+{{ kit.split(list, map) }}   {# 0.10: Liste neben Karte; Skript: new KimaiPluginUi.MapList(map, items) #}
 ```
 
 0.7 ergänzt Polarität an `delta`, den Kalendertag (`calendar_day`, wie Kantes `.cal`), den eckigen Kartenmarker

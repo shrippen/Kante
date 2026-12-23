@@ -11,19 +11,13 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from variants import VARIANTS
+
 KANTE = Path(__file__).resolve().parent.parent
 PAGE = (KANTE / "tools/specimen.html").as_uri()
 OUT = KANTE / "dist/specimen"
 WIDTHS = (1200, 390)
 FONT_WAIT_MS = 400
-
-# Root attributes per variant: (data-theme, data-kante)
-VARIANTS = {
-    "dark": (None, None),
-    "leinen": ("light", None),
-    "kante-light": (None, "light"),
-    "gold": ("dark", "gold"),
-}
 
 
 def shoot(browser, name, attrs, width):
