@@ -79,6 +79,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 
 #### Fixed
 - Web: tabs that wrap into rows on a narrow screen mark only the selected tab; the yellow surface spanned every row.
+- Web: on tablets and small laptops the last menu entries and the language switch of a landing page were cut off when the menu did not fit; it now scrolls in its row, and the switch stays in view. On phones long paths and addresses wrap instead of being cut.
 - A disabled `KanteTile` and a disabled step of `KanteSteps` ignore the screen reader's press action. The badge of a `KantePath` node is read once. QML only.
 - An unpicked field of `KanteLevelPicker`, the dots of `KanteLevelDots` and the rest of a `KanteProgressBar` have an edge that reads at 3:1 (`KanteStyle.controlFrameColor`); before, they stood out at 1.4:1 or less and were hard to see in daylight. In System the keyboard focus reads at 3:1 as well (Breeze Light had 2.2:1).
 - A `KanteCard` in a `KanteScrollArea` no longer draws over what lies below the area when the renderer ignores the clip of a Shape: the card draws its Shape as a layer on the software renderer.
@@ -162,6 +163,7 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 
 #### Behoben
 - Web: Reiter, die auf schmalen Schirmen in mehrere Reihen umbrechen, markieren nur den gewählten; die gelbe Fläche ging über alle Reihen.
+- Web: Auf Tablets und kleinen Laptops waren die letzten Menüpunkte und der Sprachumschalter einer Landing Page abgeschnitten, wenn das Menü nicht passte; jetzt scrollt es in seiner Zeile, und der Umschalter bleibt sichtbar. Auf Handys brechen lange Pfade und Adressen um, statt abgeschnitten zu werden.
 - Eine deaktivierte `KanteTile` und ein deaktivierter Schritt von `KanteSteps` ignorieren die Drück-Aktion des Screenreaders. Die Marke eines `KantePath`-Knotens wird nur einmal vorgelesen. Nur QML.
 - Ein nicht gewähltes Feld von `KanteLevelPicker`, die Punkte von `KanteLevelDots` und der Rest eines `KanteProgressBar` haben eine Kante mit 3:1 Kontrast (`KanteStyle.controlFrameColor`); vorher hoben sie sich mit höchstens 1,4:1 ab und waren bei Tageslicht kaum zu sehen. In System ist auch der Tastaturfokus mit 3:1 zu sehen (Breeze hell hatte 2,2:1).
 - Eine `KanteCard` in einer `KanteScrollArea` zeichnet nicht mehr über das, was unter dem Bereich liegt, wenn der Renderer den Zuschnitt einer Shape ignoriert: die Karte zeichnet ihre Shape beim Software-Renderer als Ebene.

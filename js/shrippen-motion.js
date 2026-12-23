@@ -112,6 +112,8 @@
       if (!cur) { ind.style.opacity = 0; return; }
       ind.style.opacity = 1;
       ind.style.transform = 'translate(' + cur.offsetLeft + 'px,' + (cur.offsetTop + cur.offsetHeight) + 'px) scaleX(' + cur.offsetWidth + ')';
+      // A menu wider than its row: bring the entry to its middle.
+      box.scrollTo({ left: cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2, behavior: d.documentElement.classList.contains('motion') ? 'smooth' : 'auto' });
     };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -127,8 +129,9 @@
       place();
     }, { rootMargin: READ_LINE });
     links.forEach(function (a) { io.observe(d.getElementById(a.hash.slice(1))); });
-    // The language switch and a late font change the widths.
+    // The language switch, a late font and the window change the widths.
     var ro = new ResizeObserver(place);
+    ro.observe(box);
     links.forEach(function (a) { ro.observe(a); });
   }
 

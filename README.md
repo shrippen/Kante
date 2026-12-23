@@ -266,6 +266,7 @@ Every landing page imports these variables (or copies them):
 | Tab panel | `[role="tab"][aria-controls]` in `.tabs` | the panel comes from the side its tab lies on |
 | Page to page | every page with `body > .nav` that links Kante, on the same origin | the nav stands, the rest changes (`@view-transition`, type `kante-page`) |
 | Section being read | links to `#sections` in `.nav-links` | a line glides under the link, which gets `aria-current="location"`; shown without motion too |
+| Menu wider than its row | `.nav-links` with `.lang` in it (every landing page), no `.menu` inside | from 641 px on it scrolls in itself: the entry being read comes to the middle, the language switch stays in view at the end |
 | Charts draw themselves | `svg.chart` in the page at load: `.line` and `.bar` | once, when scrolled into view; charts and data that come later stand at once |
 | Small answers | `.copy-btn` (a tick), `.table` rows under the pointer (cyan stripe), `.progress-bar > i` (glides to its value), `aria-invalid="true"` and `.field-hint.is-error` (one nudge) | automatic |
 | Title and headings | `.hero h1` is cut open once at load; `.section h2` has a line that grows in | automatic |
