@@ -151,12 +151,17 @@ def copy(page, js):
     return ""
 
 
-def drag(page, x, y):
-    """Drag the middle point to the values x, y."""
+def glide(page, x, y, at_point=lambda: None):
+    """Move the mouse from the middle point to the values x, y; at_point runs on the point."""
     box = page.locator("svg.curve").bounding_box()
     page.locator(".pt").nth(1).hover()
-    page.mouse.down()
+    at_point()
     page.mouse.move(box["x"] + x / 100 * box["width"], box["y"] + (100 - y) / 100 * box["height"], steps=4)
+
+
+def drag(page, x, y):
+    """Drag the middle point to the values x, y."""
+    glide(page, x, y, page.mouse.down)
     page.mouse.up()
 
 
@@ -173,7 +178,7 @@ def curve(page, js):
     page.keyboard.press("ArrowLeft")
     page.keyboard.press("ArrowDown")
     expect(page, POINT, "the arrow keys did not move the point to 70, 75", [70, 75])
-    page.mouse.move(5, 500)
+    glide(page, 55, 60)
     expect(page, POINT, "the point followed the released pointer", [70, 75])
     return ""
 
