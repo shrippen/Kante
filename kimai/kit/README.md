@@ -19,6 +19,7 @@ kit/templates/_kit/assets.html.twig   CSS + JS inline (generiert aus kit/css und
 kit/css/kit.css                       Klassen .kpu-*, nur var(--tblr-…)
 kit/js/kit.js                         window.KimaiPluginUi: Sammelauswahl (auch je Gruppe), Sofort-Aktionen
                                       (data-kpu-post), Rückgängig-Toast, Events kpu:selection-change u. a.
+kit/js/update-check.js                Update-Hinweis (kit.update_hint), compareVersions(), checkUpdates()
 kit/js/map-list.js                    KimaiPluginUi.MapList: Flächen auf einer Leaflet-Karte, verknüpft mit der Liste daneben
 kit/translations/kpu.{de,en}.xlf      Übersetzungsdomain "kpu"
 bin/sync.sh                           Kit in ein Plugin kopieren
