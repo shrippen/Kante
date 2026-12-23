@@ -324,7 +324,24 @@ Item {
     }
 
     // ── Time ─────────────────────────────────────────────────────────
+    /**
+     * The bars with their signatures and `end`, up to the last note: bars for notes past the
+     * given ones are added, each as long as the last.
+     */
     function normalizeBars(list, ns, rs, fifths) {
+        const out = readBars(list, fifths)
+        const spq = guessTempo(ns)
+        const lastEnd = lastSound(ns, rs, spq)
+        fillBars(out, spq, lastEnd)
+
+        // The part in effect: this bar's section or the last one before it (1.50).
+        for (let p = 0; p < out.length; p++) {
+            out[p].part = frame.times.partAt(out, p, out[p].section)
+        }
+        return frame.joinedEnd(out, list ? list.length : 0, ns, rs, lastEnd)
+    }
+    /** The given bars without `end`; one 4/4 bar at 0 when none are given. */
+    function readBars(list, fifths) {
         var out = [], num = 4, den = 4
         var key = clampKey(fifths)
         for (var i = 0; list && i < list.length; i++) {
@@ -335,56 +352,70 @@ Item {
                 den = Number(o.denominator)
                 changed = true
             }
-            // Key from this bar on (keyFifths, or key_fifths as a Rust or Python app names it).
             var fromKey = key
-            var k = o.keyFifths !== undefined ? o.keyFifths : o.key_fifths
-            if (k !== undefined && k !== null && k !== "" && !isNaN(Number(k))) {
-                key = clampKey(k)
-            }
+            key = keyFrom(o, fromKey)
             out.push({ time: Number(o.time) || 0, num: num, den: den, changed: changed,
                        key: key, fromKey: fromKey, keyChanged: i > 0 && key !== fromKey,
                        chord: o.chord !== undefined && o.chord !== null ? String(o.chord) : "",
                        number: frame.barLabel(o, i), section: KanteStyle.rehearsalText(o.section), part: "" })
         }
-        // Seconds per quarter, from the notes (median of time step / beats): sizes a bar
-        // when none or only the start of the last one is given.
-        var lastEnd = 0, steps = []
-        for (var k = 0; ns && k < ns.length; k++) {
-            var b = Number(ns[k].beats) || 0
-            if (k + 1 < ns.length && b > 0 && Number(ns[k + 1].time) > Number(ns[k].time)) {
-                steps.push((Number(ns[k + 1].time) - Number(ns[k].time)) / b)
-            }
-        }
-        steps.sort(function (a, b) { return a - b })
-        var spq = steps.length ? steps[Math.floor(steps.length / 2)] : 0.5
-        for (var k2 = 0; ns && k2 < ns.length; k2++) lastEnd = Math.max(lastEnd, Number(ns[k2].time) + (Number(ns[k2].beats) || 0) * spq)
-        for (var r = 0; rs && r < rs.length; r++) lastEnd = Math.max(lastEnd, Number(rs[r].time) + (Number(rs[r].beats) || 0) * spq)
         if (out.length === 0) {
             out.push({ time: 0, num: 4, den: 4, changed: true, key: key, fromKey: key, keyChanged: false, chord: "", number: "1",
                        section: "", part: "" })
         }
-        for (var j = 0; j < out.length; j++) {
-            if (j + 1 < out.length) {
-                out[j].end = out[j + 1].time
-            } else {
-                var len = j > 0 ? out[j].time - out[j - 1].time : out[j].num * 4 / out[j].den * spq
-                out[j].end = out[j].time + len
-                // More notes after the last given bar: add bars of the same length.
-                while (out[out.length - 1].end < lastEnd - 1e-3 && len > 0) {
-                    var prev = out[out.length - 1]
-                    out.push({ time: prev.end, end: prev.end + len, num: prev.num, den: prev.den, changed: false,
-                               key: prev.key, fromKey: prev.key, keyChanged: false, chord: "",
-                               number: isNaN(Number(prev.number)) ? String(out.length + 1) : String(Number(prev.number) + 1),
-                               section: "", part: "" })
-                }
-                break
+        return out
+    }
+    /** The key from bar `o` on (keyFifths, or key_fifths as a Rust or Python app names it), else `key`. */
+    function keyFrom(o, key) {
+        const k = o.keyFifths !== undefined ? o.keyFifths : o.key_fifths
+        if (k === undefined || k === null || k === "" || isNaN(Number(k))) {
+            return key
+        }
+        return clampKey(k)
+    }
+    /**
+     * Seconds per quarter, from the notes (median of time step / beats; 0.5 without): sizes a
+     * bar when none or only the start of the last one is given.
+     */
+    function guessTempo(ns) {
+        const steps = []
+        for (let k = 0; ns && k + 1 < ns.length; k++) {
+            const beats = Number(ns[k].beats) || 0
+            if (beats > 0 && Number(ns[k + 1].time) > Number(ns[k].time)) {
+                steps.push((Number(ns[k + 1].time) - Number(ns[k].time)) / beats)
             }
         }
-        // The part in effect: this bar's section or the last one before it (1.50).
-        for (let p = 0; p < out.length; p++) {
-            out[p].part = frame.times.partAt(out, p, out[p].section)
+        steps.sort(function (a, b) { return a - b })
+        return steps.length ? steps[Math.floor(steps.length / 2)] : 0.5
+    }
+    /** When the last note or rest ends, at `spq` seconds per quarter. */
+    function lastSound(ns, rs, spq) {
+        let end = 0
+        for (let k = 0; ns && k < ns.length; k++) {
+            end = Math.max(end, Number(ns[k].time) + (Number(ns[k].beats) || 0) * spq)
         }
-        return frame.joinedEnd(out, list ? list.length : 0, ns, rs, lastEnd)
+        for (let r = 0; rs && r < rs.length; r++) {
+            end = Math.max(end, Number(rs[r].time) + (Number(rs[r].beats) || 0) * spq)
+        }
+        return end
+    }
+    /** Sets each bar's `end` and adds bars of the last one's length until `lastEnd`. */
+    function fillBars(bars, spq, lastEnd) {
+        const given = bars.length
+        for (let j = 0; j + 1 < given; j++) {
+            bars[j].end = bars[j + 1].time
+        }
+
+        const last = bars[given - 1]
+        const len = given > 1 ? last.time - bars[given - 2].time : last.num * 4 / last.den * spq
+        last.end = last.time + len
+        while (len > 0 && bars[bars.length - 1].end < lastEnd - 1e-3) {
+            const prev = bars[bars.length - 1]
+            bars.push({ time: prev.end, end: prev.end + len, num: prev.num, den: prev.den, changed: false,
+                        key: prev.key, fromKey: prev.key, keyChanged: false, chord: "",
+                        number: isNaN(Number(prev.number)) ? String(bars.length + 1) : String(Number(prev.number) + 1),
+                        section: "", part: "" })
+        }
     }
     function clampKey(k) {
         return Math.max(-7, Math.min(7, Math.round(Number(k) || 0)))
