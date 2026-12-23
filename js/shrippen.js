@@ -424,7 +424,7 @@
       var dx = from.left - to.left, dy = from.top - to.top;
       if (!dx && !dy) return;
       el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
-                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() });
+                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() || 'ease' });
     };
     return K;
   }

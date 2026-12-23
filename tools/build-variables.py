@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Generates tokens/variables.css (the web's custom properties) from tokens/palette.json.
 
-  tokens/variables.src.css   hand-written: roles, tints, sizes, motion, type; every colour
-                             value is a placeholder {{theme.name}}
+  tokens/variables.src.css   hand-written: roles, tints, sizes, type; every colour, duration
+                             and curve is a placeholder {{theme.name}}
   tokens/variables.css       generated: the placeholders replaced by the palette's values
 
 Themes: dark, light (Leinen), kanteLight, kanteLightDark (Kante Light under
 prefers-color-scheme: dark), gold. The name is the custom property's name without "--".
 A line {{theme.family-*}} becomes one property per colour of a family (rev, rev-dark, strip).
 
-Edit the colours in tokens/palette.json, the rest in tokens/variables.src.css; never
+Edit colours and motion values in tokens/palette.json, the rest in tokens/variables.src.css; never
 tokens/variables.css. Usage: python3 tools/build-variables.py   (build.sh runs it)
 """
 import json

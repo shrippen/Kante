@@ -424,7 +424,7 @@
       var dx = from.left - to.left, dy = from.top - to.top;
       if (!dx && !dy) return;
       el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
-                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() });
+                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() || 'ease' });
     };
     return K;
   }
@@ -584,7 +584,7 @@
   var LEAVE_MS = 160, GLIDE_MS = 240, wipes = 0;
 
   // From the theme that is on
-  function easeOut() { return getComputedStyle(h).getPropertyValue('--ease-out').trim(); }
+  function easeOut() { return getComputedStyle(h).getPropertyValue('--ease-out').trim() || 'ease'; }
 
   function moving() { return h.classList.contains('motion'); }
 
