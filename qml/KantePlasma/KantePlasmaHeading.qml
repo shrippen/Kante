@@ -13,6 +13,7 @@ import "../Kante"
  */
 PlasmaExtras.Heading {
     id: control
+    textFormat: Text.PlainText
 
     readonly property bool sectionLabel: level >= 4
     /** The view's own title (app or popup name): uppercase Rajdhani in Kante Light too. */
@@ -24,6 +25,7 @@ PlasmaExtras.Heading {
     // and color stay untouched, so switching back to System restores them exactly.
     PlasmaComponents3.Label {
         id: kanteText
+        textFormat: Text.PlainText
         visible: control.kanteDrawn
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter

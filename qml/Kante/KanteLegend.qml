@@ -129,7 +129,7 @@ Flow {
                     framed: true
                 }
             }
-            Text {
+            KanteText {
                 anchors.verticalCenter: parent.verticalCenter
                 width: legend.width > 0 ? Math.min(implicitWidth, legend.width - key.width - item.spacing) : implicitWidth
                 wrapMode: Text.Wrap

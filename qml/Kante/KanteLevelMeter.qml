@@ -56,14 +56,14 @@ Item {
         id: head
         width: meter.width
         height: Math.max(titleText.height, valueText.height)
-        Text {
+        KanteText {
             id: titleText
             text: KanteStyle.caps(meter.title, font)
             Accessible.name: meter.title
             color: KanteStyle.mutedTextColor
             font: KanteStyle.labelFont()
         }
-        Text {
+        KanteText {
             id: valueText
             anchors.right: parent.right
             objectName: "levelValue"
@@ -134,7 +134,7 @@ Item {
                 noteState: "wrong"
                 color: KanteStyle.onStateColor
             }
-            Text {
+            KanteText {
                 text: KanteStyle.caps(meter.clipText, font)
                 Accessible.name: meter.clipText
                 color: meter.clipped ? KanteStyle.onStateColor : KanteStyle.disabledTextColor
@@ -162,7 +162,7 @@ Item {
                 x: meter.xOf(modelData.from)
                 width: meter.xOf(modelData.to) - x
                 height: zones.height
-                Text {
+                KanteText {
                     id: zl
                     // Centred on the zone, kept inside the track (the loud zone is narrow).
                     x: Math.max(-parent.x, Math.min(meter.trackWidth - parent.x - width, (parent.width - width) / 2))
