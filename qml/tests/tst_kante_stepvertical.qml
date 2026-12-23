@@ -181,7 +181,7 @@ TestCase {
 
     function test_statesAndOutline() {
         const s = make({ current: 2, skipped: [1], errors: [3], reached: [] })
-        const names = ["erledigt", "übersprungen", "aktuell", "Fehler"]
+        const names = ["done", "skipped", "current", "error"]
         for (let i = 0; i < 4; i++) {
             verify(step(s, i).Accessible.name.endsWith(names[i]), step(s, i).Accessible.name)
             const frame = [].slice.call(step(s, i).children).find(c => c.radius !== undefined && c.border.width === 2)

@@ -110,7 +110,7 @@ TestCase {
         const t = make()
         compare(t.line, t.hints[0])
         t.mode = KanteTalkButton.Mode.Toggle
-        compare(t.line, "Leertaste")
+        compare(t.line, "Space")
         t.hint = "1,2 s"
         compare(t.line, "1,2 s")
     }

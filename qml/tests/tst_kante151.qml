@@ -617,7 +617,7 @@ TestCase {
             }
         }
         walk(hist)
-        compare(names, ["−20 bis −10 ms: 0 Noten", "−10 bis 0 ms: 3 Noten", "0 bis +10 ms: 1 Noten"])
+        compare(names, ["−20 to −10 ms: 0 notes", "−10 to 0 ms: 3 notes", "0 to +10 ms: 1 notes"])
 
         // App-translated words.
         hist.binText = "%1 to %2 %3: %4"

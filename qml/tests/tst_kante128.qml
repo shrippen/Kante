@@ -133,7 +133,7 @@ TestCase {
             KanteStyle.kind = kinds[k]
             var t = createTemporaryObject(tipComponent, stage())
             compare(t.text, "?")
-            compare(t.Accessible.name, "Hilfe zu Latenz")
+            compare(t.Accessible.name, "Help for Latenz")
             compare(t.Accessible.description, "Zeit vom Anschlag bis zum Ton.")
             compare(t.QQC2.ToolTip.text, "Zeit vom Anschlag bis zum Ton.")
             t.accessibleName = "Help on latency"
@@ -328,7 +328,7 @@ TestCase {
         var heads = s.layout.heads.filter(function (h) { return h.number !== undefined })
         compare(heads.map(function (h) { return h.number }).join(","), "5,6,5,6")
         s.position = 4.5
-        verify(s.Accessible.description.indexOf("Takt 5 von 4") === 0, s.Accessible.description)
+        verify(s.Accessible.description.indexOf("Bar 5 of 4") === 0, s.Accessible.description)
         s.bars = [0, 2, { time: 4 }, 6]
         heads = s.layout.heads.filter(function (h) { return h.number !== undefined })
         compare(heads.map(function (h) { return h.number }).join(","), "1,2,3,4", "without number: index + 1")

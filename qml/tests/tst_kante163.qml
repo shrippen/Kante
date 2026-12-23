@@ -211,11 +211,11 @@ TestCase {
 
     function test_legend() {
         const g = make()
-        compare(g.legendModel.map(e => e.text), ["0 %", "25 %", "50 %", "75 %", "100 %", "– Keine Daten"])
+        compare(g.legendModel.map(e => e.text), ["0 %", "25 %", "50 %", "75 %", "100 %", "– No data"])
         verify(g.hasEmpty)
         const legend = named(g, "kanteHeatLegend")[0]
         const keys = named(g, "kanteHeatLegendKeys")[0]
-        verify(findAll(keys, c => c.Accessible.name === "– Keine Daten").length === 1, "screen readers hear each key")
+        verify(findAll(keys, c => c.Accessible.name === "– No data").length === 1, "screen readers hear each key")
         g.legendLabels = ["wenig", undefined, undefined, undefined, "viel"]
         compare(g.legendModel[4].text, "viel")
         compare(g.legendModel[1].text, "25 %", "an undefined label keeps the value")
@@ -707,10 +707,10 @@ TestCase {
         const g = make()
         g.cells = [[0, 0, 0], [0, 0, 0]]
         compare(g.levelAt(0, 0), 0)
-        compare(g.legendModel.map(e => e.text), ["0 %", "– Keine Daten"])
+        compare(g.legendModel.map(e => e.text), ["0 %", "– No data"])
         g.cells = [[5, 5], [5, 5]]
         compare(g.levelAt(1, 1), 0)
-        compare(g.legendModel.map(e => e.text), ["5 %", "– Keine Daten"])
+        compare(g.legendModel.map(e => e.text), ["5 %", "– No data"])
     }
 
     // The app sets the current cell onto a gap while a cell has the focus: a drawn cell takes it.

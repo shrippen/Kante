@@ -5,12 +5,15 @@
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
 #      generated from tokens/palette.json (tools/build-qml.py); the shaders qml/Kante/*.frag.qsb from
-#      their .frag files when qsb is installed (tools/build-shaders.sh)
+#      their .frag files when qsb is installed (tools/build-shaders.sh); the German words
+#      qml/Kante/i18n/kante_de.ts and .qm when lupdate and lrelease are (tools/build-words.sh)
 #   3. Knust palette: docs/v1/knust-palette.css (--shr-* for the Kimai theme), copied unchanged
 #      into kimai/knust/Resources/public/css/ (tools/build-knust.py)
 #   4. Token check: no raw colours or fonts outside tokens/, variables.css is current with palette.json
 #      (tools/check-tokens.py); endless animations on the compositor only (tools/check-motion.py); the landing pages' release lists (tools/check-changes.py); the structure limits (tools/structure-check.py); Knust's palette check (kimai/knust/bin/check-palette.sh), Knust test (kimai/knust/tests/assets.php)
-#   5. QML module test: qml/tests, if qmltestrunner is installed (tools/check-qml.sh)
+#   5. Built-in texts: English, in qsTr(), with German words (tools/check-words.py); QML module
+#      test: qml/tests, and qml/tests-de with kante_de.qm, if qmltestrunner is installed
+#      (tools/check-qml.sh)
 #   6. Kimai plugin kit: assets.html.twig from kit.css and kit/js, self test (kimai/kit/bin/lint.sh)
 #   7. Knust plugin zip: dist/KnustBundle-<version>.zip from the committed files (tools/knust-zip.sh, checked by tools/knust-zip.test.sh)
 #   8. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)

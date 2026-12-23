@@ -72,9 +72,9 @@ TestCase {
 
     function test_heardLineOffersActionWhenUnsure() {
         var l = createTemporaryObject(heardComponent, stage(), { text: "ふくろ(?)いりません" })
-        verify(l.Accessible.name.indexOf("gehört als") === 0)
+        verify(l.Accessible.name.indexOf("heard as") === 0)
         l.unsure = true
-        verify(l.Accessible.name.indexOf("unsicher") === 0)
+        verify(l.Accessible.name.indexOf("unsure") === 0)
         spy.clear(); spy.signalName = ""; spy.target = l; spy.signalName = "misheard"
         // The action is the last Text; tap it.
         var texts = []
@@ -93,10 +93,10 @@ TestCase {
         b.talkEnded.connect(function () { ended++; b.talkState = KanteTalkButton.State.Thinking })
         mousePress(b)
         compare(started, 1)
-        compare(b.title, "Hört zu")
+        compare(b.title, "Listening")
         mouseRelease(b)
         compare(ended, 1)
-        compare(b.Accessible.name, "Denkt nach")
+        compare(b.Accessible.name, "Thinking")
         // Thinking takes no action.
         mouseClick(b)
         compare(started, 1)
@@ -117,8 +117,8 @@ TestCase {
         compare(ended, 1)
         keyClick(Qt.Key_Return)
         compare(interrupted, 1)
-        compare(b.title, "Kein Mikrofon")
-        compare(b.hintText, "Einstellungen öffnen")
+        compare(b.title, "No microphone")
+        compare(b.hintText, "Open settings")
         mouseClick(b)
         compare(fixed, 1)
     }
@@ -131,7 +131,7 @@ TestCase {
     function test_diffSpokenAndPieces() {
         var d = createTemporaryObject(diffComponent, stage(), { parts: [{ text: "コーヒー" }, { text: "を", kind: "removed" }, { text: "が", kind: "added" }, { text: "好きです" }] })
         compare(d.pieces.length, 4 + 1 + 1 + 4)
-        compare(d.Accessible.name, "コーヒー, gestrichen を, neu が, 好きです")
+        compare(d.Accessible.name, "コーヒー, struck out を, new が, 好きです")
     }
 
     function test_hintCardWithDiffTitle() {
@@ -149,12 +149,12 @@ TestCase {
 
     function test_pitchSummary() {
         var p = createTemporaryObject(pitchComponent, stage(), { morae: ["は", "し", "(が)"], target: [1, 0, 0], kernel: 0, actual: [0.2, 0.4, 0.7, 0.9, 1] })
-        compare(p.summary, "Abfall nach は")
+        compare(p.summary, "drop after は")
         p.missAt = 1
-        compare(p.summary, "Abfall nach は, abweichend bei し")
+        compare(p.summary, "drop after は, differs at し")
         p.kernel = -1
         p.missAt = -1
-        compare(p.Accessible.description, "flach, ohne Abfall")
+        compare(p.Accessible.description, "flat, no drop")
     }
 
     function test_pathOpenNodeIsUnlockedAndSaysSo() {
@@ -165,8 +165,8 @@ TestCase {
         spy.clear(); spy.signalName = ""; spy.target = p; spy.signalName = "activated"
         var nodes = []
         for (var i = 0; i < p.children.length; i++) if (p.children[i].st !== undefined) nodes.push(p.children[i])
-        verify(nodes[1].Accessible.name.indexOf("offen") > 0, nodes[1].Accessible.name)
-        verify(nodes[1].Accessible.name.indexOf("gesperrt") < 0)
+        verify(nodes[1].Accessible.name.indexOf("open") > 0, nodes[1].Accessible.name)
+        verify(nodes[1].Accessible.name.indexOf("locked") < 0)
         compare(nodes[1].opacity, 1)
         mouseClick(nodes[1])
         compare(spy.count, 1)
@@ -189,7 +189,7 @@ TestCase {
         compare(spy.signalArguments[0][0], 2)
         mouseClick(nodes[3])
         compare(spy.count, 1, "a locked node does nothing")
-        verify(nodes[3].Accessible.name.indexOf("gesperrt") > 0)
+        verify(nodes[3].Accessible.name.indexOf("locked") > 0)
         verify(nodes[1].x === nodes[0].x && nodes[1].indent > 0, "review is indented")
         nodes[0].forceActiveFocus()
         keyClick(Qt.Key_Return)

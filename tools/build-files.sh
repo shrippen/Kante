@@ -23,6 +23,7 @@ cp css/fonts.css "$OUT/fonts.css"
 echo "built $OUT/shrippen.css ($(wc -c < "$OUT/shrippen.css") bytes), shrippen.js"
 python3 tools/build-qml.py
 tools/build-shaders.sh
+tools/build-words.sh
 python3 tools/build-knust.py
 cp "$OUT/knust-palette.css" kimai/knust/Resources/public/css/knust-palette.css
 kimai/kit/bin/build-assets.sh >/dev/null

@@ -80,10 +80,10 @@ TestCase {
             v.setNoteState(0, "hit")
             v.setNoteState(1, "hit")
             v.setNoteState(1, "missed")
-            verify(v.Accessible.description.indexOf("Getroffen 1") >= 0, v.Accessible.description)
-            verify(v.Accessible.description.indexOf("Verpasst 1") >= 0, v.Accessible.description)
+            verify(v.Accessible.description.indexOf("Hit 1") >= 0, v.Accessible.description)
+            verify(v.Accessible.description.indexOf("Missed 1") >= 0, v.Accessible.description)
             v.resetStates()
-            verify(v.Accessible.description.indexOf("Getroffen") < 0, v.Accessible.description)
+            verify(v.Accessible.description.indexOf("Hit") < 0, v.Accessible.description)
         }
     }
 

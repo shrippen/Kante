@@ -56,7 +56,7 @@ TestCase {
         verify(t[0].Accessible.selected)
         verify(!t[1].Accessible.selected)
         compare(t[1].Accessible.description, "Info")
-        compare(t[3].Accessible.description, "Fehler")
+        compare(t[3].Accessible.description, "Error")
         compare(t[0].Accessible.description, "Quellen")
         compare(b.Accessible.role, Accessible.PageTabList)
     }

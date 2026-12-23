@@ -288,8 +288,8 @@ TestCase {
         const s = createTemporaryObject(stepsComponent, stage(), { errors: [1] })
         waitForRendering(s)
         const name = stepItems(s)[1].Accessible.name
-        verify(name.indexOf("aktuell") > 0, name)
-        verify(name.indexOf("Fehler") > 0, name)
+        verify(name.indexOf("current") > 0, name)
+        verify(name.indexOf("error") > 0, name)
     }
 
     function test_stepsRoleFollowsClickable() {
@@ -308,7 +308,7 @@ TestCase {
         verify(!items[0].done, "a failed passed step shows no check")
         compare(items[1].stateKey, "current")
         compare(items[2].stateKey, "error")
-        verify(items[0].Accessible.name.indexOf("Fehler") > 0, items[0].Accessible.name)
+        verify(items[0].Accessible.name.indexOf("error") > 0, items[0].Accessible.name)
         s.errors = []
         compare(items[0].stateKey, "done")
     }

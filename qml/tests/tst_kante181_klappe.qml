@@ -563,7 +563,7 @@ TestCase {
 
     function markerButtons(bar) {
         return bar.children[0].children.filter(c => c.hasOwnProperty("direction") && c.hasOwnProperty("glyphSize")
-                                                    && c.Accessible.name.indexOf("Marker") >= 0)
+                                                    && c.Accessible.name.indexOf("marker") >= 0)
     }
 
     function test_barMarkersHiddenByDefault() {

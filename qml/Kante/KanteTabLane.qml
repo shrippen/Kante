@@ -78,7 +78,7 @@ Item {
     /** Bar numbers above the lanes. */
     property bool barNumbers: true
     /** Name for screen readers. */
-    property string accessibleName: "Tab-Lane"
+    property string accessibleName: qsTr("Tab lane")
     /**
      * How note states show (Kante 1.24): Full (fill and badge), Quiet (the note keeps its
      * string colour, a small muted sign beside it tells the state by shape: Kontra's play

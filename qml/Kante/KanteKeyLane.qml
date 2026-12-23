@@ -63,7 +63,7 @@ Item {
     property bool names: true
     /** Fill of a pending note (and of every note in Quiet marks). */
     property color noteColor: KanteStyle.infoColor
-    property string accessibleName: "Notenspur"
+    property string accessibleName: qsTr("Note lane")
     property int marks: KanteKeyLane.Marks.Full
     property bool showCents: true
     readonly property int stateRevision: noteState.revision

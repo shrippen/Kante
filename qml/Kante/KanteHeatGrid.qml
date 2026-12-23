@@ -107,7 +107,7 @@ FocusScope {
     /** Texts of the legend keys by level (index 0..4); default the value of each level. */
     property var legendLabels: []
     /** Legend entry for cells without data; "" leaves it out. */
-    property string noDataText: "Keine Daten"
+    property string noDataText: qsTr("No data")
     property bool interactive: true
     /** Smallest side of a cell; a cell grows to fit its text (and with `fillWidth` to fill the width). */
     property real cellSize: KanteStyle.unit(30)

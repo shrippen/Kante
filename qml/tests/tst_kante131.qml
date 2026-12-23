@@ -53,9 +53,9 @@ TestCase {
         compare(KanteStyle.techniqueName("hammer"), "Hammer-on")
         compare(KanteStyle.techniqueName("ghost"), "Ghost Note")
         compare(KanteStyle.techniqueName("tapping"), "", "unknown key")
-        compare(KanteStyle.techniqueResultName("unheard"), "Technik nicht gehört")
+        compare(KanteStyle.techniqueResultName("unheard"), "Technique not heard")
         compare(KanteStyle.techniqueResultName(""), "")
-        compare(KanteStyle.techniqueCountsText({ played: 3, other: 1 }), "Technik gespielt 3, Andere Technik 1")
+        compare(KanteStyle.techniqueCountsText({ played: 3, other: 1 }), "Technique played 3, Other technique 1")
         compare(KanteStyle.techniqueCountsText({}), "")
     }
 
@@ -78,7 +78,7 @@ TestCase {
         var m = createTemporaryObject(markComponent, stage(), { technique: "hammer", result: "played" })
         verify(m.framed && !m.struck)
         compare(m.color, KanteStyle.noteStateColor("hit"))
-        compare(m.Accessible.name, "Hammer-on, Technik gespielt")
+        compare(m.Accessible.name, "Hammer-on, Technique played")
         m.result = "other"
         verify(m.framed && m.struck, "other: frame and strike")
         compare(m.color, KanteStyle.noteStateColor("wrong"))
@@ -99,15 +99,15 @@ TestCase {
         tryVerify(function () { return marksIn(l).filter(function (m) { return m.drawn }).length >= 3 }, 3000)
         compare(l.techniqueResultOf(3), "played", "from notes")
         compare(l.techniqueResultOf(1), "")
-        verify(l.Accessible.description.indexOf("Technik gespielt 1") >= 0, l.Accessible.description)
+        verify(l.Accessible.description.indexOf("Technique played 1") >= 0, l.Accessible.description)
         l.setTechniqueResult(1, "other")
         l.setTechniqueResult(2, "unheard")
         compare(l.techniqueResultOf(1), "other")
         var slide = marksIn(l).filter(function (m) { return m.technique === "slide" })[0]
         compare(slide.result, "other", "only that note's sign changed")
-        verify(l.Accessible.description.indexOf("Andere Technik 1") >= 0, l.Accessible.description)
+        verify(l.Accessible.description.indexOf("Other technique 1") >= 0, l.Accessible.description)
         l.setTechniqueResult(1, "played")
-        verify(l.Accessible.description.indexOf("Technik gespielt 2") >= 0, l.Accessible.description)
+        verify(l.Accessible.description.indexOf("Technique played 2") >= 0, l.Accessible.description)
         l.resetStates()
         compare(l.techniqueResultOf(1), "")
         compare(l.techniqueResultOf(3), "played", "back to notes")
@@ -127,7 +127,7 @@ TestCase {
         compare(s.layout.frets.filter(function (f) { return f.text === "(5)" }).length, 1, "ghost in parentheses")
         s.setTechniqueResult(2, "other")
         compare(marksIn(s).filter(function (m) { return m.technique === "hammer" })[0].result, "other")
-        verify(s.Accessible.description.indexOf("Andere Technik 1") >= 0, s.Accessible.description)
+        verify(s.Accessible.description.indexOf("Other technique 1") >= 0, s.Accessible.description)
         s.resetStates()
         compare(s.techniqueResultOf(2), "")
         s.marks = KanteTabStaff.Marks.Quiet
@@ -142,8 +142,8 @@ TestCase {
         compare(s.layout.techniques.length, 4)
         s.setTechniqueResult(4, "unheard")
         compare(marksIn(s).filter(function (m) { return m.technique === "ghost" })[0].result, "unheard")
-        verify(s.Accessible.description.indexOf("Technik nicht gehört 1") >= 0, s.Accessible.description)
+        verify(s.Accessible.description.indexOf("Technique not heard 1") >= 0, s.Accessible.description)
         s.marks = KanteBassStaff.Marks.Off
-        verify(s.Accessible.description.indexOf("Technik") < 0, "Off: no results")
+        verify(s.Accessible.description.indexOf("Technique") < 0, "Off: no results")
     }
 }

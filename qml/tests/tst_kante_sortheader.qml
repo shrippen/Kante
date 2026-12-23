@@ -52,10 +52,10 @@ TestCase {
         const cells = h.children.filter(i => i.objectName.startsWith("head."))
         verify(!cells[0].sorted)
         verify(cells[1].sorted)
-        compare(cells[1].Accessible.name, "Zahl, absteigend")
+        compare(cells[1].Accessible.name, "Zahl, descending")
         compare(cells[0].Accessible.name, "Name")
         h.sortOrder = Qt.AscendingOrder
-        compare(cells[1].Accessible.name, "Zahl, aufsteigend")
+        compare(cells[1].Accessible.name, "Zahl, ascending")
         compare(h.sortColumn, 1)
         h.sortColumn = -1
         compare(cells[1].Accessible.name, "Zahl")

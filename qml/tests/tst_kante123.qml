@@ -37,8 +37,8 @@ TestCase {
         compare(KanteStyle.noteStateColor("wrong"), KanteStyle.negativeTextColor)
         compare(KanteStyle.noteStateColor("early"), KanteStyle.noteStateColor("late"))
         compare(KanteStyle.noteStateColor("pending"), KanteStyle.textColor)
-        compare(KanteStyle.noteStateName("late"), "Zu spät")
-        compare(KanteStyle.noteStateName("nonsense"), "Offen")
+        compare(KanteStyle.noteStateName("late"), "Too late")
+        compare(KanteStyle.noteStateName("nonsense"), "Open")
         // A label on any state fill reads at least 3:1.
         var states = ["hit", "wrong", "missed", "early", "late"]
         for (var i = 0; i < states.length; i++) {
@@ -128,8 +128,8 @@ TestCase {
         compare(items.length, 6)
         verify(items[2].hollow, "missed is hollow")
         verify(!items[0].hollow)
-        verify(lane.Accessible.description.indexOf("Getroffen 1") >= 0, lane.Accessible.description)
-        verify(lane.Accessible.description.indexOf("Verpasst 1") >= 0)
+        verify(lane.Accessible.description.indexOf("Hit 1") >= 0, lane.Accessible.description)
+        verify(lane.Accessible.description.indexOf("Missed 1") >= 0)
     }
 
     // Moving the position only moves the strip: about 200 visible notes, 2000 in the list.
@@ -207,7 +207,7 @@ TestCase {
         compare(gb.letter, 4)
         compare(gb.alter, -1)
         compare(s.spell(46, -1).letter, 6, "B flat in F major")
-        compare(s.pitchName(42), "Fis2")
+        compare(s.pitchName(42), "F♯2")
         compare(s.valueOf(1.5).dots, 1)
         compare(s.valueOf(1 / 3).triplet, true)
         compare(s.valueOf(1 / 3).type, 3)
@@ -273,7 +273,7 @@ TestCase {
         verify(Math.abs((b.fretX(1) - b.fretX(0)) - (b.fretX(12) - b.fretX(11))) < 0.01)
         b.leftHanded = true
         verify(b.placeX(1) > b.placeX(12))
-        verify(b.Accessible.description.indexOf("Aktuell: Saite A, Bund 3") === 0, b.Accessible.description)
+        verify(b.Accessible.description.indexOf("Current: string A, fret 3") === 0, b.Accessible.description)
         b.firstFret = 4
         verify(!b.inView(0) && !b.inView(4) && b.inView(5) && b.inView(16) && !b.inView(17))
     }
@@ -291,7 +291,7 @@ TestCase {
         compare(g.shownHint, "")
         g.cents = 2.5
         verify(g.inTune)
-        compare(g.shownHint, "Gestimmt")
+        compare(g.shownHint, "In tune")
         g.hint = "Passt"
         compare(g.shownHint, "Passt")
         g.cents = 80
@@ -334,7 +334,7 @@ TestCase {
         compare(m.zone, "loud")
         m.clipped = true
         compare(m.zone, "clip")
-        compare(m.Accessible.description, "−2 dB, Übersteuert")
+        compare(m.Accessible.description, "−2 dB, Clipping")
         compare(m.xOf(0), m.trackWidth)
         compare(m.xOf(-60), 0)
     }
@@ -358,7 +358,7 @@ TestCase {
         verify(Math.abs(m[1].at - 2.6) < 1e-9)
         verify(m[1].dashed)
         compare(h.chart.axisStep, 2, "whole steps for counts")
-        verify(h.Accessible.description.indexOf("(früh)") > 0, h.Accessible.description)
+        verify(h.Accessible.description.indexOf("(early)") > 0, h.Accessible.description)
     }
 
     // ── Transport ────────────────────────────────────────────────────
@@ -421,7 +421,7 @@ TestCase {
         var bar = createTemporaryObject(transportComponent, tc)
         loopSpy.clear()
         loopSpy.target = bar
-        var loop = findToggle(bar, "Schleife")
+        var loop = findToggle(bar, "Loop")
         verify(loop !== null)
         verify(!loop.Accessible.checked)
         loop.click()
@@ -440,7 +440,7 @@ TestCase {
         verify(loop.checked, "stays on until the app turns looping off")
         bar.looping = false
         verify(!loop.checked && !loop.Accessible.checked)
-        compare(loop.Accessible.name, "Schleife")
+        compare(loop.Accessible.name, "Loop")
     }
 
     // ── Every new component in every kind ────────────────────────────
