@@ -116,7 +116,7 @@ Item {
         Repeater {
             model: hist.markerList().filter(function (m) { return m.dashed || names.zeroUnnamed })
                 .concat(hist.rangeList().filter(function (r) { return r.to > r.from }).map(function (r) { return { at: (r.from + r.to) / 2, label: r.label } }))
-            delegate: Text {
+            delegate: KanteText {
                 required property var modelData
                 readonly property real over: bars.padLeft + modelData.at * bars.columnWidth
                 x: Math.max(0, Math.min(names.width - width, over - width / 2))
