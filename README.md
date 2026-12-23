@@ -608,6 +608,7 @@ Every chart needs an axis or a legend, and in a popup a value on hover.
 | `KanteHeatmap` | `.heat` (`i.met`, `i.under`, `--rows`), `.heat.is-weeks`, `.heat-legend` | Unlabelled grid of days: `levels`, `cellSize`, `levelColor()` |
 | `KanteLegend` | `.legend` (`i.prev`, `i.goal`, `i.window`, `i.now`, `i.is-round`, `i.is-plan`, `i.is-late`, `.is-ticks`, `.is-bars`) | Key and word per item (`model` [{color, text, value, marker, frame}]), wraps balanced; `marker` fill, ring, line, hatch, bar or tick for all or per item; `frame: false` blank key; `swatchSize` keys |
 | `KanteAxisMath` | – | Round steps, decimals, ends and ticks of axes, for the charts and scale bar; `KanteStyle.niceStep` hands its step on |
+| `KanteTimeMath` | – | Time texts of the bar chart, week timeline, transport bar and track timeline: h:mm, m:ss, tenths, ruler marks |
 | `KanteHeatPlan` | – | Draws the cells of `KanteHeatGrid` |
 
 ##### KanteScatterChart
