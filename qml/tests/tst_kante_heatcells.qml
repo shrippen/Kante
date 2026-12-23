@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * What a cell of KanteHeatGrid says and where the focus may go, as far as the grid's other tests
@@ -27,18 +28,6 @@ TestCase {
         const g = createTemporaryObject(gridComponent, tc, properties)
         verify(g)
         return g
-    }
-    function named(item, name) {
-        for (const child of item.children) {
-            if (child.objectName === name) {
-                return child
-            }
-            const found = named(child, name)
-            if (found) {
-                return found
-            }
-        }
-        return null
     }
 
     function test_valuesAsGiven() {
@@ -100,7 +89,7 @@ TestCase {
     // What the names, texts and legend read, they follow.
     function test_bindingsFollow() {
         const g = make({ rowLabels: ["G"], columnLabels: ["1", "2"], cells: [[1, 2]] })
-        const cursor = named(g, "kanteHeatCell")
+        const cursor = Parts.firstNamed(g, "kanteHeatCell")
         compare(cursor.Accessible.name, "G, 1: 1")
 
         g.unit = " s"
@@ -121,5 +110,23 @@ TestCase {
         g.formatter = v => "#" + v
         compare(cursor.Accessible.name, "G-Saite, Bund 1: #3")
         compare(g.legendModel[4].text, "#7")
+    }
+
+    // For apps only: the grid itself does not call these any more.
+    function test_functionsForApps() {
+        const g = make({ rowLabels: ["G", "D"], columnLabels: ["1", "2"], cells: [[0, 4], [8, 2]] })
+        g.moveTo(0, 0)
+        g.step(0, 0, 1, 0)
+        compare([g.currentRow, g.currentColumn], [1, 0])
+        g.step(1, 0, 1, 0)
+        compare([g.currentRow, g.currentColumn], [1, 0], "no row below")
+
+        compare([g.pick(["Eins"], ["1", "2"], 0), g.pick(["Eins"], ["1", "2"], 1), g.pick([], [], 0)], ["Eins", "2", ""])
+        compare([g.legendText(0), g.legendText(4)], ["0", "8"])
+
+        for (const level of [0, 4]) {
+            const fill = g.fillOf(level)
+            verify(KanteStyle.contrastOf(g.inkOf(fill), fill) >= 4.5, "text on level " + level)
+        }
     }
 }

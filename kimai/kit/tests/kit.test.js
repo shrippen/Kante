@@ -1,4 +1,4 @@
-// Selbsttest für kit/js/kit.js ohne Browser (node tests/kit.test.js, läuft in bin/lint.sh).
+// Selbsttest für kit/js/kit.js und update-check.js ohne Browser (node tests/kit.test.js, läuft in bin/lint.sh).
 // Prüft: Version, escapeHtml, data-kpu-question und Fehlermeldungen kommen maskiert bei Kimais alert-Plugin an.
 'use strict';
 const fs = require('fs');
@@ -7,7 +7,8 @@ const vm = require('vm');
 const assert = require('assert');
 
 const root = path.join(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'kit/js/kit.js'), 'utf8');
+// wie in assets.html.twig: beide Dateien in einem <script>
+const source = ['kit.js', 'update-check.js'].map((f) => fs.readFileSync(path.join(root, 'kit/js', f), 'utf8')).join('');
 const version = fs.readFileSync(path.join(root, 'VERSION'), 'utf8').trim();
 
 const handlers = {};
