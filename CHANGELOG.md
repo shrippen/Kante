@@ -19,6 +19,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
 
 #### Note
+- `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
 - What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
 
@@ -34,6 +35,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
 
 #### Hinweis
+- `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
 - Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.
 

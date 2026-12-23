@@ -44,8 +44,6 @@ TestCase {
         }
     }
 
-    // findChild follows the QObject tree; the slot's items hang in the visual tree.
-
     function labelNamed(item, str) {
         const kids = item.contentItem.children
         for (let i = 0; i < kids.length; i++) {

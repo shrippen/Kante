@@ -2,6 +2,12 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.11.1] — 2026-12-23
+
+### Hinweis
+- Der Update-Hinweis steht in einer eigenen Quelldatei (`kit/js/update-check.js`). Für ein Plugin ändert sich nichts:
+  `bin/sync.sh` kopiert wie bisher eine `assets.html.twig`.
+
 ## [0.11.0] — 2026-12-22
 
 ### Neu

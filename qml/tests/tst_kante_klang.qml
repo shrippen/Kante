@@ -32,8 +32,6 @@ TestCase {
 
     SignalSpy { id: spy }
 
-    // Every item below `item` with this objectName, in tree order.
-
     function luminance(c) {
         const lin = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
         return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
