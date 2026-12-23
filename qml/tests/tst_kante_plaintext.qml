@@ -142,6 +142,46 @@ TestCase {
         compare(styled.contentItem.textFormat, Text.StyledText)
     }
 
+    Component {
+        id: ownLater
+        KanteButton {
+            id: k
+            property bool saving: false
+            text: "Save"
+            contentItem: IconLabel { text: k.saving ? "Saving" : k.text }
+        }
+    }
+    Component { id: ownEmpty; KanteToolButton { property string shown: ""; contentItem: IconLabel { text: parent ? parent.shown : "" } } }
+    Component { id: ownInField; KanteTextField { property alias note: note; Text { id: note } } }
+    Component { id: other; IconLabel { text: "Other" } }
+
+    // Also one that starts with the control's text, or with none, and changes later.
+    function test_ownContentLater() {
+        const save = createTemporaryObject(ownLater, tc)
+        save.saving = true
+        compare(save.contentItem.text, "Saving")
+
+        const empty = createTemporaryObject(ownEmpty, tc)
+        empty.shown = "Later"
+        compare(empty.contentItem.text, "Later")
+
+        compare(createTemporaryObject(ownInField, tc).note.textFormat, Text.AutoText)
+    }
+
+    // Back from markup the label shows the new text; an exchanged one gets no markup back.
+    function test_labelExchanged() {
+        const item = createTemporaryObject(button, tc, { text: tc.markup })
+        waitForRendering(item)
+        item.text = "plain"
+        compare(item.contentItem.text, "plain")
+        item.text = tc.markup
+        const old = item.contentItem
+        item.contentItem = other.createObject(item)
+        verify(old.text.indexOf("<img") < 0)
+        wait(50)
+        compare(item.contentItem.text, "Other")
+    }
+
     // A label of the app's own, and a text without markup, stay as they are.
     function test_ownLabel() {
         const own = createTemporaryObject(ownLabel, tc)
