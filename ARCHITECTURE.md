@@ -14,8 +14,8 @@ the module.
 
 | Path | Its one task |
 |---|---|
-| `tokens/palette.json` | The one source of every colour, font, line and level, for all themes (dark, Leinen, Kante Light, Gold). |
-| `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours and `{{theme.family-*}}` lines for the colour families; `tools/build-variables.py` fills them from the palette into `variables.css`. |
+| `tokens/palette.json` | The one source of every colour, font, line, level and motion value (durations, curves), for all themes (dark, Leinen, Kante Light, Gold). |
+| `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours and motion values and `{{theme.family-*}}` lines for the colour families; `tools/build-variables.py` fills them from the palette into `variables.css`. |
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
 | `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, line transitions, loop split and the x of a time, on one grid for two staffs above each other. |
@@ -35,7 +35,7 @@ the module.
 | `kimai/kit/` | The UI kit (`kpu-*`) that every shrippen Kimai plug-in copies in. |
 | `templates/` | The starting point for a landing page. |
 | `tools/build-*.py`, `tools/build-shaders.sh`, `tools/build-words.sh`, `tools/build-files.sh`, `build.sh` | The build: `build-files.sh` generates everything below from the sources above (the shaders' `qml/Kante/*.qsb` from their `.frag`, kept when `qsb` is missing; `kante_de.ts` and `.qm` from the `qsTr()` texts, kept without `lupdate` and `lrelease`), and CI runs it to see that nothing is stale; `build.sh` adds the checks. `tools/build-web-fonts.sh`, run by hand, packs the fonts for the web. `tools/knust-zip.sh` packs Knust's release. |
-| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: built-in texts, tokens, endless motion on the compositor, release lists, QML tests, structure limits (a synced copy). `families.py` reads the colour families (revision, strip, exposure) for the builds and the token check, `themes.py` puts the themes together for the builds. `behaviour_page.py`, `behaviour_controls.py` and `behaviour_app.py` hold the single behaviours that `check-behaviour.py` tries in a browser. `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
+| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: built-in texts, tokens, endless motion on the compositor, release lists, QML tests, structure limits (a synced copy). `families.py` reads the colour families (revision, strip, exposure) for the builds and the token check, `themes.py` puts the themes together for the builds and reads Kante's version from `CHANGELOG.md`. `behaviour_page.py`, `behaviour_controls.py` and `behaviour_app.py` hold the single behaviours that `check-behaviour.py` tries in a browser. `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
 | `tools/specimen.html`, `tools/shoot-specimen.py`, `tools/variants.py` | One page with every web component, and its pictures in each theme; the four themes, for it and the checks that go through all of them. |
 | `tools/clip-fixture.html`, `tools/check-clip.py`, `tools/clip-expected.json` | The cut corner's test: one instance of every cut surface, its computed `clip-path` in four variants at two widths against the expectation. |
 | `docs/v1/` | The built web files. `shrippen.github.io` copies them and serves them to every page. Generated. |
@@ -104,7 +104,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A change to how the heat grid draws its cells | `KanteHeatPlan.qml`; levels, looks, input and labels stay in `KanteHeatGrid` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
-| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML |
+| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML; a duration or curve in `tokens/palette.json` (`motion`, Gold's in `gold`) |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
 | A theme or variant | `tokens/palette.json`, its block in `tokens/variables.src.css`, `KanteStyle`, the build scripts that list themes |
 | A proposal before it is built | `proposals/<year>-<month>-<name>/` |

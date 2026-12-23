@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds everything in Kante: the design system, Knust and the Kimai plugin kit.
-#   0. tokens/variables.css: tokens/variables.src.css with the colours from tokens/palette.json (tools/build-variables.py)
+#   0. tokens/variables.css: tokens/variables.src.css with the colours and motion values from tokens/palette.json (tools/build-variables.py)
 #   1. Kante for the web: docs/v1/shrippen.css (without comments, tools/build-css.py), shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
