@@ -95,7 +95,7 @@ FocusScope {
     onMirroredChanged: placeView()
 
     implicitWidth: stripWidth
-    implicitHeight: barHeight + labelHeight + (flick.contentWidth > flick.width ? KanteStyle.unit(8) : 0)
+    implicitHeight: barHeight + labelHeight + (scrollBar.visible ? scrollBar.height + KanteStyle.unit(2) : 0)
     activeFocusOnTab: interactive && count > 0
 
     Accessible.role: Accessible.List
@@ -229,9 +229,6 @@ FocusScope {
         clip: true
         interactive: false
         boundsBehavior: Flickable.StopAtBounds
-        QQC2.ScrollBar.horizontal: QQC2.ScrollBar {
-            policy: flick.contentWidth > flick.width ? QQC2.ScrollBar.AlwaysOn : QQC2.ScrollBar.AlwaysOff
-        }
 
         // The floor of the scale.
         Rectangle {
@@ -369,5 +366,16 @@ FocusScope {
             }
             onCanceled: strip.pressIndex = -1
         }
+    }
+
+    KanteScrollBar {
+        id: scrollBar
+        objectName: "kanteSongMapScrollBar"
+        visible: strip.stripWidth > strip.width + 0.5
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: KanteStyle.unit(10)
+        sideways: flick
     }
 }
