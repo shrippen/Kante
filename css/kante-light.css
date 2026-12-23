@@ -1,0 +1,30 @@
+/* Kante Light: shape and type rules. */
+
+/* ── Kante Light (apps, <html data-kante="light">) ─────────────────────
+   Kante shapes on the platform look: controls get the system font, normal
+   case and a small radius; cards keep the cut corner and the accent bar;
+   titles stay Rajdhani, labels and figures JetBrains Mono. Colors come from
+   the Breeze roles in tokens/variables.css (light or dark with the system). */
+:root[data-kante="light"] .btn,:root[data-kante="light"] button.btn{--cut:0px;--grow:0px;font-family:var(--font-sans);font-weight:600;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:4px;padding:.5rem 1.1rem}
+:root[data-kante="light"] .btn-accent{background:var(--primary);color:var(--on-primary)}
+:root[data-kante="light"] .btn-accent:hover{background:var(--blue)}
+:root[data-kante="light"] .btn-outline{--bw:1px;border-width:1px;border-color:var(--bg2);padding-block:calc(.5rem - 1px)}
+:root[data-kante="light"] .input,:root[data-kante="light"] .select{font-family:var(--font-sans);font-size:.9rem;border-radius:4px}
+:root[data-kante="light"] .seg{border-radius:4px;overflow:hidden}
+:root[data-kante="light"] .seg button{font-family:var(--font-sans);font-size:.85rem;letter-spacing:0}
+:root[data-kante="light"] .switch{font-family:var(--font-sans);font-size:.9rem;letter-spacing:0}
+:root[data-kante="light"] .switch-track{border-radius:.6rem}
+:root[data-kante="light"] .switch-track::after{border-radius:50%;background:var(--bg1)}
+:root[data-kante="light"] .switch[aria-checked="true"] .switch-track::after{background:var(--on-primary)}
+:root[data-kante="light"] .dialog h3,:root[data-kante="light"] .flow-node b{font-family:var(--font-sans);text-transform:none;letter-spacing:0;font-size:1.15rem}
+:root[data-kante="light"] .tile,:root[data-kante="light"] .flow-node,:root[data-kante="light"] .dialog,:root[data-kante="light"] .toast{box-shadow:inset 0 0 0 1px var(--bg2)}
+:root[data-kante="light"] .toolbar{background:var(--bg-panel);border-color:var(--bg2);border-radius:4px}
+:root[data-kante="light"] .pill{border-radius:1rem}
+/* Kante 1.13: the parts added since 1.5 follow the same rule (controls in the system font, normal case, small radius; card titles in the system font) */
+:root[data-kante="light"] :is(.sheet>h3,.tier-card>h3,.tier-card>b,.status>.name,a.link-tile>.name,.launch-title,.editbar>.mode,.fold>summary,.empty b){font-family:var(--font-sans);text-transform:none;letter-spacing:0}
+:root[data-kante="light"] .tabs{gap:0}
+:root[data-kante="light"] .tabs :is(button,a),:root[data-kante="light"] .tabs-ind{clip-path:none;border-radius:4px 4px 0 0}
+:root[data-kante="light"] :is(.tabs :is(button,a),.modebar>:is(button,a),.pager :is(a,button),.chip,.chip-pick,.toast>.toast-action){font-family:var(--font-sans);font-size:.85rem;letter-spacing:0;text-transform:none}
+:root[data-kante="light"] :is(.modebar,.pager :is(a,button),.chip,.chip-pick,.toast>.toast-action,.combo-search>[role="listbox"],details.help>.help-text){border-radius:4px}
+:root[data-kante="light"] .modebar{overflow:hidden}
+:root[data-kante="light"] details.help>summary{border-radius:50%}
