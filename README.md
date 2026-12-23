@@ -611,6 +611,8 @@ Every chart needs an axis or a legend, and in a popup a value on hover.
 | `KanteAxisMath` | – | Round steps, decimals, ends and ticks of axes, for the charts and scale bar; `KanteStyle.niceStep` hands its step on |
 | `KanteTimeMath` | – | Time texts of the bar chart, week timeline, transport bar and track timeline: h:mm, m:ss, tenths, ruler marks |
 | `KanteHeatPlan` | – | Draws the cells of `KanteHeatGrid` |
+| `KanteHeatCells` | – | What a cell of `KanteHeatGrid` holds, says and looks like: value, level, texts, names, legend, colours. Not for apps |
+| `KanteHeatPlaces` | – | Sizes and places of the cells of `KanteHeatGrid`, and where the focus goes. Not for apps |
 
 ##### KanteScatterChart
 

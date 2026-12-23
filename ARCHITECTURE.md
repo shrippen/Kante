@@ -30,6 +30,7 @@ the module.
 | `qml/Kante/i18n/` | The German words: `kante_de.ts` (source) and `kante_de.qm` (built), loaded by the apps. The rule: built-in texts are English, in `qsTr()`, translated here; an app overrides the property or loads another translation. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/Kante/KanteHeatPlan.qml` | What `KanteHeatGrid` draws (the cells and their numbers) in one Canvas, without input, labels or focus. |
+| `qml/Kante/KanteHeatCells.qml`, `KanteHeatPlaces.qml` | The rules of `KanteHeatGrid`, without a look or state: what a cell holds, says and looks like; how large cells and labels are, where a cell stands and where the focus goes. Not for apps. |
 | `qml/Kante/KanteOutline.qml` | The outline of every cut surface (slant or pixel stair, `KanteStyle.corners`), for the components and for an app's own shapes. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
 | `qml/tests/`, `qml/demo/Gallery.qml` | A test and a gallery entry for every component. |
@@ -106,7 +107,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
-| A change to how the heat grid draws its cells | `KanteHeatPlan.qml`; levels, looks, input and labels stay in `KanteHeatGrid` |
+| A change to how the heat grid draws its cells | `KanteHeatPlan.qml`; values, levels, looks and words in `KanteHeatCells.qml`, sizes, places and focus moves in `KanteHeatPlaces.qml`; input, focus and labels stay in `KanteHeatGrid` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
 | Motion | `css/motion.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML; a duration or curve in `tokens/palette.json` (`motion`, Gold's in `gold`) |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
