@@ -1,0 +1,125 @@
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtTest
+import Kante
+
+/**
+ * What a cell of KanteHeatGrid says and where the focus may go, as far as the grid's other tests
+ * leave it open: values as given, the default number text, flat and empty scales, the nearest and
+ * the outermost drawn cell, and that the bindings follow what these rules read.
+ */
+TestCase {
+    id: tc
+    name: "KanteHeatCells"
+    width: 800
+    height: 600
+    visible: true
+    when: windowShown
+
+    Component {
+        id: gridComponent
+        KanteHeatGrid {
+            width: 600
+        }
+    }
+
+    function make(properties) {
+        const g = createTemporaryObject(gridComponent, tc, properties)
+        verify(g)
+        return g
+    }
+    function named(item, name) {
+        for (const child of item.children) {
+            if (child.objectName === name) {
+                return child
+            }
+            const found = named(child, name)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    function test_valuesAsGiven() {
+        const g = make({ cells: [[2, "3", "", null, undefined, { value: 4 }, { label: "x" }, { value: "" }]] })
+        compare([0, 1, 5].map(c => g.valueOf(0, c)), [2, 3, 4])
+        for (const c of [2, 3, 4, 6, 7, 8]) {
+            verify(isNaN(g.valueOf(0, c)), "no value in column " + c)
+        }
+        verify(isNaN(g.valueOf(1, 0)), "no such row")
+        compare(g.entryOf(0, 8), null)
+        compare([g.hasLabel(0, 6), g.hasLabel(0, 5)], [true, false])
+        compare([g.isEmpty(0, 2), g.isEmpty(0, 6)], [true, false])
+    }
+
+    function test_defaultNumberText() {
+        const g = make({ unit: " %", cells: [[1.25, 2, 0.04]] })
+        compare([0, 1, 2].map(c => g.textOf(0, c)), ["1.3 %", "2 %", "0 %"])
+    }
+
+    function test_scales() {
+        const flat = make({ cells: [[5, 5]] })
+        verify(flat.flat)
+        compare(flat.levelAt(0, 0), 0)
+        compare(flat.legendModel.map(e => e.text), ["5"])
+
+        const none = make({ cells: [[null]] })
+        compare(none.dataRange, [0, 1])
+        verify(!none.hasData)
+        verify(none.hasEmpty)
+
+        const fixed = make({ minValue: 0, maxValue: 4, cells: [[-3, 9]] })
+        compare([fixed.levelOf(-3), fixed.levelOf(9), fixed.levelOf(NaN)], [0, 4, -1])
+    }
+
+    function test_nearestAndEnds() {
+        // Drawn: (0, 0) and (3, 3); neither row nor column of (1, 2) has one.
+        const g = make({ showEmpty: false, cells: [[1, null, null, null], [null, null, null, null],
+                                                   [null, null, null, null], [null, null, null, 1]] })
+        compare(g.nearestOf(1, 1), [0, 0])
+        compare(g.nearestOf(2, 2), [3, 3])
+        compare(g.endOf(-1, false), [0, 0])
+        compare(g.endOf(-1, true), [3, 3])
+        compare(g.endOf(3, false), [3, 3])
+        compare(g.endOf(1, false), null)
+        compare([g.focusable(0, 0), g.focusable(0, 1), g.focusable(-1, 0), g.focusable(0, 4)], [true, false, false, false])
+
+        g.cells = [[null]]
+        compare(g.nearestOf(0, 0), null)
+    }
+
+    function test_colours() {
+        const g = make({ cells: [[1]] })
+        verify(Qt.colorEqual(g.over(Qt.rgba(1, 1, 1, 0), Qt.rgba(0, 0, 0, 1)), "black"))
+        verify(Qt.colorEqual(g.over(Qt.rgba(1, 1, 1, 1), Qt.rgba(0, 0, 0, 1)), "white"))
+        verify(Qt.colorEqual(g.fillOf(-1), KanteStyle.backgroundColor))
+        verify(Qt.colorEqual(g.ringInnerOf(2), KanteStyle.inkOn(g.fillOf(2))))
+    }
+
+    // What the names, texts and legend read, they follow.
+    function test_bindingsFollow() {
+        const g = make({ rowLabels: ["G"], columnLabels: ["1", "2"], cells: [[1, 2]] })
+        const cursor = named(g, "kanteHeatCell")
+        compare(cursor.Accessible.name, "G, 1: 1")
+
+        g.unit = " s"
+        compare(cursor.Accessible.name, "G, 1: 1 s")
+        compare(cursor.QQC2.ToolTip.text, "G, 1: 1 s")
+        compare(g.legendModel[4].text, "2 s")
+
+        g.rowNames = ["G-Saite"]
+        compare(cursor.Accessible.name, "G-Saite, 1: 1 s")
+        g.columnNames = ["Bund 1"]
+        compare(cursor.Accessible.name, "G-Saite, Bund 1: 1 s")
+
+        g.cells = [[3, 7]]
+        compare(g.dataRange, [3, 7])
+        compare(cursor.Accessible.name, "G-Saite, Bund 1: 3 s")
+        compare(g.legendModel[0].text, "3 s")
+
+        g.formatter = v => "#" + v
+        compare(cursor.Accessible.name, "G-Saite, Bund 1: #3")
+        compare(g.legendModel[4].text, "#7")
+    }
+}

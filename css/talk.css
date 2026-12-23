@@ -1,0 +1,134 @@
+/* Conversation, page titles, phone bar, help, board card. */
+
+/* ── Thread: a conversation (Kintsugi's chat, Hansei's talk with the AI) ──
+   .thread > .msg[data-from="ai"|"me"] > header (who, time) + text. The other side sits left
+   with an info bar, the reader's own messages sit right with the primary bar. */
+.thread{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.msg{max-width:min(40rem,92%);padding:.6rem .85rem .7rem;background:var(--bg-panel);border-left:4px solid var(--bg2);font-size:.92rem;color:var(--fg1);overflow-wrap:anywhere}
+.msg>header{display:flex;gap:.6rem;align-items:baseline;margin-bottom:.25rem;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.msg[data-from="ai"]{border-left-color:var(--info)}
+.msg[data-from="me"]{align-self:flex-end;border-left:0;border-right:4px solid var(--primary);background:var(--tint-1)}
+.msg[data-from="me"]>header{justify-content:flex-end}
+.msg :is(p,ul,ol)+:is(p,ul,ol){margin-top:.5rem}
+.msg :is(ul,ol){padding-left:1.2rem}
+
+/* ── App page titles: the h1 of an app page and the heading of a block on it ── */
+.page-title{font-family:var(--font-heading);font-weight:700;font-size:var(--title-l);line-height:1.02;text-transform:uppercase;letter-spacing:.02em;color:var(--fg0);text-wrap:balance}
+.block-title{font-family:var(--font-heading);font-weight:700;font-size:var(--title-m);line-height:1.1;text-transform:uppercase;letter-spacing:var(--title-track);color:var(--fg0)}
+
+/* ── Steps with state: .is-done ticks the number, aria-current="step" marks where you are;
+   .steps.is-row lays a short process out in one line (setup wizards) ── */
+.steps>li.is-done::before{content:"✓";background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.steps>li[aria-current="step"]{color:var(--fg0)}
+.steps>li[aria-current="step"]::before{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.steps.is-row{display:flex;flex-wrap:wrap;gap:.6rem 2rem}
+.steps.is-row>li{margin-bottom:0;line-height:1.8rem;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.steps.is-row>li:is(.is-done,[aria-current="step"]){color:var(--fg0)}
+
+/* ── Nav: the current page ── */
+.nav-links a[aria-current="page"]{color:var(--fg0);box-shadow:inset 0 -2px 0 var(--primary)}
+
+/* ── App bar for phones: the main pages of an app as a bar at the bottom (Leuchtfeuer).
+   .bottom-nav > a|button (icon + label), aria-current="page" marks the page; shown below 640px only,
+   the normal tabs stay for wider screens. A last item can open more pages (details.dropdown with a .menu). ── */
+.bottom-nav{display:none}
+@media(max-width:640px){
+  .bottom-nav{--safe-bottom:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--bg-panel);border-top:2px solid var(--bg2);padding-bottom:var(--safe-bottom)}
+  .bottom-nav>:is(a,button,details){flex:1 1 0;min-width:0}
+  .bottom-nav :is(a,button,summary){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;width:100%;min-height:var(--h-l);padding:.35rem .2rem;background:none;border:0;color:var(--fg3);cursor:pointer;text-decoration:none;
+    font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;list-style:none}
+  .bottom-nav summary::-webkit-details-marker{display:none}
+  .bottom-nav svg{width:20px;height:20px;fill:none;stroke:currentColor}
+  .bottom-nav :is(a,button)[aria-current="page"]{color:var(--fg0);box-shadow:inset 0 2px 0 var(--primary)}
+  .bottom-nav :is(a,button,summary):focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+  .bottom-nav details.dropdown>.menu{top:auto;bottom:calc(100% + 4px);left:auto;right:0}
+  :root:has(.bottom-nav) body{padding-bottom:calc(var(--h-l) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav) .toast-stack{bottom:calc(var(--h-l) + 1rem + var(--safe-bottom))}
+  :root:has(.bottom-nav) .editbar.is-fixed{bottom:calc(var(--h-l) + env(safe-area-inset-bottom,0px))}
+}
+
+/* ── Help: a small "?" beside a label that opens a short explanation (term, unit, where to find a value).
+   details.help > summary (the "?", aria-label) + .help-text. Opens on click or keyboard, closes on a second click. ── */
+details.help{position:relative;display:inline-block;vertical-align:middle;margin-left:.3rem;text-transform:none;letter-spacing:0}
+details.help>summary{display:inline-grid;place-items:center;width:var(--h-mark);height:var(--h-mark);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--font-mono);font-size:.68rem;line-height:1;cursor:pointer;list-style:none}
+details.help>summary::-webkit-details-marker{display:none}
+details.help>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+details.help[open]>summary{background:var(--cyan-tint)}
+details.help>.help-text{position:absolute;z-index:25;top:calc(100% + 6px);left:-.5rem;width:max-content;max-width:min(20rem,80vw);background:var(--bg-panel);border-top:2px solid var(--cyan);padding:.6rem .8rem;
+  font-family:var(--font-sans);font-size:.82rem;line-height:1.4;color:var(--fg1);border-inline:1px solid var(--bg2);border-bottom:1px solid var(--bg2)}
+details.help.is-right>.help-text{left:auto;right:-.5rem}
+
+/* ── Toast with an action, e.g. "Undo" after a delete: .toast > .toast-action (a quiet button) ── */
+.toast>.toast-action{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:var(--h-xs);background:none;border:1px solid currentColor;color:var(--fg0);padding:0 .6rem;cursor:pointer;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.toast>.toast-action:hover{background:var(--cyan-tint)}
+.toast>.toast-action:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ── Ring picker: one of N marks on a circle, e.g. the start LED of a light ring or a dial position.
+   .ring-pick (--n marks, default 12; --r radius) > button[role="radio"][aria-checked][style="--i:k"] for k = 0…n-1,
+   mark 0 at the top, clockwise; .ring-pick-n shows the value in the middle. Markers are squares (Kante rule). ── */
+.ring-pick{--n:12;--r:4.1rem;position:relative;width:calc(var(--r) * 2 + 2rem);aspect-ratio:1;margin:.3rem 0}
+.ring-pick>button{position:absolute;left:calc(50% - .65rem);top:calc(50% - .65rem);width:1.3rem;height:1.3rem;padding:0;border:2px solid var(--fg3);background:var(--bg-hard);cursor:pointer;
+  transform:rotate(calc(var(--i) * 360deg / var(--n))) translateY(calc(var(--r) * -1))}
+.ring-pick>button:hover{border-color:var(--fg0)}
+.ring-pick>button[aria-checked="true"]{background:var(--primary);border-color:var(--primary)}
+.ring-pick>button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ring-pick>.ring-pick-n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:1.4rem;color:var(--fg2);pointer-events:none}
+
+/* ── Touch: chips get the small control height, so a finger hits them ── */
+@media (pointer:coarse){.chip{height:var(--h-s)}.chip-pick{min-height:var(--h-s)}}
+/* Touch: also the language toggle, switches and the help "?" reach the control height --h-s (the "?" keeps its look and
+   gets a larger hit area instead) */
+@media (pointer:coarse){.lang button,.switch{min-height:var(--h-s)}details.help>summary{position:relative}details.help>summary::before{content:"";position:absolute;inset:-6px}}
+
+/* ── Keyboard focus on segments and switches (they had none) ── */
+.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.switch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ── Board card: a board as a card with a floor plan of its tiles.
+   .board-grid > .board-card[.is-start][.is-off] > .grip, .plan > div[--cols] > i[--w,--h,data-tier], .board-body
+   (.board-name, .board-meta, .board-foot); .board-add is the dashed "new board" card ── */
+.board-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:1rem}
+.board-card{position:relative;display:flex;flex-direction:column;background:var(--bg-panel);border:1px solid var(--bg1);border-top:4px solid var(--bg2);
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+.board-card:hover,.board-card:focus-within{border-top-color:var(--hl)}
+/* An open menu leaves the card: drop the cut while it is open */
+.board-card:has(details[open]){clip-path:none;z-index:2}
+.board-card.is-start{border-top-color:var(--primary)}
+.board-card.is-off :is(.plan,.board-name){opacity:.5}
+.board-card>.grip{position:absolute;top:.9rem;left:.6rem;z-index:1}
+.board-card>.grip~.plan{padding-left:1.8rem}
+.board-card.sortable-ghost{opacity:.4}
+.plan{display:flex;flex-direction:column;gap:6px;height:6.6rem;overflow:hidden;padding:.9rem;background:var(--bg-hard)}
+.plan>div{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));grid-auto-rows:.55rem;gap:3px}
+.plan>div+div{padding-top:6px;border-top:2px solid var(--bg1)}
+.plan i{grid-column:span var(--w,1);grid-row:span var(--h,1);background:var(--bg2)}
+.plan i[data-tier="yellow"]{background:var(--warn)}
+.plan i[data-tier="red"]{background:var(--danger)}
+.plan i[data-tier="cyan"],.plan i[data-tier="blue"]{background:var(--cyan-n)}
+.board-body{display:flex;flex-direction:column;gap:.45rem;flex:1;padding:.8rem .9rem .9rem}
+.board-name{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0}
+.board-name>a{font-family:var(--font-heading);font-weight:700;font-size:1.35rem;line-height:1.15;color:var(--fg0);text-decoration:none;overflow-wrap:anywhere}
+.board-name>a:hover{color:var(--hl)}
+.board-meta{display:flex;flex-wrap:wrap;gap:.2rem .8rem;font-family:var(--font-mono);font-size:.7rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.board-meta .is-warn{color:var(--warn)}
+.board-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:auto;padding-top:.55rem;border-top:1px solid var(--bg1)}
+.board-foot>form{display:contents}
+.board-foot>.switch,.board-foot>form:first-child>.switch{margin-right:auto}
+.board-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:14rem;border:1px dashed var(--bg2);
+  color:var(--fg3);font-family:var(--font-heading);font-weight:600;font-size:1.1rem;text-transform:uppercase;text-decoration:none}
+.board-add:hover{border-color:var(--hl);color:var(--fg0);text-decoration:none}
+.board-add>b{font-size:2rem;line-height:1;color:var(--fg2)}
+
+/* ── A field in a menu, e.g. a target picker above its button ── */
+.menu :is(.select,.input){display:block;width:calc(100% - 1.8rem);margin:.3rem .9rem}
+
+/* ── Screen-reader only: a label that is read out but not shown (e.g. a column of number fields with a visible head) ── */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── Seam (Kante Gold, from Kintsugi): the gold seam, a drawn line that mends a break.
+   Divider under the nav (.nav > .seam) and under titles (.seam.is-short). Drawn in --yellow. */
+.seam{display:block;height:8px;background:var(--yellow);pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='8'%3E%3Cpath d='M0 4 L20 3 L38 5 L60 2 L84 5 L104 4 L128 6 L150 3 L172 5 L196 2 L218 5 L240 4' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/240px 8px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='8'%3E%3Cpath d='M0 4 L20 3 L38 5 L60 2 L84 5 L104 4 L128 6 L150 3 L172 5 L196 2 L218 5 L240 4' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/240px 8px}
+.seam.is-short{width:2.5rem}
+.nav>.seam{position:absolute;left:0;right:0;bottom:-4px;opacity:.85}

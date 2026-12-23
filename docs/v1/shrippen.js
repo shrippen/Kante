@@ -379,7 +379,7 @@
     // fresh(el)        new data arrived: a 2px line runs along the bottom edge of the tile
     // stale(el, on, t) data is old: the tile dims, warning stripes sit on its bottom edge, t is the age
     // edit(box, on)    edit mode: tier bars turn cyan, brackets appear one after the other
-    // settle(el, from) after a drop: the element glides from `from` (a DOMRect) into place with a small overshoot
+    // settle(el, from) after a drop: the element glides from `from` (a DOMRect) into place with a small overshoot (Gold: none)
     var K = window.Kante = window.Kante || {};
     K.fresh = function (el) {
       if (!moving || !el) return;
@@ -424,7 +424,7 @@
       var dx = from.left - to.left, dy = from.top - to.top;
       if (!dx && !dy) return;
       el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
-                 { duration: 380, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+                 { duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() || 'ease' });
     };
     return K;
   }
@@ -581,7 +581,10 @@
 (function () {
   var d = document, h = d.documentElement;
   var K = window.Kante = window.Kante || {};
-  var EASE = 'cubic-bezier(.2,.8,.2,1)', LEAVE_MS = 160, GLIDE_MS = 240, wipes = 0;
+  var LEAVE_MS = 160, GLIDE_MS = 240, wipes = 0;
+
+  // From the theme that is on
+  function easeOut() { return getComputedStyle(h).getPropertyValue('--ease-out').trim() || 'ease'; }
 
   function moving() { return h.classList.contains('motion'); }
 
@@ -589,7 +592,7 @@
 
   function glide(el, dx, dy) {
     if (!dx && !dy) { return; }
-    el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: GLIDE_MS, easing: EASE });
+    el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: GLIDE_MS, easing: easeOut() });
   }
 
   function others(el) {
@@ -630,7 +633,7 @@
     var places = below.map(function (b) { return b.getBoundingClientRect(); });
     var step = below.length ? places[0].top - top : 0;
     below.forEach(function (b, i) { if (onScreen(places[i])) { glide(b, 0, -step); } });
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: GLIDE_MS, easing: EASE });
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: GLIDE_MS, easing: easeOut() });
   };
 
   // wipe(change): runs change (e.g. switches data-theme); the new look moves in behind the edge.
