@@ -41,6 +41,11 @@ Item {
     readonly property bool system: from === KanteMessage.From.System
     readonly property int barWidth: KanteStyle.unit(4)
 
+    /** Whether a click on `link` opens it: web pages and mail only, no files or other programs. */
+    function opens(link: string): bool {
+        return /^(https?|mailto):/i.test(link)
+    }
+
     implicitWidth: KanteStyle.unit(320)
     implicitHeight: system ? systemColumn.implicitHeight : box.implicitHeight
 
@@ -114,7 +119,11 @@ Item {
                 color: KanteStyle.textColor
                 font: KanteStyle.defaultFont
                 wrapMode: Text.Wrap
-                onLinkActivated: link => Qt.openUrlExternally(link)
+                onLinkActivated: link => {
+                    if (msg.opens(link)) {
+                        Qt.openUrlExternally(link)
+                    }
+                }
             }
         }
     }
