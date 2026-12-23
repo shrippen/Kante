@@ -1,0 +1,78 @@
+import QtQuick
+import QtTest
+import Kante
+
+/**
+ * Text from outside (a title, a message, a file name) is shown as the text it is: markup in it
+ * loads no picture and changes no look.
+ */
+TestCase {
+    id: tc
+
+    name: "KantePlainText"
+    width: 600
+    height: 400
+    visible: true
+    when: windowShown
+
+    readonly property string markup: "<img src='file:///none.png'><b>x</b>"
+
+    Component { id: callout; KanteCallout { width: 400; title: tc.markup; text: tc.markup } }
+    Component { id: toast; KanteToast { width: 400; title: tc.markup; text: tc.markup } }
+    Component { id: row; KanteListRow { width: 400; text: tc.markup } }
+    Component { id: chip; KanteChip { text: tc.markup } }
+    Component { id: heard; KanteHeardLine { width: 400; text: tc.markup } }
+    Component { id: message; KanteMessage { width: 400; author: tc.markup; text: tc.markup } }
+    Component { id: automatic; Text { textFormat: Text.AutoText } }
+    Component { id: update; KanteUpdateCheck { project: "kante"; version: "1.0.0"; enabled: false } }
+
+    // Every text item below `item` that shows the markup.
+    function shown(item) {
+        let found = []
+        for (const child of item.children) {
+            if (child instanceof Text && /img/i.test(child.text)) {
+                found.push(child)
+            }
+            found = found.concat(shown(child))
+        }
+        return found
+    }
+
+    function test_components_data() {
+        return [
+            { tag: "callout", part: callout }, { tag: "row", part: row }, { tag: "chip", part: chip },
+            { tag: "heard", part: heard }, { tag: "message", part: message }, { tag: "toast", part: toast }
+        ]
+    }
+
+    function test_components(data) {
+        const item = createTemporaryObject(data.part, tc)
+        const texts = shown(item)
+        verify(texts.length > 0, "shows the text")
+        for (const text of texts) {
+            compare(text.textFormat, Text.PlainText)
+        }
+    }
+
+    // A tool tip belongs to the app's style, which guesses the format: no "<" starts a tag.
+    function test_toolTip() {
+        const guess = createTemporaryObject(automatic, tc, { text: "<b>x</b>" })
+        const bold = guess.contentWidth
+        guess.text = KanteStyle.tipText("<b>x</b>")
+        verify(guess.contentWidth > 2 * bold, guess.contentWidth + " against " + bold)
+        compare(KanteStyle.tipText("3 < 4"), "3 < 4")
+    }
+
+    function test_updateVersion_data() {
+        return [
+            { tag: "plain", version: "1.2.0", takes: true }, { tag: "extra", version: "v2.0.0-rc.1", takes: true },
+            { tag: "markup", version: "2.0.0<img src='x'>", takes: false }, { tag: "words", version: "new one", takes: false }
+        ]
+    }
+
+    function test_updateVersion(data) {
+        const check = createTemporaryObject(update, tc)
+        check.receive(JSON.stringify({ format: 1, projects: { kante: { version: data.version, url: "https://example.org/" } } }))
+        compare(check.latestVersion !== "", data.takes)
+    }
+}

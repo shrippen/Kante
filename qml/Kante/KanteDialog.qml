@@ -328,7 +328,7 @@ QQC2.Dialog {
         chamferBottom: KanteStyle.chamfer
     }
 
-    readonly property Item kanteHeader: QQC2.Label {
+    readonly property Item kanteHeader: KanteLabel {
         visible: control.title.length > 0
         text: KanteStyle.caps(control.title, font)
         Accessible.name: control.title

@@ -11,7 +11,8 @@
 #      into kimai/knust/Resources/public/css/ (tools/build-knust.py)
 #   4. Token check: no raw colours or fonts outside tokens/, variables.css is current with palette.json
 #      (tools/check-tokens.py); endless animations on the compositor only (tools/check-motion.py); the landing pages' release lists (tools/check-changes.py); the structure limits (tools/structure-check.py); Knust's palette check (kimai/knust/bin/check-palette.sh), Knust test (kimai/knust/tests/assets.php)
-#   5. Built-in texts: English, in qsTr(), with German words (tools/check-words.py); QML module
+#   5. Built-in texts: English, in qsTr(), with German words (tools/check-words.py); texts shown as they are
+#      (tools/check-plain-text.py); QML module
 #      test: qml/tests, and qml/tests-de with kante_de.qm, if qmltestrunner is installed
 #      (tools/check-qml.sh)
 #   6. Kimai plugin kit: assets.html.twig from kit.css and kit/js, self test (kimai/kit/bin/lint.sh)

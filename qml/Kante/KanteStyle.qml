@@ -687,6 +687,14 @@ QtObject {
         return text.replace(/[ßẞ]/g, "SS")
     }
 
+    /**
+     * `text` for a tool tip. The app's style draws it and guesses the format, so markup in a name
+     * would be carried out. An invisible space after "<" keeps it from starting a tag.
+     */
+    function tipText(text) {
+        return String(text ?? "").replace(/<(?=[a-z\/!?])/gi, "<\u200b")
+    }
+
     /** Small uppercase label with letter spacing (section titles, field labels). */
     function labelFont() {
         if (!active) {

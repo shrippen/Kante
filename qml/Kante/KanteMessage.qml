@@ -83,7 +83,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: KanteStyle.unit(8)
                 layoutDirection: msg.own ? Qt.RightToLeft : Qt.LeftToRight
-                Text {
+                KanteText {
                     visible: msg.author.length > 0
                     text: KanteStyle.caps(msg.author, font)
                     Accessible.name: msg.author
@@ -91,7 +91,7 @@ Item {
                     font: KanteStyle.labelFont()
                 }
                 Item { Layout.fillWidth: true }
-                Text {
+                KanteText {
                     visible: msg.time.length > 0
                     text: msg.time
                     color: KanteStyle.mutedTextColor
@@ -106,7 +106,7 @@ Item {
                 spacing: KanteStyle.unit(6)
                 layoutDirection: msg.own ? Qt.RightToLeft : Qt.LeftToRight
             }
-            Text {
+            KanteText {
                 visible: msg.text.length > 0
                 Layout.fillWidth: true
                 text: msg.text
@@ -129,7 +129,7 @@ Item {
             Layout.fillWidth: true
             spacing: KanteStyle.unit(8)
             Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: KanteStyle.ruleColor }
-            Text {
+            KanteText {
                 text: msg.time
                 visible: msg.time.length > 0
                 color: KanteStyle.mutedTextColor
@@ -137,7 +137,7 @@ Item {
             }
             Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: KanteStyle.ruleColor }
         }
-        Text {
+        KanteText {
             visible: msg.text.length > 0
             Layout.fillWidth: true
             text: msg.text

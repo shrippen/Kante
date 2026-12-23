@@ -24,6 +24,7 @@ PlasmaExtras.Heading {
     // and color stay untouched, so switching back to System restores them exactly.
     PlasmaComponents3.Label {
         id: kanteText
+        textFormat: Text.PlainText
         visible: control.kanteDrawn
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
