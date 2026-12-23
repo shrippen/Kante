@@ -771,7 +771,7 @@ Conversation parts (Kaiwa); they work in Plasma widgets too.
 | `KanteRubyText` | `.ruby[data-ruby="all\|new\|none"]`, `ruby.is-new` | Furigana: `segments` [{text, reading, isNew, word}] or `markup` "{駅\|えき}まで", `density` All / New / None (lines never move), `lineWidth()` (for `Layout.preferredWidth`), `text`. `interactive`: words underline, `wordActivated(word)`; arrows, Enter; `words`, `focusWord`, `wordText()`, `wordRect()` (anchor a popup), `wordAt()`, `wordHint` |
 | `KanteHeardLine` | `.heard[data-state="unsure"]` | What the recogniser heard: `text`, `unsure`, `misheard()` |
 | `KanteSpeechBubble` | – | Card with a tail: `side`, `color`, any content (wrapping content takes `Layout.fillWidth`; ruby also `preferredWidth: lineWidth()`); no screen reader role |
-| `KanteMessage` | `.thread` > `.msg[data-from="ai"\|"me"]` > `header` | `from` Other / Own / System, `author`, `time`, `text`, `textFormat`, `head` items, children under the text, `ownIndent` |
+| `KanteMessage` | `.thread` > `.msg[data-from="ai"\|"me"]` > `header` | `from` Other / Own / System, `author`, `time`, `text`, `textFormat`, `head` items, children under the text, `ownIndent`; links open only `https`, `http`, `mailto` |
 | `KanteDiffText` | `.diff del`, `.diff ins` | `parts` [{text, kind same\|removed\|added}]: struck or underlined, read as "struck out …, new …" |
 | `KanteChoiceText` | – | Words that cycle when tapped: `model` [{text} or {choices, index}], `chosen(part, index)`, `text`, `indexOf()`, `textOf()`, `cycle()`, `font`, `color`, `choiceColor`; the app may write `index` back |
 
