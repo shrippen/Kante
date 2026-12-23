@@ -567,7 +567,8 @@
         new KimaiPluginUi.MapList(map, items);   // items: [{id, lat, lng, radius, label, color, provisional}]
     Lädt die Tabelle per Ereignis neu, ersetzt Kimai auch die Karte: dann beides bei 'kimai.reloadedContent' neu anlegen.
     Die Liste ist ab xl höchstens 600 px breit: wenige Spalten. Eine breitere Tabelle rollt waagerecht, ihr Kopf klebt dann nicht.
-    Beispiel: {% set list %}{{ parent() }}{% endset %}{{ kit.split(list, include('@…/_map.html.twig')) }}
+    Beispiel: {% set list %}{{ parent() }}{% endset %}{% set map %}{{ include('@…/_map.html.twig') }}{% endset %}{{ kit.split(list, map) }}
+    include() nicht direkt übergeben: Älteres Twig (z. B. in Kimai 2.40) maskiert die Karte dann.
 #}
 {% macro split(list, map) -%}
     <div class="kpu-split">
