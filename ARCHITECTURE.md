@@ -94,17 +94,17 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 
 | Change | Touch |
 |---|---|
-| A new or changed colour | `tokens/palette.json`, `./build.sh`, README; a revision or strip colour also its rules in `css/components.css` (the token check names them), one of Kimai's colour picker also `kimai/knust/DependencyInjection/KnustExtension.php` (the palette check names it) |
+| A new or changed colour | `tokens/palette.json`, `./build.sh`, README; a revision or strip colour also its rules in `css/` (the token check names them), one of Kimai's colour picker also `kimai/knust/DependencyInjection/KnustExtension.php` (the palette check names it) |
 | A new or changed font or level | `tokens/palette.json` and `tokens/variables.src.css` (checked against each other), `./build.sh`, README |
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
-| A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
+| A new web component | The sheet in `css/` it belongs to (each says so in its first line; a new sheet also in the list in `tools/build-files.sh`), behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
 | A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A change to how the heat grid draws its cells | `KanteHeatPlan.qml`; levels, looks, input and labels stay in `KanteHeatGrid` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
-| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML |
+| Motion | `css/motion.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
 | A theme or variant | `tokens/palette.json`, its block in `tokens/variables.src.css`, `KanteStyle`, the build scripts that list themes |
 | A proposal before it is built | `proposals/<year>-<month>-<name>/` |
@@ -125,7 +125,7 @@ A finding is named by its title and the date of its audit; the numbers change wi
   which differ in the notation (staff lines against strings, `sys` in the sections).
 - Tests and gallery are filed by version number, not by component
   (audit of 14.11.2026, "Tests und Galerie sind nach Versionsnummer geordnet").
-- `css/components.css` holds a few raw `rgba()` colours, which the token check does not
+- The sheets in `css/` hold a few raw `rgba()` colours, which the token check does not
   see outside custom properties (not in `AUDIT.md`).
 - Not every component has a gallery entry (skins, helpers such as `KantePolygon`,
   the Plasma components and others); `KantePageTitle` has no test either

@@ -1,0 +1,50 @@
+/* Kante Gold: shape, type and motion rules. */
+
+/* ── Kante Gold (<html data-kante="gold">) ───────────────────────────
+   The noble variant, only for Kintsugi. Colours, fonts and motion values are in
+   tokens/variables.css; here the details: serif titles with tracked capitals (controls stay
+   Rajdhani via --font-control), 2 px bars, gold hairlines, a gold line on every cut edge,
+   a shimmer instead of hazard stripes, and the crackle ground behind the page. */
+:root[data-kante="gold"] :is(.page-title,.block-title,.nav-brand,.hero h1,.install-card label,.fact b,.showcase h2,.flow-node b,.faq summary,.feat h3,.section h2,.steps>li::before,.banner-title,.foot-name,.dialog h3,.table tfoot td,.kpi>b,.bulk-bar>.n,.sheet>h3,.status>.name,a.link-tile>.name,.fold>summary,.tier-card>h3,.tier-card>b,.date-tile>b,.editbar>.mode,.login>.brand,.login>h1,.contrast>.sample,.launch-icon>.monogram,.launch-title,.clock-zone>strong,.weather>b){font-weight:500;letter-spacing:.06em}
+:root[data-kante="gold"] :is(.kpi>b,.fact b,.bulk-bar>.n,.date-tile>b,.clock-zone>strong,.weather>b,.steps>li::before){letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+:root[data-kante="gold"] :is(.nav-brand,.login>.brand,.foot-name){letter-spacing:.3em}
+:root[data-kante="gold"] .table th{font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.16em;color:var(--fg2)}
+:root[data-kante="gold"] .btn{font-weight:600}
+:root[data-kante="gold"] .feat-icon{stroke-width:1.5}
+/* Less weight: 2 px bars, gold hairlines */
+:root[data-kante="gold"] :is(.flow-node,.faq details,.feat,.callout,.band,.toast,.dialog,.sheet,.status,.palette,a.link-tile,.launch,.tier-card,.hint-card,.login,.tile,.option,.editbar,.bulk-bar,.detail-card){border-top-width:var(--bar)}
+:root[data-kante="gold"] .timeline>li{border-left-width:var(--bar)}
+:root[data-kante="gold"] .option{border-color:var(--gold-line)}
+:root[data-kante="gold"] .feat::before{top:calc(-1 * var(--bar));height:var(--bar)}
+:root[data-kante="gold"] .msg{border-left-width:var(--bar)}
+:root[data-kante="gold"] .msg[data-from="me"]{border-right-width:var(--bar)}
+:root[data-kante="gold"] :is(.table-wrap,.codeblock,.modebar,.toolbar,.empty){border-color:var(--gold-line)}
+:root[data-kante="gold"] .modebar>:is(button,a){border-right-color:var(--gold-line)}
+:root[data-kante="gold"] .table td{border-top-color:color-mix(in srgb,var(--yellow) 12%,transparent)}
+:root[data-kante="gold"] .btn-outline{--bw:1px;--bc:var(--gold-line)}
+:root[data-kante="gold"] .btn-outline:hover{--bc:var(--yellow);background-color:var(--bg1)}
+:root[data-kante="gold"] .tabs{border-bottom-width:1px;border-bottom-color:var(--gold-line)}
+:root[data-kante="gold"] .tabs :is(button,a){background:transparent}
+:root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]){background:transparent;color:var(--yellow);box-shadow:inset 0 -2px 0 var(--yellow)}
+:root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]) .count{background:var(--yellow);color:var(--on-primary)}
+/* The sliding indicator (shrippen.js) is the 2 px gold underline, not a fill */
+:root[data-kante="gold"] .tabs-ind{top:calc(var(--y,0px) + var(--h,2px) - 2px);height:2px;clip-path:none}
+:root[data-kante="gold"] .tabs.has-ind :is(button,a):is([aria-selected="true"],[aria-current="page"]){box-shadow:none}
+/* The gilded edge: a gold line along the cut of every surface */
+:root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette,.login){--gc:var(--chamfer)}
+:root[data-kante="gold"] :is(.status,.tier-card,.hint-card,.menu,.bulk-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){--gc:var(--cut-m)}
+:root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette,.login,.status,.tier-card,.hint-card,.menu,.bulk-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){
+  background-image:linear-gradient(to bottom left,transparent calc(50% - var(--gild) / 2),var(--yellow) calc(50% - var(--gild) / 2),var(--yellow) calc(50% + var(--gild) / 2),transparent calc(50% + var(--gild) / 2));
+  background-repeat:no-repeat;background-position:top right;background-size:var(--gc) var(--gc);background-origin:border-box}
+/* The drawer's cut sits top left: its gilded edge too */
+:root[data-kante="gold"] .sheet.is-drawer{
+  background-image:linear-gradient(to bottom right,transparent calc(50% - var(--gild) / 2),var(--yellow) calc(50% - var(--gild) / 2),var(--yellow) calc(50% + var(--gild) / 2),transparent calc(50% + var(--gild) / 2));
+  background-position:top left}
+/* Busy: a slow shimmer instead of marching hazard stripes */
+:root[data-kante="gold"] .progress-bar.is-indeterminate{background:linear-gradient(90deg,var(--bg-hard) 0 30%,var(--yellow) 50%,var(--bg-hard) 70%) 0 0/250% 100%}
+:root[data-kante="gold"] .btn.is-busy{--march:linear-gradient(90deg,var(--primary) 0 30%,var(--yellow-hi) 50%,var(--primary) 70%);background-size:250% 100%}
+:root[data-kante="gold"] :is(.btn-outline,.btn-ghost,.btn-data).is-busy{--march:linear-gradient(90deg,transparent 0 30%,var(--tint-2) 50%,transparent 70%);background-size:250% 100%;background-position:0 0}
+:root[data-kante="gold"] .banner::before,:root[data-kante="gold"] .banner::after{height:var(--bar);background:var(--accent)}
+/* Crackle ground: Kintsugi's breaks in gold, very quiet, behind the whole page */
+:root[data-kante="gold"] body::before{content:"";position:fixed;top:-50%;left:-50%;width:200%;height:200%;z-index:-1;pointer-events:none;contain:strict;
+  background:var(--yellow);opacity:.05;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cg fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M-20 60 L60 90 L110 40 L180 110 L260 70 L340 150 L420 90 L500 140'/%3E%3Cpath d='M0 260 L70 230 L140 300 L210 240 L300 310 L380 250 L460 320 L500 280'/%3E%3Cpath d='M40 -10 L90 60 L60 140 L120 200 L90 280 L150 350 L120 430 L160 500'/%3E%3Cpath d='M340 -10 L300 70 L360 130 L320 210 L380 270 L340 350 L400 420 L360 500'/%3E%3C/g%3E%3C/svg%3E") repeat 0 0/480px 480px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cg fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M-20 60 L60 90 L110 40 L180 110 L260 70 L340 150 L420 90 L500 140'/%3E%3Cpath d='M0 260 L70 230 L140 300 L210 240 L300 310 L380 250 L460 320 L500 280'/%3E%3Cpath d='M40 -10 L90 60 L60 140 L120 200 L90 280 L150 350 L120 430 L160 500'/%3E%3Cpath d='M340 -10 L300 70 L360 130 L320 210 L380 270 L340 350 L400 420 L360 500'/%3E%3C/g%3E%3C/svg%3E") repeat 0 0/480px 480px}

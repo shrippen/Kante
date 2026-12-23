@@ -5,7 +5,7 @@
     property that a page re-sets locally (HTML only, e.g. `.x{--bg1:#3c3836}`), and its value
     must be one of the hex values defined in tokens/variables.css. In css/ such a property
     writes out no colour, rgba() included: surfaces that stay dark use var(--dark-…).
-  - Every colour of a family (revision, strip) has its rule wherever css/components.css lists
+  - Every colour of a family (revision, strip) has its rule wherever a sheet in css/ lists
     them one by one, and every family role the QML asks for is in KantePalette.
   - Every var(--name) without a second value names something that is defined.
   - font-family always comes from a token: var(--font-heading|--font-sans|--font-mono|--font-control) or inherit.
@@ -125,8 +125,7 @@ def check_families():
     """A family colour missing in a place that names them one by one would show nothing there."""
     palette = json.loads((KANTE / "tokens/palette.json").read_text())
     names = {"revision": set(themed(palette, "revision", "dark")), "strip": set(strips(palette))}
-    sheet = KANTE / "css/components.css"
-    css = css_regions(sheet, sheet.read_text())
+    css = "".join(css_regions(sheet, sheet.read_text()) for sheet in sorted(KANTE.glob("css/*.css")))
     places = {("revision", "--rev-…:var(--rev-dark-…)"): set(DARK_REV.findall(css))}
     for selector, family, name, prop in FAMILY_RULE.findall(css):
         places.setdefault((family, f"{selector}[data-{family}]"), set())
@@ -134,7 +133,7 @@ def check_families():
             places[(family, f"{selector}[data-{family}]")].add(name)
     for (family, place), found in places.items():
         for name in sorted(names[family] ^ found):
-            yield f"css/components.css {place}: {family} colour {name} is missing or not in the palette"
+            yield f"css/ {place}: {family} colour {name} is missing or not in the palette"
 
     roles = set(re.findall(r"property color (\w+):", (KANTE / "qml/Kante/KantePalette.qml").read_text()))
     for path in sorted(KANTE.glob("qml/**/*.qml")):

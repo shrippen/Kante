@@ -1,0 +1,186 @@
+/* Motion: everything that moves, under prefers-reduced-motion: no-preference. */
+
+/* ── Motion ────────────────────────────────────────────────────────────
+   Warm and mechanical: keys, tubes, counters, tabs, lamps. No glitch.
+   Everything lives here, only for prefers-reduced-motion: no-preference.
+   Entrances need html.motion (set by shrippen.js) and .is-in (set when the
+   element scrolls into view), so without the script nothing is hidden. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .nav-brand::before{transition:transform var(--dur) var(--ease-snap) .1s}
+  .btn{transition:--c1 var(--dur) var(--ease-out),--c2 var(--dur) var(--ease-out),background-color var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast),transform 60ms}
+  .press .btn{transition:transform 70ms}
+  .press{transition:filter 70ms}
+  /* Endless motion runs on the compositor (tools/check-motion.py): the stripes are a copy of the
+     host's background one period wider, shifted by transform; a moving background-position
+     repainted the element in every frame. */
+  .page-load.is-on{transition:opacity var(--dur-fast) .15s,visibility 0s .15s;overflow:hidden}
+  :is(.btn.is-busy,.progress-bar.is-indeterminate,.page-load.is-on)::before{content:"";position:absolute;inset:0 0 0 -22.63px;z-index:-1;
+    background:inherit;pointer-events:none;animation:k-march-s .9s linear infinite}
+  /* A button's stripes may be see-through: the button keeps none and the stripes no ground, so
+     neither shows twice;
+     clipped to the padding box, so they run under the border as before */
+  .btn.is-busy{background-image:none;overflow:clip}
+  .btn.is-busy::before{left:-28.28px;background-color:transparent;background-image:var(--march);animation-name:k-march;animation-duration:.7s}
+  /* The button's own shadows (the focus ring, a pressed mark) would lie under the stripes: drawn again above them */
+  .btn.is-busy::after{content:"";position:absolute;inset:0;box-shadow:inherit;pointer-events:none}
+  .banner{overflow-x:clip}
+  .banner::before,.banner::after{left:-33.94px;animation:k-march-l 1.4s linear infinite}
+  [aria-busy="true"]:not(html,body,dialog,.dialog,[role="dialog"],button,.btn)>:not(.runner,.loading,.loader,.progress-bar,.btn-row,.btn-status){transition:opacity var(--dur) .15s}
+  .is-pending::after{animation:k-show 0s .15s forwards,k-run 1.8s linear .15s infinite}
+  /* Kontor parts: spines and covers lift on hover or focus; with reduced motion they stay put (the focus ring remains) */
+  .spines>:is(a,button){transition:transform var(--dur-fast)}
+  .spines>:is(a,button):is(:hover,:focus-visible){transform:translateY(-9px)}
+  .spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
+  .cover .cover-art{transition:transform var(--dur-fast)}
+  .cover:is(:hover,:focus-visible) .cover-art{transform:translateY(-4px)}
+  /* Segment display (A10): a segment switches on like a lamp when it gets .on; --i staggers a row */
+  .progress-segs>i.on{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 60ms)}
+  a.feat{transition:--chamfer var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
+  a.feat .feat-tag::after{transition:opacity var(--dur-fast)}
+  a.feat::after,.tile::after{transition:inset 220ms var(--ease-out),border-color var(--dur-fast)}
+  .input,.select{transition:border-color var(--dur-fast),background-color var(--dur-fast)}
+  .switch-track{transition:background var(--dur-fast)}
+  .switch-track::after{transition:transform var(--dur) var(--ease-snap)}
+  .check-box,.check-dia::before{transition:background var(--dur-fast),border-color var(--dur-fast)}
+  .check-box svg{transition:stroke-dashoffset 220ms ease-out 40ms}
+  .check-dia::after{transition:transform 160ms var(--ease-snap)}
+  .tabs :is(button,a){transition:color var(--dur),background var(--dur-fast)}
+  .tabs-ind{transition:left 260ms cubic-bezier(.3,.9,.3,1),top 260ms cubic-bezier(.3,.9,.3,1),width 260ms cubic-bezier(.3,.9,.3,1)}
+  .chip-pick,.chip-pick>span::before{transition:background-color var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+  .fold>summary::before{transition:transform var(--dur) var(--ease-snap),background-color var(--dur-fast)}
+  .modebar>:is(button,a){transition:color var(--dur-fast),background-color var(--dur-fast)}
+  .tile-tools{transition:opacity var(--dur-fast),visibility var(--dur-fast)}
+  .launch,a.link-tile{transition:background-color var(--dur-fast)}
+  .dropzone{transition:border-color var(--dur-fast),background-color var(--dur-fast)}
+  .search>:is(kbd,.engine){transition:opacity var(--dur-fast)}
+  .login-code{transition:background-color var(--dur-fast)}
+  .editbar.is-fixed,.editbar.is-sticky{animation:k-fade var(--dur) var(--ease-out) both}
+  .pill[data-state="analyzing"]::before,.pill[data-state="run"]::before,.led[data-rhythm="atem"]{animation:k-breathe 3s ease-in-out infinite}
+  .led[data-rhythm="puls"]{animation:k-breathe 1.2s ease-in-out infinite}
+  .led[data-rhythm="takt"]{animation:k-tick 1s steps(1) infinite}
+  .loader i{animation:k-hop .9s ease-in-out infinite}.loader i:nth-child(2){animation-delay:.15s}.loader i:nth-child(3){animation-delay:.3s}
+  /* Shimmer: two periods of the gradient, shifted by transform */
+  .skel i{position:relative;overflow:hidden}
+  .skel i::after{content:"";position:absolute;top:0;bottom:0;left:-300%;width:600%;background:inherit;background-size:50% 100%;
+    animation:k-skel 1.6s linear infinite}
+  /* Running light: the conic gradient on a square over the diagonal, turned by transform. Container
+     units measure the content box; the light runs in the 2px padding around it, hence the 4px */
+  .runner{container-type:size;overflow:hidden;background:none}
+  .runner::before{content:"";position:absolute;left:50%;top:50%;width:300%;width:hypot(100cqw + 4px,100cqh + 4px);aspect-ratio:1;
+    background:conic-gradient(var(--run-light));animation:k-spin 1.8s linear infinite}
+  [data-type].is-typing::after{animation:k-blink 1s steps(1) infinite}
+  .fact b .odo-r{transition:transform .9s var(--ease-out)}
+  .toast{animation:k-toast-in 360ms cubic-bezier(.2,.9,.25,1) both}
+  /* Drawer: slides in from the right edge, its scrim fades; both reverse with .is-leaving */
+  .sheet.is-drawer{animation:k-drawer-in var(--dur-slow) var(--ease-out) both}
+  .sheet.is-drawer.is-leaving{animation:k-drawer-out var(--dur) var(--ease-out) both}
+  .scrim:has(+ .sheet.is-drawer){animation:k-fade var(--dur-slow) var(--ease-out) both}
+  .scrim:has(+ .sheet.is-drawer.is-leaving){animation:k-fade-out var(--dur) var(--ease-out) both}
+  .toast-life{animation:k-life var(--life,4s) linear both}
+  /* Nav drawer (1.19): slides in from the left edge, its scrim fades */
+  .nav-drawer[open]{animation:k-drawer-left var(--dur-slow) var(--ease-out) both}
+  .nav-drawer[open]::backdrop{animation:k-fade var(--dur-slow) var(--ease-out) both}
+  .filter-list :is(a,button){transition:background-color var(--dur-fast),color var(--dur-fast)}
+  .tube{animation:k-warm 1.4s cubic-bezier(.4,0,.2,1) .2s both}
+  .is-changed{animation:k-changed 1100ms ease-out}
+  .is-fresh>.live-line{animation:k-fresh 900ms var(--ease-out) both}
+  .is-editing>.tile{transition:border-color var(--dur) calc(var(--i,0) * 70ms)}
+  .is-editing>.feat::before{transition:background var(--dur) calc(var(--i,0) * 70ms)}
+  .is-editing>.feat::after,.is-editing>[data-editable]::after,.is-editing>.tile::after{animation:k-fade var(--dur) both;animation-delay:calc(var(--i,0) * 70ms)}
+  /* Kante Gold: shimmer, glide, drifting crackle */
+  :root[data-kante="gold"] :is(.progress-bar.is-indeterminate,.btn.is-busy)::before{left:-250%;right:auto;width:500%;background-size:50% 100%;animation:k-sheen 2.6s linear infinite}
+  :root[data-kante="gold"] .banner::before,:root[data-kante="gold"] .banner::after{animation:none}
+  :root[data-kante="gold"] body::before{will-change:transform;animation:k-drift 160s linear infinite}
+  /* Entrances */
+  /* Only elements that shrippen.js marked at load (data-entrance) are hidden until seen: anything
+     inserted later (htmx swaps, dialogs) is never left invisible. */
+  html.motion .feat[data-entrance]:not(.is-in){opacity:0}
+  html.motion .feat[data-entrance].is-in{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 55ms)}
+  html.motion .feat[data-entrance]:not(.is-in)::before{transform:scaleX(0)}
+  html.motion .feat[data-entrance].is-in::before{animation:k-grow var(--dur-slow) var(--ease-out) both;animation-delay:calc(var(--i,0) * 55ms + 120ms)}
+  html.motion .tiles>.tile[data-entrance]:not(.is-in){opacity:0}
+  html.motion .tiles>.tile[data-entrance].is-in{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 55ms)}
+  html.motion :is(.hero-shot,.showcase figure,.shots figure)[data-entrance]:not(.is-in){clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+  html.motion :is(.hero-shot,.showcase figure,.shots figure)[data-entrance].is-in{animation:k-scan 700ms cubic-bezier(.3,.7,.2,1) both}
+  html.motion :is(.hero-shot,.showcase figure,.shots figure)[data-entrance].is-in::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cyan);pointer-events:none;animation:k-scanline 700ms cubic-bezier(.3,.7,.2,1) both}
+  html.motion .section h2[data-entrance]:not(.is-in)::after{transform:scaleX(0)}
+  html.motion .section h2[data-entrance].is-in::after{animation:k-grow var(--dur-slow) var(--ease-out) both}
+  /* The project name is cut open once at load */
+  html.motion .hero h1{animation:k-cut-open 620ms var(--ease-out) backwards}
+  /* Charts: lines from left to right, bars from the ground. A bar placed by a transform stands still. */
+  html.motion .chart[data-entrance]:not(.is-in) .line{clip-path:inset(0 100% 0 0)}
+  html.motion .chart[data-entrance].is-in .line{animation:k-draw 900ms var(--ease-out) backwards}
+  html.motion .chart[data-entrance]:not(.is-in) .bar:not([transform]){visibility:hidden}
+  html.motion .chart[data-entrance].is-in .bar:not([transform]){transform-box:fill-box;transform-origin:bottom;animation:k-rise-bar 420ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+  /* Transitions (1.86) */
+  /* A fold opens its room. Clipped only while it moves, so a menu or focus ring inside is never cut. */
+  :is(.fold,.faq details){interpolate-size:allow-keywords}
+  :is(.fold,.faq details)::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size 240ms var(--ease-out),opacity var(--dur),content-visibility 240ms allow-discrete}
+  :is(.fold,.faq details)[open]::details-content{block-size:auto;overflow:visible;opacity:1;animation:k-clip 240ms}
+  details.dropdown[open]>.menu{animation:k-unfold 180ms var(--ease-out)}
+  .scrim{animation:k-fade var(--dur)}
+  .scrim>.dialog{animation:k-rise 240ms var(--ease-out)}
+  /* Native dialog: opens and closes without script (display and the top layer wait for the fade) */
+  dialog.dialog,dialog.dialog::backdrop{opacity:0;transition:opacity 140ms ease-in,transform 140ms ease-in,display 140ms allow-discrete,overlay 140ms allow-discrete}
+  dialog.dialog[open],dialog.dialog[open]::backdrop{opacity:1;transition-duration:240ms;transition-timing-function:var(--ease-out)}
+  @starting-style{dialog.dialog[open],dialog.dialog[open]::backdrop{opacity:0}dialog.dialog[open]{transform:translateY(14px)}}
+  [data-from="right"]{animation:k-from-right 240ms var(--ease-out)}
+  [data-from="left"]{animation:k-from-left 240ms var(--ease-out)}
+  .nav-ind{transition:transform 260ms var(--ease-out),opacity var(--dur-fast)}
+  .copy-btn.copied::after{animation:k-tick-draw 260ms ease-out}
+  .table>tbody>tr>td{transition:background-size 160ms var(--ease-out),background-color var(--dur-fast)}
+  .progress-bar:not(.is-indeterminate)>i{transition:width 420ms var(--ease-out)}
+  :is(.input,.select)[aria-invalid="true"]{animation:k-nudge 240ms ease-out}
+  .field-hint.is-error{animation:k-drop 220ms var(--ease-out)}
+  /* From page to page the nav stands, the rest changes: only between pages that both link Kante.
+     A type of its own, so an app's own view transitions stay as they are. */
+  @view-transition{navigation:auto;types:kante-page}
+  html:active-view-transition-type(kante-page) body>.nav{view-transition-name:kante-nav}
+  html:active-view-transition-type(kante-page)::view-transition-old(root){animation:k-fade-out 90ms ease-in both}
+  html:active-view-transition-type(kante-page)::view-transition-new(root){animation:k-rise var(--dur) var(--ease-out) both}
+  /* Kante.wipe: the new look moves in behind a 45 degree edge */
+  html.is-wiping::view-transition-old(root){animation:none}
+  html.is-wiping::view-transition-new(root){animation:k-wipe 520ms cubic-bezier(.4,0,.2,1)}
+  .wall-progress>i{animation:k-wall-time var(--wall-time,20s) linear both}
+}
+@keyframes k-cut-open{from{clip-path:polygon(0 -20%,0 -20%,-30% 120%,-30% 120%)}to{clip-path:polygon(0 -20%,135% -20%,105% 120%,-30% 120%)}}
+@keyframes k-draw{from{clip-path:inset(-4px 100% -4px -4px)}to{clip-path:inset(-4px)}}
+@keyframes k-rise-bar{from{transform:scaleY(0)}}
+@keyframes k-clip{from,to{overflow:clip}}
+@keyframes k-unfold{from{opacity:0;transform:translateY(-6px);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% 0,100% 0,0 0)}}
+@keyframes k-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes k-from-right{from{opacity:0;transform:translateX(24px)}}
+@keyframes k-from-left{from{opacity:0;transform:translateX(-24px)}}
+@keyframes k-tick-draw{0%{clip-path:inset(calc(100% - 3px) 100% 0 0)}35%{clip-path:inset(calc(100% - 3px) 0 0 0)}100%{clip-path:inset(0)}}
+@keyframes k-nudge{30%{transform:translateX(5px)}65%{transform:translateX(-3px)}}
+@keyframes k-drop{from{opacity:0;transform:translateY(-6px)}}
+@keyframes k-wipe{from{clip-path:polygon(-100vh 0,0 0,-100vh 100%,-100vh 100%)}to{clip-path:polygon(-100vh 0,calc(100% + 100vh) 0,100% 100%,-100vh 100%)}}
+@keyframes k-wall-time{from{transform:scaleX(0)}to{transform:none}}
+@keyframes k-march{to{transform:translateX(28.28px)}}
+@keyframes k-sheen{from{transform:translateX(-30%)}to{transform:translateX(45%)}}
+@keyframes k-drift{to{transform:translate3d(480px,480px,0)}}
+@keyframes k-march-l{to{transform:translateX(33.94px)}}
+@keyframes k-march-s{to{transform:translateX(22.63px)}}
+@keyframes k-breathe{50%{opacity:.3}}
+@keyframes k-tick{0%{opacity:1}12%{opacity:.25}}
+@keyframes k-hop{0%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-4px)}}
+@keyframes k-skel{from{transform:translateX(-33.333%)}to{transform:translateX(16.667%)}}
+@keyframes k-run{to{--run:360deg}}
+@keyframes k-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(1turn)}}
+@keyframes k-show{to{opacity:1}}
+@keyframes k-blink{50%{opacity:0}}
+@keyframes k-toast-in{from{transform:translateX(110%)}}
+@keyframes k-drawer-in{from{transform:translateX(calc(100% + 1rem))}}
+@keyframes k-drawer-out{to{transform:translateX(calc(100% + 1rem))}}
+@keyframes k-drawer-left{from{transform:translateX(-100%)}}
+@keyframes k-fade-out{to{opacity:0}}
+@keyframes k-life{to{transform:scaleX(0)}}
+@keyframes k-warm{0%{filter:drop-shadow(0 0 0 transparent) brightness(.55) saturate(.6)}60%{filter:drop-shadow(0 0 18px rgba(250,189,47,.42)) brightness(1.05)}100%{filter:drop-shadow(0 0 14px rgba(250,189,47,.42))}}
+@keyframes k-changed{0%{background-color:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}100%{background-color:transparent;box-shadow:inset 3px 0 0 transparent}}
+@keyframes k-fresh{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes k-fade{from{opacity:0}}
+@keyframes k-lamp{0%{opacity:0}34%{opacity:.5}67%{opacity:.2}100%{opacity:1}}
+@keyframes k-grow{from{transform:scaleX(0)}}
+@keyframes k-scan{from{clip-path:polygon(0 0,100% 0,100% 0,0 0)}to{clip-path:var(--cut-shape)}}
+@keyframes k-scanline{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
