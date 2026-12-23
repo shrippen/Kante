@@ -61,7 +61,7 @@ tokens/palette.json ─► ./build.sh (tools/build-knust.py) ─► docs/v1/knus
                                                               └─► kimai/knust/Resources/public/css/knust-palette.css (unverändert kopiert)
 kimai/knust/bin/check-palette.sh   keine Hex-Werte in knust.css, jedes --shr-* definiert,
                                    Kopie gleich docs/v1, Farbauswahl in Kimai gleich palette.json
-                                   (build.sh und Release-Workflow)
+                                   (build.sh, CI und Release-Workflow)
 ```
 
 Von Hand bleibt nur das Tabler-Mapping in `knust.css` (Abschnitt 3 ff.). Eine Farbe ändert sich in Kante, dann

@@ -30,17 +30,22 @@
 #      (tools/check-behaviour.py)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
+#
+# The last lines name what did not run, e.g. without Playwright, PHP, Node or qmltestrunner.
 set -euo pipefail
 cd "$(dirname "$0")"
+missing=()
 tools/build-files.sh
 python3 tools/check-tokens.py
 python3 tools/check-motion.py
 python3 tools/check-changes.py
 pipx run tools/structure-check.py
 kimai/knust/bin/check-palette.sh
-if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else echo "Knust test skipped (no php)"; fi
+if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else missing+=("Knust test (no php)"); fi
 tools/check-qml.sh
+command -v /usr/lib/qt6/bin/qmltestrunner qmltestrunner-qt6 qmltestrunner >/dev/null || missing+=("QML tests (no qmltestrunner)")
 kimai/kit/bin/lint.sh
+command -v node >/dev/null || missing+=("Kimai kit scripts (no node)")
 tools/knust-zip.test.sh
 python3 .design-sync/make-bundle.py
 # -s keeps the venv's python link: resolved, it named the system Python, without Playwright
@@ -54,10 +59,11 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/check-transitions.py
   "$KANTE_PY" tools/check-behaviour.py
 else
-  echo "specimen, clip, overhang, narrow page, script speed, transition and behaviour checks skipped (no Playwright in \$KANTE_PY)"
+  missing+=("specimen, clip, overhang, narrow page, script speed, transition and behaviour checks (no Playwright in \$KANTE_PY)")
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py
 else
-  echo "busy focus check skipped (no Playwright or Pillow in \$KANTE_PY)"
+  missing+=("busy focus check (no Playwright or Pillow in \$KANTE_PY)")
 fi
+for check in "${missing[@]}"; do echo "NOT CHECKED: $check"; done

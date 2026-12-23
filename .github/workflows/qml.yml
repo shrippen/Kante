@@ -87,7 +87,8 @@ jobs:
         continue-on-error: true
         run: tools/qmllint.sh || { echo "::warning::qmllint has findings (see this step); fix them in Kante"; exit 1; }
 
-  # The web components in a real browser. The pictures of the specimen are for the eye and stay
+  # What needs no Qt: generated files, the Kimai kit, Knust's palette and zip, and the web
+  # components in a real browser. The pictures of the specimen are for the eye and stay
   # local (build.sh).
   web:
     runs-on: ubuntu-latest
@@ -99,6 +100,13 @@ jobs:
           tools/build-files.sh
           git status --short
           test -z "$(git status --porcelain)" || { echo "::error::Run ./build.sh and commit the generated files"; exit 1; }
+      # Node, zip and unzip come with the runner.
+      - name: Kimai kit
+        run: kimai/kit/bin/lint.sh
+      - name: Knust palette and plugin zip
+        run: |
+          kimai/knust/bin/check-palette.sh
+          tools/knust-zip.test.sh
       - name: Browser
         run: |
           python3 -m venv "$RUNNER_TEMP/web"
@@ -106,7 +114,7 @@ jobs:
           "$RUNNER_TEMP/web/bin/playwright" install --with-deps chromium-headless-shell
       - name: Web components
         run: |
-          for check in clip overhang js-speed busy-focus behaviour; do
+          for check in clip overhang narrow js-speed transitions busy-focus behaviour; do
             "$RUNNER_TEMP/web/bin/python" "tools/check-$check.py"
           done
 

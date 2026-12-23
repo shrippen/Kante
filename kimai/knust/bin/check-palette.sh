@@ -5,7 +5,7 @@
 #   3. the vendored knust-palette.css equals Kante's build in this repo (../../docs/v1/knust-palette.css;
 #      ./build.sh in the repo root copies it)
 #   4. the colour picker of KnustExtension.php offers the colours of Kante's ../../tokens/palette.json
-# Usage: kimai/knust/bin/check-palette.sh   Exit 1 on any finding (build.sh runs it).
+# Usage: kimai/knust/bin/check-palette.sh   Exit 1 on any finding (build.sh, the CI and the release run it).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CSS="$ROOT/Resources/public/css"
