@@ -7,7 +7,7 @@ cd "$ROOT"
 fail=0
 
 if command -v node >/dev/null 2>&1; then
-    node --check kit/js/kit.js && node --check kit/js/map-list.js && echo "ok   kit/js Syntax"
+    node --check kit/js/kit.js && node --check kit/js/update-check.js && node --check kit/js/map-list.js && echo "ok   kit/js Syntax"
     for t in tests/*.test.js; do node "$t" || { echo "FEHLER $t" >&2; fail=1; }; done
 else
     echo "skip kit.js Syntax und Tests (node fehlt)"
