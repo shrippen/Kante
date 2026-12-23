@@ -17,6 +17,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Times with tenths take the decimal point of the language: "1:23.4" in English, "1:23,4" in German. `KanteTransportBar` always wrote a comma, `KanteTrackTimeline` always a point. `locale` sets another language than the system's.
 
 #### Fixed
+- `KanteLevelMeter`, narrow: zone labels no longer overlap. Those that would are left out, the peak's zone stays; the accessible name and the tooltip then list all zones. QML only.
+- `KanteLevelMeter`, right to left: the value lay over the title; they swap sides now. QML only.
+- `KanteTunerGauge`: the lower brackets round the note name crossed the cents line while locking on or leaving. QML only.
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes, and only a date as date.
 - `KanteButton`, `KanteToolButton` and the list of `KanteComboBox` no longer crash the app when a text holds an image tag; `KanteSwitch` and the placeholders of the text fields no longer load its address. They hand the text to the platform's style, which read markup in it.
@@ -42,6 +45,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. `KanteTransportBar` schrieb immer ein Komma, `KanteTrackTimeline` immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein.
 
 #### Behoben
+- `KanteLevelMeter`, schmal: Die Bereichsnamen überlappen nicht mehr. Was überlappen würde, entfällt, der Bereich der Spitze bleibt; Screenreader-Name und Tooltip nennen dann alle Bereiche. Nur QML.
+- `KanteLevelMeter`, von rechts nach links: Der Wert lag über dem Titel; jetzt tauschen sie die Seiten. Nur QML.
+- `KanteTunerGauge`: Die unteren Klammerecken um den Tonnamen liefen beim Einrasten und Lösen durch die Cent-Zeile. Nur QML.
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
 - Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen und als Datum nur ein Datum.
 - `KanteButton`, `KanteToolButton` und die Liste der `KanteComboBox` lassen die App nicht mehr abstürzen, wenn ein Text ein Bild-Element enthält; `KanteSwitch` und die Platzhalter der Textfelder laden dessen Adresse nicht mehr. Sie geben den Text an den Stil der Plattform weiter, und der las Auszeichnung darin.
