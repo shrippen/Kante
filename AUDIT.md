@@ -53,6 +53,8 @@ Viele Bausteine bringen deutsche Texte mit, die jede App selbst ersetzen muss (�
 Die Liste der bekannten Abweichungen nennt Fund 1, 6, 8 und 9 aus dem Audit vom 14.11. Die Nummern ändern sich mit jedem Bericht, wer ihnen folgt, landet beim falschen Fund. Der Ordner `qml/perf/` fehlt weiter in der Liste der Bausteine, obwohl dort inzwischen vier Zeitmessungen liegen. Vorschlag: Abweichungen mit Titel und Datum des Audits nennen und den Ordner mit einem Satz aufnehmen. Aufwand klein. Risiko keines, nur Text. Beleg: `ARCHITECTURE.md:104`, `ARCHITECTURE.md:105`, `ARCHITECTURE.md:111`, `ARCHITECTURE.md:120`, `ARCHITECTURE.md:24`, `qml/perf/tst_calendar_perf.qml:1`, `qml/perf/tst_heatgrid_perf.qml:1`.
 
 ### 10. Bestandsliste
+Behoben: #306
+
 19 Einträge statt 20, die Zeichenfläche ist heraus (841 auf 708 Zeilen). Gewachsen sind das Wärmeraster (940 auf 1141), die Galerie und die Hülle um das Webseiten-Skript (553 auf 572). Das Wärmeraster malt seine Zellen seit PR 230 selbst, das ist schneller, aber mehr Code. Damit hat es nun eine natürliche Naht: Das Malen der Zellen lässt sich herauslösen wie bei der Zeichenfläche. Aufwand mittel, Risiko gering, ein eigener Test prüft das Malen. Das Streudiagramm trennt sich an der Achsenrechnung (Fund 6), die Notensysteme bei Takt und Teil (Fund 5). Der Wert der Galerie kann von 1811 auf 1805 gesenkt werden. In Ordnung, wie sie sind: die Hüllen um die Skripte und die flachen Tastenbelegungen. Beleg: `structure.baseline:10`, `structure.baseline:12`, `structure.baseline:16`, `structure.baseline:19`, `structure.baseline:21`, `structure.baseline:24`, `qml/Kante/KanteHeatGrid.qml:550`, `qml/Kante/KanteHeatGrid.qml:569`.
 
 ## Seit dem letzten Audit
