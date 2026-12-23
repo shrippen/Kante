@@ -53,8 +53,7 @@ Item {
     }
     /** 7.5 -> "7:30". */
     function hoursText(h) {
-        var total = Math.round(h * 60)
-        return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0")
+        return KanteTimeMath.hoursMinutes(h)
     }
     /** Sum of the day's entries in hours. */
     function dayTotal(day) {

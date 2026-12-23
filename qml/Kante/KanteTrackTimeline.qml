@@ -281,19 +281,6 @@ FocusScope {
         edgeDragged(g.track, g.index, g.edge, dragSeconds, done, shift)
     }
 
-    // "m:ss.d", cut off like a timecode (59.96 -> 0:59.9).
-    function _stamp(s) {
-        const tenths = KanteStyle.wholeTenths(s)
-        const sec = (tenths % tenthsPerMinute) / tenthsPerSecond
-        return Math.floor(tenths / tenthsPerMinute) + ":" + (sec < 10 ? "0" : "") + sec.toFixed(1)
-    }
-
-    function _clock(s) {
-        const m = Math.floor(s / 60)
-        const r = s % 60
-        return m > 0 ? m + ":" + (r < 10 ? "0" : "") + r : String(r)
-    }
-
     Keys.onLeftPressed: function (event) { root._arrow(event, -1) }
     Keys.onRightPressed: function (event) { root._arrow(event, 1) }
     Keys.onPressed: function (event) {
@@ -335,7 +322,7 @@ FocusScope {
                 KanteLabel {
                     x: KanteStyle.unit(3)
                     width: Math.max(0, root.tickStep * root.pixelsPerSecond - KanteStyle.unit(3))
-                    text: root._clock(parent.secs)
+                    text: KanteTimeMath.rulerTime(parent.secs)
                     font: KanteStyle.smallFont
                     color: KanteStyle.mutedTextColor
                     elide: Text.ElideRight
@@ -598,7 +585,7 @@ FocusScope {
                 id: stamp
                 objectName: "dragText"
                 anchors.centerIn: parent
-                text: root.formatTime ? root.formatTime(root.dragSeconds) : root._stamp(root.dragSeconds)
+                text: root.formatTime ? root.formatTime(root.dragSeconds) : KanteTimeMath.dottedTenths(root.dragSeconds)
                 font: KanteStyle.smallFont
                 color: KanteStyle.textColor
             }

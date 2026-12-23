@@ -137,8 +137,7 @@ Item {
             return formatter(v)
         }
         if (valueFormat === KanteBarChart.ValueFormat.Hours) {
-            var total = Math.round(v * 60)
-            return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0") + unit
+            return KanteTimeMath.hoursMinutes(v) + unit
         }
         return Math.round(v * 100) / 100 + unit
     }
