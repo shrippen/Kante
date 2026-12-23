@@ -38,10 +38,11 @@ CUSTOM_RGB = re.compile(r"--[\w-]+\s*:[^;{}]*\brgba?\(")
 # One rule per colour, e.g. `.x[data-strip="int-day"]{background:var(--strip-int-day)}`
 FAMILY_RULE = re.compile(r'([^{}\n]*)\[data-(revision|strip)="([\w-]+)"\]\{[^}]*?var\(--(?:rev|strip)-([\w-]+)\)')
 DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes the dark revisions
+COMMENT = re.compile(r"/\*.*?\*/", re.S)
 # var(--x) without a second value: --x has to stand somewhere. With one, the page may set it.
 NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
-# These the page sets on the element, always: place on a bar, columns of a grid
-PAGE_VARS = {"--t", "--b", "--at", "--cols"}
+# These the page sets on the element, always: place on a bar, columns and rows of a grid
+PAGE_VARS = {"--t", "--b", "--at", "--cols", "--from", "--to", "--p", "--rows"}
 SET_VAR = re.compile(r"(--[\w-]+)\s*:|setProperty\(\s*['\"](--[\w-]+)")
 FAMILY_ROLE = re.compile(r"\b(?:dark|light|palette)\.((?:revision|strip|exposure)[A-Z]\w*)")
 YELLOW_FILL = re.compile(r"background(?:-color)?\s*:\s*var\(--yellow\)")
@@ -144,7 +145,7 @@ def check_families():
 def check_names():
     """A misspelt name draws nothing, or what the element inherits, without an error."""
     sources = [KANTE / "tokens/variables.css", *KANTE.glob("css/*.css"), *KANTE.glob("js/*.js")]
-    names = PAGE_VARS | {a or b for f in sources for a, b in SET_VAR.findall(f.read_text())}
+    names = PAGE_VARS | {a or b for f in sources for a, b in SET_VAR.findall(COMMENT.sub("", f.read_text()))}
     for path in files:
         text = css_regions(path, path.read_text())
         rel = path.relative_to(REPO) if path.is_relative_to(REPO) else path
