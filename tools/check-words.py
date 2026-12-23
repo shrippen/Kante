@@ -3,7 +3,7 @@
 
   - Every qsTr() text of qml/Kante and qml/KantePlasma has a finished translation in
     qml/Kante/i18n/kante_de.ts, and the file holds no text that is gone.
-  - The compiled kante_de.qm holds every German text of the .ts.
+  - The compiled kante_de.qm holds every text of the .ts, English and German.
   - No string with an umlaut outside the .ts: built-in texts are English.
   - A property that shows or reads out words (…Text, …Name, title, hint, …) holds no words
     outside qsTr(): `property string playText: "Play"` fails, `qsTr("Play")` passes.
@@ -110,6 +110,15 @@ def translations():
     return out
 
 
+def not_compiled(german):
+    """The texts of the .ts that kante_de.qm lacks. lrelease writes them as they are, the English
+    in UTF-8, the German in UTF-16; no Qt tools are needed to find them."""
+    compiled = QM.read_bytes()
+    texts = {(text, text.encode()) for _, text, _ in german}
+    texts |= {(text, text.encode("utf-16-be")) for text in german.values()}
+    return [text for text, stored in sorted(texts) if stored not in compiled]
+
+
 def main():
     findings = []
     used = set()
@@ -128,11 +137,8 @@ def main():
     for context, text, comment in sorted(used):
         if not german.get((context, text, comment)):
             findings.append(f"{TS.name}: {context}: no finished translation of \"{text}\"")
-    # lrelease writes the texts as they are, in UTF-16; no Qt tools are needed to find them.
-    compiled = QM.read_bytes()
-    for text in sorted(set(german.values())):
-        if text.encode("utf-16-be") not in compiled:
-            findings.append(f"{QM.name}: \"{text}\" is missing, run tools/build-words.sh")
+    for text in not_compiled(german):
+        findings.append(f"{QM.name}: \"{text}\" is missing, run tools/build-words.sh")
     for context, text, _ in sorted(set(german) - used):
         findings.append(f"{TS.name}: {context}: \"{text}\" is in no qsTr() any more")
 

@@ -29,7 +29,7 @@ the module.
 | `qml/Kante/KanteOutline.qml` | The outline of every cut surface (slant or pixel stair, `KanteStyle.corners`), for the components and for an app's own shapes. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
 | `qml/tests/`, `qml/demo/Gallery.qml` | A test and a gallery entry for every component. |
-| `qml/perf/` | Time measurements of single components with a budget, run by hand; timings flicker too much for the test suite. |
+| `qml/perf/` | Time measurements of single components, some with a budget, run by hand; timings flicker too much for the test suite. |
 | `qml/tests-de/` | The tests of the German words, run with `kante_de.qm` loaded. |
 | `kimai/knust/` | Knust: the Kimai plug-in that gives Kimai Kante's look. Released on its own (`knust-v*`). |
 | `kimai/kit/` | The UI kit (`kpu-*`) that every shrippen Kimai plug-in copies in. |

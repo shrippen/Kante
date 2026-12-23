@@ -1,8 +1,8 @@
 # Changelog
 
 The release notes of Kante, newest first. Each section is the text of its entry in `#changes` on
-the landing page (`docs/index.html`). Releases before 1.27 are described in the README, one section
-per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
+the landing page (`docs/index.html`). Releases before 1.27 are described in the
+[README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
 ## [Unreleased]
@@ -96,8 +96,6 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 #### Note
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
-
 ### Deutsch
 
 Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine Daumenleiste, ein Lernpfad als Weg aus Karten mit Schaltflächen und einer zugeklappten Gruppe, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel, eine Kachel aus gerahmtem Bild mit Worten darunter, kleine Pixelzeichnungen, eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert, und fürs Web ein Regal, eine Coverwand, ein Albumkopf, Lyrics-Zeilen und mehr für eine Musiksammlung.
@@ -186,8 +184,6 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 #### Hinweis
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-186
-
 ## [1.85.0] — 2026-11-27
 
 ### English
@@ -213,7 +209,7 @@ A multi-line text field, revision colours for screenplays, a floating card witho
 ![The same revision colours in Leinen, darker readings, white as a grey](https://shrippen.github.io/Kante/shots/release-1.85-revisions-leinen.png)
 ![Two KanteTextArea fields in dark Kante: one focused with three lines of notes and a cyan bottom edge, one empty with its placeholder](https://shrippen.github.io/Kante/shots/release-1.85-textarea-dark.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-185
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-185
 
 ### Deutsch
 
@@ -238,7 +234,7 @@ Ein mehrzeiliges Textfeld, Revisionsfarben für Drehbücher, eine schwebende Kar
 ![Dieselben Revisionsfarben in Leinen, dunklere Töne, Weiß als Grau](https://shrippen.github.io/Kante/shots/release-1.85-revisions-leinen.png)
 ![Zwei KanteTextArea-Felder in dunklem Kante: eins mit Fokus, drei Zeilen Notizen und cyanfarbener Unterkante, eins leer mit Platzhalter](https://shrippen.github.io/Kante/shots/release-1.85-textarea-dark.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-185
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-185
 
 ## [1.83.0] — 2026-11-19
 
@@ -252,7 +248,7 @@ A side panel can scroll, and its scroll bar can be seen.
 ![A side panel of switches in dark Kante, scrolled down a little, the scroll bar on the right with its handle in the middle](https://shrippen.github.io/Kante/shots/release-1.83-scroll-area-dark.png)
 ![The same side panel in Leinen](https://shrippen.github.io/Kante/shots/release-1.83-scroll-area-leinen.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-183
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-183
 
 ### Deutsch
 
@@ -264,7 +260,7 @@ Ein Seitenpanel kann scrollen, und seine Scrollleiste ist zu sehen.
 ![Ein Seitenpanel mit Schaltern in dunklem Kante, ein Stück nach unten gescrollt, rechts die Scrollleiste mit dem Griff in der Mitte](https://shrippen.github.io/Kante/shots/release-1.83-scroll-area-dark.png)
 ![Dasselbe Seitenpanel in Leinen](https://shrippen.github.io/Kante/shots/release-1.83-scroll-area-leinen.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-183
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-183
 
 ## [1.82.0] — 2026-11-17
 
@@ -277,7 +273,7 @@ A caption on a plan can be turned, so a note card turned on the plan carries its
 
 ![Three note cards on a plan in dark Kante, turned 0, 30 and 90 degrees, each with its two-line caption turned the same way inside the card](https://shrippen.github.io/Kante/shots/release-1.82-text-rotation.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-182
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-182
 
 ### Deutsch
 
@@ -288,7 +284,7 @@ Eine Beschriftung auf dem Plan lässt sich drehen, so trägt eine gedrehte Notiz
 
 ![Drei Notizkarten auf einem Plan in dunklem Kante, um 0, 30 und 90 Grad gedreht, jede mit ihrer zweizeiligen Beschriftung im gleichen Winkel in der Karte](https://shrippen.github.io/Kante/shots/release-1.82-text-rotation.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-182
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-182
 
 ## [1.81.1] — 2026-11-17
 
@@ -300,7 +296,7 @@ Buttons are built faster while Kante is off.
 - `KanteToolButton` built Kante's ground, layout, icon and label in every style and hid them in System, so each tool button cost about twice a plain one. In Kurrent's task list that is three tool buttons per row. They are now built in Kante only. It looks the same.
 - `KanteButton` and `KantePlasmaButton` did the same with their cut-corner shape, the ground of a quiet button and their own label. These are now built only where Kante draws the button. A button in System takes about a third less time to create. It looks the same.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1811
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1811
 
 ### Deutsch
 
@@ -310,7 +306,7 @@ Knöpfe entstehen bei ausgeschaltetem Kante schneller.
 - `KanteToolButton` baute Grund, Anordnung, Symbol und Beschriftung von Kante in jedem Stil und versteckte sie im System-Stil. So kostete jeder Werkzeugknopf etwa doppelt so viel wie ein gewöhnlicher. In Kurrents Aufgabenliste sind das drei Werkzeugknöpfe pro Zeile. Sie entstehen jetzt nur noch in Kante. Es sieht gleich aus.
 - `KanteButton` und `KantePlasmaButton` machten dasselbe mit ihrer Form mit abgeschnittener Ecke, dem Grund eines stillen Knopfs und ihrer eigenen Beschriftung. Diese entstehen jetzt nur, wo Kante den Knopf zeichnet. Ein Knopf im System-Stil braucht etwa ein Drittel weniger Zeit, bis er entsteht. Es sieht gleich aus.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1811
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1811
 
 ## [1.81.0] — 2026-11-17
 
@@ -349,7 +345,7 @@ Kante 1.81 collects what Klecks, Kontra, Klappe and Mitori built locally: a plan
 
 ![Eight steps in 848 px in dark Kante: compact with the default 110, with names at 96](https://shrippen.github.io/Kante/shots/release-1.81-steps-min-width.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-181
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-181
 
 ### Deutsch
 
@@ -386,7 +382,7 @@ Kante 1.81 sammelt, was Klecks, Kontra, Klappe und Mitori lokal gebaut haben: ei
 
 ![Acht Schritte in 848 px in dunklem Kante: kompakt mit der Vorgabe 110, mit Namen bei 96](https://shrippen.github.io/Kante/shots/release-1.81-steps-min-width.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-181
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-181
 
 ## [1.80.0] — 2026-11-11
 
@@ -404,7 +400,7 @@ The state of a run shows in shape, sign and word, not by colour alone: pills, a 
 
 ![Pills, result strip, lane chart with a focused mark and duration bars with legends in dark Kante](https://shrippen.github.io/Kante/shots/release-1.80-run-states.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-180
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-180
 
 ### Deutsch
 
@@ -420,7 +416,7 @@ Der Zustand eines Laufs zeigt sich in Form, Zeichen und Wort, nicht nur in der F
 
 ![Pills, Ergebnisstreifen, Lane-Diagramm mit fokussierter Marke und Dauer-Balken mit Legenden in dunklem Kante](https://shrippen.github.io/Kante/shots/release-1.80-run-states.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-180
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-180
 
 ## [1.79.0] — 2026-11-11
 
@@ -436,7 +432,7 @@ A dialog's reject button can be named after what it does: "Keep going" instead o
 
 ![A dialog in dark Kante: "Discard the round?" with the buttons Keep going and Discard](https://shrippen.github.io/Kante/shots/release-1.79-reject-text.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-179
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-179
 
 ### Deutsch
 
@@ -450,7 +446,7 @@ Der Ablehnen-Knopf eines Dialogs lässt sich nach dem benennen, was er tut: „W
 
 ![Ein Dialog in dunklem Kante: „Discard the round?“ mit den Knöpfen Keep going und Discard](https://shrippen.github.io/Kante/shots/release-1.79-reject-text.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-179
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-179
 
 ## [1.78.0] — 2026-11-10
 
@@ -470,7 +466,7 @@ A list row and a path node fit a window 533 px wide; Kirigami's toolbars take Ka
 ![A path node with a sentence under its title and meta line](https://shrippen.github.io/Kante/shots/release-1.78-path-text.png)
 ![A Kirigami window in dark Kante: the toolbar with page title and an action on the page ground, a rule below it](https://shrippen.github.io/Kante/shots/release-1.78-window-bar.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-178
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-178
 
 ### Deutsch
 
@@ -488,7 +484,7 @@ Eine Listenzeile und ein Pfad-Knoten passen in ein 533 px schmales Fenster; Kiri
 ![Ein Pfad-Knoten mit einem Satz unter Titel und Meta-Zeile](https://shrippen.github.io/Kante/shots/release-1.78-path-text.png)
 ![Ein Kirigami-Fenster in dunklem Kante: die Werkzeugleiste mit Seitentitel und einer Aktion auf dem Seitengrund, darunter eine Linie](https://shrippen.github.io/Kante/shots/release-1.78-window-bar.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-178
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-178
 
 ## [1.77.0] — 2026-11-10
 
@@ -504,7 +500,7 @@ A busy indicator that has stopped no longer keeps the window drawing.
 
 ![Diagram: a hidden stopped indicator kept the window drawing 90 frames a second; the new one is absent while stopped, so nothing draws](https://shrippen.github.io/Kante/shots/release-1.77-busy-frames.svg)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-177
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-177
 
 ### Deutsch
 
@@ -518,7 +514,7 @@ Eine Ladeanzeige, die angehalten hat, lässt das Fenster nicht mehr weiterzeichn
 
 ![Diagramm: eine versteckte, angehaltene Anzeige hielt das Fenster bei 90 Bildern in der Sekunde; die neue fehlt beim Anhalten, nichts wird gezeichnet](https://shrippen.github.io/Kante/shots/release-1.77-busy-frames.svg)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-177
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-177
 
 ## [1.76.3] — 2026-11-10
 
@@ -530,7 +526,7 @@ Buttons, fields and pickers with icons are built up to ten times faster on Plasm
 - `KanteButton` and `KantePlasmaButton`: every button carried its three hopping squares hidden, though at most a few are busy at a time. They are now built while `busy` only. In the Plasmai widget they were 2860 of the 20650 objects created at its start. It looks the same.
 - `KanteIcon`: before its size was known, and on every new width or height, the icon had no name and no file. Qt then looks up an empty name in the icon theme, uncached, about 6.5 ms each on Plasma, and a layout changes the size several times. Buttons took 9 ms each to create instead of 1 ms as before 1.73, pages of the Plasmai app with date and time fields opened five to eight times slower. A transparent placeholder stands in until the icon is picked, and a new size picks once, after width and height. It looks the same.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1763
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1763
 
 ### Deutsch
 
@@ -540,7 +536,7 @@ Knöpfe, Felder und Auswahllisten mit Symbolen entstehen auf Plasma bis zu zehnm
 - `KanteButton` und `KantePlasmaButton`: Jeder Knopf trug seine drei hüpfenden Quadrate versteckt mit sich, obwohl höchstens wenige gleichzeitig beschäftigt sind. Sie entstehen jetzt nur während `busy`. Im Plasmai-Widget waren das 2860 der 20650 Objekte beim Start. Es sieht gleich aus.
 - `KanteIcon`: Bevor seine Größe feststand und bei jeder neuen Breite oder Höhe hatte das Symbol weder Namen noch Datei. Qt sucht dann einen leeren Namen im Symbolthema, ohne Cache, auf Plasma etwa 6,5 ms je Mal, und ein Layout ändert die Größe mehrmals. Ein Knopf brauchte 9 ms statt 1 ms wie vor 1.73, Seiten der Plasmai-App mit Datums- und Zeitfeldern öffneten fünf- bis achtmal langsamer. Ein durchsichtiger Platzhalter steht da, bis das Symbol gewählt ist, und eine neue Größe wählt einmal, nach Breite und Höhe. Es sieht gleich aus.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1763
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1763
 
 ## [1.76.2] — 2026-11-09
 
@@ -551,7 +547,7 @@ Apps with many items under a KanteScope no longer stand still when a view fills.
 #### Improved
 - `KanteScope` looked at an item once for every child it got. When a list or a staff made hundreds of items at once, it went through all of them hundreds of times. Kontra's notation view stood still for 2.7 s when it opened and for up to a second on the next line while playing. Now each item is looked at once: opening takes 17 ms and the next line 10 ms.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1762
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1762
 
 ### Deutsch
 
@@ -560,7 +556,7 @@ Apps mit vielen Elementen unter einem KanteScope stehen nicht mehr still, wenn s
 #### Verbessert
 - `KanteScope` sah sich ein Element für jedes Kind, das es bekam, einmal an. Legte eine Liste oder ein Notensystem Hunderte Elemente auf einmal an, ging es alle Hunderte Male durch. Kontras Notenansicht stand beim Öffnen 2,7 s still und beim Spielen in der nächsten Zeile bis zu einer Sekunde. Jetzt wird jedes Element einmal angesehen: Das Öffnen dauert 17 ms, die nächste Zeile 10 ms.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1762
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1762
 
 ## [1.76.1] — 2026-11-09
 
@@ -572,7 +568,7 @@ A long song map starts at bar 1 in right-to-left layouts, and a shorter song kee
 - `KanteSongMap`, right to left and too long for its width: the view started at the end of the piece, so the last bars showed. It now starts at bar 1, also when the number of bars changes; a new width keeps the view where it was, counted from bar 1.
 - `KanteSongMap`: when the piece got shorter, the chosen range stayed, for example bars 6 to 8 of a piece with two bars, and a loop bound to it named bars that do not exist. The range now ends at the last bar, or is cleared when none of its bars is left.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1761
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1761
 
 ### Deutsch
 
@@ -582,7 +578,7 @@ Eine lange Liedkarte beginnt auch bei Schrift von rechts nach links bei Takt 1, 
 - `KanteSongMap`, von rechts nach links und zu lang für seine Breite: Die Ansicht begann am Ende des Stücks, man sah die letzten Takte. Sie beginnt jetzt bei Takt 1, auch wenn sich die Zahl der Takte ändert; eine neue Breite lässt die Ansicht, wo sie war, gezählt von Takt 1.
 - `KanteSongMap`: Wurde das Stück kürzer, blieb der gewählte Bereich, etwa Takt 6 bis 8 bei einem Stück mit zwei Takten, und eine daran gebundene Schleife nannte Takte, die es nicht gibt. Der Bereich endet jetzt am letzten Takt oder wird geleert, wenn keiner seiner Takte bleibt.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1761
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1761
 
 ## [1.76.0] — 2026-11-09
 
@@ -595,7 +591,7 @@ A strip over a whole song shows where it goes well and where to practise.
 
 ![A song map: sixteen bars as columns of different heights, bars 5 to 8 chosen as the loop, one bar not played yet](https://shrippen.github.io/Kante/shots/release-1.76-song-map.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-176
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-176
 
 ### Deutsch
 
@@ -606,7 +602,7 @@ Ein Streifen über ein ganzes Lied zeigt, wo es gut läuft und wo Übung fehlt.
 
 ![Eine Liedkarte: sechzehn Takte als Säulen verschiedener Höhe, Takte 5 bis 8 als Schleife gewählt, ein Takt noch nicht gespielt](https://shrippen.github.io/Kante/shots/release-1.76-song-map.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-176
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-176
 
 ## [1.75.1] — 2026-11-07
 
@@ -617,7 +613,7 @@ Calendars with many days open faster and follow a new width at once.
 #### Improved
 - `KanteCalendarHeatmap`: each day was an item of its own with its name for screen readers, 1800 of them on Mitori's page of five years. The days are now drawn as one shape, and a screen reader hears a week at a time, every day of it with its date and tip. The page opened in 744 ms, now in about 525 ms with this alone; a new width moves no items any more, which made a calendar that fits its weeks to the width slow. It looks the same.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1751
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1751
 
 ### Deutsch
 
@@ -626,7 +622,7 @@ Kalender mit vielen Tagen öffnen schneller und folgen einer neuen Breite sofort
 #### Verbessert
 - `KanteCalendarHeatmap`: Jeder Tag war ein eigenes Element mit eigenem Namen für Screenreader, 1800 davon auf Mitoris Seite mit fünf Jahren. Die Tage werden jetzt als eine Form gezeichnet, und ein Screenreader hört eine Woche auf einmal, jeden Tag darin mit Datum und Tooltip-Text. Die Seite öffnete in 744 ms, jetzt allein dadurch in etwa 525 ms; eine neue Breite verschiebt keine Elemente mehr, das machte einen Kalender langsam, der seine Wochen an die Breite anpasst. Er sieht gleich aus.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1751
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1751
 
 ## [1.75.0] — 2026-11-06
 
@@ -640,7 +636,7 @@ A document can show where the fields' values stand.
 
 ![A receipt in its frame with a bar on top, amount and date marked](https://shrippen.github.io/Kante/shots/release-1.75-doc-mark.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-175
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-175
 
 ### Deutsch
 
@@ -652,7 +648,7 @@ Ein Dokument kann zeigen, wo die Werte der Felder stehen.
 
 ![Ein Beleg im Rahmen mit Leiste oben, Betrag und Datum markiert](https://shrippen.github.io/Kante/shots/release-1.75-doc-mark.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-175
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-175
 
 ## [1.74.3] — 2026-11-05
 
@@ -664,7 +660,7 @@ Tiles answer to Enter, and long hints stay readable.
 - `KanteOptionTile`: Return and Enter did nothing, only Space chose a tile. `KanteTile` also takes the keypad's Enter now.
 - `KanteOptionTile`: title and hint were cut after one line. They now show in up to two lines.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1743
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1743
 
 ### Deutsch
 
@@ -674,7 +670,7 @@ Kacheln reagieren auf Enter, lange Hinweise bleiben lesbar.
 - `KanteOptionTile`: Return und Enter taten nichts, nur die Leertaste wählte eine Kachel. `KanteTile` nimmt jetzt auch Enter vom Ziffernblock.
 - `KanteOptionTile`: Titel und Hinweis wurden nach einer Zeile abgeschnitten. Sie zeigen jetzt bis zu zwei Zeilen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1743
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1743
 
 ## [1.74.2] — 2026-11-05
 
@@ -685,7 +681,7 @@ Calendars with many days open twice as fast.
 #### Improved
 - `KanteCalendarHeatmap`: a year of days took about 95 ms to create, each day with its own handlers, tooltip and date calculations. The days now share one tooltip and one pair of handlers and read their dates from one list: about 47 ms. A page with several years opens noticeably sooner on a phone. It looks and behaves as before, and screen readers still hear each day.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1742
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1742
 
 ### Deutsch
 
@@ -694,7 +690,7 @@ Kalender mit vielen Tagen öffnen doppelt so schnell.
 #### Verbessert
 - `KanteCalendarHeatmap`: Ein Jahr Tage brauchte beim Erstellen etwa 95 ms, jeder Tag mit eigenen Handlern, eigenem Tooltip und eigenen Datumsrechnungen. Die Tage teilen sich jetzt einen Tooltip und ein Paar Handler und lesen ihr Datum aus einer Liste: etwa 47 ms. Eine Seite mit mehreren Jahren öffnet auf dem Telefon spürbar früher. Aussehen und Verhalten bleiben gleich, Screenreader hören weiter jeden Tag.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1742
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1742
 
 ## [1.74.1] — 2026-11-05
 
@@ -708,7 +704,7 @@ Symbols sharp again on Plasma, and buttons with a margin under the desktop style
 
 ![Buttons with an icon and label, the upper row with 1.73.0: a grey, soft floppy disk and text against the edge; the lower row with 1.74.1: sharp symbols and a margin](https://shrippen.github.io/Kante/shots/release-1.74.1-symbole.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1741
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1741
 
 ### Deutsch
 
@@ -720,7 +716,7 @@ Symbole auf Plasma wieder scharf, und Knöpfe mit Rand unter dem Desktop-Stil.
 
 ![Knöpfe mit Symbol und Text, obere Reihe mit 1.73.0: graue, weiche Diskette und Text am Rand; untere Reihe mit 1.74.1: scharfe Symbole und ein Rand](https://shrippen.github.io/Kante/shots/release-1.74.1-symbole.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1741
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1741
 
 ## [1.74.0] — 2026-11-05
 
@@ -734,7 +730,7 @@ A workbench that keeps the receipt in view, with each field's sources side by si
 
 ![A workbench with a list, a comparison of date and category from bank, receipt and suggestion, and a document area on the right](https://shrippen.github.io/Kante/shots/release-1.74-bench-doc.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-174
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-174
 
 ### Deutsch
 
@@ -746,7 +742,7 @@ Eine Werkbank, die den Beleg im Blick behält, mit den Quellen jedes Felds neben
 
 ![Eine Werkbank mit Liste, einem Vergleich von Datum und Kategorie aus Bank, Beleg und Vorschlag und einem Dokumentbereich rechts](https://shrippen.github.io/Kante/shots/release-1.74-bench-doc.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-174
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-174
 
 ## [1.73.0] — 2026-11-05
 
@@ -764,7 +760,7 @@ Everything sits where it should: buttons centred, icons in their colour on every
 
 ![Controls in Leinen: transport bar with centred symbols and label, a note line with its placeholder in the field, a search field](https://shrippen.github.io/Kante/shots/release-1.73-mittig.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-173
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-173
 
 ### Deutsch
 
@@ -780,7 +776,7 @@ Alles sitzt, wo es soll: Knöpfe mittig, Symbole auf jeder Plattform in ihrer Fa
 
 ![Bedienelemente in Leinen: Transportleiste mit mittigen Symbolen und Text, Notizzeile mit dem Platzhalter im Feld, ein Suchfeld](https://shrippen.github.io/Kante/shots/release-1.73-mittig.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-173
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-173
 
 ## [1.72.0] — 2026-11-03
 
@@ -793,7 +789,7 @@ A suggestion under a field: the app offers values, the user picks one with a cli
 
 ![Three fields with a suggestion line below each: Kategorie with Hosting, EÜR-Zeile with Arbeitsmittel taken and two more values, Lieferant with two suppliers](https://shrippen.github.io/Kante/shots/release-1.72-field-suggest.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-172
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-172
 
 ### Deutsch
 
@@ -804,7 +800,7 @@ Ein Vorschlag unter einem Feld: Die App bietet Werte an, der Nutzer nimmt einen 
 
 ![Drei Felder mit je einer Vorschlagszeile darunter: Kategorie mit Hosting, EÜR-Zeile mit übernommenem Arbeitsmittel und zwei weiteren Werten, Lieferant mit zwei Lieferanten](https://shrippen.github.io/Kante/shots/release-1.72-field-suggest.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-172
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-172
 
 ## [1.71.0] — 2026-11-03
 
@@ -817,7 +813,7 @@ A dialog with a wrapping text no longer reports a binding loop while it is built
 
 ![Diagram: before, a wrapping text changed its height inside the dialog's own height, a binding loop; now the height follows after the build](https://shrippen.github.io/Kante/shots/release-1.71-content-height.svg)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-171
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-171
 
 ### Deutsch
 
@@ -828,7 +824,7 @@ Ein Dialog mit umbrechendem Text meldet beim Aufbau keine Bindungsschleife mehr.
 
 ![Diagramm: bisher änderte ein umbrechender Text seine Höhe in der Höhe des Dialogs selbst, eine Bindungsschleife; jetzt folgt die Höhe nach dem Aufbau](https://shrippen.github.io/Kante/shots/release-1.71-content-height.svg)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-171
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-171
 
 ## [1.70.0] — 2026-11-03
 
@@ -841,7 +837,7 @@ A dialog of its content's size measures its content.
 
 ![A KanteDialog of size Fit in dark Kante: the dialog is as wide and tall as its text and buttons](https://shrippen.github.io/Kante/shots/release-1.70-dialog-fit.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-170
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-170
 
 ### Deutsch
 
@@ -852,7 +848,7 @@ Ein Dialog in der Größe seines Inhalts misst seinen Inhalt.
 
 ![Ein KanteDialog der Größe Fit in dunklem Kante: Der Dialog ist so breit und hoch wie Text und Knöpfe](https://shrippen.github.io/Kante/shots/release-1.70-dialog-fit.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-170
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-170
 
 ## [1.69.0] — 2026-11-03
 
@@ -865,7 +861,7 @@ A chip that is one choice of a set keeps the app's choice.
 
 ![Four grade chips with choice in dark Kante, the second one chosen](https://shrippen.github.io/Kante/shots/release-1.69-chip-choice.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-169
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-169
 
 ### Deutsch
 
@@ -876,7 +872,7 @@ Ein Chip, der eine Wahl aus einer Reihe ist, behält die Wahl der App.
 
 ![Vier Grad-Chips mit choice in dunklem Kante, der zweite gewählt](https://shrippen.github.io/Kante/shots/release-1.69-chip-choice.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-169
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-169
 
 ## [1.68.0] — 2026-11-03
 
@@ -889,7 +885,7 @@ A heading that may wrap shows its whole text in Kante too.
 
 ![A long KanteHeading title broken into two lines in dark Kante](https://shrippen.github.io/Kante/shots/release-1.68-heading-wrap.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-168
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-168
 
 ### Deutsch
 
@@ -900,7 +896,7 @@ Eine Überschrift, die umbrechen darf, zeigt auch in Kante ihren ganzen Text.
 
 ![Ein langer Titel einer KanteHeading in dunklem Kante, in zwei Zeilen umbrochen](https://shrippen.github.io/Kante/shots/release-1.68-heading-wrap.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-168
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-168
 
 ## [1.67.0] — 2026-11-03
 
@@ -913,7 +909,7 @@ An app can offer Leinen as a choice of its own: Kante's light palette no longer 
 
 ![Heading, text, two buttons and a chip in Leinen, the light palette, with KanteStyle.preferLight set](https://shrippen.github.io/Kante/shots/release-1.67-prefer-light.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-167
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-167
 
 ### Deutsch
 
@@ -924,7 +920,7 @@ Eine App kann Leinen als eigene Wahl anbieten: Kantes helle Palette hängt nicht
 
 ![Überschrift, Text, zwei Knöpfe und ein Chip in Leinen, der hellen Palette, mit gesetztem KanteStyle.preferLight](https://shrippen.github.io/Kante/shots/release-1.67-prefer-light.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-167
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-167
 
 ## [1.66.0] — 2026-11-02
 
@@ -937,7 +933,7 @@ A window with a Kante dialog or page scope that the garbage collector takes leav
 
 ![Diagram: a pending step fires after the garbage collector took its function and writes a TypeError; now it checks and is skipped](https://shrippen.github.io/Kante/shots/release-1.66-pending-step.svg)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-166
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-166
 
 ### Deutsch
 
@@ -948,7 +944,7 @@ Ein Fenster mit einem Kante-Dialog oder Seiten-Scope, das der Garbage Collector 
 
 ![Diagramm: ein ausstehender Schritt läuft, nachdem der Garbage Collector seine Funktion nahm, und schreibt einen TypeError; jetzt prüft er und wird übersprungen](https://shrippen.github.io/Kante/shots/release-1.66-pending-step.svg)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-166
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-166
 
 ## [1.65.0] — 2026-11-02
 
@@ -961,7 +957,7 @@ A window that holds a Kante dialog goes down without a crash.
 
 ![Diagram: before, the dialog's bindings give the old background back to a popup Qt is deleting, a crash; now they give nothing back](https://shrippen.github.io/Kante/shots/release-1.65-teardown.svg)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-165
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-165
 
 ### Deutsch
 
@@ -972,7 +968,7 @@ Ein Fenster mit einem Kante-Dialog darin geht ohne Absturz zu.
 
 ![Diagramm: bisher geben die Bindings des Dialogs den alten Hintergrund an ein Popup zurück, das Qt gerade löscht, ein Absturz; jetzt geben sie nichts zurück](https://shrippen.github.io/Kante/shots/release-1.65-teardown.svg)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-165
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-165
 
 ## [1.64.0] — 2026-11-02
 
@@ -997,7 +993,7 @@ The heat grid keeps the focus where it was and fills a width; bar charts can sta
 
 ![Twelve forms filling the width, eight a row; beside them the average per round on an axis from 1 to 4](https://shrippen.github.io/Kante/shots/release-1.64-forms-exam.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-164
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-164
 
 ### Deutsch
 
@@ -1020,7 +1016,7 @@ Das Wärmeraster behält den Fokus, wo er war, und füllt eine Breite; Balkendia
 
 ![Zwölf Formen, die die Breite füllen, acht je Reihe; daneben der Schnitt je Runde auf einer Achse von 1 bis 4](https://shrippen.github.io/Kante/shots/release-1.64-forms-exam.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-164
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-164
 
 ## [1.63.0] — 2026-11-02
 
@@ -1037,7 +1033,7 @@ A heat grid with labels: rows, columns, a number in every cell and a legend, als
 
 ![Techniques by attack with upright attack names, levels 1 to 4, blank places, a scroll bar and a focused cell](https://shrippen.github.io/Kante/shots/release-1.63-technique-map.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-163
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-163
 
 ### Deutsch
 
@@ -1052,7 +1048,7 @@ Ein Wärmeraster mit Beschriftung: Zeilen, Spalten, eine Zahl in jeder Zelle und
 
 ![Techniken je Angriff mit hochkanten Angriffsnamen, Stufen 1 bis 4, leeren Plätzen, einer Scrollleiste und einer Zelle mit Fokus](https://shrippen.github.io/Kante/shots/release-1.63-technique-map.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-163
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-163
 
 ## [1.62.1] — 2026-11-02
 
@@ -1064,7 +1060,7 @@ The practice calendar sits right also in a wide layout, and a single week names 
 - Right to left, `KanteCalendarHeatmap` stayed at the left edge when a layout gave it more width than it needs.
 - A calendar of one week ending on 30 November was labelled December.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1621
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1621
 
 ### Deutsch
 
@@ -1074,7 +1070,7 @@ Der Übungskalender steht auch in einem breiten Layout richtig, und eine einzeln
 - Von rechts nach links blieb `KanteCalendarHeatmap` am linken Rand, wenn ein Layout ihr mehr Breite gab, als sie braucht.
 - Ein Kalender von einer Woche, die am 30. November endet, war mit Dezember beschriftet.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1621
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1621
 
 ## [1.62.0] — 2026-11-02
 
@@ -1087,7 +1083,7 @@ Practice days on a calendar, with weekdays, months and a tooltip per day.
 
 ![Twenty-six weeks of practice days in four shades of teal, weekdays at the left, months above, below a legend from 1–2 techniques to 10 and more](https://shrippen.github.io/Kante/shots/release-1.62-calendar.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-162
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-162
 
 ### Deutsch
 
@@ -1098,7 +1094,7 @@ All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kant
 
 ![Sechsundzwanzig Wochen Übungstage in vier Abstufungen von Petrol, links die Wochentage, oben die Monate, darunter eine Legende von 1–2 Techniken bis 10 und mehr](https://shrippen.github.io/Kante/shots/release-1.62-calendar.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-162
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-162
 
 ## [1.61.1] — 2026-11-02
 
@@ -1109,7 +1105,7 @@ A tap in a sheet stays in the sheet.
 #### Fixed
 - A `KanteListRow` under a modal sheet or dialog took taps meant for it, when the tap landed on a `TapHandler` such as the buttons of `KanteLevelPicker`. In Mitori a rating in the technique sheet also opened the row underneath.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1611
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1611
 
 ### Deutsch
 
@@ -1118,7 +1114,7 @@ Ein Tipp in einem Blatt bleibt im Blatt.
 #### Behoben
 - Eine `KanteListRow` unter einem modalen Blatt oder Dialog nahm Tipps an, die ihm galten, wenn der Tipp auf einem `TapHandler` landete, etwa den Knöpfen von `KanteLevelPicker`. In Mitori öffnete eine Einschätzung im Technik-Blatt zugleich die Zeile darunter.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1611
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1611
 
 ## [1.61.0] — 2026-11-02
 
@@ -1133,7 +1129,7 @@ Shares by level get colours from one scale and a legend that explains them.
 
 ![A bar of shares by level in four steps of the focus colour, below it the legend with counts](https://shrippen.github.io/Kante/shots/release-1.61-legend.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-161
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-161
 
 ### Deutsch
 
@@ -1146,7 +1142,7 @@ Anteile je Stufe bekommen Farben aus einer Skala und eine Legende, die sie erkl�
 
 ![Eine Leiste mit Anteilen je Stufe in vier Stufen der Fokusfarbe, darunter die Legende mit Anzahlen](https://shrippen.github.io/Kante/shots/release-1.61-legend.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-161
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-161
 
 ## [1.60.0] — 2026-11-02
 
@@ -1160,7 +1156,7 @@ Kante can show and pick a level of four, for ratings such as how well a techniqu
 
 ![A list with dots per technique, below four buttons 1 to 4 with 3 chosen](https://shrippen.github.io/Kante/shots/release-1.60-levels.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-160
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-160
 
 ### Deutsch
 
@@ -1172,7 +1168,7 @@ Kante kann eine Stufe von vier zeigen und wählen lassen, für Einschätzungen w
 
 ![Eine Liste mit Punkten je Technik, darunter vier Knöpfe 1 bis 4, 3 gewählt](https://shrippen.github.io/Kante/shots/release-1.60-levels.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-160
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-160
 
 ## [1.59.0] — 2026-11-01
 
@@ -1189,7 +1185,7 @@ Kante gets the pieces for a video player and a start menu of tiles.
 
 ![Three launch tiles with kanji, below a transport bar with single frames and four tempi](https://shrippen.github.io/Kante/shots/release-1.59-video.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-159
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-159
 
 ### Deutsch
 
@@ -1204,7 +1200,7 @@ Kante bekommt die Bausteine für einen Videoplayer und ein Startmenü aus Kachel
 
 ![Drei Startkacheln mit Kanji, darunter eine Transportleiste mit Einzelbildern und vier Tempi](https://shrippen.github.io/Kante/shots/release-1.59-video.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-159
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-159
 
 ## [1.58.0] — 2026-10-30
 
@@ -1217,7 +1213,7 @@ A dialog can have buttons of its own at the start of its footer.
 
 ![An own button at the start of the footer, Close at its end](https://shrippen.github.io/Kante/shots/release-1.58-footer.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-158
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-158
 
 ### Deutsch
 
@@ -1228,7 +1224,7 @@ Ein Dialog kann eigene Knöpfe am Anfang seines Fußes haben.
 
 ![Ein eigener Knopf am Anfang des Fußes, Schließen am Ende](https://shrippen.github.io/Kante/shots/release-1.58-footer.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-158
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-158
 
 ## [1.57.0] — 2026-10-30
 
@@ -1241,7 +1237,7 @@ A menu row gets room at its end.
 
 ![An effect menu: the direction as ◀ ▶ and the lengths as segments at the row's end](https://shrippen.github.io/Kante/shots/release-1.57-menu.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-157
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-157
 
 ### Deutsch
 
@@ -1252,7 +1248,7 @@ Eine Menüzeile bekommt Platz an ihrem Ende.
 
 ![Ein Effektmenü: die Richtung als ◀ ▶ und die Dauern als Segmente am Zeilenende](https://shrippen.github.io/Kante/shots/release-1.57-menu.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-157
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-157
 
 ## [1.56.0] — 2026-10-30
 
@@ -1272,7 +1268,7 @@ Line weights, markers, tint levels and the sizes of an hour grid are Kante roles
 
 ![An hour grid drawn from the roles: grid lines, free time, a planned block with its colour edge, the now line, day dots, a load meter and the four tint levels](https://shrippen.github.io/Kante/shots/release-1.56-lines.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-156
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-156
 
 ### Deutsch
 
@@ -1290,7 +1286,7 @@ Linienstärken, Marker, Tönungsstufen und die Maße eines Stundenrasters sind j
 
 ![Ein Stundenraster aus den Rollen: Rasterlinien, freie Zeit, ein geplanter Block mit Farbkante, die Jetzt-Linie, Tagespunkte, ein Auslastungsbalken und die vier Tönungsstufen](https://shrippen.github.io/Kante/shots/release-1.56-lines.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-156
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-156
 
 ## [1.55.0] — 2026-10-30
 
@@ -1308,7 +1304,7 @@ Dialogs come in three widths, and a destructive question is red.
 
 ![A destructive question: red bar, the button names what goes, Cancel first](https://shrippen.github.io/Kante/shots/release-1.55-dialog.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-155
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-155
 
 ### Deutsch
 
@@ -1324,7 +1320,7 @@ Dialoge gibt es in drei Breiten, und eine destruktive Frage ist rot.
 
 ![Eine destruktive Frage: roter Balken, der Knopf nennt, was geht, Abbrechen zuerst](https://shrippen.github.io/Kante/shots/release-1.55-dialog.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-155
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-155
 
 ## [1.54.0] — 2026-10-30
 
@@ -1340,7 +1336,7 @@ The page bar can be lower, down to a coloured strip, and the month grid marks it
 
 ![Day dots and a range in the month grid](https://shrippen.github.io/Kante/shots/release-1.54-calendar.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-154
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-154
 
 ### Deutsch
 
@@ -1354,7 +1350,7 @@ Die Seitenleiste kann niedriger sein, bis hin zu einem Farbband, und das Monatsr
 
 ![Tagespunkte und ein Zeitraum im Monatsraster](https://shrippen.github.io/Kante/shots/release-1.54-calendar.png)
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-154
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-154
 
 ## [1.53.0] — 2026-10-29
 
@@ -1366,7 +1362,7 @@ Every row of a list takes a click again.
 - `KanteListRow` in a scrolling list reacted only on its first row; a click on any other row did nothing (Qt 6.11).
 - `KanteScope` no longer logs a script error when a page or dialog closes right after its content changed.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-153
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-153
 
 ### Deutsch
 
@@ -1376,7 +1372,7 @@ Jede Zeile einer Liste nimmt wieder einen Klick an.
 - `KanteListRow` in einer scrollbaren Liste reagierte nur in der ersten Zeile; ein Klick auf jede andere Zeile blieb ohne Wirkung (Qt 6.11).
 - `KanteScope` meldet keinen Skriptfehler mehr, wenn eine Seite oder ein Dialog gleich nach einer Änderung ihres Inhalts schließt.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-153
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-153
 
 ## [1.52.0] — 2026-10-28
 
@@ -1387,7 +1383,7 @@ The workbench desk stays in view beside a long list.
 #### Fixed
 - `.bench-desk` moves along while the list scrolls. Before, a click on an entry far down showed its desk at the top of the page, out of view. A desk taller than the window scrolls itself; on a phone nothing changes.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-152
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-152
 
 ### Deutsch
 
@@ -1396,7 +1392,7 @@ Die Arbeitsfläche der Werkbank bleibt neben einer langen Liste im Blick.
 #### Behoben
 - `.bench-desk` wandert mit, während die Liste scrollt. Vorher stand die Arbeitsfläche nach einem Klick auf einen Eintrag weit unten oben auf der Seite, außer Sicht. Ist sie höher als das Fenster, scrollt sie selbst; am Telefon ändert sich nichts.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-152
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-152
 
 ## [1.51.0] — 2026-10-28
 
@@ -1422,7 +1418,7 @@ Kontra's QA of 28 October: a sidebar that stays dark in Kante on a light system,
 
 ![Before (left) and after (right): sidebar in Kante on a light system, callout with a title only, string colours in Kante Light](https://shrippen.github.io/Kante/shots/release-1.51-qa.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-151
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-151
 
 ### Deutsch
 
@@ -1444,7 +1440,7 @@ Kontras QA vom 28. Oktober: eine Seitenleiste, die in Kante auf hellem System du
 #### Hinweis
 - Apps, die eine Seitenleiste einfärben, geben sie als `popup` mit: `KanteScope { target: drawer.contentItem; popup: drawer }`. Die Saitenfarben in Leinen ändern sich für jede App, die Saiten zeigt.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-151
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-151
 
 ## [1.50.0] — 2026-10-28
 
@@ -1462,7 +1458,7 @@ Rehearsal marks: tab, notation and the lanes show where Intro, verse, chorus or 
 
 ![Rehearsal marks in tab, notation and lane, in Kante and Leinen](https://shrippen.github.io/Kante/shots/release-1.50-probenzeichen.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-150
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-150
 
 ### Deutsch
 
@@ -1476,7 +1472,7 @@ Probenzeichen: Tabulatur, Noten und die Lanes zeigen, wo Intro, Strophe, Refrain
 #### Hinweis
 - Nur Stücke mit Teilen ändern sich: Tabulatur, Noten und die Tab-Lane rücken um die Zeile der Zeichen nach unten (in der Tasten-Lane steht das Zeichen rechts neben der Taktnummer, dort rückt nichts). Ohne `section` bleibt das Layout, wie es war.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-150
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-150
 
 ## [1.49.0] — 2026-10-28
 
@@ -1494,7 +1490,7 @@ For players on the keyboard alone, at 200 % and with deuteranopia: Return presse
 
 ![Skipped step, framed wrong note, axis title, in Kante and Leinen](https://shrippen.github.io/Kante/shots/release-1.49-qa.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-149
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-149
 
 ### Deutsch
 
@@ -1508,7 +1504,7 @@ Für alle, die nur mit der Tastatur arbeiten, bei 200 % und mit Deuteranopie: Re
 - Return und Enter drücken einen fokussierten `KanteButton` oder `KanteToolButton`; vorher ging nur die Leertaste.
 - Ein falscher Ton in Tab- und Tasten-Lane hat einen Rahmen; mit Deuteranopie sah sein Rot wie das Ocker der D-Saite aus.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-149
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-149
 
 ## [1.48.0] — 2026-10-27
 
@@ -1525,7 +1521,7 @@ A workbench: a list to scan beside a desk for one entry, receipts to pick, and a
 
 ![Pick and sum bar, in Kante and Leinen](https://shrippen.github.io/Kante/shots/release-1.48-parts.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-148
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-148
 
 ### Deutsch
 
@@ -1536,7 +1532,7 @@ Eine Werkbank: eine Liste zum Überfliegen neben einer Arbeitsfläche für einen
 - `.pick`: eine Belegkarte mit Vorschau, Radio oder Häkchen und Wertung. `.field-origin` sagt, woher ein Wert kommt, `dl.kv` listet, was gelesen wurde.
 - `.sumbar`: die Teile eines Betrags in ihren Farben, der Rest schraffiert, der Rest in Rot oder Grün.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-148
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-148
 
 ## [1.47.0] — 2026-10-27
 
@@ -1552,7 +1548,7 @@ Waiting gets one look: a bar on top, the clicked link runs a light, old content 
 
 ![Busy region, loading word, button status and step time](https://shrippen.github.io/Kante/shots/release-1.47-busy.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-147
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-147
 
 ### Deutsch
 
@@ -1562,7 +1558,7 @@ Warten sieht überall gleich aus: ein Balken oben, ein Lauflicht um den geklickt
 - `.page-load`, `.is-pending` und Bereiche mit `aria-busy`. Sie erscheinen erst nach 150 ms, schnelle Antworten bleiben ruhig.
 - `.loading` (Quadrate und ein Wort), `.btn-status` (eine freigehaltene Zeile unter Knöpfen) und `.step-time` für laufende Schritte.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-147
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-147
 
 ## [1.46.0] — 2026-10-27
 
@@ -1580,7 +1576,7 @@ Status cards can be a choice: a period picked by its state.
 
 ![Busy buttons: stripes across the whole button](https://shrippen.github.io/Kante/shots/release-1.46-busy.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-146
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-146
 
 ### Deutsch
 
@@ -1592,7 +1588,7 @@ Statuskarten können eine Auswahl sein: ein Zeitraum, gewählt nach seinem Stand
 #### Behoben
 - Ein beschäftigter umrandeter Knopf zeigte seine Streifen in einer kleinen Kachel, die zurücksprang; jetzt füllen sie den ganzen Knopf und wandern durch.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-146
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-146
 
 ## [1.45.0] — 2026-10-25
 
@@ -1603,7 +1599,7 @@ The audio meter no longer hides its size factor.
 #### Breaking
 - `KanteAudioMeter`: the labels' switch is `showScale`; `scale` is the item's size factor again, as on every `Item`. Old code: a literal `scale: true` or `scale: false` no longer loads (number expected), nor does the page that holds it; a binding loads and goes wrong silently, at 0 the meter shrinks to nothing. Search for `scale:` on every `KanteAudioMeter`.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-145
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-145
 
 ### Deutsch
 
@@ -1612,7 +1608,7 @@ Der Pegelmesser verdeckt seinen Größenfaktor nicht mehr.
 #### Inkompatibel
 - `KanteAudioMeter`: Die Beschriftung schaltet jetzt `showScale`; `scale` ist wieder der Größenfaktor, wie bei jedem `Item`. Alter Code: Ein Literal `scale: true` oder `scale: false` lädt nicht mehr (Zahl erwartet), und mit ihm die ganze Seite; eine Bindung lädt und läuft still falsch, bei 0 schrumpft der Messer auf nichts. Nach `scale:` an jedem `KanteAudioMeter` suchen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-145
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-145
 
 ## [1.44.0] — 2026-10-25
 
@@ -1626,7 +1622,7 @@ The timing histogram shows the target band.
 
 ![Laid-back aim: the band from +10 to +30 ms (demo data)](https://shrippen.github.io/Kante/shots/release-1.44-band.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-144
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-144
 
 ### Deutsch
 
@@ -1636,7 +1632,7 @@ Das Timing-Histogramm zeigt das Ziel-Band.
 - `KanteTimingHistogram`: ein Ziel-Band (etwa laid-back, +10 bis +30 ms) als getönter Bereich mit gestrichelten Rändern und Beschriftung; so siehst du, wo deine Töne gegenüber dem Ziel liegen.
 - `KanteBarChart`: `ranges` tönen beliebige Bereiche hinter den Balken.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-144
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-144
 
 ## [1.43.0] — 2026-10-25
 
@@ -1656,7 +1652,7 @@ Parts for a mixing desk: drag a pane's size, menus with sections and shortcuts, 
 
 ![The new parts in Kante (top) and Kante Light](https://shrippen.github.io/Kante/shots/release-1.43-lmix.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-143
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-143
 
 ### Deutsch
 
@@ -1672,7 +1668,7 @@ Bausteine für ein Mischpult: Größen ziehen, Menüs mit Abschnitten und Kürze
 - `KanteSheetSkin`, `KanteMessageSkin`: Nach dem Verlassen von Kante blieb der Plattform-Hintergrund eines Sheets oder einer Meldung verborgen, wie bei Menüs vor 1.42.
 - `KanteToast` bleibt stehen, solange der Zeiger darauf liegt, und bekommt danach wieder seine volle Zeit.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-143
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-143
 
 ## [1.42.0] — 2026-10-25
 
@@ -1688,7 +1684,7 @@ Menus stay opaque after leaving Kante.
 
 ![The same menu after leaving Kante, before and after](https://shrippen.github.io/Kante/shots/release-1.42-menu.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-142
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-142
 
 ### Deutsch
 
@@ -1700,7 +1696,7 @@ Menüs bleiben deckend, nachdem Kante verlassen wurde.
 #### Inkompatibel
 - `KantePopupSkin`: Die Property `kanteBackground` entfällt, und in Kante ist `popup.background` der ausgeblendete Plattform-Hintergrund; die Karte heißt `kanteCard`.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-142
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-142
 
 ## [1.40.0] — 2026-10-24
 
@@ -1711,7 +1707,7 @@ Staves without notes stay quiet.
 #### Fixed
 - `KanteTabStaff`, `KanteBassStaff`: emptying the notes during playback logged a `TypeError`; the description for screen readers now waits for the current note.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-140
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-140
 
 ### Deutsch
 
@@ -1720,7 +1716,7 @@ Notenzeilen ohne Noten bleiben still.
 #### Behoben
 - `KanteTabStaff`, `KanteBassStaff`: Wurden die Noten während der Wiedergabe geleert, meldete die Konsole einen `TypeError`; die Beschreibung für Screenreader wartet jetzt auf den aktuellen Ton.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-140
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-140
 
 ## [1.39.0] — 2026-10-23
 
@@ -1736,7 +1732,7 @@ Wizard steps fit narrow windows.
 
 ![The same steps wide and narrow (demo data)](https://shrippen.github.io/Kante/shots/release-1.39-steps.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-139
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-139
 
 ### Deutsch
 
@@ -1748,7 +1744,7 @@ Schritte eines Assistenten passen auch in schmale Fenster.
 #### Hinweis
 - `KanteSteps` ist jetzt ein `Item` mit den Schritten in einer `Row` (bisher die `Row` selbst); `model`, `current` und `spacing` bleiben. Seine eigene Breite ist immer die mit allen Beschriftungen, auch wenn es asynchron entsteht (ein `Loader`); kompakt wird es nur unter einer Breite, die ein Layout setzt.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-139
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-139
 
 ## [1.38.0] — 2026-10-23
 
@@ -1761,7 +1757,7 @@ One main button in the transport: play.
 
 ![Metronome and count-in on, loop off: the lamp tells the state (Kante and Leinen)](https://shrippen.github.io/Kante/shots/release-1.38-transport.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-138
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-138
 
 ### Deutsch
 
@@ -1770,7 +1766,7 @@ Ein Hauptknopf in der Wiedergabe: Abspielen.
 #### Verbessert
 - `KanteTransportBar`: Schleife, Metronom und Einzähler zeigen an oder aus nur noch am Kästchen vor dem Wort, nicht mehr als gefüllte Knöpfe neben „Abspielen“. Screenreader lesen sie als Kontrollkästchen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-138
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-138
 
 ## [1.37.0] — 2026-10-23
 
@@ -1783,7 +1779,7 @@ Ghost notes in tab as printed: the fret in parentheses, nothing more.
 
 ![Ghost notes in lane and tab: the fret in parentheses; a result frames it (demo data)](https://shrippen.github.io/Kante/shots/release-1.37-ghost.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-137
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-137
 
 ### Deutsch
 
@@ -1792,7 +1788,7 @@ Ghost Notes in der Tabulatur wie gedruckt: der Bund in Klammern, sonst nichts.
 #### Verbessert
 - `KanteTabLane` und `KanteTabStaff` zeichnen über dem geklammerten Bund einer Ghost Note kein „( )“ mehr; bei Sechzehnteln lief beides ineinander. Ein Technik-Ergebnis rahmt stattdessen den Bund.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#changed-in-kante-137
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#changed-in-kante-137
 
 ## [1.36.0] — 2026-10-23
 
@@ -1803,7 +1799,7 @@ Key figures read as one: screen readers hear "Practised: 7 min".
 #### Fixed
 - `KanteKpi` has one accessible name of label and value, the change as description. Before, figure and label were read as two loose texts.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-136
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-136
 
 ### Deutsch
 
@@ -1812,7 +1808,7 @@ Kennzahlen am Stück: Screenreader hören „Geübt: 7 min“.
 #### Behoben
 - `KanteKpi` hat einen Namen aus Beschriftung und Wert, die Änderung als Beschreibung. Bisher wurden Zahl und Beschriftung als zwei lose Texte vorgelesen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-136
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-136
 
 ## [1.35.0] — 2026-10-23
 
@@ -1834,7 +1830,7 @@ Loops in tab and notes: tablature and bass staff show the loop range the tab lan
 
 ![Page bar, picture area and vertical sliders, in Kante and Leinen](https://shrippen.github.io/Kante/shots/release-1.35-pagebar.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-135
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-135
 
 ### Deutsch
 
@@ -1850,7 +1846,7 @@ Schleifen in Tab und Noten: Tabulatur und Bassnoten zeigen den Loop-Bereich, den
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter; ohne Schleife ändert sich nichts, waagerechte Schieberegler sehen aus wie bisher.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-135
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-135
 
 ## [1.34.1] — 2026-10-13
 
@@ -1866,7 +1862,7 @@ A date field with a two-digit year keeps the year it shows.
 
 ![What the field reads back from its own text, German and US format](https://shrippen.github.io/Kante/shots/release-1.34.1-years.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1341
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1341
 
 ### Deutsch
 
@@ -1878,7 +1874,7 @@ Ein Datumsfeld mit zweistelliger Jahreszahl behält das Jahr, das es zeigt.
 #### Hinweis
 - Felder mit vierstelligem Jahr (der Standard `dd.MM.yyyy`) waren nicht betroffen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#fixed-in-kante-1341
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#fixed-in-kante-1341
 
 ## [1.34.0] — 2026-10-13
 
@@ -1892,7 +1888,7 @@ Japanese in pieces gets a Japanese face, not a Chinese one.
 #### Fixed
 - Ruby text, pitch curve and correction diff draw Japanese in a Japanese face. Under a German or English locale single kanji fell back to a Chinese face: other glyph forms, a lower baseline, a centred 。.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-134
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-134
 
 ### Deutsch
 
@@ -1904,7 +1900,7 @@ Japanisch in Stücken bekommt eine japanische Schrift statt einer chinesischen.
 #### Behoben
 - Ruby-Text, Pitch-Kurve und Korrektur-Diff zeigen Japanisch in einer japanischen Schrift. Unter deutscher oder englischer Locale fielen einzelne Kanji auf eine chinesische Schrift zurück: andere Zeichenformen, tiefere Grundlinie, mittiges 。.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-134
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-134
 
 ## [1.33.0] — 2026-10-13
 
@@ -1918,7 +1914,7 @@ Words to look up in Japanese text: a click on a word, for Kaiwa's dictionary.
 #### Note
 - Additions only: existing calls keep working.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-133
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-133
 
 ### Deutsch
 
@@ -1930,7 +1926,7 @@ Wörter zum Nachschlagen in japanischem Text: ein Klick auf ein Wort, für Kaiwa
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-133
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-133
 
 ## [1.32.0] — 2026-10-12
 
@@ -1945,7 +1941,7 @@ Dead notes for Kontra: a note muted without pitch gets its own sign.
 #### Note
 - Additions only: existing calls keep working.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-132
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-132
 
 ### Deutsch
 
@@ -1958,7 +1954,7 @@ Dead Notes für Kontra: ein gedämpfter Ton ohne Tonhöhe bekommt ein eigenes Ze
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-132
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-132
 
 ## [1.31.0] — 2026-10-11
 
@@ -1975,7 +1971,7 @@ Technique marks for Kontra: tab, lane and staff show how a note is to be played,
 
 ![Technique signs in lane, tab and staff (demo data)](https://shrippen.github.io/Kante/shots/release-1.31-techniques.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-131
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-131
 
 ### Deutsch
 
@@ -1988,7 +1984,7 @@ Technik-Zeichen für Kontra: Tab, Lane und Noten zeigen, wie eine Note zu spiele
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-131
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-131
 
 ## [1.30.0] — 2026-10-11
 
@@ -2006,7 +2002,7 @@ A keyboard for Kontra's bass over MIDI: players who play bass lines on keys see 
 
 ![Key lane over the keyboard (demo data)](https://shrippen.github.io/Kante/shots/release-1.30-keyboard.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-130
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-130
 
 ### Deutsch
 
@@ -2020,7 +2016,7 @@ Eine Klaviatur für Kontras Bass über MIDI: wer Basslinien auf Tasten spielt, s
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-130
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-130
 
 ## [1.29.0] — 2026-10-11
 
@@ -2035,7 +2031,7 @@ Colour labels in apps and an audio meter for mixers, for lmix's Qt Console.
 #### Note
 - Web: `data-label` also takes `orange` and `cyan`. `KanteLevelMeter` stays the input check with zones in words.
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-129
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-129
 
 ### Deutsch
 
@@ -2048,7 +2044,7 @@ Farblabels in Apps und ein Audio-Meter für Mischpulte, für die Qt-Konsole von 
 #### Hinweis
 - Web: `data-label` kennt auch `orange` und `cyan`. `KanteLevelMeter` bleibt die Eingangsprüfung mit Zonen in Worten.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-129
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-129
 
 ## [1.28.0] — 2026-10-11
 
@@ -2076,7 +2072,7 @@ More wishes from Kontra, the bass trainer: choices that are not available yet, h
 
 ![Volta brackets in the tablature (demo data)](https://shrippen.github.io/Kante/shots/release-1.28-volta.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-128
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-128
 
 ### Deutsch
 
@@ -2096,7 +2092,7 @@ Weitere Wünsche aus Kontra, dem Basstrainer: Auswahlen, die es noch nicht gibt,
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter. Eine Tabulatur ohne `endings` behält ihr Layout. Tabulatur und Griffbrett zeichnen ihre Saiten jetzt in der Saitenpalette statt gedämpft; `stringPalette: "mono"` kommt dem alten Bild am nächsten.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-128
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-128
 
 ## [1.27.0] — 2026-10-09
 
@@ -2125,7 +2121,7 @@ Wishes from a QA round of Kontra, the bass trainer: Kante controls instead of li
 
 ![Chord symbols and key changes (demo data)](https://shrippen.github.io/Kante/shots/release-1.27-chords-keys.png)
 
-All changes: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-127
+All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-127
 
 ### Deutsch
 
@@ -2146,4 +2142,4 @@ Wünsche aus einer QA-Runde von Kontra, dem Basstrainer: Kante-Bedienelemente st
 #### Hinweis
 - Nur Ergänzungen: bestehende Aufrufe funktionieren weiter. Ein einfaches Auswahlfeld mit `KanteFieldSkin` behält die Liste des Stils; für eine Kante-Liste `KanteComboBox` nehmen.
 
-Alle Änderungen: https://github.com/shrippen/Kante/blob/main/README.md#added-in-kante-127
+Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-127
