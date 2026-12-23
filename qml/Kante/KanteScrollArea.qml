@@ -30,7 +30,7 @@ Item {
     property alias contentY: flick.contentY
     readonly property alias contentHeight: flick.contentHeight
     readonly property bool scrollable: shown
-    readonly property real maxY: Math.max(0, flick.contentHeight - flick.height)
+    readonly property real maxY: bar.maxPosition
 
     // Set by refresh(), not bound: the gutter narrows the content, which can change its height,
     // which is what decides the gutter. Content that wraps only grows when narrower, so the bar
@@ -50,7 +50,7 @@ Item {
     }
 
     function clamp(y) {
-        return Math.max(0, Math.min(maxY, y))
+        return bar.bounded(y)
     }
 
     function scrollTo(y, immediate) {
