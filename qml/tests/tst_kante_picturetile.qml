@@ -179,6 +179,33 @@ TestCase {
         }
     }
 
+    // The default tone is translucent: at a corner the frame looks as on its sides.
+    function test_theDefaultFrameHidesThePictureAtTheCorners_data() {
+        return [{ tag: "Stepped", corners: "Stepped", at: border + 1 }, { tag: "Cut", corners: "Cut", at: border + 1 }]
+    }
+
+    function test_theDefaultFrameHidesThePictureAtTheCorners(d) {
+        KanteStyle.corners = KanteStyle.Corners[d.corners]
+        const page = make()
+        page.color = KanteStyle.backgroundColor
+        page.tile.tone = KanteStyle.frameColor
+        const shot = part(page.tile, "pictureFrame")
+        waitForRendering(page)
+        const side = framePixel(page, Math.floor(shot.width / 2), 1)
+        compare(framePixel(page, shot.width - 1 - d.at, d.at), side)
+    }
+
+    function test_theInnerFocusFrameKeepsOffTheWords() {
+        KanteStyle.corners = KanteStyle.Corners.Stepped
+        const tile = make().tile
+        tile.selected = true
+        tile.forceActiveFocus(Qt.TabFocusReason)
+        const ring = part(tile, "innerRing")
+        // A stair of two steps reaches one step plus the band into both directions at once.
+        const reach = ring.x + KanteStyle.cornerStep + ring.thickness
+        verify(reach <= pad, reach + " into " + pad)
+    }
+
     function test_theBadgeShowsOnlyWithText() {
         const tile = make().tile
         const badge = part(tile, "badge")
