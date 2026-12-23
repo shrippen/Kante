@@ -178,7 +178,7 @@ def curve(page, js):
     page.keyboard.press("ArrowLeft")
     page.keyboard.press("ArrowDown")
     expect(page, POINT, "the arrow keys did not move the point to 70, 75", [70, 75])
-    glide(page, 55, 60)
+    glide(page, 70, 71)  # still on the point: off it, no event reaches it
     expect(page, POINT, "the point followed the released pointer", [70, 75])
     return ""
 
