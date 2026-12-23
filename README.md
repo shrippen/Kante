@@ -330,14 +330,20 @@ Kante's built-in texts (labels, placeholders, what screen readers hear) are Engl
 German comes with the module: `i18n/kante_de.qm` (source `kante_de.ts`). Load it before the QML:
 
 ```cpp
-QTranslator words; if (words.load(QLocale(), "kante", "_", "qml/Kante/i18n")) { app.installTranslator(&words); }
+QTranslator words;
+if (QLocale().language() == QLocale::German && words.load("kante_de", "qml/Kante/i18n")) { app.installTranslator(&words); }
 ```
 
 ```python
-words = QTranslator(app); words.load(QLocale(), "kante", "_", "qml/Kante/i18n") and app.installTranslator(words)
+words = QTranslator(app)
+if QLocale().language() == QLocale.Language.German and words.load("kante_de", "qml/Kante/i18n"):
+    app.installTranslator(words)
 ```
 
-The folder is the one of the app's copy (`:/qt/qml/Kante/i18n` in a compiled module, see below).
+Ask for the language as above: `load(QLocale(), …)` goes through all languages of the system and
+would show German to someone with English first and German second. The folder is the one of the
+app's copy, `:/qt/qml/Kante/i18n` in a compiled module (see below; without
+`qt_standard_project_setup(REQUIRES 6.5)` it is `:/Kante/i18n`).
 An app overrides a text by setting its property (`playText: qsTr("Start")`), or brings another
 language by loading its own `.qm` with the same contexts (the file names). A Plasma widget cannot
 load a translator: it sets the properties with `i18n()`. `tools/build-words.sh` updates the files,
