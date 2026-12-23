@@ -307,7 +307,7 @@ QQC2.Dialog {
     // The style's own header shows the title too. As a binding it runs before the header's text is
     // laid out; later, a picture in the title would be loaded already.
     readonly property bool kantePlainTitle: {
-        KanteStyle.setPlain(header)
+        KanteStyle.setPlain(header, title)
         return true
     }
 
