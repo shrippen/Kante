@@ -207,7 +207,7 @@ Landing pages link `shrippen.css`, which carries the variables. Values: [`tokens
 | Rule | Detail |
 |---|---|
 | Heights | `--h-s` 32, `--h-m` 40, `--h-l` 48 px for every control (buttons, fields, tabs, segments); below that only `--h-xs` 24 (chips, pills, stickers, inline buttons, toast actions; `--h-s` on touch) and `--h-mark` 20 (counters, hint counts, the help "?") |
-| Cut | `--chamfer` 16 px on surfaces, `--cut-m` 10 px on buttons, tiles, tabs, menus, `--cut-s` 6 px on small parts. A second cut bottom-left only on primary and danger buttons, the dialog and the install box. The shape is written once, as `--cut-shape` (and `--cut-shape-2` for two cuts) in `css/components.css`: a surface sets `--cut` to its depth and takes `clip-path:var(--cut-shape)`; `tools/check-clip.py` tests every surface |
+| Cut | `--chamfer` 16 px on surfaces, `--cut-m` 10 px on buttons, tiles, tabs, menus, `--cut-s` 6 px on small parts. A second cut bottom-left only on primary and danger buttons, the dialog and the install box. The shape is written once, as `--cut-shape` (and `--cut-shape-2` for two cuts) in `css/landing.css`: a surface sets `--cut` to its depth and takes `clip-path:var(--cut-shape)`; `tools/check-clip.py` tests every surface |
 | Holes | Fields are sunk into the surface and stay rectangular, with a 2 px bottom edge; on focus the edge turns cyan and the field gets `--cyan-tint` |
 | Bars | 4 px for state and tier on every surface and bar (edit bar, bulk bar), 2 px for lines, underlines and popups (menu, combo list, help), 1 px for borders |
 | Focus | Cyan, 2 px. Outside with a small gap, or inside on cut shapes (`clip-path` cuts an outer ring). Tiles and linked cards show four cyan brackets |
@@ -218,7 +218,7 @@ Landing pages link `shrippen.css`, which carries the variables. Values: [`tokens
 | One primary per view | At most one filled primary button per view or dialog. Actions repeated per list item (hint cards, rows) are outline or quiet buttons |
 | Buttons | `.btn-accent` (primary), `.btn-outline`, `.btn-danger`, `.btn-data` (cyan, mono), `.btn-quiet`; `.btn-primary` / `.btn-ghost` inside the yellow box; sizes `.btn-sm` / `.btn-lg`, `.btn-icon`, `.btn-group`, `.is-busy` |
 
-**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in one block at the end of `css/components.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`. Motion that loops forever changes only `transform` or `opacity`, which the compositor runs; a moving pattern is a wider copy on a pseudo-element, shifted (`tools/check-motion.py`). In QML it moves one item, not a binding per child.
+**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in `css/motion.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`. Motion that loops forever changes only `transform` or `opacity`, which the compositor runs; a moving pattern is a wider copy on a pseudo-element, shifted (`tools/check-motion.py`). In QML it moves one item, not a binding per child.
 
 | Idea | Where | How |
 |---|---|---|
@@ -913,7 +913,7 @@ The noble variant, opt-in via `<html data-kante="gold">`, **only for Kintsugi** 
 | Motion | 120 / 200 / 450 ms, snap with overshoot | 160 / 280 / 700 ms, glide without overshoot |
 | Ground | plain | crackle ground behind the page (gold at 5 %, drifting 160 s; still without motion) |
 
-All text colours reach 4.5:1 on ground, cards and fields (ash `#a39885` 5.7:1 on `--bg1`, cinnabar as text `--red-text` 6.3:1). Gold is precious: up to 10 % of a view and one gold fill per view (the primary action); gold is line and type, not surface. Spectral (SIL OFL) comes with `fonts.css` as woff2 (Latin subset). Tokens in `tokens/variables.css` (`:root[data-kante="gold"]`) and `palette.json` (`gold`), the details in the "Kante Gold" block of `css/components.css`. No QML yet: Kintsugi is web only; `KanteStyle.Kind.Gold` comes with the first app that needs it.
+All text colours reach 4.5:1 on ground, cards and fields (ash `#a39885` 5.7:1 on `--bg1`, cinnabar as text `--red-text` 6.3:1). Gold is precious: up to 10 % of a view and one gold fill per view (the primary action); gold is line and type, not surface. Spectral (SIL OFL) comes with `fonts.css` as woff2 (Latin subset). Tokens in `tokens/variables.css` (`:root[data-kante="gold"]`) and `palette.json` (`gold`), the details in `css/kante-gold.css`. No QML yet: Kintsugi is web only; `KanteStyle.Kind.Gold` comes with the first app that needs it.
 
 ### Kante Light
 
@@ -927,7 +927,7 @@ The quieter variant for apps that should sit next to Breeze / Kirigami apps and 
 | Other headings (`KanteHeading` without `pageTitle`) | The Kante layouts an app offers (tiles, time lines) |
 
 - Qt: `KanteStyle.kind = KanteStyle.Kind.KanteLight`. `KanteStyle.active` is true for Kante and Kante Light (shapes, type, layouts); `KanteStyle.themed` only for Kante (palette, control skins). Views branch on `active` for layout and read colors from the roles, which stay the theme's in Kante Light. Control wrappers and skins only draw in `themed`.
-- Web: `<html data-kante="light">` with the regular stylesheet. Colours in `tokens/palette.json` (`kanteLight`), written into `tokens/variables.css` (Breeze light, and dark under `prefers-color-scheme: dark`), shape and type rules in the "Kante Light" block of `css/components.css`. App CSS uses the roles (`--primary`, `--on-primary`, `--hl`, `--bg-panel`, …), never `--yellow` for "active".
+- Web: `<html data-kante="light">` with the regular stylesheet. Colours in `tokens/palette.json` (`kanteLight`), written into `tokens/variables.css` (Breeze light, and dark under `prefers-color-scheme: dark`), shape and type rules in `css/kante-light.css`. App CSS uses the roles (`--primary`, `--on-primary`, `--hl`, `--bg-panel`, …), never `--yellow` for "active".
 - Kante Light's colors stand in `palette.json` (`kanteLight`, light and dark), like the other themes; the platform owns them, they follow Breeze.
 
 ### Web ↔ app
