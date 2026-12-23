@@ -22,6 +22,7 @@ the module.
 | `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
+| `qml/Kante/KanteAxisMath.qml` | The arithmetic of axes, without a look: round steps, the decimals of a label, ends and ticks. The charts and the scale bar use it; `KanteStyle.niceStep` hands it on. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/Kante/KanteOutline.qml` | The outline of every cut surface (slant or pixel stair, `KanteStyle.corners`), for the components and for an app's own shapes. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |

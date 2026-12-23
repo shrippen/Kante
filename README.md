@@ -857,6 +857,7 @@ From klang (an experimental music player): a card that stays inside a scroll are
 | Talk control, shared | – | `KanteTalkBase` (no look): what `KanteTalkButton` and `KanteTalkRound` share: `talkState`, `mode`, `level`, the words (`titles`, `hints`, `hint`), what a press means, Space and Enter, the signals. An app uses the two buttons |
 | Wheel ground, shared | – | `KanteWheelGround`: the dark ground of `KanteDetentWheel` and `KanteZoomWheel` with the frame, or the focus ring (`focused`) in its place. An app uses the two wheels |
 | Note words, shared | – | `KanteNoteWords` (non-visual): the words of the note views (states, techniques and their results, cents, rehearsal marks). `KanteStyle` holds the one instance and hands every name on; an app sets and reads them there (`KanteStyle.noteStateNames`) |
+| Axis arithmetic, shared | – | `KanteAxisMath` (non-visual): round steps, the decimals a label needs, the ends and ticks of an axis, for `KanteLineChart`, `KanteScatterChart`, `KanteBarChart` and `KanteScaleBar`. `KanteStyle.niceStep` still hands its step on. Test `qml/tests/tst_kante_axismath.qml` |
 | Bar times, shared | – | `KanteBarTimes` (non-visual): a bar's start, number and the bar at a time, the part in effect and the rehearsal marks, for the two lanes and the two staffs. An app uses the four views. Test `qml/tests/tst_kante_bartimes.qml` |
 
 ### Added in Kante 1.86
