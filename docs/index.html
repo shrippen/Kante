@@ -158,6 +158,9 @@
         </div>
         <div class="release-group" data-kind="fixed"><h3><span lang="en">Fixed</span><span lang="de">Behoben</span></h3>
           <ul lang="en">
+            <li><code>KanteLevelMeter</code>, narrow: zone labels no longer overlap. Those that would are left out, the peak&#x27;s zone stays; the accessible name and the tooltip then list all zones. QML only.</li>
+            <li><code>KanteLevelMeter</code>, right to left: the value lay over the title; they swap sides now. QML only.</li>
+            <li><code>KanteTunerGauge</code>: the lower brackets round the note name crossed the cents line while locking on or leaving. QML only.</li>
             <li>Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.</li>
             <li>Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. <code>KanteUpdateCheck</code> takes only versions made of digits, dots and the usual suffixes, and only a date as date.</li>
             <li><code>KanteButton</code>, <code>KanteToolButton</code> and the list of <code>KanteComboBox</code> no longer crash the app when a text holds an image tag; <code>KanteSwitch</code> and the placeholders of the text fields no longer load its address. They hand the text to the platform&#x27;s style, which read markup in it.</li>
@@ -166,8 +169,12 @@
             <li><code>KantePalette.version</code> and the head of <code>knust-palette.css</code> name the release; they said 1.15.0 since October. <code>palette.json</code> has no <code>meta.version</code> any more, and Gold&#x27;s durations there are numbers in ms, like the others.</li>
             <li>A warning in the line under a board card&#x27;s name (<code>.board-meta .is-warn</code>) has the warning colour; it was as grey as the text beside it.</li>
             <li><code>KanteTimingHistogram</code>: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the &quot;0&quot;, which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by a row per name. QML only.</li>
+            <li>An explanation behind a &quot;?&quot; (<code>details.help</code>) stays inside the window; on a phone it stuck out on the right. Needs <code>shrippen.js</code>.</li>
           </ul>
           <ul lang="de">
+            <li><code>KanteLevelMeter</code>, schmal: Die Bereichsnamen überlappen nicht mehr. Was überlappen würde, entfällt, der Bereich der Spitze bleibt; Screenreader-Name und Tooltip nennen dann alle Bereiche. Nur QML.</li>
+            <li><code>KanteLevelMeter</code>, von rechts nach links: Der Wert lag über dem Titel; jetzt tauschen sie die Seiten. Nur QML.</li>
+            <li><code>KanteTunerGauge</code>: Die unteren Klammerecken um den Tonnamen liefen beim Einrasten und Lösen durch die Cent-Zeile. Nur QML.</li>
             <li>Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.</li>
             <li>Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. <code>KanteUpdateCheck</code> nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen und als Datum nur ein Datum.</li>
             <li><code>KanteButton</code>, <code>KanteToolButton</code> und die Liste der <code>KanteComboBox</code> lassen die App nicht mehr abstürzen, wenn ein Text ein Bild-Element enthält; <code>KanteSwitch</code> und die Platzhalter der Textfelder laden dessen Adresse nicht mehr. Sie geben den Text an den Stil der Plattform weiter, und der las Auszeichnung darin.</li>
@@ -176,6 +183,7 @@
             <li><code>KantePalette.version</code> und der Kopf von <code>knust-palette.css</code> nennen das Release; dort stand seit Oktober 1.15.0. <code>palette.json</code> hat kein <code>meta.version</code> mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.</li>
             <li>Eine Warnung in der Zeile unter dem Namen einer Board-Karte (<code>.board-meta .is-warn</code>) hat die Warnfarbe; sie war so grau wie der Text daneben.</li>
             <li><code>KanteTimingHistogram</code>: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um eine Zeile je Name niedriger. Nur QML.</li>
+            <li>Eine Erklärung hinter „?“ (<code>details.help</code>) bleibt im Fenster; am Handy ragte sie rechts hinaus. Braucht <code>shrippen.js</code>.</li>
           </ul>
         </div>
         <div class="release-group" data-kind="note"><h3><span lang="en">Note</span><span lang="de">Hinweis</span></h3>

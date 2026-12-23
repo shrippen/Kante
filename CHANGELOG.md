@@ -19,6 +19,9 @@ Kante shows foreign text as text: charts, messages and components no longer read
 - Times with tenths take the decimal point of the language: "1:23.4" in English, "1:23,4" in German. `KanteTransportBar` always wrote a comma, `KanteTrackTimeline` always a point. `locale` sets another language than the system's.
 
 #### Fixed
+- `KanteLevelMeter`, narrow: zone labels no longer overlap. Those that would are left out, the peak's zone stays; the accessible name and the tooltip then list all zones. QML only.
+- `KanteLevelMeter`, right to left: the value lay over the title; they swap sides now. QML only.
+- `KanteTunerGauge`: the lower brackets round the note name crossed the cents line while locking on or leaving. QML only.
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes, and only a date as date.
 - `KanteButton`, `KanteToolButton` and the list of `KanteComboBox` no longer crash the app when a text holds an image tag; `KanteSwitch` and the placeholders of the text fields no longer load its address. They hand the text to the platform's style, which read markup in it.
@@ -27,6 +30,7 @@ Kante shows foreign text as text: charts, messages and components no longer read
 - `KantePalette.version` and the head of `knust-palette.css` name the release; they said 1.15.0 since October. `palette.json` has no `meta.version` any more, and Gold's durations there are numbers in ms, like the others.
 - A warning in the line under a board card's name (`.board-meta .is-warn`) has the warning colour; it was as grey as the text beside it.
 - `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by a row per name. QML only.
+- An explanation behind a "?" (`details.help`) stays inside the window; on a phone it stuck out on the right. Needs `shrippen.js`.
 
 #### Note
 - `css/components.css` is gone, split into thirteen sheets. Who copies it takes the built `docs/v1/shrippen.css` (with variables and `base.css`) or joins the sheets in the order of `SHEETS` in `tools/build-files.sh`. Who read `meta.version` from `palette.json` takes `KantePalette.version` or the first release in `CHANGELOG.md`. The colour of the version badge there (`badges.version`) is cream now, not yellow.
@@ -50,6 +54,9 @@ Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen da
 - Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. `KanteTransportBar` schrieb immer ein Komma, `KanteTrackTimeline` immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein.
 
 #### Behoben
+- `KanteLevelMeter`, schmal: Die Bereichsnamen überlappen nicht mehr. Was überlappen würde, entfällt, der Bereich der Spitze bleibt; Screenreader-Name und Tooltip nennen dann alle Bereiche. Nur QML.
+- `KanteLevelMeter`, von rechts nach links: Der Wert lag über dem Titel; jetzt tauschen sie die Seiten. Nur QML.
+- `KanteTunerGauge`: Die unteren Klammerecken um den Tonnamen liefen beim Einrasten und Lösen durch die Cent-Zeile. Nur QML.
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
 - Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen und als Datum nur ein Datum.
 - `KanteButton`, `KanteToolButton` und die Liste der `KanteComboBox` lassen die App nicht mehr abstürzen, wenn ein Text ein Bild-Element enthält; `KanteSwitch` und die Platzhalter der Textfelder laden dessen Adresse nicht mehr. Sie geben den Text an den Stil der Plattform weiter, und der las Auszeichnung darin.
@@ -58,6 +65,7 @@ Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen da
 - `KantePalette.version` und der Kopf von `knust-palette.css` nennen das Release; dort stand seit Oktober 1.15.0. `palette.json` hat kein `meta.version` mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.
 - Eine Warnung in der Zeile unter dem Namen einer Board-Karte (`.board-meta .is-warn`) hat die Warnfarbe; sie war so grau wie der Text daneben.
 - `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um eine Zeile je Name niedriger. Nur QML.
+- Eine Erklärung hinter „?“ (`details.help`) bleibt im Fenster; am Handy ragte sie rechts hinaus. Braucht `shrippen.js`.
 
 #### Hinweis
 - `css/components.css` gibt es nicht mehr, sie ist in dreizehn Stylesheets geteilt. Wer sie kopiert, nimmt das gebaute `docs/v1/shrippen.css` (mit Variablen und `base.css`) oder fügt die Stylesheets in der Reihenfolge von `SHEETS` in `tools/build-files.sh` zusammen. Wer `meta.version` aus `palette.json` las, nimmt `KantePalette.version` oder das erste Release in `CHANGELOG.md`. Die Farbe der Versionsplakette dort (`badges.version`) ist jetzt Creme statt Gelb.

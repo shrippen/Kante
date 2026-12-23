@@ -1,6 +1,6 @@
 """Checks of check-behaviour.py for the controls of shrippen.js: phone menu, filter panel,
 suggestions under a field, copy button, curve editor."""
-from behaviour_page import DESKTOP, HOST, PHONE, Miss, expect, open_page
+from behaviour_page import DESKTOP, HOST, PHONE, WAIT_MS, Miss, expect, open_page
 
 COMMAND = "pipx install shrippen-tool"
 
@@ -20,6 +20,11 @@ FIELDS = """<input class="input" id="sup"><p class="field-suggest" data-suggest-
 <button type="button" class="field-suggest-pick" data-value="c2">Hosting</button></p>
 <input class="input" id="off" disabled><p class="field-suggest" data-suggest-for="off">
 <button type="button" class="field-suggest-pick">Never</button></p>"""
+
+LONG = "A short explanation that takes a few lines on a phone, so its box is as wide as it may be. " * 2
+HELP = "".join(f"""<div style="padding-left:{left}">Term
+<details class="help {side}"><summary aria-label="Help">?</summary><span class="help-text">{LONG}</span></details></div>"""
+               for left, side in (("0", ""), ("60vw", ""), ("85vw", ""), ("0", "is-right"), ("85vw", "is-right")))
 
 # What the app's own handlers hear, e.g. "input:sup=Kabelwerk".
 HEAR = """() => { window.heard = []; ['input', 'change'].forEach(type =>
@@ -183,5 +188,37 @@ def curve(page, js):
     return ""
 
 
+def help_text(page, js):
+    """An explanation stays inside the window wherever its "?" stands, also after turning the phone.
+    The page stays as wide as the phone: a wider one zooms out and carries fixed bars out of sight."""
+    inside = """n => { const r = document.querySelectorAll('.help-text')[n].getBoundingClientRect();
+      return r.width > 0 && r.left >= 0 && r.right <= document.documentElement.clientWidth }"""
+    turned = {"width": PHONE["height"], "height": PHONE["width"]}
+    phone = page.context.browser.new_context(viewport=PHONE, is_mobile=True, has_touch=True).new_page()
+    phone.set_default_timeout(WAIT_MS)
+    marks = phone.locator("details.help > summary")
+    try:
+        # before any turning: after it innerWidth no longer shows a page that is too wide
+        open_page(phone, js, HELP)
+        for n in range(marks.count()):
+            marks.nth(n).click()
+            expect(phone, inside, f"explanation {n + 1} sticks out of the window", n)
+            expect(phone, "width => innerWidth === width", f"explanation {n + 1} widens the page", PHONE["width"])
+            marks.nth(n).click()
+
+        # opened on its side, then upright: there is less room than it was moved for
+        phone.reload()
+        for n in range(marks.count()):
+            phone.set_viewport_size(turned)
+            marks.nth(n).click()
+            expect(phone, inside, f"explanation {n + 1} sticks out of the phone on its side", n)
+            phone.set_viewport_size(PHONE)
+            expect(phone, inside, f"explanation {n + 1} sticks out after turning the phone", n)
+            marks.nth(n).click()
+    finally:
+        phone.context.close()
+    return ""
+
+
 CHECKS = {"phone menu": menu, "filter panel": filters, "suggestions": suggestions,
-          "copy button": copy, "curve editor": curve}
+          "copy button": copy, "curve editor": curve, "explanation": help_text}
