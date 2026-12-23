@@ -15,10 +15,11 @@ the module.
 | Path | Its one task |
 |---|---|
 | `tokens/palette.json` | The one source of every colour, font, line and level, for all themes (dark, Leinen, Kante Light, Gold). |
-| `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours; `tools/build-variables.py` fills them from the palette into `variables.css`. |
+| `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours and `{{theme.family-*}}` lines for the colour families; `tools/build-variables.py` fills them from the palette into `variables.css`. |
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
-| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts and loop split. |
+| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, line transitions, loop split and the x of a time, on one grid for two staffs above each other. |
+| `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
 | `qml/Kante/KanteAxisMath.qml` | The arithmetic of axes, without a look: round steps, the decimals of a label, ends and ticks. The charts and the scale bar use it; `KanteStyle.niceStep` hands it on. |
@@ -29,8 +30,8 @@ the module.
 | `kimai/knust/` | Knust: the Kimai plug-in that gives Kimai Kante's look. Released on its own (`knust-v*`). |
 | `kimai/kit/` | The UI kit (`kpu-*`) that every shrippen Kimai plug-in copies in. |
 | `templates/` | The starting point for a landing page. |
-| `tools/build-*.py`, `tools/build-shaders.sh`, `build.sh` | The build: generates everything below from the sources above (the shaders' `qml/Kante/*.qsb` from their `.frag`, kept when `qsb` is missing). `tools/build-web-fonts.sh`, run by hand, packs the fonts for the web. `tools/knust-zip.sh` packs Knust's release. |
-| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: tokens, endless motion on the compositor, release lists, QML tests, structure limits (a synced copy). `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
+| `tools/build-*.py`, `tools/build-shaders.sh`, `tools/build-files.sh`, `build.sh` | The build: `build-files.sh` generates everything below from the sources above (the shaders' `qml/Kante/*.qsb` from their `.frag`, kept when `qsb` is missing), and CI runs it to see that nothing is stale; `build.sh` adds the checks. `tools/build-web-fonts.sh`, run by hand, packs the fonts for the web. `tools/knust-zip.sh` packs Knust's release. |
+| `tools/check-*`, `tools/qmllint.sh`, `tools/structure-check.py` | The checks the build and CI run: tokens, endless motion on the compositor, release lists, QML tests, structure limits (a synced copy). `families.py` reads the colour families (revision, strip, exposure) for the builds and the token check. `check-kit.sh`, run by hand, lists the plug-ins beside this repository that lack the current kit. |
 | `tools/specimen.html`, `tools/shoot-specimen.py`, `tools/variants.py` | One page with every web component, and its pictures in each theme; the four themes, for it and the checks that go through all of them. |
 | `tools/clip-fixture.html`, `tools/check-clip.py`, `tools/clip-expected.json` | The cut corner's test: one instance of every cut surface, its computed `clip-path` in four variants at two widths against the expectation. |
 | `docs/v1/` | The built web files. `shrippen.github.io` copies them and serves them to every page. Generated. |
@@ -89,15 +90,16 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 
 | Change | Touch |
 |---|---|
-| A new or changed colour | `tokens/palette.json`, `./build.sh`, README |
+| A new or changed colour | `tokens/palette.json`, `./build.sh`, README; a revision or strip colour also its rules in `css/components.css` (the token check names them) |
 | A new or changed font or level | `tokens/palette.json` and `tokens/variables.src.css` (checked against each other), `./build.sh`, README |
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A new QML component | A file in `qml/Kante/`, a test in `qml/tests/`, an entry in `qml/demo/Gallery.qml`, README; `./build.sh` writes `qmldir` |
-| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; `KanteStyle.motion` in QML |
+| Motion | The `prefers-reduced-motion` block at the end of `css/components.css`; a transition that needs script in `js/shrippen-motion.js`, which `build.sh` appends to `shrippen.js`; `KanteStyle.motion` in QML |
 | Something for Kimai's look | `kimai/knust/`; something Kimai plug-ins share: `kimai/kit/`, then `kimai/kit/bin/sync.sh` per plug-in |
 | A theme or variant | `tokens/palette.json`, its block in `tokens/variables.src.css`, `KanteStyle`, the build scripts that list themes |
 | A proposal before it is built | `proposals/<year>-<month>-<name>/` |
@@ -107,16 +109,14 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 - The bass and tablature staffs are still over 800 lines each, and `normalizeBars` and
   the note spelling in the bass staff are over the limits; the layout itself is already
   split into lines, beams, rests, chords and the rest (`AUDIT.md`, finding 9).
-- What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` keep their
-  own `barLabel` and note search (the same text as in `KanteStaffFrame`, which they do not
-  hold); `KanteBassStaff` and `KanteTabStaff` each have their own `computeLayout`,
-  `normalizeBars`, `layoutBeams`, `layoutSections` and `xOf`, which differ in the notation
-  (staff lines against strings, `sys` in the sections, other paddings).
+- What is left of `AUDIT.md`, finding 1: `KanteTabLane` and `KanteKeyLane` each keep the
+  search for the next note (`firstAtOrAfter`); `KanteBassStaff` and `KanteTabStaff` each
+  have their own `computeLayout`, `normalizeBars`, `layoutBeams` and `layoutSections`,
+  which differ in the notation (staff lines against strings, `sys` in the sections).
 - Tests and gallery are filed by version number, not by component
   (`AUDIT.md`, finding 6).
-- `css/components.css` writes the dark palette out again for the areas that stay
-  dark in every theme, and holds a few raw `rgba()` colours; the token check allows
-  the first (not in `AUDIT.md`).
+- `css/components.css` holds a few raw `rgba()` colours, which the token check does not
+  see outside custom properties (not in `AUDIT.md`).
 - Not every component has a gallery entry (skins, helpers such as `KantePolygon`,
   the Plasma components and others); `KantePageTitle` has no test either
   (not in `AUDIT.md`).

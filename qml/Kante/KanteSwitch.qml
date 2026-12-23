@@ -5,7 +5,7 @@ import "."
 /**
  * Switch (Kante 1.27): a QtQuick.Controls Switch with KanteCheckSkin's switch shape, so an
  * app does not leave a light platform switch on a dark Kante page.
- *   System       the platform's switch (unchanged).
+ *   System       the platform's switch.
  *   Kante        a square track with a square knob that snaps to its end; on: accent
  *                track and the knob in the accent's ink, off: sunken track, knob in the
  *                text colour. On and off differ by the knob's side, not by colour alone.
@@ -26,7 +26,7 @@ QQC2.Switch {
         target: toggle.contentItem
         when: toggle.contentItem instanceof Text
         property: "wrapMode"
-        value: Text.WordWrap
+        value: Text.Wrap
     }
     Binding {
         target: toggle.contentItem

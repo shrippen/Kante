@@ -206,37 +206,31 @@ QtObject {
      * ground, card, sunken, dialog and selection of each theme (not on bg2, the border colour). White is a grey in the light theme. Web: `data-revision`.
      * Never the only sign: name the revision beside it.
      */
-    readonly property var revisions: ["white", "blue", "pink", "yellow", "green", "goldenrod", "buff", "salmon", "cherry"]
+    readonly property var revisions: KantePalette.revisions
     function revisionColor(name) {
-        switch (name) {
-        case "white": return palette.revisionWhite
-        case "blue": return palette.revisionBlue
-        case "pink": return palette.revisionPink
-        case "yellow": return palette.revisionYellow
-        case "green": return palette.revisionGreen
-        case "goldenrod": return palette.revisionGoldenrod
-        case "buff": return palette.revisionBuff
-        case "salmon": return palette.revisionSalmon
-        case "cherry": return palette.revisionCherry
-        }
-        return "transparent"
+        return _familyColor(palette, "revision", revisions, name, "transparent")
     }
     /**
      * Stripboard colours of a shooting schedule: "int-day" white, "ext-day" yellow, "int-night"
      * blue, "ext-night" green. Surfaces: fill the whole strip and write on it with `stripInk`
      * (second line: `stripInkDim`). Always write INT/EXT and day/night on it. Web: `data-strip`.
      */
-    readonly property var strips: ["int-day", "ext-day", "int-night", "ext-night"]
+    readonly property var strips: KantePalette.strips
     readonly property color stripInk: palette.stripInk
     readonly property color stripInkDim: palette.stripInkDim
     function stripColor(name) {
-        switch (name) {
-        case "int-day": return palette.stripIntDay
-        case "ext-day": return palette.stripExtDay
-        case "int-night": return palette.stripIntNight
-        case "ext-night": return palette.stripExtNight
+        return _familyColor(palette, "strip", strips, name, "transparent")
+    }
+    /**
+     * The role of a family colour in `set` ("strip" + "int-day" -> set.stripIntDay); `other`
+     * for a name not in `names`.
+     */
+    function _familyColor(set, family, names, name, other) {
+        if (names.indexOf(name) < 0) {
+            return other
         }
-        return "transparent"
+        const role = name.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join("")
+        return set[family + role]
     }
     /**
      * Colour of a name in data (a shape or a track label): a role ("muted", "accent",
@@ -329,21 +323,7 @@ QtObject {
      * colour. Name what a colour means beside it (legend).
      */
     function exposureColor(name) {
-        const dark = KantePalette.dark
-        switch (name) {
-        case "purple": return dark.exposurePurple
-        case "blue": return dark.exposureBlue
-        case "teal": return dark.exposureTeal
-        case "green": return dark.exposureGreen
-        case "darkGrey": return dark.exposureDarkGrey
-        case "lightGrey": return dark.exposureLightGrey
-        case "pink": return dark.exposurePink
-        case "straw": return dark.exposureStraw
-        case "yellow": return dark.exposureYellow
-        case "orange": return dark.exposureOrange
-        case "red": return dark.exposureRed
-        default: return stageTextColor
-        }
+        return _familyColor(KantePalette.dark, "exposure", KantePalette.exposures, name, stageTextColor)
     }
     /** Text that reads on `exposureColor(name)`: dark or light ink, whichever has more contrast. */
     function exposureInk(name) {
