@@ -262,14 +262,14 @@
       var px = pts[0][best][0], labels = list(svg, 'labels');
       probe.setAttribute('x1', px); probe.setAttribute('x2', px); probe.setAttribute('y1', vb.y); probe.setAttribute('y2', vb.y + vb.height);
       probe.style.display = '';
-      var html = labels[best] ? '<b>' + labels[best] + '</b>' : '';
+      var html = labels[best] ? '<b>' + esc(labels[best]) + '</b>' : '';
       // 7 px marks also in a stretched chart (preserveAspectRatio="none").
       var mw = 7 * vb.width / r.width, mh = 7 * vb.height / r.height;
       [].forEach.call(lines, function (l, i) {
         var p = pts[i][best]; if (!p) return;
         marks[i].setAttribute('width', mw); marks[i].setAttribute('height', mh);
         marks[i].setAttribute('x', p[0] - mw / 2); marks[i].setAttribute('y', p[1] - mh / 2); marks[i].style.display = '';
-        html += list(l, 'values')[best] + (svg.dataset.unit || '') + ' ';
+        html += esc(list(l, 'values')[best] + (svg.dataset.unit || '')) + ' ';
       });
       readTip(wrap, tip, html, (px - vb.x) / vb.width * r.width, r.width);
       return true;

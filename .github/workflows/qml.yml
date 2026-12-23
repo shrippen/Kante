@@ -99,7 +99,7 @@ jobs:
           "$RUNNER_TEMP/web/bin/playwright" install --with-deps chromium-headless-shell
       - name: Web components
         run: |
-          for check in clip overhang js-speed busy-focus; do
+          for check in clip overhang js-speed busy-focus behaviour; do
             "$RUNNER_TEMP/web/bin/python" "tools/check-$check.py"
           done
 

@@ -5,6 +5,18 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+#### Fixed
+- Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
+
+### Deutsch
+
+#### Behoben
+- Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
+
 ## [1.86.0] — 2026-12-23
 
 ### English
