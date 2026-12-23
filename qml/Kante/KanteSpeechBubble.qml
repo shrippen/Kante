@@ -40,7 +40,7 @@ Item {
     // The tail keeps clear of the top right cut, with straight edge between, and of the stairs at
     // the far end.
     readonly property int _start: side === KanteSpeechBubble.Side.Right ? Math.max(_padding, _cut + _depth) : _padding
-    readonly property int _end: side === KanteSpeechBubble.Side.Top ? Math.max(_cut, _depth) : _depth
+    readonly property int _end: side === KanteSpeechBubble.Side.Top ? _cut + _depth : _depth
     readonly property int _edge: _start + _base + _end
 
     readonly property int _cardImplicitWidth: Math.ceil(Math.max(body.implicitWidth + 2 * _padding,

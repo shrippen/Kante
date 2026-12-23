@@ -94,6 +94,16 @@ TestCase {
         compare(String(image.pixel(edge + 1, y)), ground, "beside it")
     }
 
+    // The narrowest card, a single letter: the tail on top ends before the cut, too.
+    function test_theTailEndsBeforeTheCut() {
+        const b = createTemporaryQmlObject("import QtQuick; import Kante; "
+            + "KanteSpeechBubble { side: KanteSpeechBubble.Side.Top; Item { implicitWidth: 6; implicitHeight: 20 } }", tc)
+        waitForRendering(b)
+        const flat = b._outline().filter(p => p.y === 2 * step).map(p => p.x)
+        const tail = pad + 4 * step
+        verify(Math.max(...flat) - tail >= step, "edge between " + tail + " and " + Math.max(...flat))
+    }
+
     function test_cutCutsTopRightOnly() {
         const b = bubble("Left").inner
         const image = grabImage(b.parent)
