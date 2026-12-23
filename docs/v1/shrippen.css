@@ -352,7 +352,7 @@ transition:opacity .35s ease,transform .35s ease}
 .nav-ind{position:absolute;left:0;top:2px;width:1px;height:2px;background:var(--primary);transform-origin:left;opacity:0;pointer-events:none}
 .nav-links a{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
 .nav-links a:hover{color:var(--fg0);text-decoration:none}
-@media (min-width:641px){
+@media not all and (max-width:640px){
 .nav-links:has(>.lang):not(:has(.menu)){min-width:0;gap:clamp(1rem,2.25vw,1.8rem);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:.5rem 4px;margin-block:-.5rem;margin-right:-4px;scroll-padding-inline:1rem 8rem}
 .nav-links:has(>.lang):not(:has(.menu))>*{flex:none}
 .nav-links:has(>.lang):not(:has(.menu))>.lang{position:sticky;right:0;z-index:1;background:var(--bg-void)}

@@ -19,6 +19,7 @@ from playwright.sync_api import sync_playwright
 KANTE = Path(__file__).resolve().parent.parent
 WIDTHS = (320, 375, 641, 800, 1024, 1280)
 MENU_FROM = 641  # below, the entries hide
+CROOKED_SCALE = 1.11  # makes a 640 px window about 640.5 px wide
 SETTLED_MS = 700
 RING_PX = 2
 STRIP_PX = 4  # the menu ends this far behind the language switch
@@ -143,6 +144,20 @@ def shrink_problems(page):
     return [f"1920 to 1024 px: the entry being read is {covered:.0f} px under the language switch"] if covered > 0 else []
 
 
+def between_problems(p, page_file):
+    """A window between 640 and 641 px, as a crooked scale or zoom gives it, takes one of the two forms."""
+    browser = p.chromium.launch(args=[f"--force-device-scale-factor={CROOKED_SCALE}"])
+    page = browser.new_context(no_viewport=True).new_page()
+    page.goto(page_file.as_uri())
+    page.set_viewport_size({"width": 640, "height": 800})
+    page.wait_for_timeout(SETTLED_MS)
+    if page.evaluate("() => matchMedia('(max-width: 640px), (min-width: 641px)').matches"):
+        return ["the window between 640 and 641 px did not come about; choose another CROOKED_SCALE"]
+    out = page.locator(".lang").evaluate(OUT)
+    browser.close()
+    return [f"between 640 and 641 px: the language switch is {out:.0f} px out of view"] if out > 1 else []
+
+
 def main():
     page_file = KANTE / "dist" / "narrow.html"
     page_file.parent.mkdir(exist_ok=True)
@@ -153,6 +168,7 @@ def main():
         page = browser.new_page()
         page.goto(page_file.as_uri())
         failed = [found for width in WIDTHS for found in problems(page, width)] + shrink_problems(page)
+        failed += between_problems(p, page_file)
         browser.close()
 
     for line in failed:

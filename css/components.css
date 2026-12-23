@@ -53,7 +53,7 @@
    view at its end, the entries fade out before it. The padding keeps focus rings and the line whole.
    Not with a .menu inside, which would be cut, and not on phones: only the switch is left there, and
    a menu that may scroll would get narrower than it beside a long name. */
-@media (min-width:641px){
+@media not all and (max-width:640px){
   .nav-links:has(>.lang):not(:has(.menu)){min-width:0;gap:clamp(1rem,2.25vw,1.8rem);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:.5rem 4px;margin-block:-.5rem;margin-right:-4px;scroll-padding-inline:1rem 8rem}
   .nav-links:has(>.lang):not(:has(.menu))>*{flex:none}
   .nav-links:has(>.lang):not(:has(.menu))>.lang{position:sticky;right:0;z-index:1;background:var(--bg-void)}
