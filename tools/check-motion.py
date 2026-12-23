@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 KANTE = Path(__file__).resolve().parent.parent
-CSS = KANTE / "css/components.css"
+SHEETS = sorted(KANTE.glob("css/*.css"))
 COMPOSITED = {"transform", "translate", "rotate", "scale", "opacity"}
 
 # Endless animations allowed to repaint, with the reason.
@@ -65,13 +65,13 @@ def endless(css):
 
 
 def main():
-    css = re.sub(r"/\*.*?\*/", "", CSS.read_text(), flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", "".join(sheet.read_text() for sheet in SHEETS), flags=re.S)
     frames = {name: props(body) for name, body in KEYFRAMES.findall(css)}
     bad = []
     for name in sorted(endless(css) - REPAINT_OK):
         slow = frames.get(name, set()) - COMPOSITED
         if slow:
-            bad.append(f"{CSS.relative_to(KANTE)}: @keyframes {name} loops forever and animates {', '.join(sorted(slow))}")
+            bad.append(f"css/: @keyframes {name} loops forever and animates {', '.join(sorted(slow))}")
     for line in bad:
         print(line)
     if bad:

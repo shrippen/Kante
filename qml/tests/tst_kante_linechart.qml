@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** KanteLineChart: its read-out under the pointer. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -27,19 +28,8 @@ TestCase {
     }
     // The first visible item showing `text`.
     function shown(item, text) {
-        if (!item.visible) {
-            return null
-        }
-        if (item.text === text) {
-            return item
-        }
-        for (let i = 0; i < item.children.length; i++) {
-            const hit = shown(item.children[i], text)
-            if (hit !== null) {
-                return hit
-            }
-        }
-        return null
+        const hits = Parts.allShown(item, c => c.text === text)
+        return hits.length > 0 ? hits[0] : null
     }
 
     function test_noReadoutWithoutAPoint() {

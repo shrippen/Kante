@@ -61,7 +61,9 @@ KanteHatch 1.0 KanteHatch.qml
 KanteHazard 1.0 KanteHazard.qml
 KanteHeading 1.0 KanteHeading.qml
 KanteHeardLine 1.0 KanteHeardLine.qml
+KanteHeatCells 1.0 KanteHeatCells.qml
 KanteHeatGrid 1.0 KanteHeatGrid.qml
+KanteHeatPlaces 1.0 KanteHeatPlaces.qml
 KanteHeatPlan 1.0 KanteHeatPlan.qml
 KanteHeatmap 1.0 KanteHeatmap.qml
 KanteHintCard 1.0 KanteHintCard.qml
@@ -163,6 +165,7 @@ KanteTechniqueMark 1.0 KanteTechniqueMark.qml
 KanteText 1.0 KanteText.qml
 KanteTextArea 1.0 KanteTextArea.qml
 KanteTextField 1.0 KanteTextField.qml
+KanteTextFieldWithPopup 1.0 KanteTextFieldWithPopup.qml
 KanteThumbBar 1.0 KanteThumbBar.qml
 KanteTick 1.0 KanteTick.qml
 KanteTile 1.0 KanteTile.qml

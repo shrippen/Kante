@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteShapeCanvas: the caption items are a pool. A frame that changes the number of captions
@@ -36,18 +37,7 @@ TestCase {
     }
 
     function texts(item) {
-        const found = []
-        const walk = function (it) {
-            for (let i = 0; i < it.children.length; i++) {
-                const child = it.children[i]
-                if (child.lineHeightMode !== undefined) {
-                    found.push(child)
-                }
-                walk(child)
-            }
-        }
-        walk(item)
-        return found
+        return Parts.all(item, c => c.lineHeightMode !== undefined)
     }
 
     function captioned(n) {

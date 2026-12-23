@@ -2,6 +2,7 @@ import QtQuick
 import QtTest
 import Kante
 import "DrawnLines.js" as Drawn
+import "Parts.js" as Parts
 
 /**
  * Kante 1.31, technique marks for Kontra (LH-BEW-06): KanteTechniqueMark, the names in
@@ -24,19 +25,8 @@ TestCase {
     Component { id: staffComponent; KanteTabStaff { width: 900; barsPerSystem: 2; systems: 1 } }
     Component { id: bassComponent; KanteBassStaff { width: 900; barsPerSystem: 2; systems: 1 } }
 
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function marksIn(item) {
-        return findAll(item, function (c) { return c.technique !== undefined && c.sign !== undefined })
+        return Parts.all(item, function (c) { return c.technique !== undefined && c.sign !== undefined })
     }
 
     // E1 slide → G1, A1 hammer-on, D2 slap, a ghost on G2: the tab lane's and staff's notes.
@@ -114,7 +104,7 @@ TestCase {
         compare(l.techniqueResultOf(3), "played", "back to notes")
         compare(slide.result, "")
         // A ghost note shows its fret in parentheses.
-        var ghost = findAll(l, function (c) { return c.text === "(5)" })
+        var ghost = Parts.all(l, function (c) { return c.text === "(5)" })
         verify(ghost.length === 1, "ghost fret: " + ghost.length)
         l.marks = KanteTabLane.Marks.Off
         compare(marksIn(l).filter(function (m) { return m.technique === "slap" })[0].result, "", "Off: sign without result")

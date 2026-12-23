@@ -2,6 +2,7 @@ import QtQuick
 import QtTest
 import Kante
 import "DrawnLines.js" as Drawn
+import "Parts.js" as Parts
 
 /**
  * Kante 1.37, a ghost note in tab (Kontra, round 11, finding F8): only the fret in parentheses,
@@ -29,19 +30,8 @@ TestCase {
     Component { id: staffComponent; KanteTabStaff { width: 900; barsPerSystem: 1; systems: 1 } }
     Component { id: laneComponent; KanteTabLane { width: 900; height: 200; pixelsPerSecond: 100 } }
 
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function marksIn(item) {
-        return findAll(item, function (c) { return c.technique !== undefined && c.sign !== undefined })
+        return Parts.all(item, function (c) { return c.technique !== undefined && c.sign !== undefined })
     }
     function drawnTechniques(item) {
         return marksIn(item).filter(function (m) { return m.drawn }).map(function (m) { return m.technique })
@@ -55,7 +45,7 @@ TestCase {
         verify(!ghost.drawn)
         verify(ghost.visible, "the ghost's mark stays in the accessibility tree")
         compare(ghost.Accessible.name, KanteStyle.techniqueName("ghost"))
-        var painted = findAll(ghost, function (c) { return c.visible })
+        var painted = Parts.all(ghost, function (c) { return c.visible })
         compare(painted.length, 0, "nothing painted")
     }
 
@@ -79,7 +69,7 @@ TestCase {
         waitForRendering(l)
         tryVerify(function () { return drawnTechniques(l).length === 1 }, 3000)
         compare(drawnTechniques(l), ["hammer"])
-        compare(findAll(l, function (c) { return c.text === "(3)" }).length, 1)
+        compare(Parts.all(l, function (c) { return c.text === "(3)" }).length, 1)
         checkGhostNamed(l)
         l.setTechniqueResult(0, "unheard")
         tryVerify(function () { return drawnTechniques(l).indexOf("ghost") >= 0 }, 3000)

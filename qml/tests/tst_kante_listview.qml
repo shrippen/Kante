@@ -111,4 +111,33 @@ TestCase {
         mouseClick(s.list, bar.x + bar.width / 2, s.list.height - 4)
         compare(s.list.contentY, 180)
     }
+
+    // The track above the handle pages back; a drag past the ends stops there.
+    function test_pageUpAndEnds() {
+        const s = make()
+        const handle = findChild(s.list, "kanteScrollHandle")
+        const bar = findChild(s.list, "kanteScrollBar")
+        const x = bar.x + bar.width / 2
+        mouseClick(s.list, x, s.list.height - 4)
+        mouseClick(s.list, x, s.list.height - 4)
+        compare(s.list.contentY, 360)
+        mouseClick(s.list, x, 2)
+        compare(s.list.contentY, 180)
+        mousePress(s.list, x, handle.y + 2)
+        mouseMove(s.list, x, 1000)
+        compare(s.list.contentY, 800)
+        mouseMove(s.list, x, -100)
+        compare(s.list.contentY, 0)
+        mouseRelease(s.list, x, -100)
+    }
+
+    // Content as high as the view needs no bar, one pixel more does.
+    function test_barFromOnePixelMore() {
+        const s = make()
+        s.list.model = 4
+        tryVerify(() => !s.list.scrollable)
+        compare(s.list.contentHeight, s.list.height)
+        s.list.parent.height = 199
+        tryVerify(() => s.list.scrollable)
+    }
 }

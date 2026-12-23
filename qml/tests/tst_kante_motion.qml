@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Motion of KanteNoteMark (a live mark pulses on a hit, shakes on wrong or missed) and
@@ -115,19 +116,8 @@ TestCase {
         KanteKeyLane { width: 600; height: 300; low: 40; high: 64; pixelsPerSecond: 100 }
     }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function marksIn(lane) {
-        return findAll(lane, c => c.pulse !== undefined && c.moving !== undefined)
+        return Parts.all(lane, c => c.pulse !== undefined && c.moving !== undefined)
     }
     function tabNotes(state) {
         return [{ time: 0.2, duration: 0.3, string: 1, fret: 3, state: state },

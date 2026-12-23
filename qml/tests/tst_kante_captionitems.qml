@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteShapeCanvas: captions are Text items over the canvas (position, turn, colour, opacity,
@@ -40,18 +41,7 @@ TestCase {
 
     // The caption Text items of a view, in shape order.
     function texts(item) {
-        const found = []
-        const walk = function (it) {
-            for (let i = 0; i < it.children.length; i++) {
-                const child = it.children[i]
-                if (child.lineHeightMode !== undefined) {
-                    found.push(child)
-                }
-                walk(child)
-            }
-        }
-        walk(item)
-        return found
+        return Parts.all(item, c => c.lineHeightMode !== undefined)
     }
 
     function make(shapes) {

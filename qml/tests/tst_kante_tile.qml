@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 // `KanteTile`: a picture nobody judges, what a screen reader hears, its height in a grid.
 TestCase {
@@ -47,7 +48,7 @@ TestCase {
     }
 
     function items(item) {
-        return Array.from(item.children).reduce((sum, child) => sum + items(child), 1)
+        return Parts.allWithSelf(item, () => true).length
     }
 
     // A grid holds many tiles, nearly all at rest: warning stripes and focus brackets come with

@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.78, from Mitori on Android: Kirigami's global toolbar of an ApplicationWindow
@@ -48,19 +49,8 @@ TestCase {
 
     // The bars are the items of the page stack with a ground of their own: each page's
     // ToolBarPageHeader and the stack's PageRowGlobalToolBarUI.
-    function allItems(item) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            out.push(item.children[i])
-            out = out.concat(allItems(item.children[i]))
-        }
-        return out
-    }
-    function findAll(item, pred) {
-        return allItems(item).filter(pred)
-    }
     function bars(win) {
-        return allItems(win.pageStack).filter(c => c.visible && c.background
+        return Parts.all(win.pageStack, c => c.visible && c.background
                                               && c.maximumHeight !== undefined && c.separatorVisible !== undefined)
     }
 
@@ -108,7 +98,7 @@ TestCase {
         win.pageStack.globalToolBar.style = Kirigami.ApplicationHeaderStyle.ToolBar
         win.pageStack.push(win.second)
         verifyBars(win, "bars")
-        const scopes = findAll(win.pageStack, c => c.objectName === "kanteBarScope")
+        const scopes = Parts.all(win.pageStack, c => c.objectName === "kanteBarScope")
         verify(scopes.length >= 2, "a scope on each bar: " + scopes.length)
         for (const scope of scopes) {
             compare(scope.watchedCount, 0, "items the scope of " + scope.target + " watches")
@@ -132,7 +122,7 @@ TestCase {
         }
         verifyBars(win, "enabled again")
         // Enabled again, the scopes let go of the items they swept while it was disabled.
-        for (const scope of findAll(win.pageStack, c => c.objectName === "kanteBarScope")) {
+        for (const scope of Parts.all(win.pageStack, c => c.objectName === "kanteBarScope")) {
             compare(scope.watchedCount, 0, "items the scope of " + scope.target + " watches")
         }
         // And the next time it is disabled, the ground is right again.
@@ -171,7 +161,7 @@ TestCase {
     }
 
     function actionButtons(win) {
-        return allItems(win.pageStack).filter(c => c.visible && c.checkable !== undefined && c.hovered !== undefined
+        return Parts.all(win.pageStack, c => c.visible && c.checkable !== undefined && c.hovered !== undefined
                                               && c.action !== undefined && c.text !== "")
     }
 
@@ -293,9 +283,9 @@ TestCase {
         KanteStyle.kind = KanteStyle.Kind.Kante
         const win = createTemporaryObject(shallowWindowComponent, tc)
         wait(100)
-        const content = findAll(win.contentItem, c => c.objectName === "")
+        const content = Parts.all(win.contentItem, c => c.objectName === "")
         verify(content.length > 0)
-        const scopes = findAll(win.contentItem, c => c.shallow === true && c.target === win.contentItem)
+        const scopes = Parts.all(win.contentItem, c => c.shallow === true && c.target === win.contentItem)
         compare(scopes.length, 1, "the content scope is shallow")
         compare(scopes[0].watchedCount, 0, "items it watches")
     }
