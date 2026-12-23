@@ -2,8 +2,8 @@
  * kimai-plugin-ui kit – Update-Hinweis (seit 0.8, kit.update_hint)
  *
  *   [data-kpu-update="<projekt>"][data-kpu-version="<installiert>"][data-kpu-update-url] (kit.update_hint, seit 0.8)
- *        – fragt höchstens einmal am Tag versions.json (Standard https://shrippen.github.io/versions.json) mit
- *          ohne Parameter, Cookies und Referrer; ist dort eine höhere Version, wird der Hinweis
+ *        – fragt höchstens einmal am Tag versions.json (Standard https://shrippen.github.io/versions.json) ohne
+ *          Parameter, Cookies und Referrer; ist dort eine höhere Version, wird der Hinweis
  *          sichtbar (Link, Version, "Ausblenden" bis zur nächsten Version). Fehler bleiben still.
  *
  * Ergänzt window.KimaiPluginUi um compareVersions() und checkUpdates().
@@ -98,7 +98,8 @@ if (!window.KimaiPluginUi.checkUpdates) {
     window.KimaiPluginUi.compareVersions = compareVersions;
     window.KimaiPluginUi.checkUpdates = checkUpdates;
 
-    // kit.js hat schon gestartet; sonst prüft sein Start (DOMContentLoaded, kimai.initialized)
+    // kit.js hat schon gestartet; sonst prüft sein Start (DOMContentLoaded, kimai.initialized). Ein kit.js vor 0.8,
+    // das ein anderes Plugin zuerst geladen hat, kennt die Prüfung nicht: dort bleibt der Hinweis aus wie bisher.
     if (document.readyState !== 'loading') {
         checkUpdates();
     }
