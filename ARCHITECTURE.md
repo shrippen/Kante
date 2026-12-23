@@ -94,7 +94,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 
 | Change | Touch |
 |---|---|
-| A new or changed colour | `tokens/palette.json`, `./build.sh`, README; a revision or strip colour also its rules in `css/components.css` (the token check names them) |
+| A new or changed colour | `tokens/palette.json`, `./build.sh`, README; a revision or strip colour also its rules in `css/components.css` (the token check names them), one of Kimai's colour picker also `kimai/knust/DependencyInjection/KnustExtension.php` (the palette check names it) |
 | A new or changed font or level | `tokens/palette.json` and `tokens/variables.src.css` (checked against each other), `./build.sh`, README |
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
