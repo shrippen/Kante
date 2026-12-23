@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### English
+
+#### New
+- Areas on a map from kit 0.10 (`kpu-map-area`, places with a radius beside their list): `--knust-map-area-fill` and `--knust-map-area-fill-active` set how dense they are.
+
+### Deutsch
+
+#### Neu
+- Flächen auf einer Karte aus Kit 0.10 (`kpu-map-area`, Orte mit Umkreis neben ihrer Liste): `--knust-map-area-fill` und `--knust-map-area-fill-active` legen ihre Deckkraft fest.
+
 ## [1.5.0] — 2026-10-29
 
 ### English

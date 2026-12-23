@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # Selbsttest des Kits (ohne Kimai): JS-Syntax, keine festen Farben im CSS, XLIFF wohlgeformt, de/en gleicher Key-Bestand,
-# assets.html.twig aktuell, kit.js-Tests (tests/kit.test.js), kein innerHTML in kit.js. Twig-Syntax prüft Kimai: bin/console lint:twig <bundle>/Resources/views/_kit
+# assets.html.twig aktuell, JS-Tests (tests/*.test.js), kein innerHTML in kit/js. Twig-Syntax prüft Kimai: bin/console lint:twig <bundle>/Resources/views/_kit
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 fail=0
 
 if command -v node >/dev/null 2>&1; then
-    node --check kit/js/kit.js && echo "ok   kit.js Syntax"
-    node tests/kit.test.js || { echo "FEHLER tests/kit.test.js" >&2; fail=1; }
+    node --check kit/js/kit.js && node --check kit/js/map-list.js && echo "ok   kit/js Syntax"
+    for t in tests/*.test.js; do node "$t" || { echo "FEHLER $t" >&2; fail=1; }; done
 else
     echo "skip kit.js Syntax und Tests (node fehlt)"
 fi
 
 # kit.js setzt nie HTML ein (Texte nur über textContent; Texte für Kimais alert-Plugin über escapeHtml)
-if grep -nE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write' kit/js/kit.js | grep -v '^\s*[0-9]*:\s*\*'; then
+if grep -nE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write' kit/js/*.js | grep -v ':\s*\*'; then
     echo "FEHLER kit.js setzt HTML ein (innerHTML & Co.)" >&2; fail=1
 else
     echo "ok   kit.js ohne innerHTML & Co."
