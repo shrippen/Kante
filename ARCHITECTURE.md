@@ -120,10 +120,10 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 A finding is named by its title and the date of its audit; the numbers change with every
 `AUDIT.md`, older ones are in Git.
 
-- The bass and tablature staffs are still over 800 lines each, and `normalizeBars` and
-  the note spelling in the bass staff are over the limits; the layout itself is already
-  split into lines, beams, rests, chords and the rest (audit of 14.11.2026,
-  "Bestandsliste").
+- The bass and tablature staffs are still over 800 lines each, and the note spelling in
+  the bass staff and `normalizeBars` in the tablature staff are over the limits; the
+  layout itself is already split into lines, beams, rests, chords and the rest (audit of
+  14.11.2026, "Bestandsliste").
 - What is left of "Die Notensysteme für Bass und Tabulatur führen dasselbe Gerüst
   zweimal" (audit of 14.11.2026): `KanteBassStaff` and `KanteTabStaff` each have their
   own `computeLayout`, `normalizeBars` and `layoutBeams`, which differ in the notation
