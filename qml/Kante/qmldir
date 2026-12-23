@@ -161,6 +161,7 @@ KanteTechniqueMark 1.0 KanteTechniqueMark.qml
 KanteText 1.0 KanteText.qml
 KanteTextArea 1.0 KanteTextArea.qml
 KanteTextField 1.0 KanteTextField.qml
+KanteTextFieldWithPopup 1.0 KanteTextFieldWithPopup.qml
 KanteThumbBar 1.0 KanteThumbBar.qml
 KanteTick 1.0 KanteTick.qml
 KanteTile 1.0 KanteTile.qml
