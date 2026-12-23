@@ -1,0 +1,167 @@
+/* Phone layouts: filter side, nav drawer, tables as cards, breakpoints. */
+
+/* ── Kante 1.19: phone layouts ─────────────────────────────────────────
+   Filter side, compact hint rows, nav drawer, tables as cards. Below 640px a page starts with its
+   content: filters and navigation fold behind a button, table rows become cards. */
+/* Filter side: the filters of a long list in a column left of it, one entry per value with its count.
+   <div class="filter-layout"><aside class="filter-side" id="f">[.search]<span class="h-label">Level</span>
+   <ul class="filter-list"><li><a href="…" aria-current="true">All <small>165</small></a></li>…
+   <li><details><summary>show all 12</summary><ul class="filter-list">…</ul></details></li></ul></aside>
+   <div class="filter-main"><div class="filter-head"><button class="btn btn-outline btn-sm filter-toggle" aria-controls="f" aria-expanded="false">Filter (1)</button>…</div>…list…</div></div>
+   Below 640px the side hides behind .filter-toggle (shrippen.js flips aria-expanded) and opens as a panel under the head. */
+.filter-layout{display:grid;grid-template-columns:minmax(11rem,13rem) minmax(0,1fr);gap:1.6rem;align-items:start}
+.filter-side{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.filter-side>.h-label{margin:.6rem 0 0}
+.filter-side>.search{flex:none}
+.filter-list{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}
+.filter-list :is(a,button){display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:var(--h-s);padding-inline:.7rem;background:none;border:0;
+  color:var(--fg2);font:inherit;font-size:.86rem;text-align:start;text-decoration:none;cursor:pointer}
+.filter-list :is(a,button)>small{flex:none;font-family:var(--font-mono);font-size:.68rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.filter-list :is(a,button):hover{background:var(--tint-1);color:var(--fg0);text-decoration:none}
+.filter-list :is(a,button):is([aria-current="true"],[aria-current="page"],[aria-pressed="true"]),
+.filter-list :is(a,button):is([aria-current="true"],[aria-current="page"],[aria-pressed="true"])>small{background:var(--cyan-tint);color:var(--cyan)}
+.filter-list :is(a,button):is([aria-current="true"],[aria-current="page"],[aria-pressed="true"]){box-shadow:inset 3px 0 0 var(--cyan)}
+.filter-list :is(a,button):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.filter-list details>summary{display:flex;align-items:center;min-height:var(--h-s);padding-inline:.7rem;cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;color:var(--link)}
+.filter-list details>summary::-webkit-details-marker{display:none}
+.filter-list details[open]>summary{display:none}
+.filter-list details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.filter-main{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.filter-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.filter-head>*{margin:0}
+.filter-head>.grow{flex:1}
+.filter-toggle.filter-toggle{display:none}
+/* Compact hint row: one line per hint, the tier as its shape only (the word stays for screen readers),
+   title with a meta line under it, one primary action. A <details> in .actions takes the full row when open.
+   <li class="hint-card is-row" data-tier="red"><span class="tier"><span class="sr-only">Critical</span></span>
+   <div class="row-main"><span class="title">…</span><span class="meta">Kimai · 3 d</span></div><div class="actions">…</div></li> */
+.hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
+.hint-card.is-row>.tier{flex:none}
+.hint-card.is-row>.row-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.hint-card.is-row>.row-main>.title{color:var(--fg0);font-weight:600;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.hint-card.is-row>.row-main>.meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--fg3)}
+.hint-card.is-row>.actions{flex:none;margin:0;flex-wrap:nowrap}
+.hint-card.is-row>.actions:has(>details[open]){flex:1 1 100%;flex-wrap:wrap}
+.hint-card.is-row>.actions>details[open]{flex:1 1 100%;order:1}
+.hint-card.is-row>.actions>details>summary{list-style:none;cursor:pointer;padding:0 .3rem;font-family:var(--font-mono);color:var(--fg3)}
+.hint-card.is-row>.actions>details>summary::-webkit-details-marker{display:none}
+.hint-card.is-row>.actions>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* Nav drawer: below 640px the nav keeps logo, a counter, search and a menu button (.nav-burger); its
+   pages open from the left in a modal <dialog class="nav-drawer"> (shrippen.js: open, close on Esc,
+   scrim or [data-drawer-close], focus back to the button, aria-expanded). .nav-wide marks what the
+   drawer replaces on phones, .nav-narrow what shows only there.
+   <button class="nav-burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg…></button>
+   <dialog class="nav-drawer" id="menu"><div class="nav-drawer-head">brand <button data-drawer-close>×</button></div>
+   <nav class="nav-drawer-list"><span class="h-label">Pages</span><a aria-current="page">Hints <span class="count">3</span></a>…</nav></dialog> */
+.nav-burger{display:none;place-items:center;flex:none;width:var(--h-m);height:var(--h-m);margin:0;padding:0;background:none;border:1px solid var(--bg2);color:var(--fg1);cursor:pointer}
+.nav-burger:hover{background:var(--tint-1);color:var(--fg0)}
+.nav-burger:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.nav-burger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.nav-drawer{position:fixed;top:0;bottom:0;left:0;right:auto;margin:0;padding:0;width:min(20rem,calc(100vw - 3rem));max-width:none;height:100dvh;max-height:none;
+  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:var(--bg-panel);color:var(--fg1);border:0;border-right:4px solid var(--yellow)}
+.nav-drawer:not([open]){display:none}
+.nav-drawer::backdrop{background:var(--scrim)}
+.nav-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:3.25rem;padding:0 .5rem 0 1rem;border-bottom:1px solid var(--bg1)}
+.nav-drawer-head>.btn{margin:0}
+.nav-drawer-list{display:flex;flex-direction:column;padding-bottom:1rem}
+.nav-drawer-list>.h-label{margin:1rem 1rem .3rem;border-bottom:0;padding-bottom:0}
+.nav-drawer-list form{margin:0}
+.nav-drawer-list :is(a,button):not(.btn){display:flex;align-items:center;gap:.6rem;width:100%;min-height:var(--h-m);padding:0 1rem;background:none;border:0;margin:0;
+  color:var(--fg1);font:inherit;font-size:.95rem;text-align:start;text-decoration:none;cursor:pointer}
+.nav-drawer-list :is(a,button):not(.btn)>.count{margin-left:auto}
+.nav-drawer-list :is(a,button):not(.btn):hover{background:var(--tint-1);color:var(--fg0)}
+.nav-drawer-list a[aria-current="page"]{background:var(--cyan-tint);color:var(--fg0);box-shadow:inset 3px 0 0 var(--cyan)}
+.nav-drawer-list :is(a,button):not(.btn):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.nav-drawer-list hr{border:0;border-top:1px solid var(--bg1);margin:.5rem 0}
+/* .nav-narrow is the counterpart of .nav-wide: shown only below 640px (e.g. the hint counter beside the brand) */
+.nav-narrow{display:none}
+/* Table as cards: <table class="table cards-sm">, each <td data-label="Column"> (the header text).
+   Below 640px every row is a card: the first cell (or data-card="title") its title, the cell with
+   data-card="key" (an amount) top right in mono, the other cells a label/value list; cells without
+   data-label (actions) span the card. The header row stays for screen readers. */
+@media(max-width:640px){
+  .table-wrap:has(>.table.cards-sm){border:0;background:none;clip-path:none;overflow:visible}
+  .table.cards-sm,.table.cards-sm>:is(tbody,tfoot){display:block}
+  .table.cards-sm>thead,.table.cards-sm tr:has(>th){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .table.cards-sm tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .8rem;margin-bottom:.5rem;padding:.65rem .8rem .7rem;background:var(--bg-panel);border:1px solid var(--bg1);
+    --cut:var(--cut-m);clip-path:var(--cut-shape)}
+  .table.cards-sm td{display:block;grid-column:1/-1;padding:0;border:0;text-align:start;overflow-wrap:anywhere}
+  .table.cards-sm td:empty{display:none}
+  .table.cards-sm td[data-label]{position:relative;padding-left:min(42%,9rem);min-height:1.2rem}
+  .table.cards-sm td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:.15em;width:calc(min(42%,9rem) - .6rem);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+  .table.cards-sm td.num{font-family:var(--font-mono);text-align:start;white-space:normal}
+  .table.cards-sm :is(td[data-card="title"],tr:not(:has(>[data-card="title"]))>td:first-child){grid-row:1;grid-column:1;padding-left:0;color:var(--fg0);font-weight:600}
+  .table.cards-sm td[data-card="key"]{grid-row:1;grid-column:2;padding-left:0;text-align:end;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--fg0);white-space:nowrap}
+  .table.cards-sm :is(td[data-card="title"],td[data-card="key"],tr:not(:has(>[data-card="title"]))>td:first-child)::before{content:none}
+  /* The key names its column above the value, small (a card shows one figure top right; without the name "7.315 €" could be anything) */
+  .table.cards-sm tr>td[data-card="key"][data-label]::before{content:attr(data-label);position:static;display:block;width:auto;margin-bottom:.1rem;font-family:var(--font-mono);font-size:.6rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);text-align:end}
+  .table.cards-sm tr:not(:has(>[data-card="key"])):not(:has(>[data-card="title"]))>td:first-child,
+  .table.cards-sm tr:not(:has(>[data-card="key"]))>td[data-card="title"]{grid-column:1/-1}
+  .table.cards-sm .group-row{grid-template-columns:minmax(0,1fr);padding:.4rem .8rem;clip-path:none}
+  .table.cards-sm tfoot tr{border-top:2px solid var(--yellow)}
+  /* The filter side folds behind its button; the head comes first, the open panel under it */
+  .filter-layout{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .filter-main{display:contents}
+  .filter-head{order:-1}
+  .filter-main>:not(.filter-head){order:1}
+  .filter-side{display:none;position:static;padding:.8rem;background:var(--bg-panel);border-top:4px solid var(--cyan)}
+  .filter-layout:has(.filter-toggle[aria-expanded="true"])>.filter-side{display:flex}
+  .filter-toggle.filter-toggle{display:inline-flex}
+  /* A button with a long label (e.g. "Create draft for <client>") wraps instead of widening the page */
+  .btn{max-width:100%;white-space:normal;text-align:center}
+  /* The nav drawer replaces the wide nav */
+  .nav-burger{display:inline-grid}
+  .nav-wide{display:none!important}
+  .nav-narrow{display:revert}
+}
+@media(min-width:641px){.nav-drawer{display:none}}
+
+/* ── Mobile ── */
+@media(max-width:900px){
+  .showcase,.showcase.rev{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  .showcase.rev>figure{order:0}
+  .flow{flex-direction:column}
+  .flow-arrow{flex:0 0 1.6rem}
+  .flow-arrow::before{content:"↓"}
+  .hero{grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
+  .hero-side{padding-bottom:0}
+  /* One column has the full width: write the name out and size it to the longest word */
+  .hero h1{font-size:var(--title-size-narrow,clamp(3rem,22vw,13.1rem))}
+  .hero h1 br.split{display:none}
+  .hero>.hero-wm{width:90vw;right:-25vw;top:0}
+  .hero::after{bottom:auto;height:8rem} /* beside the title only, never behind the text below it */
+}
+@media(max-width:640px){
+  .bands{grid-template-columns:minmax(0,1fr)}
+  .setting{grid-template-columns:minmax(0,1fr)}
+  .setting>.ctl{grid-column:1;grid-row:auto;flex-wrap:wrap}
+  .bulk-bar{flex-wrap:nowrap;overflow-x:auto;gap:.5rem}
+  .bulk-bar>*{flex:none}
+  .editbar>.mode{flex:1 0 100%}
+  .editbar>.btn{flex:1 1 0;padding-inline:.3rem}
+  .editbar>.grow{display:none}
+  .share>.row{grid-template-columns:minmax(0,1fr) auto}
+  .share>.row>.select{grid-column:1;grid-row:2}
+  .login-code{--cell:2.4rem;--gap:.35rem;font-size:1.45rem}
+  .toolbar-sep{display:none}
+  .nav-inner.is-wrap .nav-links a{display:inline}
+  .nav-links a{display:none}
+  .install-card{padding:1.25rem 1.2rem 1.4rem}
+  .cmd-box{font-size:.75rem}
+  .foot-brand img{width:64px;height:64px}
+  .foot-cols{gap:2rem}
+}
+/* Topic icon: one line icon per tile group (data-topic), drawn in the text colour; it follows font-size */
+.topic-icon{display:inline-block;flex:none;width:1.1em;height:1.1em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--topic-icon) center/contain no-repeat;mask:var(--topic-icon) center/contain no-repeat}
+.topic-icon[data-topic="overview"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="work"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="analysis"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 20h16M7 17v-5M12 17V6M17 17v-8'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="homelab"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Crect x='3' y='4' width='18' height='7' rx='2'/%3E%3Crect x='3' y='13' width='18' height='7' rx='2'/%3E%3Cpath d='M7 7.5h.01M7 16.5h.01'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="network"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Ccircle cx='5' cy='19' r='2.5'/%3E%3Ccircle cx='19' cy='19' r='2.5'/%3E%3Cpath d='M12 7.5v4M12 11.5l-6 5M12 11.5l6 5'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="security"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="media"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M10 9.5v5l4.5-2.5z'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="home"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="world"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="dev"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14'/%3E%3C/svg%3E")}
+.topic-icon[data-topic="links"]{--topic-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E")}

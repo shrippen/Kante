@@ -7,7 +7,9 @@ cd "$(dirname "$0")/.."
 OUT=docs/v1
 mkdir -p "$OUT"
 python3 tools/build-variables.py
-python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
+# The order counts: a later rule wins over an earlier one of the same weight
+SHEETS=(landing controls motion data app start kante-light talk kante-gold phone wall practice media)
+python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css $(printf "css/%s.css " "${SHEETS[@]}")
 cat js/shrippen.js js/shrippen-motion.js > "$OUT/shrippen.js"
 # Vector maps: kante-map.js and the map libraries it loads on first use (map/)
 cp js/kante-map.js "$OUT/kante-map.js"

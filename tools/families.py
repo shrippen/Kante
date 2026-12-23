@@ -1,7 +1,7 @@
 """The colour families of tokens/palette.json, whose names stand only there.
 
 build-variables.py writes the web's lines and build-qml.py the apps' roles from them;
-check-tokens.py holds the rules of css/components.css against them.
+check-tokens.py holds the rules in css/ against them.
 """
 import sys
 
