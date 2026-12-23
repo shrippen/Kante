@@ -5,6 +5,18 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+#### Fixed
+- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
+
+### Deutsch
+
+#### Behoben
+- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
+
 ## [1.86.0] — 2026-12-23
 
 ### English
@@ -93,7 +105,6 @@ Kante moves: folds, menus, dialogs, themes and page changes have short transitio
 - `KanteSearchCombo` opens its list on the current entry, not the first (with `keepText: false`, as in `KanteTagPicker`, there is none: the first row). Enter right after opening no longer changes the value to the first entry. Typing still starts at the first match.
 - `KanteListRow`: a marker or trailing item higher than the row stuck out over its neighbours; the row is now as high as the item. `KanteSwitch`: a label longer than its room was cut with "…"; now it wraps.
 - `KanteScatterChart` loads on Qt 6.10 again: a name in it is a reserved word there. QML only.
-- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
 
 #### Note
 - `KanteLineChart.decimalsOf` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
@@ -190,7 +201,6 @@ Kante bewegt sich: Aufklapper, Menüs, Dialoge, Themen und Seitenwechsel haben i
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 - `KanteListRow`: Ein Marker oder Trailing-Element, höher als die Zeile, ragte über die Nachbarn; jetzt ist die Zeile so hoch wie das Element. `KanteSwitch`: Eine Beschriftung, länger als ihr Platz, war mit „…“ abgeschnitten; jetzt bricht sie um.
 - `KanteScatterChart` lädt wieder mit Qt 6.10: ein Name darin ist dort ein reserviertes Wort. Nur QML.
-- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
 
 #### Hinweis
 - `KanteLineChart.decimalsOf` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
