@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks that a landing page never slides sideways, from a phone to a small laptop.
 
-  - A menu with many entries stays in its row: it scrolls in itself, the language switch stays in view.
+  - A menu with many entries stays in its row: it scrolls in itself. The language switch stays whole and in view,
+    beside a long name too.
   - The entry of the section being read comes into view in that menu, also after a change of language.
     or of the window's width.
   - Nothing of the entries shows beside the language switch, but its focus ring does, on both sides.
@@ -16,7 +17,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 KANTE = Path(__file__).resolve().parent.parent
-WIDTHS = (375, 641, 800, 1024, 1280)
+WIDTHS = (320, 375, 641, 800, 1024, 1280)
 MENU_FROM = 641  # below, the entries hide
 SETTLED_MS = 700
 RING_PX = 2
@@ -34,10 +35,10 @@ FLOW = '<span class="flow-arrow"></span>'.join(
 # The title's column is a little narrower than its word, as on some landing pages.
 PAGE = f"""<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="{(KANTE / 'docs/v1/shrippen.css').as_uri()}"></head><body>
-<nav class="nav"><div class="nav-inner"><a class="nav-brand" href="#">Example</a><div class="nav-links">{LINKS}
+<nav class="nav"><div class="nav-inner"><a class="nav-brand" href="#">Example with a Long Name</a><div class="nav-links">{LINKS}
 <a class="nav-hl" href="https://example.org/">GitHub</a>
 <div class="lang" role="group"><button data-lang="en">EN</button><button data-lang="de">DE</button></div></div></div></nav>
-<header class="hero"><div class="hero-main" style="width:9rem"><h1 class="whole" style="font-size:3rem">Kladdebuch</h1></div></header>
+<header class="hero"><div class="hero-main" style="width:7rem"><h1 class="whole" style="font-size:2.2rem">Kladdebuch</h1></div></header>
 <div class="section"><ul><li>Kept in <code>{LONG}</code></li><li>See (https://example.org/{LONG[2:]})</li></ul></div>
 <div class="section" style="width:min(44rem,100%)"><div class="flow">{FLOW}</div></div>
 {SECTIONS}<script src="{(KANTE / 'docs/v1/shrippen.js').as_uri()}"></script></body></html>"""
