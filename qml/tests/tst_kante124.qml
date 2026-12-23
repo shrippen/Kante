@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.24: note states without a new list (setNoteState, resetStates) on the tab lane
@@ -27,16 +28,7 @@ TestCase {
         return n
     }
     function noteItems(lane) {
-        var out = []
-        function walk(item) {
-            for (var i = 0; i < item.children.length; i++) {
-                var c = item.children[i]
-                if (c.st !== undefined && c.n !== undefined) out.push(c)
-                else walk(c)
-            }
-        }
-        walk(lane)
-        return out
+        return Parts.outermost(lane, c => c.st !== undefined && c.n !== undefined)
     }
 
     Component {

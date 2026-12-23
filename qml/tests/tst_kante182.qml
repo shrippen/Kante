@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteStyle.studyFont (the Japanese family, larger, for text the learner studies) and
@@ -18,18 +19,8 @@ TestCase {
 
     // The scale labels the meter keeps, in order (a dropped one has no start).
     function texts(m) {
-        var all = findAll(m, c => c.text !== undefined && c.font !== undefined)
+        var all = Parts.all(m, c => c.text !== undefined && c.font !== undefined)
         return all.filter((c, i) => m.scaleStarts[i] >= 0).map(c => c.text)
-    }
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c))
-                out.push(c)
-            out = out.concat(findAll(c, pred))
-        }
-        return out
     }
     function test_study_font_point_size() {
         var f = KanteStyle.studyFont(Qt.font({ family: "Sans", pointSize: 10, bold: true }))

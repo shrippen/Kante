@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.34, a Japanese family for text split into pieces (Kaiwa): KanteStyle.japaneseFamily
@@ -18,16 +19,6 @@ TestCase {
     Component { id: rubyComponent; KanteRubyText { markup: "どちらから{来|き}ましたか。" } }
     Component { id: diffComponent; KanteDiffText { parts: [{ text: "コーヒー" }, { text: "を", kind: "removed" }, { text: "が", kind: "added" }] } }
     Component { id: pitchComponent; KantePitchCurve { width: 400; height: 160; morae: ["た", "べ", "る"]; target: [0, 1, 0]; kernel: 1 } }
-
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) out.push(c)
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
 
     function test_family_is_installed_japanese_or_default() {
         var f = KanteStyle.japaneseFamily
@@ -59,7 +50,7 @@ TestCase {
         var d = createTemporaryObject(diffComponent, tc)
         compare(d.font.family, KanteStyle.japaneseFamily)
         var p = createTemporaryObject(pitchComponent, tc)
-        var mora = findAll(p, function (c) { return c.text === "べ" })
+        var mora = Parts.all(p, function (c) { return c.text === "べ" })
         verify(mora.length > 0)
         compare(mora[0].font.family, KanteStyle.japaneseFamily)
     }

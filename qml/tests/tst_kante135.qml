@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.35, the loop range in tablature and bass staff (Kontra's workshop mode loops bars
@@ -16,17 +17,6 @@ TestCase {
 
     function stage() {
         return tc.Window.contentItem
-    }
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
     }
 
     // Three bars per line, two lines: bars 3 and 4 (2.4 s to 4.8 s) cross the line break.
@@ -106,7 +96,7 @@ TestCase {
         waitForRendering(s)
         verify(s.inLoop(2.4) && s.inLoop(4.5) && !s.inLoop(4.8) && !s.inLoop(2.1))
         // The fret grounds themselves: tinted inside the loop, plain ground outside.
-        var grounds = findAll(s, function (c) {
+        var grounds = Parts.all(s, function (c) {
             return c.modelData !== undefined && c.modelData !== null && c.modelData.str !== undefined
                 && c.modelData.time !== undefined && c.current === false
         })

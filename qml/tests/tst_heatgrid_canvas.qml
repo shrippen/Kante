@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteHeatGrid draws its cells in one canvas (perf-heatgrid): the picture per level, a formatter
@@ -77,22 +78,8 @@ TestCase {
         }
     }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
-    function named(item, name) {
-        return findAll(item, c => c.objectName === name)
-    }
     function focused(g, r, c) {
-        return g.currentRow === r && g.currentColumn === c && named(g, "kanteHeatCell")[0].activeFocus
+        return g.currentRow === r && g.currentColumn === c && Parts.named(g, "kanteHeatCell")[0].activeFocus
     }
 
     // The picture: per level the fill, the frame (level 0 and no data only) and the number are
@@ -240,7 +227,7 @@ TestCase {
         const o = createTemporaryObject(scrollComponent, tc.Window.contentItem)
         const g = o.grid
         waitForRendering(o)
-        const view = named(g, "kanteHeatView")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
         verify(g.scrolling)
         view.contentX = view.contentWidth - view.width
         const box = g.cellRect(0, 11)
@@ -321,7 +308,7 @@ TestCase {
         compare(cell.text, g.textOf(1, 3))
         compare(g.cellAt(1, 3), cell, "the same item each time")
         // Exactly over its cell, and after a scroll.
-        const view = named(g, "kanteHeatView")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
         function same() {
             const p = g.cellRect(1, 3)
             const q = cell.mapToItem(g, 0, 0)

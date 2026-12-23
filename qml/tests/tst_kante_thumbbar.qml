@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** KanteThumbBar: size of the buttons, the main one, actions left out or disabled. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -32,8 +33,7 @@ TestCase {
     }
 
     function buttons(item) {
-        return item instanceof KanteButton ? [item]
-            : Array.from(item.children).reduce((all, child) => all.concat(buttons(child)), [])
+        return Parts.outermost(item, c => c instanceof KanteButton)
     }
 
     function test_three_data() {

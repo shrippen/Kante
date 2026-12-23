@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteOptionTile.media: items shown above the name and hint, which keep the tile's label
@@ -44,18 +45,6 @@ TestCase {
     }
 
     // findChild follows the QObject tree; the slot's items hang in the visual tree.
-    function itemNamed(item, name) {
-        if (item.objectName === name) {
-            return item
-        }
-        for (let i = 0; i < item.children.length; i++) {
-            const found = itemNamed(item.children[i], name)
-            if (found) {
-                return found
-            }
-        }
-        return null
-    }
 
     function labelNamed(item, str) {
         const kids = item.contentItem.children
@@ -77,8 +66,8 @@ TestCase {
 
     function test_mediaAboveLabelWithKanteFont() {
         const t = createTemporaryObject(withMedia, tc.Window.contentItem)
-        const pic = itemNamed(t, "pic1")
-        const pic2 = itemNamed(t, "pic2")
+        const pic = Parts.firstNamed(t, "pic1")
+        const pic2 = Parts.firstNamed(t, "pic2")
         verify(pic !== null && pic2 !== null)
         verify(pic.visible)
 
@@ -97,7 +86,7 @@ TestCase {
         const t = createTemporaryObject(lateMedia, tc.Window.contentItem)
         compare(t.implicitHeight, 84)
         t.picHeight = 60
-        const pic = itemNamed(t, "late")
+        const pic = Parts.firstNamed(t, "late")
         tryVerify(() => pic.visible && pic.height === 60)
         verify(t.implicitHeight > 84, "the tile grows with its media")
     }

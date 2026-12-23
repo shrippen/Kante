@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.50, rehearsal marks (Kontra round 16): a bar's `section` names the part that starts
@@ -42,19 +43,8 @@ TestCase {
     Component { id: tabStaffComponent; KanteTabStaff { width: 760; barsPerSystem: 4 } }
     Component { id: bassStaffComponent; KanteBassStaff { width: 760; barsPerSystem: 4 } }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function marksOf(item) {
-        return findAll(item, function (c) { return c.objectName === "kanteRehearsalMark" && c.visible })
+        return Parts.all(item, function (c) { return c.objectName === "kanteRehearsalMark" && c.visible })
     }
     function xIn(m, root) {
         return m.mapToItem(root, 0, 0).x
@@ -97,7 +87,7 @@ TestCase {
     function test_markWithoutRoomIsHidden() {
         const m = createTemporaryObject(markComponent, tc.Window.contentItem, { text: "Refrain", maximumWidth: 4 })
         verify(!m.fits)
-        compare(findAll(m, function (c) { return c.visible && c !== m }).length, 0)
+        compare(Parts.all(m, function (c) { return c.visible && c !== m }).length, 0)
         m.maximumWidth = 400
         verify(m.fits)
     }

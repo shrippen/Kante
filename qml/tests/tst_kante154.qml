@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.54: KantePageBar's density. Compact is lower with smaller labels; Band is a strip
@@ -24,20 +25,8 @@ TestCase {
         }
     }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) out.push(c)
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function tabs(b) {
-        return findAll(b, c => c.Accessible.role === Accessible.PageTab)
-    }
-    function named(b, name) {
-        return findAll(b, c => c.objectName === name)
+        return Parts.all(b, c => c.Accessible.role === Accessible.PageTab)
     }
     function visibleNow(item) {
         for (let i = item; i; i = i.parent) {
@@ -63,8 +52,8 @@ TestCase {
         const t = tabs(b)
         compare(t.length, 3)
         compare(t[1].Accessible.name, "Show")
-        verify(!visibleNow(named(b, "trailing")[0]), "trailing items hidden in Band")
-        const segments = named(b, "kantePageSegment").filter(visibleNow)
+        verify(!visibleNow(Parts.named(b, "trailing")[0]), "trailing items hidden in Band")
+        const segments = Parts.named(b, "kantePageSegment").filter(visibleNow)
         compare(segments.length, 3)
         compare(segments[0].color, KanteStyle.focusColor)
         mouseClick(t[1], t[1].width / 2, t[1].height / 2)
@@ -75,8 +64,8 @@ TestCase {
 
     function test_normalHasNoSegments() {
         const b = createTemporaryObject(barComponent, tc.Window.contentItem)
-        compare(named(b, "kantePageSegment").filter(visibleNow).length, 0)
-        verify(visibleNow(named(b, "trailing")[0]))
+        compare(Parts.named(b, "kantePageSegment").filter(visibleNow).length, 0)
+        verify(visibleNow(Parts.named(b, "trailing")[0]))
     }
 
     Component {
@@ -92,7 +81,7 @@ TestCase {
     function test_bandStartsAtTheEdge() {
         const b = createTemporaryObject(leadingComponent, tc.Window.contentItem, { density: KantePageBar.Density.Band })
         waitForRendering(b)
-        const segments = named(b, "kantePageSegment").filter(visibleNow)
+        const segments = Parts.named(b, "kantePageSegment").filter(visibleNow)
         compare(segments.length, 3)
         verify(segments[0].mapToItem(b, 0, 0).x < 40, "first segment at " + segments[0].mapToItem(b, 0, 0).x)
         const normal = createTemporaryObject(leadingComponent, tc.Window.contentItem)
@@ -115,7 +104,7 @@ TestCase {
         const b = createTemporaryObject(tallTrailingComponent, tc.Window.contentItem)
         waitForRendering(b)
         verify(b.implicitHeight >= KanteStyle.heightSmall, "Compact is " + b.implicitHeight)
-        const item = named(b, "trailing")[0]
+        const item = Parts.named(b, "trailing")[0]
         const top = item.mapToItem(b, 0, 0).y
         verify(top >= 0 && top + item.height <= b.height, "item from " + top + " to " + (top + item.height) + " in " + b.height)
     }
@@ -132,7 +121,7 @@ TestCase {
                     const b = createTemporaryObject(barComponent, tc.Window.contentItem, {
                         density: KantePageBar.Density.Band, busy: [] })
                     waitForRendering(b)
-                    const idle = named(b, "kantePageSegment").filter(visibleNow)[1]
+                    const idle = Parts.named(b, "kantePageSegment").filter(visibleNow)[1]
                     // As drawn: roles may have alpha (tints, Kante Light's platform roles);
                     // the bar is sunken on the window's ground.
                     const ground = Qt.tint(KanteStyle.backgroundColor, KanteStyle.sunkenColor)
