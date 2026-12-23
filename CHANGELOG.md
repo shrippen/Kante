@@ -93,6 +93,9 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - `KanteListRow`: a marker or trailing item higher than the row stuck out over its neighbours; the row is now as high as the item. `KanteSwitch`: a label longer than its room was cut with "…"; now it wraps.
 - `KanteScatterChart` loads on Qt 6.10 again: a name in it is a reserved word there. QML only.
 
+#### Note
+- `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
+
 All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-186
 
 ### Deutsch
@@ -179,6 +182,9 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 - `KanteSearchCombo` öffnet die Liste auf dem aktuellen Eintrag statt auf dem ersten (mit `keepText: false`, wie im `KanteTagPicker`, gibt es keinen: die erste Zeile). Enter direkt nach dem Öffnen ändert den Wert nicht mehr auf den ersten Eintrag. Beim Tippen steht die Markierung weiter auf dem ersten Treffer.
 - `KanteListRow`: Ein Marker oder Trailing-Element, höher als die Zeile, ragte über die Nachbarn; jetzt ist die Zeile so hoch wie das Element. `KanteSwitch`: Eine Beschriftung, länger als ihr Platz, war mit „…“ abgeschnitten; jetzt bricht sie um.
 - `KanteScatterChart` lädt wieder mit Qt 6.10: ein Name darin ist dort ein reserviertes Wort. Nur QML.
+
+#### Hinweis
+- `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
 
 Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-186
 

@@ -68,6 +68,7 @@ TestCase {
         compare(c.valueText(1 / 3), "0,333333")
         compare(c.valueText(2.675), "2,675")
         compare(c.valueText(1234567.1), "1.234.567,1")
+        compare(c.valueText(16384.006), "16.384,006")
     }
 
     function test_scatterLabels_data() {
@@ -98,7 +99,9 @@ TestCase {
             { tag: "residue", length: 0.1 + 0.2, label: "0,3 m" },
             { tag: "product", length: 7 * 0.1, label: "0,7 m" },
             { tag: "third", length: 1 / 3, label: "0,333333 m" },
-            { tag: "large", length: 50, label: "50 m" }
+            { tag: "large", length: 50, label: "50 m" },
+            // From here the rest of length * 10^d is over 1e-9 although nothing follows.
+            { tag: "far", length: 16384.006, label: "16.384,006 m" }
         ]
     }
     function test_scaleBarLabels(data) {
