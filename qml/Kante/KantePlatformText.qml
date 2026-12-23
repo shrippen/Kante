@@ -10,9 +10,13 @@ import "."
  *   KantePlatformText { owner: button }
  *   KantePlatformText { owner: field }     guards the placeholder; what is typed is plain anyway
  *
- * A button's label (IconLabel) has no format to set, its text is made harmless; any other label
- * that shows `text` and leaves its format to a guess gets the plain one. A contentItem of the
- * app's own keeps a text of its own and a format it names.
+ * A button's label (IconLabel) has no format to set: once `text` holds a "<", the label gets it
+ * made harmless. Any other label gets the plain format.
+ *
+ * A contentItem of the app's own keeps its text and a format it names. One that shows `text`
+ * when it is built and leaves the format to a guess counts as the style's.
+ * Not covered: a style that builds its label only after the text is set, or whose label is a
+ * bare Text that starts empty (none of Qt's Basic, Fusion and Material does).
  */
 QtObject {
     id: guard
@@ -23,31 +27,45 @@ QtObject {
     readonly property Item _content: owner.contentItem ?? null
     // The style's own label of a button: told by its text, before the guard changes that.
     property IconLabel _iconLabel: null
+    // Stays set: the label follows the guard from then on.
+    property bool _marked: false
 
+    // Restores nothing: a label the app exchanges would get the markup back.
     readonly property Binding _harmless: Binding {
         target: guard._iconLabel
         property: "text"
         value: KanteStyle.platformText(guard.text)
-        when: guard._iconLabel !== null
+        when: guard._iconLabel !== null && guard._marked
+        restoreMode: Binding.RestoreNone
     }
 
-    Component.onCompleted: _find()
+    Component.onCompleted: {
+        _find()
+        _mark()
+    }
     on_ContentChanged: _find()
-    // A style may build its label only once there is a text.
-    onTextChanged: Qt.callLater(_find)
+    onTextChanged: _mark()
+
+    function _mark() {
+        _marked = _marked || KanteStyle.platformText(text) !== text
+    }
 
     function _find() {
         if (_content !== null && _content === _iconLabel) {
             return
         }
-        _iconLabel = _content instanceof IconLabel && _content.text === text ? _content : null
-        if (!(_content instanceof IconLabel)) {
+        const button = _content instanceof IconLabel
+        _iconLabel = button && _content.text === text ? _content : null
+        if (!button) {
             _makePlain(owner)
         }
     }
 
+    // CheckLabel and PlaceholderText are the styles' own; others are told by the text they show.
     function _makePlain(item) {
-        if (item instanceof Text && item.text === text && item.textFormat === Text.AutoText) {
+        const styles = item instanceof CheckLabel || item instanceof PlaceholderText
+        const shows = item instanceof Text && text !== "" && item.text === text
+        if ((styles || shows) && item.textFormat === Text.AutoText) {
             item.textFormat = Text.PlainText
         }
         for (const child of item.children) {
