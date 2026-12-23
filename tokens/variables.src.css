@@ -216,7 +216,7 @@
  * Kante shapes on the platform look: colors are Breeze and follow the
  * system's light/dark setting (prefers-color-scheme), like Kirigami.Theme
  * does for Qt apps. Controls keep a small radius and the system font;
- * css/components.css "Kante Light" adds the shape and type rules.
+ * css/kante-light.css adds the shape and type rules.
  * Semantic colors are the Breeze inks (readable as text on the ground).
  */
 :root[data-kante="light"] {
@@ -306,7 +306,7 @@
  * Kante Gold — opt-in via <html data-kante="gold">. Only Kintsugi uses it (see AGENT-RULE.md).
  * The noble variant: the same components and sizes on urushi lacquer, paper text and gold.
  * Every cut edge is gilded, bars are 2 px, titles and figures are Spectral, motion glides.
- * Dark only. css/components.css "Kante Gold" adds the shape, type and motion rules.
+ * Dark only. css/kante-gold.css adds the shape and type rules, css/motion.css the motion.
  * Patina (verdigris) takes cyan's roles: focus, links, info.
  */
 :root[data-kante="gold"] {
