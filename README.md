@@ -349,6 +349,8 @@ language by loading its own `.qm` with the same contexts (the file names). A Pla
 load a translator: it sets the properties with `i18n()`. `tools/build-words.sh` updates the files,
 `tools/check-words.py` fails on a text without German.
 
+**Text from outside:** components show text as it is, never as HTML (`KanteText`, `KanteLabel`; `tools/check-plain-text.py`). `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` allow markup. Tool tips go through `KanteStyle.tipText()`. What the platform's style draws still guesses the format: the labels of `KanteButton`, `KanteToolButton`, `KanteSwitch` and `KanteComboBox`, the placeholder of `KanteTextField` and `KanteTextArea`. A picture in a button's label crashes Qt 6.12 (Fusion style).
+
 ### Compile the module ahead of time
 
 Add Kante to an app's build as a QML module, not as plain resources: `qt_add_resources` leaves every
@@ -797,7 +799,7 @@ Conversation parts (Kaiwa); they work in Plasma widgets too.
 | `KanteRubyText` | `.ruby[data-ruby="all\|new\|none"]`, `ruby.is-new` | Furigana: `segments` [{text, reading, isNew, word}] or `markup` "{駅\|えき}まで", `density` All / New / None (lines never move), `lineWidth()` (for `Layout.preferredWidth`), `text`. `interactive`: words underline, `wordActivated(word)`; arrows, Enter; `words`, `focusWord`, `wordText()`, `wordRect()` (anchor a popup), `wordAt()`, `wordHint` |
 | `KanteHeardLine` | `.heard[data-state="unsure"]` | What the recogniser heard: `text`, `unsure`, `misheard()` |
 | `KanteSpeechBubble` | – | Card with a tail: `side`, `color`, any content (wrapping content takes `Layout.fillWidth`; ruby also `preferredWidth: lineWidth()`); no screen reader role |
-| `KanteMessage` | `.thread` > `.msg[data-from="ai"\|"me"]` > `header` | `from` Other / Own / System, `author`, `time`, `text`, `textFormat`, `head` items, children under the text, `ownIndent` |
+| `KanteMessage` | `.thread` > `.msg[data-from="ai"\|"me"]` > `header` | `from` Other / Own / System, `author`, `time`, `text`, `textFormat`, `head` items, children under the text, `ownIndent`; links open only `https`, `http`, `mailto` |
 | `KanteDiffText` | `.diff del`, `.diff ins` | `parts` [{text, kind same\|removed\|added}]: struck or underlined, read as "struck out …, new …" |
 | `KanteChoiceText` | – | Words that cycle when tapped: `model` [{text} or {choices, index}], `chosen(part, index)`, `text`, `indexOf()`, `textOf()`, `cycle()`, `font`, `color`, `choiceColor`; the app may write `index` back |
 
