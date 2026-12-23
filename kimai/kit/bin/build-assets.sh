@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Erzeugt kit/templates/_kit/assets.html.twig aus kit/css/kit.css, kit/js/kit.js und kit/js/map-list.js.
+# Erzeugt kit/templates/_kit/assets.html.twig aus kit/css/kit.css, kit/js/kit.js, kit/js/update-check.js und kit/js/map-list.js.
 # Aufruf: bin/build-assets.sh   (sync.sh ruft es automatisch auf)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CSS="$ROOT/kit/css/kit.css"
 JS="$ROOT/kit/js/kit.js"
+UPDATE_JS="$ROOT/kit/js/update-check.js"
 MAP_JS="$ROOT/kit/js/map-list.js"
 OUT="$ROOT/kit/templates/_kit/assets.html.twig"
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 
-for f in "$CSS" "$JS" "$MAP_JS"; do
+for f in "$CSS" "$JS" "$UPDATE_JS" "$MAP_JS"; do
     if grep -q 'endverbatim' "$f"; then
         echo "Fehler: $f enthält 'endverbatim'" >&2
         exit 1
@@ -41,7 +42,7 @@ cat <<'EOF'
 <script data-kpu-version="VERSION_PLACEHOLDER">
 {% verbatim %}
 EOF
-cat "$JS" "$MAP_JS"
+cat "$JS" "$UPDATE_JS" "$MAP_JS"
 cat <<'EOF'
 {% endverbatim %}
 </script>
