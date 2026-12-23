@@ -124,8 +124,7 @@
       tabs.classList.add('has-ind');
       var place = function () {
         var cur = tabs.querySelector('[aria-selected="true"],[aria-current="page"]');
-        ind.style.width = cur ? cur.offsetWidth + 'px' : '0';
-        ind.style.left = cur ? cur.offsetLeft + 'px' : '0';
+        ind.style.cssText = cur ? '--x:' + cur.offsetLeft + 'px;--y:' + cur.offsetTop + 'px;--w:' + cur.offsetWidth + 'px;--h:' + cur.offsetHeight + 'px' : '';
       };
       tabs.addEventListener('click', function (e) {
         var t = e.target.closest('[role="tab"]');
@@ -520,7 +519,7 @@
 
   function initEntrances() {
     // Entrances (A04 scan, A05 bar, A17 cascade) and the two above, once in view.
-    var targets = d.querySelectorAll('.feat,.tiles>.tile,.hero-shot,.showcase figure,.shots figure,.fact b.odo,[data-type]');
+    var targets = d.querySelectorAll('.feat,.section h2,.tiles>.tile,.hero-shot,.showcase figure,.shots figure,.fact b.odo,[data-type]');
     [].forEach.call(d.querySelectorAll('.features,.tiles'), function (g) {
       [].forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i % 12); });
     });
@@ -548,7 +547,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     [].forEach.call(targets, function (el) {
-      if (el.classList.contains('feat') || el.matches('.tiles>.tile,.hero-shot,.showcase figure,.shots figure')) el.setAttribute('data-entrance', '');
+      if (el.classList.contains('feat') || el.matches('.section h2,.tiles>.tile,.hero-shot,.showcase figure,.shots figure')) el.setAttribute('data-entrance', '');
       io.observe(el);
     });
   }
