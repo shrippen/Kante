@@ -23,6 +23,10 @@ TestCase {
     Component { id: chip; KanteChip { text: tc.markup } }
     Component { id: heard; KanteHeardLine { width: 400; text: tc.markup } }
     Component { id: dialog; KanteDialog { title: tc.markup } }
+    Component {
+        id: ownHeader
+        KanteDialog { title: "Settings"; header: Text { textFormat: Text.RichText; text: "<b>Own</b>" } }
+    }
     Component { id: message; KanteMessage { width: 400; author: tc.markup; text: tc.markup } }
     Component { id: automatic; Text { textFormat: Text.AutoText } }
     Component { id: update; KanteUpdateCheck { project: "kante"; version: "1.0.0"; enabled: false } }
@@ -57,7 +61,7 @@ TestCase {
 
     // The style draws the title in System; asking for the picture would leave a warning.
     function test_dialogTitle() {
-        failOnWarning(/none\.png/)
+        failOnWarning(/none\.png|Binding loop/)
         const item = createTemporaryObject(dialog, tc)
         item.open()
         tryCompare(item, "opened", true)
@@ -65,6 +69,13 @@ TestCase {
             compare(text.textFormat, Text.PlainText)
         }
         item.close()
+    }
+
+    // An app's own header keeps the format it asks for.
+    function test_dialogOwnHeader() {
+        failOnWarning(/Binding loop/)
+        const item = createTemporaryObject(ownHeader, tc)
+        compare(item.header.textFormat, Text.RichText)
     }
 
     // A tool tip belongs to the app's style, which guesses the format: no "<" starts a tag, and
