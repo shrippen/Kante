@@ -693,7 +693,9 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | `KanteLaneNote` | – | A note of the two lanes: its changed state, and whether its mark still moves |
 | `KanteNoteWords` | – | Words of the views; set through `KanteStyle` |
 | `KanteBarTimes` | – | Bar start, number, part in effect, for lanes and staffs |
-| `KanteStaffFrame` | – | Room, line layouts, transitions, loop split and time lookups shared by the staffs |
+| `KanteStaffFrame` | – | Room, line layouts, transitions, loop split, rehearsal mark places and time lookups shared by the staffs |
+| `KanteStaffLines` | – | The list of lines of the staffs, without notation: a `KanteStaffLines.Line` grows and shrinks with the room |
+| `KanteLoopBracket` | – | The loop range of the staffs and lanes: tint and bracket edges, `flow` Across or Up, `atStart`, `atEnd` |
 
 ##### Notes in the four views
 

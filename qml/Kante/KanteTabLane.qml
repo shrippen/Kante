@@ -284,26 +284,13 @@ Item {
             x: lane.playX - lane.position * lane.pps
             height: plot.height
 
-            // Loop range: a tint with bracket edges ([ and ]), not colour alone.
-            Item {
+            // Loop range.
+            KanteLoopBracket {
                 visible: lane.loopStart >= 0 && lane.loopEnd > lane.loopStart
                 x: lane.loopStart * lane.pps
                 width: (lane.loopEnd - lane.loopStart) * lane.pps
                 y: lane.topPad
                 height: plot.height - lane.topPad
-                Rectangle { anchors.fill: parent; color: KanteStyle.tintHighlightColor }
-                Repeater {
-                    model: 2
-                    delegate: Item {
-                        required property int index
-                        x: index === 0 ? 0 : parent.width - width
-                        width: KanteStyle.unit(8)
-                        height: parent.height
-                        Rectangle { x: parent.index === 0 ? 0 : parent.width - width; width: 2; height: parent.height; color: KanteStyle.focusColor }
-                        Rectangle { width: parent.width; height: 2; color: KanteStyle.focusColor }
-                        Rectangle { y: parent.height - 2; width: parent.width; height: 2; color: KanteStyle.focusColor }
-                    }
-                }
             }
 
             Repeater {

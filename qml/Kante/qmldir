@@ -87,6 +87,7 @@ KanteListView 1.0 KanteListView.qml
 KanteLiveLine 1.0 KanteLiveLine.qml
 KanteLiveText 1.0 KanteLiveText.qml
 KanteLoader 1.0 KanteLoader.qml
+KanteLoopBracket 1.0 KanteLoopBracket.qml
 KanteLutLayer 1.0 KanteLutLayer.qml
 KanteMenuItem 1.0 KanteMenuItem.qml
 KanteMenuSection 1.0 KanteMenuSection.qml
@@ -142,6 +143,7 @@ KanteSpeechBubble 1.0 KanteSpeechBubble.qml
 KanteSpinBox 1.0 KanteSpinBox.qml
 KanteSplitHandle 1.0 KanteSplitHandle.qml
 KanteStaffFrame 1.0 KanteStaffFrame.qml
+KanteStaffLines 1.0 KanteStaffLines.qml
 KanteStatusLight 1.0 KanteStatusLight.qml
 KanteSteps 1.0 KanteSteps.qml
 KanteSticker 1.0 KanteSticker.qml

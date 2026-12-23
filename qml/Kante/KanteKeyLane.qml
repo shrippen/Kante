@@ -197,24 +197,12 @@ Item {
             y: lane.playY + lane.position * lane.pps
             width: plot.width
 
-            Item {
+            KanteLoopBracket {
+                flow: KanteLoopBracket.Flow.Up
                 visible: lane.loopStart >= 0 && lane.loopEnd > lane.loopStart
                 y: -lane.loopEnd * lane.pps
                 height: (lane.loopEnd - lane.loopStart) * lane.pps
                 width: plot.width
-                Rectangle { anchors.fill: parent; color: KanteStyle.tintHighlightColor }
-                Repeater {
-                    model: 2
-                    delegate: Item {
-                        required property int index
-                        y: index === 0 ? parent.height - height : 0
-                        height: KanteStyle.unit(8)
-                        width: parent.width
-                        Rectangle { y: parent.index === 0 ? parent.height - height : 0; height: 2; width: parent.width; color: KanteStyle.focusColor }
-                        Rectangle { width: 2; height: parent.height; color: KanteStyle.focusColor }
-                        Rectangle { x: parent.width - 2; width: 2; height: parent.height; color: KanteStyle.focusColor }
-                    }
-                }
             }
 
             Repeater {

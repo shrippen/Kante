@@ -18,7 +18,9 @@ the module.
 | `tokens/variables.src.css`, `tokens/variables.css` | The palette as CSS custom properties, and the roles built on them (text, ground, accent, state). The `.src.css` is written by hand with `{{theme.name}}` placeholders for colours and `{{theme.family-*}}` lines for the colour families; `tools/build-variables.py` fills them from the palette into `variables.css`. |
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
-| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes, and for the lanes the next note, the screen-reader summary and a changed state put on the drawn note; and the staffs' room, line layouts, line transitions, loop split and the x of a time, on one grid for two staffs above each other. |
+| `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes, and for the lanes the next note, the screen-reader summary and a changed state put on the drawn note; and the staffs' room, line layouts, line transitions, loop split, rehearsal mark places and the x of a time, on one grid for two staffs above each other. |
+| `qml/Kante/KanteStaffLines.qml` | The list of lines of the two staffs, without notation: one delegate per line, which grows and shrinks with the room. |
+| `qml/Kante/KanteLoopBracket.qml` | The loop range of the two staffs and the two lanes: tint and bracket edges, across or upwards. |
 | `qml/Kante/KanteLaneNote.qml` | A note of the two lanes, without a look: its changed state and whether its mark still moves. |
 | `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
@@ -101,8 +103,9 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A new or changed font or level | `tokens/palette.json` and `tokens/variables.src.css` (checked against each other), `./build.sh`, README |
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | `css/components.css`, behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
-| A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` (when a lane's mark moves: `KanteLaneNote.qml`) or `KanteStaffFrame.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` (when a lane's mark moves: `KanteLaneNote.qml`), `KanteStaffFrame.qml` or `KanteStaffLines.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
 | A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
+| A change to how the loop range looks | `KanteLoopBracket.qml` |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |
 | A change to how the shape canvas draws its shapes or grid | `KanteShapePlan.qml`; view, input and captions stay in `KanteShapeCanvas` |
 | A change to how the heat grid draws its cells | `KanteHeatPlan.qml`; levels, looks, input and labels stay in `KanteHeatGrid` |
@@ -123,8 +126,8 @@ A finding is named by its title and the date of its audit; the numbers change wi
   "Bestandsliste").
 - What is left of "Die Notensysteme für Bass und Tabulatur führen dasselbe Gerüst
   zweimal" (audit of 14.11.2026): `KanteBassStaff` and `KanteTabStaff` each have their
-  own `computeLayout`, `normalizeBars`, `layoutBeams` and `layoutSections`,
-  which differ in the notation (staff lines against strings, `sys` in the sections).
+  own `computeLayout`, `normalizeBars` and `layoutBeams`, which differ in the notation
+  (staff lines against strings).
 - Tests and gallery are filed by version number, not by component
   (audit of 14.11.2026, "Tests und Galerie sind nach Versionsnummer geordnet").
 - `css/components.css` holds a few raw `rgba()` colours, which the token check does not

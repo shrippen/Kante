@@ -15,7 +15,8 @@ import QtQuick
  *               lays all out again, once per turn of the event loop however many inputs
  *               changed. `layoutLine(first, per)` is the staff's own layout of one line;
  *               `lineModel` holds the line indexes on show. `lineAdd`, `lineRemove`,
- *               `lineDisplaced` are the ListView's transitions.
+ *               `lineDisplaced` are the ListView's transitions, for KanteStaffLines, which draws
+ *               the lines. sections() places the rehearsal marks of a line.
  *   loop        cutLoop() cuts the loop range into lines; `headerWidth`, `barWidth` locate a bar.
  *   grid        xOf(): x of a time in a bar. `alignTo` (1.86) names a second staff with the same
  *               bars: header and bar padding are then the wider of both, so a time has the
@@ -180,6 +181,24 @@ QtObject {
             last.end = soundEnd
         }
         return out
+    }
+    /**
+     * The rehearsal marks (1.50) of the line with the bars `first` to `last`: over the first bar
+     * of a part, `inset` in, as wide as the room up to the next mark or the line's end, less
+     * `gap`: [{x, text, maxW}].
+     */
+    function sections(bl, first, last, inset, gap) {
+        const out = []
+        let right = headerWidth + (last - first + 1) * barWidth
+        for (let b = last; b >= first; b--) {
+            if (bl[b].section === "") {
+                continue
+            }
+            const x = headerWidth + (b - first) * barWidth + inset
+            out.push({ x: x, text: bl[b].section, maxW: right - x - gap })
+            right = x
+        }
+        return out.reverse()
     }
     /** Bar b of the other staff; none alone or without the same bars, then each keeps its grid. */
     function twinBar(bars, b) {
