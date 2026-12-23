@@ -14,6 +14,8 @@ Kante bleibt wartbar und steht insgesamt etwa so da wie beim letzten Audit. Bess
 ## Funde
 
 ### 1. Die Prüfungen der Webseiten-Teile laufen nie in der automatischen Prüfung (offen seit dem 15.11., jetzt größer)
+Behoben: #291
+
 Beim letzten Audit betraf das einen Test, die abgeschnittene Ecke. Jetzt sind es vier: Dazu kamen die Marke über dem Fortschrittsbalken, die Geschwindigkeit des Skripts und der Fokusring beschäftigter Knöpfe. Alle vier brauchen einen Browser. Der Build findet ihn ohne eigene Einstellung nur im Nachbarprojekt `shrippen.github.io`; sonst meldet er „übersprungen“ und bleibt grün. Eine fünfte neue Prüfung, die Dauerbewegungen überwacht, braucht keinen Browser und fehlt in der automatischen Prüfung trotzdem, obwohl `ARCHITECTURE.md` sie dort nennt. Wer das Stylesheet ändert, erfährt von einem Bruch also nur auf einem passend eingerichteten Rechner. Die Liste der vier Farbvarianten steht inzwischen in drei Werkzeugen statt in zwei. Vorschlag: die Prüfung der Dauerbewegungen sofort in die automatische Prüfung aufnehmen, danach die vier anderen mit einem Browser, und die Variantenliste an eine Stelle legen. Aufwand klein. Risiko gering; die Änderung an der automatischen Prüfung bestätigt der Eigentümer. Beleg: `build.sh:52`, `build.sh:63`, `build.sh:66`, `build.sh:67`, `build.sh:68`, `build.sh:73`, `.github/workflows/qml.yml:53`, `.github/workflows/qml.yml:57`, `tools/check-clip.py:29`, `tools/shoot-specimen.py:21`, `tools/check-busy-focus.py:23`, `ARCHITECTURE.md:29`.
 
 ### 2. Der runde Sprechknopf wiederholt die Logik des vorhandenen, und die beiden Drehräder teilen ihr Gerüst nur als Kopie
