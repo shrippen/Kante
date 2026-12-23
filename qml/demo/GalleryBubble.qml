@@ -10,7 +10,7 @@ Flow {
 
     KanteSpeechBubble {
         width: KanteStyle.unit(260)
-        KanteRubyText { Layout.fillWidth: true; Layout.preferredWidth: lineWidth; markup: "{今日|きょう}は{何|なに}にしますか。" }
+        KanteRubyText { Layout.fillWidth: true; Layout.preferredWidth: lineWidth(); markup: "{今日|きょう}は{何|なに}にしますか。" }
     }
     Repeater {
         model: [{ side: KanteSpeechBubble.Side.Right, text: "Zipfel rechts" },

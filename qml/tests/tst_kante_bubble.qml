@@ -71,7 +71,7 @@ TestCase {
     function test_theTail(d) {
         KanteStyle.corners = KanteStyle.Corners[d.corners]
         const b = bubble(d.side).inner
-        const start = d.side === "Right" ? Math.max(pad, KanteStyle.chamfer) : pad
+        const start = d.side === "Right" ? KanteStyle.chamfer + 2 * step : pad
         const middle = start + 2 * step
         const image = grabImage(b.parent)
         const at = {
@@ -82,6 +82,26 @@ TestCase {
         }[d.side]
         compare(String(image.pixel(at[0][0], at[0][1])), fill, "tip")
         compare(String(image.pixel(at[1][0], at[1][1])), ground, "beside the tail")
+    }
+
+    // Cut and tail are both at 45 degrees: a piece of straight edge keeps them apart.
+    function test_theCutEndsBeforeTheTail() {
+        const b = bubble("Right").inner
+        const image = grabImage(b.parent)
+        const edge = b.width - 2 * step
+        const y = KanteStyle.chamfer + step
+        compare(String(image.pixel(edge - 1, y)), fill, "card")
+        compare(String(image.pixel(edge + 1, y)), ground, "beside it")
+    }
+
+    // The narrowest card, a single letter: the tail on top ends before the cut, too.
+    function test_theTailEndsBeforeTheCut() {
+        const b = createTemporaryQmlObject("import QtQuick; import Kante; "
+            + "KanteSpeechBubble { side: KanteSpeechBubble.Side.Top; Item { implicitWidth: 6; implicitHeight: 20 } }", tc)
+        waitForRendering(b)
+        const flat = b._outline().filter(p => p.y === 2 * step).map(p => p.x)
+        const tail = pad + 4 * step
+        verify(Math.max(...flat) - tail >= step, "edge between " + tail + " and " + Math.max(...flat))
     }
 
     function test_cutCutsTopRightOnly() {
@@ -163,7 +183,7 @@ TestCase {
     // A Flow reports the width it wrapped to; the bubble must grow again with its room.
     function test_rubyTextGrowsAgain() {
         const box = page("KanteSpeechBubble { id: inner; width: 390; "
-            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth; "
+            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth(); "
             + "markup: '今日はいい天気ですね。散歩に行きませんか。' } }")
         const b = box.inner
         const words = findChild(b, "words")
@@ -178,7 +198,7 @@ TestCase {
 
     function test_rubyTextGrowsWithLongerWords() {
         const box = page("KanteSpeechBubble { id: inner; width: 390; "
-            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth; markup: 'はい' } }")
+            + "KanteRubyText { objectName: 'words'; Layout.fillWidth: true; Layout.preferredWidth: lineWidth(); markup: 'はい' } }")
         const words = findChild(box.inner, "words")
         waitForRendering(box)
         const oneLine = words.height
