@@ -29,14 +29,21 @@ FAMILY = re.compile(r"^( *)\{\{(\w+)\.([\w-]+)-\*\}\}$", re.M)
 OPEN = re.compile(r"\{\{[^}\n]*\}*")
 
 
+def motion(block):
+    """Custom property name -> value of the durations (ms) and curves of a motion block."""
+    names = {"fast": "dur-fast", "base": "dur", "slow": "dur-slow", "easeOut": "ease-out", "easeSnap": "ease-snap"}
+    return {name: f"{block[key]}ms" if isinstance(block[key], int) else block[key]
+            for key, name in names.items() if key in block}
+
+
 def themes(palette):
     kante_light = palette["kanteLight"]
     return {
-        "dark": dark(palette),
+        "dark": {**dark(palette), **motion(palette["motion"])},
         "light": flat(palette["light"]),
         "kanteLight": flat(kante_light["light"]),
         "kanteLightDark": flat(kante_light["dark"]),
-        "gold": flat(palette["gold"]),
+        "gold": {**flat(palette["gold"]), **motion(palette["gold"]["motion"])},
     }
 
 

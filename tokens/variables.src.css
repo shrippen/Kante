@@ -144,11 +144,11 @@
   --title-track: .04em;  /* letter spacing of --title-s and --title-m */
 
   /* ── Motion (only under prefers-reduced-motion: no-preference) ── */
-  --dur-fast: 120ms;     /* colour and border changes */
-  --dur:      200ms;     /* cut grows, lift, slide */
-  --dur-slow: 450ms;     /* entrances: bar, scan, cascade */
-  --ease-out: cubic-bezier(.2,.8,.2,1);
-  --ease-snap: cubic-bezier(.3,1.5,.5,1); /* mechanical snap with a small overshoot */
+  --dur-fast: {{dark.dur-fast}};     /* colour and border changes */
+  --dur:      {{dark.dur}};     /* cut grows, lift, slide */
+  --dur-slow: {{dark.dur-slow}};     /* entrances: bar, scan, cascade */
+  --ease-out: {{dark.ease-out}};
+  --ease-snap: {{dark.ease-snap}}; /* mechanical snap with a small overshoot */
 
   /* ── Typography ── */
   --font-heading: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -355,10 +355,10 @@
   --bar:      2px;       /* state and tier bars (Kante: 4 px) */
 
   /* ── Motion: glides, no overshoot ── */
-  --dur-fast: 160ms;
-  --dur:      280ms;
-  --dur-slow: 700ms;
-  --ease-snap: cubic-bezier(.2,.8,.2,1);
+  --dur-fast: {{gold.dur-fast}};
+  --dur:      {{gold.dur}};
+  --dur-slow: {{gold.dur-slow}};
+  --ease-snap: {{gold.ease-snap}};
 
   /* ── Typography: serif titles and figures, Rajdhani stays on the controls ── */
   --font-heading: 'Spectral', Georgia, 'Times New Roman', serif;
