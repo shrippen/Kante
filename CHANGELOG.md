@@ -96,8 +96,6 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 #### Note
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
 
-All changes: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-186
-
 ### Deutsch
 
 Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine Daumenleiste, ein Lernpfad als Weg aus Karten mit Schaltflächen und einer zugeklappten Gruppe, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel, eine Kachel aus gerahmtem Bild mit Worten darunter, kleine Pixelzeichnungen, eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert, und fürs Web ein Regal, eine Coverwand, ein Albumkopf, Lyrics-Zeilen und mehr für eine Musiksammlung.
@@ -185,8 +183,6 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 
 #### Hinweis
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
-
-Alle Änderungen: https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#added-in-kante-186
 
 ## [1.85.0] — 2026-11-27
 

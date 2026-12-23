@@ -484,21 +484,21 @@ Web: –. The talk button as a disc over one line of words (read to screen reade
 
 | Component | Web | What it does |
 |---|---|---|
-| `KanteTabBar` | `.tabs`, `.tabs-ind`, `nav.tabs.detail-tabs` | Tabs with counters (`badges`, `countKinds`), `icons`, `names`, drawn `signs`; scrolls with arrows ‹ › (`edgeColor`, `arrowWidth`), `tabAt(i)`; the marker slides. `look` Notched / Underline; `activation` Automatic (arrows activate) or Manual (arrows move, Return / Enter / Space / tap activate); `accessibleName` |
+| `KanteTabBar` | `.tabs`, `.tabs-ind`, `nav.tabs.detail-tabs` | Tabs from `model` with counters (`counts`, `countKinds`, `badges`), `icons`, `names`, drawn `signs`; scrolls with arrows ‹ › (`edgeColor`, `arrowWidth`), `tabAt(i)`; the marker slides. `look` Notched / Underline; `activation` Automatic (arrows activate) or Manual (arrows move, Return / Enter / Space / tap activate); `accessibleName` |
 | `KanteSteps` | `.steps` (`.is-row`) > `li.is-done`, `li[aria-current="step"]`, `.step-time` | Process steps with a sign per state (check, number, hollow), read as "Step 3 of 4: Level, current" (`stepText`, `stateNames`). `skipped`, `errors`, `reached` (done out of order); `clickable` + `activated(index)`; narrow, only the current step keeps its label (`compact`, `fullWidth`, `count`, `minStepWidth`); `orientation: Qt.Vertical` stacks them; `celebrate(index, text, author)` pulses one and shows a card for `cheerTime`, `celebrated(index)` |
 | `KantePageBar` | – | Page switcher at a window's foot: `model`, `currentIndex`, `activated`, `tooltips`, `leading` / `trailing` items; `busy` dots with `busyKinds` (Warning and Error are diamonds, `kindNames`); `density` Normal / Compact / Band (8 px strip: target below 24 px, kinds by colour only, so keep Normal or Compact where errors or hits matter). Arrows, Home, End |
 | `KantePageDots` | – | Swipe indicator: `count`, `currentIndex`, `names`, `activated(index)`, `touchSize` |
 | `KantePageTitle` | `h1.page-title`, `h2.block-title`, `.page-head` | Skin for a `Kirigami.Page` header title (`page`) |
 | `KanteHeading` | `h1`, `h2` | `Kirigami.Heading` in Kante type; `pageTitle` for app titles (also in Kante Light); level 4 up is a section label. With `wrapMode` it wraps, else elides; follows `horizontalAlignment` |
 | `KanteSectionLabel` | `.h-label` | Mono section label, `rule` adds the line; `text`, `font`, `color`, `elide`, `wrapMode` and the other `Label` layout properties |
-| `KanteStickyHeader` | – | Page title and section tabs over blurred content: `flickable`, `title`, `model`, `targets` (section items), `tabsName`; `currentIndex` follows the scroll (`browsing`, `jumped`); `scrollTo(i)` moves there and focuses the first control; shrinks past `shrinkAt` (`compactHeight`, `expandedHeight`). Pair with `KanteFocusFollow.topInset` |
+| `KanteStickyHeader` | – | Page title and section tabs over blurred content: `flickable`, `title`, `model`, `targets` (section items), `tabsName`; `currentIndex` follows the scroll (`browsing`, `jumped`); `scrollTo(i)` moves there and focuses the first control; shrinks past `shrinkAt` (`compactHeight`, `expandedHeight`). Keep `expandedHeight` free at the top of the content. Pair with `KanteFocusFollow.topInset` |
 | `KanteSettingGroup` | `.settings` > `nav.settings-nav` + `.settings-main` | Card with `title`, `countText` and the rows as children; `count` is the visible setting rows; a Grouping to screen readers |
 | `KanteSettingRow` | `.setting` | Title, hint and control: `narrow` (below 360 units), `titleWidth` / `implicitTitleWidth` for one column, `section`, `resetText`, `isSetting` |
 | `KanteSplitHandle` | – | Grip between panes: `orientation`, `value` (app stores it), `from`, `to`, `step`, `defaultValue` (double click, Delete), `inverted`, `moved(value)`; `collapsible`, `collapsed`, `collapseToggled` (double click, Enter, Space ask to fold). Arrows, Page keys, Home, End; `accessibleName` |
 | `KanteEdgeGrip` | – | Strip for a folded column: `iconSource`, `title` along the `edge`, `expanded`, `toggled()`, `expandText`, `collapseText` |
 | `KanteScrollArea` | – | Vertical scrolling of its children, with a bar while content is higher (`scrollable`, `barWidth`); wheel step `wheelLines` x `lineHeight`; Page keys, Home, End; `contentY`, `scrollBy()`, `scrollTo(y, immediate)`, `scrollToTop()`, `scrollToEnd()`. Inner scrollers keep their wheel; a modifier-wheel passes to the parent. No touch flick, no horizontal. Content that shrinks with width takes it from `width - barWidth` |
 | `KanteScrollBar` | – | The bar of scroll area and list view |
-| `KanteListView` | – | `ListView` with `KanteScrollBar` at its edge; delegates, sections, headers use `width: ListView.view.rowWidth`; `scrollable`, `barWidth`. Drop an attached `ScrollBar.vertical` |
+| `KanteListView` | – | `ListView` with `KanteScrollBar` at its edge; delegates, sections, headers use `width: ListView.view.rowWidth`; `scrollable`, `barWidth`. Rows that get lower when narrower take `width - barWidth` instead, else the bar comes and goes without end. Drop an attached `ScrollBar.vertical` |
 | `KantePullToRefresh` | – | Pull to refresh for a `Kirigami.Page` with a `ScrollView`: `flickable`, `busy`, `refreshRequested` |
 | `KanteBento` | – | Start page grid: children with a `key` are tiles (`columnSpan`, `rowSpan`, `shown`), placed in `order`; `columns` (2, 4 when wide), `spacing`, `minCellHeight`, `maxCellHeight`, `fillHeight`, `cellWidth`, `cellHeight`, `rows`, `shownKeys`, `sizeOf(key)`. `arrangeable`: press-hold drag or Ctrl+arrow, `arranged(order)` asks the app to store it; `picking`: tap to pick (`pickedKey`), tap to place; `moveTile(key, steps)`, `cancelArranging()`, `liftedKey` |
 | `KanteBentoPanel` | – | Under a picking bento: name, size, Hide, and hidden tiles to show (`hiddenKeys`); `sizeAsked`, `hideAsked`, `showAsked`; `tipText`, `hideText`, `hiddenText`, `sizeTexts` |
@@ -523,7 +523,7 @@ Web: –. The talk button as a disc over one line of words (read to screen reade
 
 Web: `.list-row`.
 
-- `title`, `subtitle`, `meta`, `leadingText` / `leadingWidth`, `trailing` items, `count` (cyan when selected), `countKind: KanteListRow.CountKind.Error` (red).
+- `text`, `subtitle`, `meta`, `leadingText` / `leadingWidth`, `trailing` items, `count` (cyan when selected), `countKind: KanteListRow.CountKind.Error` (red).
 - `density` Compact 32 / Normal 40 / Comfortable 48 / Dense 24 (long navigation lists only), `rule`, `focusOnClick`, `dropTarget`, `pressed`, `disabledReason` (second line), `activate()`, `clicked`.
 - `overflow` Elide or Wrap; `minTextWidth` (e.g. `unit(160)`): narrower, meta and trailing move below the texts (`stacked`). The row is as high as its marker and trailing item; items must not bind their height to the row's.
 - Passive tap: a delegate or `MouseArea` below still gets `clicked`; taps meant for a popup above are ignored (`underPopup(scenePoint)`). A focusable trailing control is in the Tab order after its row.
@@ -556,7 +556,7 @@ Web: `.list-row`.
 | `KanteHintCard` | `.hint-card[data-tier]` (`.is-row`) > `header` (`.tier`), `.title`, `.due`, `details`, `.actions` | `tier` None, Red triangle, Yellow diamond, Blue square, Green check, Primary; `tierText`, `meta`, `titleText` or `titleItem`, `text`, actions as children, `compact` |
 | `KanteInfoTip` | `details.help` > `summary` + `.help-text` (`.is-right`) | "?" next to a term: `term`, `info`, `accessibleName`; shows on hover, focus and click (click pins until Esc) |
 | `KanteHoverTip` | – | Tooltip for any item: inside it or `target:`; `text`, `delay`, `enabled`, `shown`, `popup`. Also on keyboard focus (target needs `activeFocusOnTab`). Not read aloud: set `Accessible.description` too |
-| `KanteUpdateCheck` | – (Kimai: `kit.update_hint`) | Non-visual: reads `https://shrippen.github.io/versions.json` (no parameters) once per `interval`; `available`, `latestVersion`, `latestUrl`, `dismiss()`, `memory` (persist it). Pair with `KanteCallout`; only where nothing else updates, off in demo mode. Format: shrippen.github.io `overview/VERSIONS.md` |
+| `KanteUpdateCheck` | – (Kimai: `kit.update_hint`) | Non-visual: `project`, `version` (both needed); reads `https://shrippen.github.io/versions.json` (no parameters) once per `interval`; `available`, `latestVersion`, `latestUrl`, `dismiss()`, `memory` (persist it). Pair with `KanteCallout`; only where nothing else updates, off in demo mode. Format: shrippen.github.io `overview/VERSIONS.md` |
 
 #### Dialogs and sheets
 
@@ -718,7 +718,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 
 - `marks` Full (default), Quiet (no state fills, small mark), Off.
 - `setNoteState(index, state[, cents])`, `resetStates()`, `stateOf()`, `centsOf()`, `stateRevision`, `showCents`: change one note without a new `notes` list (a new list resets all).
-- `setTechniqueResult(index, result)`, `techniqueResultOf()`; notes take `technique`, `techniqueResult`. A ghost note shows its fret as "(5)", a dead note x.
+- Not `KanteKeyLane`: `setTechniqueResult(index, result)`, `techniqueResultOf()`; notes take `technique`, `techniqueResult`. A ghost note shows its fret as "(5)", a dead note x.
 - `bars[i].number` labels a bar (else index + 1); `bars[i].section` puts a rehearsal mark (cut before the next; lanes show it only whole). Screen readers hear bar, part and state counts.
 - `stringColors` on tab views and fretboard (0 = lowest), else `KanteStyle.stringPalette`; strings keep names and rows.
 - A wrong note's head (lanes, Full) is framed.
@@ -759,7 +759,7 @@ Web: –. Falling notes over the keys of a `KanteKeyboard` (same width, `low`, `
 | Component | Web | What it does |
 |---|---|---|
 | `KanteTransportBar` | – | Rewind, play / pause, loop, speed, metronome, count-in, position. State in (`playing`, `looping`, `speed`, `metronome`, `countIn`, `position`, `duration`), signals out (`playToggled`, `loopToggled`, `speedChangeRequested`, `metronomeToggled`, `countInToggled`, `rewind`); toggles show lamps, read as check boxes. `metronomeVisible`, `countInVisible`, `speedSteps` + `speedLabel()`, `frameStep` → `frameStepRequested(±1)` (`frameBackText`, `frameOnText`), `markersVisible` → `markerStepRequested(±1)` (`markerBackText`, `markerOnText`), `timeFormat` "m:ss" or "mm:ss,d" (`time(s)`, `positionText`). Keys K, L, M, C, Home, + −, `,` `.`, `[` `]`. Wraps; order is never mirrored |
-| `KanteSongMap` | – | A column per bar, height and colour its value (hit rate), no data dashed; `tips`; drag or Shift+arrows choose a range → `rangeChosen(from, to)` (`selectionFrom`, `selectionTo`); long pieces scroll (`minBarWidth`, `viewFromStart`) |
+| `KanteSongMap` | – | A column per bar from `values`, height and colour the hit rate, no data dashed; `tips`; drag or Shift+arrows choose a range → `rangeChosen(from, to)` (`selectionFrom`, `selectionTo`); long pieces scroll (`minBarWidth`, `viewFromStart`) |
 | `KanteLevelMeter` | – | Input check in words: `peakDb`, `rmsDb`, `clipped`, `rangeDb`, zones `quietDb` / `loudDb` |
 | `KanteAudioMeter` | – | Console meter: `level` (dBFS; undefined: no signal), `warnAt` (−18), `dangerAt` (−6), `floor`, peak hold `holdMs`, `showScale`, `scaleUnit`, `vertical`; value in tooltip and name. Do not set `scale:` (Item's size factor) |
 | `KanteTimingHistogram` | – | Notes early / late: `counts`, `firstBinMs`, `binMs`, `meanMs`, `bandMinMs`, `bandMaxMs`, `bandText` (target band, `rangeList()`), `axisTitle`; each bar read aloud (`binText`, `countText`) |
@@ -808,7 +808,7 @@ Conversation parts (Kaiwa); they work in Plasma widgets too.
 Web: –. Pannable, zoomable plan from data (needs Qt 6.11).
 
 - `contentWidth`, `contentHeight`, `gridStep` (model units), `zoom`, `fitOnLoad`, `fit()`, `mapToModel()`, `mapFromModel()`, `keyAt()`.
-- `shapes` [{kind line\|polyline\|polygon\|circle\|image, points, radius, width, label (label colour or text, muted, accent, focus, warning, ground), stroke, fill none\|solid\|tint, text (`\n` for lines), key, selected, opacity, textAnchor, captionSize (model units), textRotation}]; images take `source` (absolute), `width`, `height`, `rotation`. **A changed shape must be a new object.**
+- `shapes` [{kind line\|polyline\|polygon\|circle\|image, points, radius, width, label (label colour or text, muted, accent, focus, warning, ground), stroke solid\|dashed\|dotted, fill none\|solid\|tint, text (`\n` for lines), key, selected, opacity, textAnchor center\|topLeft, captionSize (model units; left out below 4 px), textRotation}]; `width` 0 is a hairline; images take `source` (absolute), `width`, `height`, `rotation`. Clicks never hit an image. **A changed shape must be a new object.**
 - Wheel / pinch zoom; middle button, space or empty ground pan; +, −, 0, arrows. `shapeClicked`, `shapeHovered`, `shapeDoubleClicked` (key, x, y).
 - `editing`: left drag sends `shapeDragged(key, fromX, fromY, x, y, done)`; the app changes the shapes.
 - `captionHalo` outlines captions over lines. Captions are `Text` items, unread by screen readers.
