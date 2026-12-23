@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 
 /**
  * Kante 1.28, wishes from Kontra (2): disabled segments in KanteSegmented, KanteInfoTip,
@@ -248,7 +249,7 @@ TestCase {
         verify(!s.hasEndings)
         compare(s.endingRow, 0)
         compare(s.staffTop, s.markRow + s.ls * 0.5, "no endings: the old layout")
-        compare(s.layout.endings.length, 0)
+        compare(Drawn.page(tc, s).endings.length, 0)
     }
 
     function test_voltaBrackets() {
@@ -259,16 +260,16 @@ TestCase {
         verify(s.hasEndings)
         verify(s.endingRow > 0)
         compare(s.staffTop, s.endingRow + s.markRow + s.ls * 0.5)
-        var e = s.layout.endings
+        const lines = Drawn.lines(tc, s)
+        compare(lines.map(function (l) { return l.lay.endings.length }).join(","), "1,1")
+        var e = Drawn.page(tc, s).endings
         compare(e.length, 2)
         compare(e[0].text, "1.")
         verify(e[0].left)
         verify(e[0].right, "closed: the first ending ends with a repeat sign")
-        compare(e[0].sys, 0)
         compare(e[1].text, "2.")
         verify(e[1].left)
         verify(!e[1].right, "the last ending is open")
-        compare(e[1].sys, 1)
         verify(e[1].w > s.barWidth * 1.5, "one bracket over both bars of the second ending")
         // Screen readers hear the ending of the current bar.
         s.position = 6.5
@@ -281,7 +282,7 @@ TestCase {
         // The ending runs from bar 4 over the line break into bar 5.
         var bars = [0, 2, 4, { time: 6, endings: [1, 2] }, { time: 8, endings: [1, 2], repeatEnd: true }, 10, 12, 14]
         var s = createTemporaryObject(staffComponent, stage(), { notes: notes8(), bars: bars })
-        var e = s.layout.endings
+        var e = Drawn.page(tc, s).endings
         compare(e.length, 2)
         compare(e[0].text, "1., 2.")
         verify(e[0].left)
@@ -325,12 +326,12 @@ TestCase {
 
     function test_barNumbersTabStaff() {
         var s = createTemporaryObject(staffComponent, stage(), { notes: notes8().slice(0, 8), bars: unrolled })
-        var heads = s.layout.heads.filter(function (h) { return h.number !== undefined })
+        var heads = Drawn.page(tc, s).heads.filter(function (h) { return h.number !== undefined })
         compare(heads.map(function (h) { return h.number }).join(","), "5,6,5,6")
         s.position = 4.5
         verify(s.Accessible.description.indexOf("Bar 5 of 4") === 0, s.Accessible.description)
         s.bars = [0, 2, { time: 4 }, 6]
-        heads = s.layout.heads.filter(function (h) { return h.number !== undefined })
+        heads = Drawn.page(tc, s).heads.filter(function (h) { return h.number !== undefined })
         compare(heads.map(function (h) { return h.number }).join(","), "1,2,3,4", "without number: index + 1")
     }
 
@@ -340,10 +341,10 @@ TestCase {
             notes.push({ time: i, beats: 1, midi: 40 + i })
         }
         var s = createTemporaryObject(bassComponent, stage(), { notes: notes, bars: unrolled })
-        var nums = s.layout.glyphs.filter(function (g) { return g.ink === "muted" && g.text !== undefined && g.text !== "" })
+        var nums = Drawn.page(tc, s).glyphs.filter(function (g) { return g.ink === "muted" && g.text !== undefined && g.text !== "" })
         compare(nums.map(function (g) { return g.text }).join(","), "5,6,5,6")
         s.bars = [0, 2, 4, 6]
-        nums = s.layout.glyphs.filter(function (g) { return g.ink === "muted" && g.text !== undefined && g.text !== "" })
+        nums = Drawn.page(tc, s).glyphs.filter(function (g) { return g.ink === "muted" && g.text !== undefined && g.text !== "" })
         compare(nums.map(function (g) { return g.text }).join(","), "1,2,3,4")
     }
 
@@ -392,7 +393,7 @@ TestCase {
             compare(String(all[i].stringColor(2)), String(KanteStyle.stringColor(2)), "default: the KanteStyle palette")
         }
         // The tab staff colours its string lines (G on top: the highest string, 3, in row 0).
-        var line = tab.layout.lines.filter(function (l) { return l.kind === "line" })[0]
+        var line = Drawn.page(tc, tab).lines.filter(function (l) { return l.kind === "line" })[0]
         compare(line.str, 3)
         // The app's preset reaches all three.
         KanteStyle.stringPalette = "mono"

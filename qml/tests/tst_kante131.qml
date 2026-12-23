@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 
 /**
  * Kante 1.31, technique marks for Kontra (LH-BEW-06): KanteTechniqueMark, the names in
@@ -124,7 +125,7 @@ TestCase {
         waitForRendering(s)
         var ms = marksIn(s).filter(function (m) { return m.drawn })
         compare(ms.length, 3, "1.37: no mark for the ghost note without a result")
-        compare(s.layout.frets.filter(function (f) { return f.text === "(5)" }).length, 1, "ghost in parentheses")
+        compare(Drawn.page(tc, s).frets.filter(function (f) { return f.text === "(5)" }).length, 1, "ghost in parentheses")
         s.setTechniqueResult(2, "other")
         compare(marksIn(s).filter(function (m) { return m.technique === "hammer" })[0].result, "other")
         verify(s.Accessible.description.indexOf("Other technique 1") >= 0, s.Accessible.description)
@@ -139,7 +140,7 @@ TestCase {
     function test_bassStaffTechniques() {
         var s = createTemporaryObject(bassComponent, stage(), { notes: tabNotes(), bars: [{ time: 0 }, { time: 2 }] })
         waitForRendering(s)
-        compare(s.layout.techniques.length, 4)
+        compare(Drawn.page(tc, s).techniques.length, 4)
         s.setTechniqueResult(4, "unheard")
         compare(marksIn(s).filter(function (m) { return m.technique === "ghost" })[0].result, "unheard")
         verify(s.Accessible.description.indexOf("Technique not heard 1") >= 0, s.Accessible.description)

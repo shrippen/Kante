@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 
 /**
  * Kante 1.24: note states without a new list (setNoteState, resetStates) on the tab lane
@@ -110,9 +111,10 @@ TestCase {
 
     function test_tabStaffStates() {
         var s = createTemporaryObject(tabComponent, tc, { notes: notes(16, 0.5), bars: [0, 2, 4, 6], position: 0.1 })
-        var layout = s.layout
+        const layout = Drawn.lines(tc, s)[0].lay
+        const revision = s.lineRevision
         s.setNoteState(2, "late")
-        verify(s.layout === layout, "no new layout for a state")
+        verify(Drawn.lines(tc, s)[0].lay === layout && s.lineRevision === revision, "no new layout for a state")
         compare(s.shownState(2, s.stateRevision), "late")
         s.marks = KanteTabStaff.Marks.Off
         compare(s.shownState(2, s.stateRevision), "pending")
@@ -128,9 +130,10 @@ TestCase {
 
     function test_bassStaffStates() {
         var s = createTemporaryObject(bassComponent, tc, { notes: notes(8, 0.5), position: 0.1 })
-        var layout = s.layout
+        const layout = Drawn.lines(tc, s)[0].lay
+        const revision = s.lineRevision
         s.setNoteState(1, "wrong")
-        verify(s.layout === layout)
+        verify(Drawn.lines(tc, s)[0].lay === layout && s.lineRevision === revision)
         compare(String(s.inkColor("note", 1, s.stateRevision)), String(KanteStyle.noteStateColor("wrong")))
         s.marks = KanteBassStaff.Marks.Quiet
         compare(String(s.inkColor("note", 1, s.stateRevision)), String(KanteStyle.textColor))

@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 
 /**
  * Kante 1.32, the dead note for Kontra (LH-BEW-06, round 10): technique "dead" draws x in
@@ -70,15 +71,15 @@ TestCase {
     function test_staffDeadFret() {
         var s = createTemporaryObject(staffComponent, stage(), { notes: tabNotes(), bars: [0, 2] })
         waitForRendering(s)
-        compare(s.layout.frets.filter(function (f) { return f.text === "x" }).length, 1)
-        compare(s.layout.frets.filter(function (f) { return f.text === "7" }).length, 0)
+        compare(Drawn.page(tc, s).frets.filter(function (f) { return f.text === "x" }).length, 1)
+        compare(Drawn.page(tc, s).frets.filter(function (f) { return f.text === "7" }).length, 0)
         compare(marksIn(s).filter(function (m) { return m.drawn }).length, 1, "1.37: the ghost's parentheses are its sign")
     }
 
     function test_bassStaffDeadSign() {
         var s = createTemporaryObject(bassComponent, stage(), { notes: tabNotes(), bars: [{ time: 0 }, { time: 2 }] })
         waitForRendering(s)
-        compare(s.layout.techniques.length, 2)
+        compare(Drawn.page(tc, s).techniques.length, 2)
         compare(marksIn(s).filter(function (m) { return m.technique === "dead" })[0].sign, "x")
     }
 }
