@@ -454,7 +454,7 @@
         <translation>erledigt</translation>
     </message>
     <message>
-        <source>Review</source>
+        <source>review</source>
         <translation>Wiederholung</translation>
     </message>
     <message>

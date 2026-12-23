@@ -3,6 +3,7 @@
 
   - Every qsTr() text of qml/Kante and qml/KantePlasma has a finished translation in
     qml/Kante/i18n/kante_de.ts, and the file holds no text that is gone.
+  - The compiled kante_de.qm holds every German text of the .ts.
   - No string with an umlaut outside the .ts: built-in texts are English.
   - A property that shows or reads out words (…Text, …Name, title, hint, …) holds no words
     outside qsTr(): `property string playText: "Play"` fails, `qsTr("Play")` passes.
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QML = ROOT / "qml"
 TS = QML / "Kante/i18n/kante_de.ts"
+QM = TS.with_suffix(".qm")
 FOLDERS = ("Kante", "KantePlasma")
 
 LITERAL = r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
@@ -27,11 +29,13 @@ TOKEN = re.compile(rf"//[^\n]*|/\*.*?\*/|{LITERAL}", re.S)
 CALL = re.compile(rf"qsTr\(\s*({LITERAL})(?:\s*,\s*({LITERAL}))?\s*\)")
 # Keys whose value is shown or read out.
 WORDS_KEY = re.compile(
-    r"\b(\w*(?:Text|Label|Labels|Name|Names|Title|Word|Hint)|titles|hints|title|text|label|hint|"
-    r"Accessible\.description)\s*:(?!:)")
+    r"\b(\w*(?:Text|Label|Labels|Name|Names|Title|Word|Hint|Summary|Tip)|titles|hints|title|text|label|hint|tip|tips|tooltip|tooltips|summary|"
+    r"accessibleDescription|Accessible\.(?:name|description))\s*:(?!:)")
 # Keys of that shape that name things for code.
 CODE_KEYS = {"objectName", "iconName", "scopeName", "fontName"}
 COMPARED = re.compile(rf"[=!]==?\s*(?:{LITERAL})")
+# A lower-case word handed to a function is a key: stateWord("current").
+KEY_ARGUMENT = re.compile(r"\b\w+\(\s*\"[a-z]+\"\s*\)")
 # No words: colours, units, the locale's fallbacks and the letters a height is measured with.
 NO_WORDS = re.compile(r"#\w+|\btransparent\b|\b(?:dB|px|ct|ms|AM|PM|Ag)\b")
 # Two letters in a row: units and axis letters like "H" or "x " are no words.
@@ -86,7 +90,7 @@ def plain_words(lines):
                 continue
             value = expression(lines, at, key.end()).lstrip()
             block = value.startswith("{")
-            for literal in re.findall(LITERAL, COMPARED.sub("", CALL.sub("", value))):
+            for literal in re.findall(LITERAL, KEY_ARGUMENT.sub("", COMPARED.sub("", CALL.sub("", value)))):
                 if block and CODE_WORD.fullmatch(literal[1:-1]):
                     continue
                 if WORD.search(NO_WORDS.sub("", literal[1:-1])) and not UMLAUT.search(literal):
@@ -94,12 +98,12 @@ def plain_words(lines):
 
 
 def translations():
-    """{(context, text, comment): finished German}."""
+    """{(context, text, comment): the finished German, or ""}."""
     out = {}
     for context in ET.parse(TS).getroot().iter("context"):
         for message in context.iter("message"):
             german = message.find("translation")
-            done = german is not None and german.get("type") is None and bool(german.text)
+            done = german.text or "" if german is not None and german.get("type") is None else ""
             key = (context.findtext("name"), message.findtext("source"),
                    message.findtext("comment") or "")
             out[key] = done
@@ -124,6 +128,11 @@ def main():
     for context, text, comment in sorted(used):
         if not german.get((context, text, comment)):
             findings.append(f"{TS.name}: {context}: no finished translation of \"{text}\"")
+    # lrelease writes the texts as they are, in UTF-16; no Qt tools are needed to find them.
+    compiled = QM.read_bytes()
+    for text in sorted(set(german.values())):
+        if text.encode("utf-16-be") not in compiled:
+            findings.append(f"{QM.name}: \"{text}\" is missing, run tools/build-words.sh")
     for context, text, _ in sorted(set(german) - used):
         findings.append(f"{TS.name}: {context}: \"{text}\" is in no qsTr() any more")
 

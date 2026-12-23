@@ -37,7 +37,7 @@ Column {
     property var model: []
     property string lockedText: qsTr("locked")
     property string doneText: qsTr("done")
-    property string reviewText: qsTr("Review")
+    property string reviewText: qsTr("review")
     property string currentText: qsTr("current")
     property string openText: qsTr("open")
 
