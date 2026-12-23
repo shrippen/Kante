@@ -9,6 +9,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 ### English
 
+#### New
+- `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
+
 #### Fixed
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
 - Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
@@ -21,6 +24,9 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
 
 ### Deutsch
+
+#### Neu
+- `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
 
 #### Behoben
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
