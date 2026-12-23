@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks that a landing page never slides sideways, from a phone to a small laptop.
 
-  - A menu with many entries stays in its row: it scrolls in itself, the language switch stays in view.
+  - A menu with many entries stays in its row: it scrolls in itself. The language switch stays whole and in view,
+    beside a long name too.
   - The entry of the section being read comes into view in that menu, also after a change of language.
     or of the window's width.
   - Nothing of the entries shows beside the language switch, but its focus ring does, on both sides.
@@ -16,8 +17,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 KANTE = Path(__file__).resolve().parent.parent
-WIDTHS = (375, 641, 800, 1024, 1280)
+WIDTHS = (320, 375, 641, 800, 1024, 1280)
 MENU_FROM = 641  # below, the entries hide
+CROOKED_SCALE = 1.11  # makes a 640 px window about 640.5 px wide
 SETTLED_MS = 700
 RING_PX = 2
 STRIP_PX = 4  # the menu ends this far behind the language switch
@@ -34,10 +36,10 @@ FLOW = '<span class="flow-arrow"></span>'.join(
 # The title's column is a little narrower than its word, as on some landing pages.
 PAGE = f"""<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="{(KANTE / 'docs/v1/shrippen.css').as_uri()}"></head><body>
-<nav class="nav"><div class="nav-inner"><a class="nav-brand" href="#">Example</a><div class="nav-links">{LINKS}
+<nav class="nav"><div class="nav-inner"><a class="nav-brand" href="#">Example with a Long Name</a><div class="nav-links">{LINKS}
 <a class="nav-hl" href="https://example.org/">GitHub</a>
 <div class="lang" role="group"><button data-lang="en">EN</button><button data-lang="de">DE</button></div></div></div></nav>
-<header class="hero"><div class="hero-main" style="width:9rem"><h1 class="whole" style="font-size:3rem">Kladdebuch</h1></div></header>
+<header class="hero"><div class="hero-main" style="width:7rem"><h1 class="whole" style="font-size:2.2rem">Kladdebuch</h1></div></header>
 <div class="section"><ul><li>Kept in <code>{LONG}</code></li><li>See (https://example.org/{LONG[2:]})</li></ul></div>
 <div class="section" style="width:min(44rem,100%)"><div class="flow">{FLOW}</div></div>
 {SECTIONS}<script src="{(KANTE / 'docs/v1/shrippen.js').as_uri()}"></script></body></html>"""
@@ -142,6 +144,20 @@ def shrink_problems(page):
     return [f"1920 to 1024 px: the entry being read is {covered:.0f} px under the language switch"] if covered > 0 else []
 
 
+def between_problems(p, page_file):
+    """A window between 640 and 641 px, as a crooked scale or zoom gives it, takes one of the two forms."""
+    browser = p.chromium.launch(args=[f"--force-device-scale-factor={CROOKED_SCALE}"])
+    page = browser.new_context(no_viewport=True).new_page()
+    page.goto(page_file.as_uri())
+    page.set_viewport_size({"width": 640, "height": 800})
+    page.wait_for_timeout(SETTLED_MS)
+    if page.evaluate("() => matchMedia('(max-width: 640px), (min-width: 641px)').matches"):
+        return ["the window between 640 and 641 px did not come about; choose another CROOKED_SCALE"]
+    out = page.locator(".lang").evaluate(OUT)
+    browser.close()
+    return [f"between 640 and 641 px: the language switch is {out:.0f} px out of view"] if out > 1 else []
+
+
 def main():
     page_file = KANTE / "dist" / "narrow.html"
     page_file.parent.mkdir(exist_ok=True)
@@ -152,6 +168,7 @@ def main():
         page = browser.new_page()
         page.goto(page_file.as_uri())
         failed = [found for width in WIDTHS for found in problems(page, width)] + shrink_problems(page)
+        failed += between_problems(p, page_file)
         browser.close()
 
     for line in failed:
