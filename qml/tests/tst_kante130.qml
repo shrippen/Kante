@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.30, the keyboard view for Kontra's bass over MIDI: KanteKeyLayout (geometry and
@@ -26,18 +27,6 @@ TestCase {
 
     Component { id: layoutComponent; KanteKeyLayout { low: 28; high: 67; width: 690 } }
     Component { id: spyComponent; SignalSpy {} }
-
-    function findAll(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
 
     // ── Layout ───────────────────────────────────────────────────────
     function test_layoutProportions() {
@@ -92,7 +81,7 @@ TestCase {
     }
 
     function keysOf(b) {
-        return findAll(b, function (x) { return x.midi !== undefined && x.blackKey !== undefined && x.current !== undefined })
+        return Parts.all(b, function (x) { return x.midi !== undefined && x.blackKey !== undefined && x.current !== undefined })
     }
 
     function test_keyboardKinds() {
@@ -107,10 +96,10 @@ TestCase {
             verify(black.z > 0)
             verify(black.height < b.height)
             // C keys carry their names.
-            var names = findAll(b, function (x) { return x.text !== undefined && x.visible && /^C\d$/.test(x.text) })
+            var names = Parts.all(b, function (x) { return x.text !== undefined && x.visible && /^C\d$/.test(x.text) })
             compare(names.map(function (x) { return x.text }).join(","), "C2,C3,C4")
             // Markers: in range only, a shape or a sign each.
-            var signs = findAll(b, function (x) { return x.noteState !== undefined && x.visible })
+            var signs = Parts.all(b, function (x) { return x.noteState !== undefined && x.visible })
             compare(signs.length, 2, "wrong and offpitch as KanteNoteMark")
             compare(signs.filter(function (x) { return x.centsLabel !== "" }).length, 1)
         }
@@ -133,9 +122,9 @@ TestCase {
     function test_keyNames() {
         var b = createTemporaryObject(boardComponent, stage(), { keyNames: KanteKeyboard.KeyNames.WhiteKeys })
         waitForRendering(b)
-        compare(findAll(b, function (x) { return x.text !== undefined && x.visible && /^[A-G]\d$/.test(x.text) }).length, 24)
+        compare(Parts.all(b, function (x) { return x.text !== undefined && x.visible && /^[A-G]\d$/.test(x.text) }).length, 24)
         b.keyNames = KanteKeyboard.KeyNames.None
-        compare(findAll(b, function (x) { return x.text !== undefined && x.visible && /^[A-G]\d$/.test(x.text) }).length, 0)
+        compare(Parts.all(b, function (x) { return x.text !== undefined && x.visible && /^[A-G]\d$/.test(x.text) }).length, 0)
     }
 
     function test_keyboardDisplayTakesNoFocus() {
@@ -165,7 +154,7 @@ TestCase {
         compare(spy.signalArguments[0][0], 67)
         verify(b.Accessible.description.indexOf("G4") === 0, b.Accessible.description)
         // Focus ring on the focus key.
-        var ring = findAll(b, function (x) { return x.border !== undefined && x.border.width === 2 && x.visible && x.color.a === 0 })
+        var ring = Parts.all(b, function (x) { return x.border !== undefined && x.border.width === 2 && x.visible && x.color.a === 0 })
         compare(ring.length, 1)
         // A click on the upper half of a black key picks the black key, below it the white one.
         waitForRendering(b)
@@ -192,7 +181,7 @@ TestCase {
     }
 
     function noteItems(l) {
-        return findAll(l, function (x) { return x.override !== undefined && x.colW !== undefined })
+        return Parts.all(l, function (x) { return x.override !== undefined && x.colW !== undefined })
     }
 
     function test_laneColumnsOverKeys() {
@@ -234,7 +223,7 @@ TestCase {
             verify(l.Accessible.description.indexOf(KanteStyle.noteStateName("offpitch") + " 1") > 0)
             var it = noteItems(l)[2]
             compare(it.st, "offpitch")
-            tryVerify(function () { return findAll(l, function (x) { return x.noteState === "offpitch" && x.visible }).length === 1 })
+            tryVerify(function () { return Parts.all(l, function (x) { return x.noteState === "offpitch" && x.visible }).length === 1 })
             l.marks = KanteKeyLane.Marks.Off
             compare(it.st, "pending")
             l.marks = KanteKeyLane.Marks.Full
@@ -250,7 +239,7 @@ TestCase {
         verify(!items[0].headIn)
         verify(items[6].headIn)
         wait(50)
-        compare(findAll(l, function (x) { return x.noteState === "hit" && x.visible }).length, 0)
+        compare(Parts.all(l, function (x) { return x.noteState === "hit" && x.visible }).length, 0)
     }
 
     function test_laneOutOfRangeHidden() {
@@ -263,6 +252,6 @@ TestCase {
     function test_laneBarNumbers() {
         var l = createTemporaryObject(laneComponent, stage(), { notes: laneNotes(), position: 1 })
         waitForRendering(l)
-        compare(findAll(l, function (x) { return x.text === "7" && x.visible }).length, 1)
+        compare(Parts.all(l, function (x) { return x.text === "7" && x.visible }).length, 1)
     }
 }

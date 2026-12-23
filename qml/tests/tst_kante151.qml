@@ -4,6 +4,7 @@ import QtQuick.Templates as T
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.51, from Kontra's QA of 28.10.2026 (P7 at 200 % with deuteranopia and a screen
@@ -235,28 +236,13 @@ TestCase {
             KanteScope { target: gd.contentItem; popup: gd }
         }
     }
-    function find(item, test) {
-        if (!item) {
-            return null
-        }
-        if (test(item)) {
-            return item
-        }
-        for (let i = 0; i < item.children.length; i++) {
-            const found = find(item.children[i], test)
-            if (found) {
-                return found
-            }
-        }
-        return null
-    }
     function test_scopeGlobalDrawer() {
         const host = createTemporaryObject(globalDrawerComponent, tc)
         KanteStyle.kind = KanteStyle.Kind.Kante
         host.drawer.open()
         let locked = null
         tryVerify(function() {
-            locked = find(host.drawer.contentItem, function(it) { return it instanceof T.AbstractButton && it.tAction && it.tAction.text === "locked" })
+            locked = Parts.firstWithSelf(host.drawer.contentItem, function(it) { return it instanceof T.AbstractButton && it.tAction && it.tAction.text === "locked" })
             return locked !== null
         })
         tryCompare(locked.Kirigami.Theme, "backgroundColor", KanteStyle.dialogColor)

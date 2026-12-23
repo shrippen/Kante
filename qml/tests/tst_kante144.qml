@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.44, a target band in the timing histogram (Kontra, DIDAKTIK I5): an aim such as
@@ -17,18 +18,6 @@ TestCase {
 
     Component { id: histComponent; KanteTimingHistogram { width: 500; height: 220 } }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
-
     function test_bandInColumns() {
         var h = createTemporaryObject(histComponent, tc.Window.contentItem, {
             counts: [1, 3, 7, 4, 2, 1], firstBinMs: -30, binMs: 10, meanMs: 4,
@@ -42,7 +31,7 @@ TestCase {
         compare(h.chart.ranges.length, 1)
         verify(h.Accessible.description.indexOf("Ziel +10…+30 ms") > 0, h.Accessible.description)
 
-        var bands = findAll(h.chart, function (c) { return c.objectName === "kanteRange" && c.visible })
+        var bands = Parts.all(h.chart, function (c) { return c.objectName === "kanteRange" && c.visible })
         compare(bands.length, 1)
         verify(Math.abs(bands[0].width - 2 * h.chart.columnWidth) < 1)
     }
@@ -60,7 +49,7 @@ TestCase {
         var h = createTemporaryObject(histComponent, tc.Window.contentItem, {
             counts: [1, 2, 1], firstBinMs: -15, binMs: 10, bandMinMs: 40, bandMaxMs: 60
         })
-        var shown = findAll(h.chart, function (c) {
+        var shown = Parts.all(h.chart, function (c) {
             return (c.objectName === "kanteRange" || c.objectName === "kanteRangeLabel") && c.visible
         })
         compare(shown.length, 0)

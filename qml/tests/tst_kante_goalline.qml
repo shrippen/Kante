@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** KanteBarChart.goalColor and goalLabel: the goal line's colour and its name. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -21,36 +22,24 @@ TestCase {
         }
     }
 
-    function named(item, name) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (c.objectName === name) {
-                out.push(c)
-            }
-            out = out.concat(named(c, name))
-        }
-        return out
-    }
-
     function test_defaultsStayAsBefore() {
         const c = createTemporaryObject(chartComponent, tc, { goal: 4 })
         compare(c.goalColor, KanteStyle.accentColor)
         compare(c.goalLabel, "")
-        verify(!named(c, "kanteGoalLabel")[0].visible, "no label without text")
+        verify(!Parts.named(c, "kanteGoalLabel")[0].visible, "no label without text")
     }
 
     function test_labelSitsAboveTheLineAtTheRightEnd() {
         const c = createTemporaryObject(chartComponent, tc, { goal: 4, goalLabel: "Ziel 4", goalColor: "#888888" })
-        const label = named(c, "kanteGoalLabel")[0]
+        const label = Parts.named(c, "kanteGoalLabel")[0]
         verify(label.visible)
         compare(label.x + label.width, c.width)
         verify(label.y + label.height <= c.yOf(4), "above the line")
-        compare(named(c, "kanteGoal")[0].data[0].strokeColor, Qt.color("#888888"))
+        compare(Parts.named(c, "kanteGoal")[0].data[0].strokeColor, Qt.color("#888888"))
     }
 
     function test_noLabelWithoutAGoal() {
         const c = createTemporaryObject(chartComponent, tc, { goalLabel: "Ziel" })
-        verify(!named(c, "kanteGoalLabel")[0].visible)
+        verify(!Parts.named(c, "kanteGoalLabel")[0].visible)
     }
 }

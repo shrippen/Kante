@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * From klang (a music player): KanteHatch, KanteHoverTip, KanteCanvas, KanteStyle.stageLabelColor,
@@ -32,16 +33,6 @@ TestCase {
     SignalSpy { id: spy }
 
     // Every item below `item` with this objectName, in tree order.
-    function findAll(item, name, found) {
-        found = found || []
-        if (item.objectName === name) {
-            found.push(item)
-        }
-        for (const child of item.children) {
-            findAll(child, name, found)
-        }
-        return found
-    }
 
     function luminance(c) {
         const lin = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
@@ -291,7 +282,7 @@ TestCase {
         compare(c.text, "Es ist spät. Ich bin müde.")
         compare(c.indexOf(0), -1)
         compare(c.indexOf(1), 1)
-        const picks = findAll(c, "kanteChoice")
+        const picks = Parts.named(c, "kanteChoice")
         compare(picks.length, 2)
         compare(picks[0].Accessible.name, "spät")
         compare(picks[0].Accessible.description, "früh / spät")
@@ -310,7 +301,7 @@ TestCase {
 
     function test_choiceTextKeys() {
         const c = createTemporaryObject(choiceComponent, tc, { x: 10, y: 10 })
-        const picks = findAll(c, "kanteChoice")
+        const picks = Parts.named(c, "kanteChoice")
         picks[1].forceActiveFocus()
         keyClick(Qt.Key_Space)
         compare(c.textOf(3), "wach")
@@ -344,9 +335,9 @@ TestCase {
 
     function test_choiceTextTip() {
         const c = createTemporaryObject(choiceComponent, tc, { x: 10, y: 10 })
-        const tips = findAll(c, "kanteChoiceTip")
+        const tips = Parts.named(c, "kanteChoiceTip")
         compare(tips[1].text, "müde / wach / hungrig")
-        const picks = findAll(c, "kanteChoice")
+        const picks = Parts.named(c, "kanteChoice")
         mouseMove(picks[1], 5, 5)
         tryVerify(() => tips[1].shown, 2000, "the options show on hover")
     }
@@ -367,7 +358,7 @@ TestCase {
     function test_legendMarkers() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         const l = createTemporaryObject(legendComponent, tc)
-        const keys = findAll(l, "kanteLegendKey")
+        const keys = Parts.named(l, "kanteLegendKey")
         compare(keys.length, 4)
 
         // Filled: as before.
@@ -385,7 +376,7 @@ TestCase {
         compare(keys[2].color, Qt.color("red"))
 
         // Hatch: a KanteHatch inside.
-        verify(findAll(keys[3], "").length >= 0)
+        verify(Parts.allWithSelf(keys[3], c => c.objectName === "").length >= 0)
         compare(keys[3].color, Qt.color("transparent"))
         verify(keys[3].children.length > 0 && keys[3].children[0].visible)
         verify(!keys[0].children[0].visible)

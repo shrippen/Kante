@@ -1,0 +1,410 @@
+/* Parts of app pages: KPI, bulk bar, sheets, boards, workbench, settings, feeds, login. */
+
+/* KPI with change: the arrow is a shape, never colour alone */
+.kpi{display:flex;flex-direction:column;gap:.2rem;container-type:inline-size;min-width:0}
+.kpi>b{font-family:var(--font-heading);font-weight:700;font-size:clamp(1.6rem,14cqi,2.8rem);line-height:1;overflow-wrap:anywhere;color:var(--fg0);font-variant-numeric:tabular-nums}
+.kpi>span{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+/* Wide KPI with its spark line (24rem of content and up, container query on the .kpi): figures left, the line right
+   and as tall as the KPI; the value keeps one line, sized for its half */
+.kpi:has(>.spark){position:relative}
+@container (min-width:24rem){
+  .kpi:has(>.spark)>:not(.spark){max-width:calc(45% - .7rem)}
+  .kpi:has(>.spark)>b{white-space:nowrap;overflow-wrap:normal;font-size:clamp(1.6rem,6cqi,2.8rem)}
+  .kpi>.spark{position:absolute;inset-block:0;right:0;width:55%;height:auto;margin:0}
+}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.8rem}
+.delta{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--fg3)}
+.delta::before{content:"";width:8px;height:2px;background:currentColor}
+.delta.up{color:var(--aqua)}.delta.up::before{width:0;height:0;background:none;border:5px solid transparent;border-bottom:8px solid currentColor;border-top:0}
+.delta.dn{color:var(--red)}.delta.dn::before{width:0;height:0;background:none;border:5px solid transparent;border-top:8px solid currentColor;border-bottom:0}
+/* Polarity: data-good="down" where falling is good (costs, errors: up red, down green); "none" = arrow only, no judgement */
+.delta[data-good="down"].up{color:var(--red)}.delta[data-good="down"].dn{color:var(--aqua)}
+.delta[data-good="none"]:is(.up,.dn){color:var(--fg2)}
+/* Bulk bar: appears when something is selected; cyan bar because selection is cyan */
+.bulk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--bg1);border-top:4px solid var(--cyan);padding:.5rem .8rem;
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+.bulk-bar>.n{font-family:var(--font-heading);font-weight:700;font-size:1.3rem;color:var(--fg0);font-variant-numeric:tabular-nums}
+.bulk-bar>.n small{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:400;margin-left:.4rem}
+.bulk-bar>.grow{flex:1}
+.bulk-bar.is-sticky{position:sticky;bottom:1rem;z-index:5}
+.bulk-bar.is-fixed{position:fixed;left:0;right:0;bottom:0;z-index:20}
+/* A fixed bar lifts the toasts above it; --bar-h is the app's bar height */
+:root:has(.bulk-bar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--bar-h,3.6rem) + var(--safe-bottom))}
+/* ... unless something covers the bar (a full-screen overlay, an open sheet): an element with
+   data-covers-bar that is present and not [hidden] (a <dialog> only while open) keeps the toasts down */
+:root:has([data-covers-bar]:not([hidden]):not(dialog:not([open]))) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--safe-bottom))}
+/* Sheet: a panel from the bottom or the side, with an action row */
+.sheet{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;
+  clip-path:var(--cut-shape)}
+.sheet>h3{font-family:var(--font-heading);font-weight:700;font-size:var(--title-m);text-transform:uppercase;letter-spacing:var(--title-track);color:var(--fg0);line-height:1.05}
+.sheet>.actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end}
+.sheet.is-side{position:fixed;top:0;right:0;bottom:0;width:min(26rem,100%);z-index:30;overflow-y:auto;clip-path:none;border-top-width:0;border-left:4px solid var(--yellow)}
+/* Drawer: a sheet over the content of its positioned parent (a dialog), on the right. Inset so the
+   parent's frame and bar show around it, one surface step raised, cut on the corner that faces the
+   content. A .scrim right before it dims what lies below; .is-leaving slides it out (remove the
+   drawer on animationend). Its scroll stays inside: a wheel over a short drawer moves nothing behind. */
+.sheet.is-drawer{position:absolute;top:1rem;right:1rem;bottom:1rem;z-index:3;width:min(44rem,calc(100% - 2rem));overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg1);clip-path:polygon(var(--chamfer) 0,100% 0,100% 100%,0 100%,0 var(--chamfer))}
+/* Setting row: label, hint, control; the reset button only when the value differs */
+.setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;align-items:center;padding-block:.7rem;border-bottom:1px solid var(--bg1)}
+.break{overflow-wrap:anywhere;word-break:break-word}
+.setting>b{font-weight:500;color:var(--fg0);font-size:.92rem}
+.setting>span{grid-column:1;font-size:.8rem;color:var(--fg3)}
+.setting>.ctl{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:.6rem}
+.setting>.ctl .reset{visibility:hidden}
+.setting.is-modified>.ctl .reset{visibility:visible}
+.setting.is-modified>b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:.5rem;background:var(--cyan);vertical-align:middle}
+/* Day strip: one day as a bar, segments at their time, a 2 px "now" mark, hours below.
+   A segment's --c (e.g. its project colour) replaces the colour of its kind (Kante 1.8) */
+.day-strip{position:relative;height:44px;background:var(--bg-hard);margin-bottom:1.2rem}
+.day-strip>i{position:absolute;top:0;bottom:0;background:var(--c,var(--yellow))}
+.day-strip>i.is-dim{opacity:.6}
+.day-strip>i.is-event{top:auto;height:12px;background:var(--c,var(--cyan))}
+.day-strip>.now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--cyan)}
+.day-strip>.ticks{position:absolute;left:0;right:0;bottom:-1.1rem;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.58rem;color:var(--fg3)}
+/* All-day lane: right before a .day-strip, one row per all-day event over the whole day,
+   named, the event colour as the bottom edge (cyan; --c replaces it) */
+.day-allday{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+.day-allday>span{--c:var(--cyan);display:block;padding:.2rem .6rem;background:var(--bg-hard);border-bottom:4px solid var(--c);color:var(--fg2);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Status light of a service */
+.status{--k:var(--aqua);--edge:var(--k);background:var(--bg-panel);border-top:4px solid var(--k);padding:.7rem .9rem .8rem;display:flex;flex-direction:column;gap:.3rem;
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+.status[data-state="warn"]{--k:var(--warn)}.status[data-state="bad"]{--k:var(--danger)}.status[data-state="off"]{--k:var(--bg2)}
+.status>.name{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
+.status>.row{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.68rem;color:var(--fg2)}
+.status>.row::before{content:"";width:9px;height:9px;background:var(--k)}
+/* A status that opens its entry: <button class="status"> */
+button.status{width:100%;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+button.status:hover{background:var(--tint-1)}button.status:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+button.status[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--cyan)}
+button.status[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 2px var(--focus),inset 3px 0 0 var(--cyan)}
+/* A status as a choice of one (a period): <a class="status">, the chosen one aria-current; the state stays on top, yellow marks the choice at the bottom */
+a.status{color:inherit;text-decoration:none;cursor:pointer}
+a.status:hover{background:var(--tint-1);text-decoration:none}a.status:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+a.status[aria-current]:not([aria-current="false"]){background:var(--tint-1);box-shadow:inset 0 -4px 0 var(--yellow)}
+a.status[aria-current]:not([aria-current="false"]):focus-visible{box-shadow:inset 0 0 0 2px var(--focus),inset 0 -4px 0 var(--yellow)}
+/* Statuses in one row that wraps when narrow */
+.status-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:2px}
+/* Board editor: add tile, grip, hover strip */
+.tile-add{display:grid;place-items:center;min-height:5rem;border:2px dashed var(--bg2);background:none;color:var(--fg3);cursor:pointer;font-family:var(--font-mono);font-size:1.4rem}
+.tile-add:hover,.tile-add:focus-visible{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-tint);outline:none}
+.grip{display:inline-block;width:12px;height:18px;cursor:grab;flex:none;
+  background:radial-gradient(circle,var(--fg3) 1.2px,transparent 1.6px) 0 0/6px 6px}
+.tile-strip{display:flex;gap:2px;align-items:center;background:var(--bg-void);border-bottom:1px solid var(--bg2);padding:.15rem .3rem}
+/* Clock: an SVG with .face, .tick, .h, .m, .s and .pin */
+.clock{display:block;width:var(--size,140px);height:var(--size,140px)}
+.clock .face{fill:var(--bg-panel)}
+.clock .tick{stroke:var(--fg3);stroke-width:1.5}
+.clock .h,.clock .m{stroke:var(--fg0);stroke-linecap:butt}
+.clock .s{stroke:var(--yellow);stroke-width:1.2}
+.clock .pin{fill:var(--yellow)}
+/* Command palette: a query line with a block cursor, a result list with kbd hints */
+.palette{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);display:flex;flex-direction:column;
+  clip-path:var(--cut-shape)}
+.palette>.q{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;border-bottom:1px solid var(--bg1);font-family:var(--font-mono);font-size:.82rem;color:var(--fg0)}
+.palette>.r{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .9rem;font-size:.88rem;color:var(--fg1);cursor:pointer}
+.palette>.r[aria-selected="true"]{background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+/* Link tile: icon, name, state, hints */
+/* One surface with .launch (section 11): a.link-tile is the short form, .launch the full one */
+:is(a.link-tile,.launch){background:var(--bg-panel);border-top:4px solid var(--c,var(--bg2));color:var(--fg1);text-decoration:none;
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+:is(a.link-tile,.launch):hover{background-color:color-mix(in srgb,var(--fg1) 8%,var(--bg-panel));color:var(--fg1);text-decoration:none}
+:is(a.link-tile,.launch):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+a.link-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center;padding:.8rem 1rem}
+a.link-tile>img,a.link-tile>svg{width:28px;height:28px;grid-row:1/3}
+a.link-tile>.name{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
+a.link-tile>.hint{grid-column:2/4;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--fg3)}
+/* List row: marker, text, meta; selected = cyan tint with a bar */
+.list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;min-height:var(--h-m);padding-inline:.8rem;border-bottom:1px solid var(--bg1);color:var(--fg1);cursor:pointer}
+.list-row:hover{background:var(--tint-1)}
+.list-row[aria-selected="true"]{background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.list-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+button.list-row{width:100%;border:0;border-bottom:1px solid var(--bg1);background:none;font:inherit;text-align:start}
+.list-row>.meta{font-family:var(--font-mono);font-size:.7rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+/* Workbench (1.48): a list to scan beside a desk for one entry (Andon: open bank lines, the
+   expense made from one). The entry being worked on is aria-current: cyan, as a selected row.
+   Below 60rem the desk goes under the list; a narrow desk stacks its columns, a narrow column its pairs.
+   Beside a long list the desk stays in view while the list scrolls (1.52); taller than the window, it scrolls itself.
+   <div class="bench"><nav class="bench-list"><div class="h-label">Open</div>
+     <a class="bench-entry" aria-current="true"><b>Name</b><span>−899,00</span><small>19.10. · New</small><small>8 / 10</small><span class="progress-segs">…</span></a>…</nav>
+   <section class="bench-desk"><header class="bench-top"><div><h3>Name</h3><p>Line</p></div><b>−899,00 €</b></header>
+     <div class="bench-cols"><div class="bench-col"><div class="h-label">Receipt</div>…</div><div class="bench-col">…</div></div></section></div> */
+.bench{display:grid;grid-template-columns:minmax(16rem,22rem) minmax(0,1fr);gap:2px;align-items:start}
+.bench-list{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bench-list>.h-label{margin-bottom:.4rem}
+.bench-list>.legend{margin-top:.5rem}
+.bench-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;width:100%;padding:.55rem .75rem;border:0;background:var(--bg1);color:var(--fg1);font:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.bench-entry:hover{background:linear-gradient(var(--tint-1),var(--tint-1)) var(--bg1);text-decoration:none}
+.bench-entry[aria-current]:not([aria-current="false"]){background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.bench-entry:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.bench-entry[aria-current]:not([aria-current="false"]):focus-visible{box-shadow:inset 3px 0 0 var(--cyan),inset 0 0 0 2px var(--focus)}
+.bench-entry>b{font-weight:500;font-size:.9rem;color:var(--fg0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bench-entry>small{font-size:.74rem;color:var(--fg3);min-width:0}
+.bench-entry>:nth-child(2),.bench-entry>:nth-child(4){font-family:var(--font-mono);font-size:.8rem;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.bench-entry>:nth-child(2){color:var(--fg0)}
+.bench-entry>.progress-segs{grid-column:1/-1;margin-top:.3rem}
+.bench-entry>.progress-segs>i{height:6px}
+.bench-desk{container-type:inline-size;display:flex;flex-direction:column;gap:1rem;min-width:0;padding:1rem 1.1rem 1.1rem;background:var(--bg1);position:sticky;top:1rem;max-height:calc(100dvh - 2rem);overflow-y:auto}
+.bench-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.6rem 1rem}
+.bench-top h3{margin:0;font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0);overflow-wrap:anywhere}
+.bench-top p{margin:.2rem 0 0;font-size:.82rem;color:var(--fg3);overflow-wrap:anywhere}
+.bench-top>b{font-family:var(--font-mono);font-weight:500;font-size:1.25rem;color:var(--fg0);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bench-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}
+.bench-col{container-type:inline-size;display:flex;flex-direction:column;gap:.65rem;min-width:0}
+/* Two fields side by side in a column: <div class="bench-pair"><label class="field">…</label><label class="field">…</label></div> */
+.bench-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@container (max-width:38rem){.bench-cols{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:20rem){.bench-pair{grid-template-columns:minmax(0,1fr)}}
+/* Workbench with a document (1.74): the desk's fields beside the receipt, which stays in view while the fields scroll. .bench.is-wide narrows the list for it. A .compare table sets each field's sources against the value it will hold; a value in a source cell is a .field-suggest-pick, so a click takes it.
+   <div class="bench is-wide">…<section class="bench-desk"><div class="bench-doc"><div class="bench-main">…</div><aside class="bench-side"><iframe class="doc-view" src="…"></iframe></aside></div></section></div> */
+.bench.is-wide{grid-template-columns:minmax(13rem,16rem) minmax(0,1fr)}
+.bench-doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,36%);gap:1.1rem;align-items:start}
+.bench-main{display:flex;flex-direction:column;gap:1rem;min-width:0;overflow-x:auto}
+.bench-side{position:sticky;top:0;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.doc-view{display:block;width:100%;height:calc(100dvh - 12rem);min-height:24rem;border:1px solid var(--bg2);background:var(--bg-hard);object-fit:contain}
+/* A document read in its own page, in a .doc-view frame: pages to scroll, marks on what the fields hold.
+   <body class="doc-reader"><div class="doc-reader-bar">…</div><div class="doc-pages"><div class="doc-page"><canvas></canvas><i class="doc-mark"></i></div></div></body>
+   A page's width and a mark's box are set by script: left, top, width, height in percent of the page. */
+.doc-reader{display:flex;flex-direction:column;height:100dvh;margin:0;background:var(--bg-hard)}
+.doc-reader-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.3rem .5rem;border-bottom:1px solid var(--bg2)}
+.doc-reader-bar>:last-child{margin-left:auto}
+.doc-pages{flex:1;min-height:0;overflow:auto;padding:.5rem}
+.doc-page{position:relative;margin:0 auto .5rem;max-width:none}
+.doc-page>canvas,.doc-page>img{display:block;width:100%;height:auto}
+.doc-mark{position:absolute;background:var(--primary);opacity:.45;mix-blend-mode:multiply;pointer-events:none}
+.compare{width:100%;border-collapse:collapse;font-size:.84rem}
+.compare th{padding:.35rem .5rem;border-bottom:1px solid var(--bg2);font-family:var(--font-mono);font-size:.66rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--fg3)}
+.compare td{padding:.4rem .5rem;border-bottom:1px solid var(--bg2);vertical-align:top;color:var(--fg2);overflow-wrap:break-word}
+.compare td:first-child{color:var(--fg3);overflow-wrap:normal}
+.compare td.compare-to{min-width:10rem;color:var(--fg0)}
+.compare td.compare-to .input,.compare td.compare-to .select{width:100%;min-height:var(--h-s);padding-block:0;font-size:.8rem}
+.compare .field-suggest{overflow-wrap:break-word}
+.compare td[data-differs] .field-suggest-pick:not([aria-pressed="true"],:hover){color:var(--warn)}
+.compare-state{margin-left:.35rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;white-space:nowrap}
+.compare-state[data-state="ok"]{color:var(--aqua)}
+.compare-state[data-state="missing"]{color:var(--warn)}
+.compare-state[data-state="auto"]{color:var(--fg3)}
+@container (max-width:44rem){.bench-doc{grid-template-columns:minmax(0,1fr)}.bench-side{position:static}}
+@media(max-width:60rem){.bench,.bench.is-wide{grid-template-columns:minmax(0,1fr)}.bench-desk{position:static;max-height:none;overflow-y:visible}}
+/* Where a field's value came from, after its label: <span class="field-label">Category<span class="field-origin">last expense</span></span> */
+.field-origin{margin-left:.45rem;font-size:.62rem;letter-spacing:.04em;text-transform:none;color:var(--fg2)}
+.field-origin::before{content:"· "}
+/* Facts read from a document, term beside value: <dl class="kv"><dt>Number</dt><dd>KW-56107</dd>…</dl> */
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem .8rem;margin:0;font-size:.84rem}
+.kv>dt{padding-top:.15rem;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.kv>dd{margin:0;color:var(--fg1);overflow-wrap:anywhere}
+/* Pick (1.48): choose a document among candidates, a radio or check box per card (the .check parts).
+   The thumb holds a preview image; empty, it draws the lines of a page. .is-other: a weaker candidate.
+   <div class="picks" role="radiogroup"><label class="check pick"><input type="radio" name="r"><span class="check-dia"></span>
+     <span class="pick-thumb"><img src="…" alt=""></span><span class="pick-text"><b>Invoice KW-56107</b><small>18.10. · 899,00 €</small></span>
+     <span class="pill" data-state="applied">92</span></label>…</div> */
+.picks{display:flex;flex-direction:column;gap:2px}
+.check.pick{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.65rem;padding:.45rem .6rem;background:var(--bg-panel)}
+.check.pick:hover{background:linear-gradient(var(--tint-1),var(--tint-1)) var(--bg-panel)}
+.check.pick:has(>input:checked){background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.check.pick.is-other>.pick-thumb{opacity:.6}
+.check.pick.is-other :is(.pick-text>b,.num){color:var(--fg2)}
+.pick-thumb{display:flex;flex-direction:column;gap:3px;width:3rem;height:3.8rem;padding:5px;overflow:hidden;background:var(--bg-hard);border:1px solid var(--bg2)}
+.pick-thumb:empty::before,.pick-thumb:empty::after{content:"";display:block;height:3px;background:var(--fg3);width:60%}
+.pick-thumb:empty::after{width:auto;height:15px;background:repeating-linear-gradient(var(--bg2) 0 3px,transparent 3px 6px)}
+.pick-thumb:has(>img){padding:0}
+.pick-thumb>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pick-text{display:flex;flex-direction:column;min-width:0}
+.pick-text>b{font-weight:500;font-size:.86rem;color:var(--fg0);overflow-wrap:anywhere}
+.pick-text>small{font-size:.74rem;color:var(--fg3)}
+.pick>.num{font-family:var(--font-mono);font-size:.84rem;color:var(--fg0);font-variant-numeric:tabular-nums}
+/* Sum bar (1.48): how far parts fill a whole (an amount split into expenses). One <i> per part with
+   its share (--p) and colour (--c, the data palette); i.rest is the open rest, hatched.
+   <div class="sumbar"><div class="progress-bar"><i style="--p:60%;--c:var(--d1)"></i><i class="rest" style="--p:40%"></i></div>
+     <div class="sumbar-line"><span>47,60 € of 84,37 €</span><span data-state="bad">Rest <b>36,77 €</b></span></div><ul class="legend">…</ul></div> */
+.sumbar{display:flex;flex-direction:column;gap:.35rem}
+.sumbar>.progress-bar{height:12px}
+.sumbar>.progress-bar>i{background:var(--c,var(--primary));box-shadow:inset -2px 0 0 var(--bg1)}
+.sumbar>.progress-bar>i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 var(--line-hatch),transparent var(--line-hatch) calc(2 * var(--line-hatch)));box-shadow:none}
+.legend i.rest{background:repeating-linear-gradient(-45deg,var(--bg2) 0 calc(var(--line-hatch) / 2),transparent calc(var(--line-hatch) / 2) var(--line-hatch));box-shadow:inset 0 0 0 1px var(--bg2)}
+.sumbar-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;font-size:.84rem;color:var(--fg2)}
+.sumbar-line b{font-family:var(--font-mono);font-weight:500;color:var(--fg0);font-variant-numeric:tabular-nums}
+.sumbar-line [data-state="ok"],.sumbar-line [data-state="ok"] b{color:var(--aqua)}
+.sumbar-line [data-state="bad"],.sumbar-line [data-state="bad"] b{color:var(--danger-text)}
+/* Settings: grouped side navigation beside the page (levels such as Me / Team / Instance); on narrow screens one column, the page first */
+.settings{display:grid;grid-template-columns:minmax(12rem,15rem) minmax(0,1fr);gap:2rem;align-items:start}
+.settings-nav{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.settings-nav .h-label:not(:first-child){margin-top:1rem}
+.settings-nav a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:var(--h-s);padding-inline:.8rem;color:var(--fg1);text-decoration:none}
+.settings-nav a:hover{background:var(--tint-1);color:var(--fg0)}
+.settings-nav a[aria-current="page"]{background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan);color:var(--fg0)}
+.settings-nav a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.settings-main{min-width:0;display:flex;flex-direction:column;gap:1.2rem}
+@media (max-width:48rem){.settings{grid-template-columns:minmax(0,1fr)}.settings-nav{position:static;order:1}}
+/* Before and after: a table of changed fields; .was struck through, .now marked like .is-changed, .same spans both */
+.table.diff td.was{color:var(--fg3);text-decoration:line-through;overflow-wrap:anywhere}
+.table.diff td.now{color:var(--fg0);background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan);overflow-wrap:anywhere}
+.table.diff td.same{color:var(--fg3)}
+/* Record on a page: the detail frame in the page flow (full width, no own scroll), tabs as links under the head:
+   <article class="dialog detail is-page"><header class="detail-head">…</header><nav class="tabs detail-tabs"><a aria-current="page">…</a>…</nav><div class="detail-body">… */
+.dialog.detail.is-page{max-width:none;max-height:none;overflow:visible}
+.detail-tabs{margin:.8rem 1.5rem 0}
+/* Map frame around a Leaflet (or similar) map: cut corner, dark tiles, square pins, yellow route */
+.map-frame{position:relative;border:1px solid var(--bg2);background:var(--bg-hard);
+  clip-path:var(--cut-shape)}
+.map-frame .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.6) contrast(.9) sepia(.25)}
+.map-pin{display:block;width:14px;height:14px;background:var(--map-marker);border:2px solid var(--bg-void)}
+.map-frame{--route:var(--map-route)}
+/* Vector map (js/kante-map.js): MapLibre draws a Protomaps basemap in the frame, in Kante's colours.
+   <div class="map-frame" data-map='{"route":[[lon,lat],…],"marks":[{"lon":…,"lat":…,"title":"…","state":"bad"}]}'
+        data-map-source="….pmtiles | TileJSON URL"></div>; pins are .map-pin, the route --map-route */
+.map-frame[data-map]{aspect-ratio:2/1;min-height:12rem;overflow:hidden}
+.map-pin[data-state="ok"]{background:var(--aqua)}.map-pin[data-state="warn"]{background:var(--warn)}.map-pin[data-state="bad"]{background:var(--danger)}
+.map-frame .maplibregl-ctrl-attrib,.map-frame .maplibregl-ctrl-attrib.maplibregl-compact{background:var(--bg-hard);color:var(--fg3);font-size:.6rem}
+.map-frame .maplibregl-ctrl-attrib a{color:var(--fg2)}
+.map-frame .maplibregl-ctrl-group{background:var(--bg1);border-radius:0;box-shadow:none;border:1px solid var(--bg2)}
+.map-frame .maplibregl-ctrl-group button+button{border-top-color:var(--bg2)}
+:root:not([data-theme="light"]) .map-frame .maplibregl-ctrl-icon{filter:invert(.85)}
+/* A command line outside the yellow install box */
+.cmd-row.is-plain .cmd-box{background:var(--bg-hard);color:var(--cyan)}
+.cmd-row.is-plain .copy-btn{background:var(--bg1);border-color:var(--bg1);color:var(--fg1)}
+
+/* Chip pick: a checkbox as a chip (multi-select filter). A real input inside keeps keyboard and forms working; hollow square = off, filled cyan = on */
+.chip-pick{position:relative;display:inline-flex;align-items:center;gap:.45rem;min-height:var(--h-xs);padding-inline:.6rem;border:1px solid var(--bg2);color:var(--fg2);cursor:pointer;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;white-space:nowrap}
+.chip-pick>input{position:absolute;opacity:0;width:1px;height:1px}
+.chip-pick>span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.45rem;border:2px solid var(--fg3);vertical-align:-1px}
+.chip-pick>small{font-size:.66rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.chip-pick:hover{border-color:var(--fg3);color:var(--fg0)}
+.chip-pick:has(input:checked){border-color:var(--cyan);background:var(--cyan-tint);color:var(--fg0)}
+.chip-pick:has(input:checked)>span::before{background:var(--cyan);border-color:var(--cyan)}
+.chip-pick:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.chip-pick:has(input:disabled){opacity:.5;cursor:not-allowed}
+/* Fold: collapsible section with title and count; a <details>, no script. The cut square turns a quarter when open */
+.fold{border-bottom:1px solid var(--bg1)}
+.fold>summary{display:flex;align-items:baseline;gap:.6rem;min-height:var(--h-m);padding-block:.5rem;cursor:pointer;list-style:none;
+  font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"";flex:none;align-self:center;width:10px;height:10px;background:var(--fg3);clip-path:polygon(0 0,60% 0,100% 40%,100% 100%,0 100%);transform:rotate(-90deg)}
+.fold:not([open])>summary::before{background:none;box-shadow:inset 0 0 0 2px var(--fg3)}
+.fold[open]>summary::before{background:var(--cyan);transform:none}
+.fold:not([open])>summary:hover::before{box-shadow:inset 0 0 0 2px var(--fg0)}
+.fold[open]>summary:hover::before{background:var(--cyan)}
+.fold>summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.fold>summary>.count{align-self:center;min-width:0;height:auto;padding:0;background:none;color:var(--fg3);font-weight:400}
+.fold>.body{padding:.2rem 0 1rem}
+/* Feed: title, source and relative age; .is-compact is one line with the age at the right */
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.feed>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;padding:.55rem .1rem;border-bottom:1px solid var(--bg1)}
+.feed>li:last-child{border-bottom:0}
+.feed>li>a{grid-column:1/-1;color:var(--fg1);font-size:.88rem;line-height:1.35}
+.feed>li>a:hover{color:var(--link)}
+.feed>li>a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.feed>li>.src,.feed>li>time{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);font-variant-numeric:tabular-nums}
+.feed>li>time{text-align:right}
+.feed.is-compact>li{grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;padding-block:.35rem}
+.feed.is-compact>li>a{grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Mode bar: a segmented filter row (tag or mode) with counts; scrolls sideways when it does not fit */
+.modebar{display:flex;overflow-x:auto;border:1px solid var(--bg2);scrollbar-width:thin;scrollbar-color:var(--bg2) transparent}
+.modebar>:is(button,a){flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:calc(var(--h-m) - 2px);padding:0 .9rem;background:none;border:0;border-right:1px solid var(--bg2);
+  color:var(--fg3);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;white-space:nowrap;cursor:pointer}
+.modebar>:is(button,a):last-child{border-right:0}
+.modebar>:is(button,a):hover{color:var(--fg0);text-decoration:none}
+.modebar>:is(button,a)>small{font-size:.66rem;color:var(--fg3);font-variant-numeric:tabular-nums}
+.modebar>:is(button,a):is([aria-pressed="true"],[aria-current="true"],[aria-current="page"]){background:var(--cyan-tint);color:var(--fg0);box-shadow:inset 0 -2px 0 var(--cyan)}
+.modebar>:is(button,a):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+
+/* Tier: --tier colours the bar of a tier card, hint card and timeline row (same names as .feat and .tile) */
+.tier-card,.hint-card,.timeline>li{--tier:var(--bg2)}
+.hint-card{--tier:var(--info)}
+:is(.tier-card,.hint-card,.timeline>li)[data-tier="green"]{--tier:var(--aqua)}
+:is(.tier-card,.hint-card,.timeline>li)[data-tier="yellow"]{--tier:var(--warn)}
+/* Emphasis, not a state: the card of the main thing on a page, or the main kind of a hint (e.g. Kintsugi's
+   pitch, progress and acquisition suggestions). The bar takes the primary fill, the text the text-safe yellow */
+:is(.tier-card,.hint-card)[data-tier="primary"]{--tier:var(--primary)}
+.hint-card[data-tier="primary"] .tier{color:var(--yellow)}
+:is(.tier-card,.hint-card,.timeline>li)[data-tier="red"]{--tier:var(--red)}
+:is(.tier-card,.hint-card,.timeline>li)[data-tier="blue"],:is(.tier-card,.hint-card,.timeline>li)[data-tier="cyan"]{--tier:var(--info)}
+/* Tier card: a card with a tier bar and no click behaviour (a status, not a link) */
+.tier-card{display:flex;flex-direction:column;gap:.3rem;padding:.8rem 1rem .9rem;background:var(--bg-panel);border-top:4px solid var(--tier);color:var(--fg2);font-size:.88rem;
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+.tier-card>h3,.tier-card>b{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
+.tier-card>small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--fg3)}
+/* Hint card: tier as icon shape + text + colour (never colour alone), source, expandable "why", actions.
+   Icon: red = triangle, yellow = diamond, blue = square, green = check */
+.hint-card{display:flex;flex-direction:column;gap:.35rem;padding:.6rem .8rem .7rem;background:var(--bg-panel);border-top:4px solid var(--tier);
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+.hint-card>header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.hint-card .tier{display:inline-flex;align-items:center;gap:.4rem;color:var(--tier)}
+.hint-card .tier::before{content:"";width:10px;height:10px;background:currentColor}
+.hint-card[data-tier="red"] .tier::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hint-card[data-tier="red"] .tier{color:var(--danger-text)}
+.hint-card[data-tier="yellow"] .tier::before{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.hint-card[data-tier="green"] .tier::before{clip-path:polygon(0 55%,20% 35%,40% 55%,85% 5%,100% 25%,40% 95%)}
+.hint-card>.title{color:var(--fg0);font-weight:600;font-size:.92rem;line-height:1.35}
+a.hint-card>.title:hover,.hint-card>a.title:hover{color:var(--link)}
+.hint-card>.due{font-family:var(--font-mono);font-size:.72rem;color:var(--fg2)}
+.hint-card>details>summary{cursor:pointer;width:max-content;max-width:100%;font-family:var(--font-mono);font-size:.72rem;color:var(--link)}
+.hint-card>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint-card>details>p{margin-top:.35rem;padding-left:.7rem;border-left:2px solid var(--bg2);font-size:.84rem;color:var(--fg2)}
+.hint-card>.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.15rem}
+/* Date tile: a date in a fixed column; day large, month and weekday small; a range may take a second line */
+.date-tile{display:grid;justify-items:center;align-content:center;width:3.6rem;flex:none;line-height:1.1;text-align:center;white-space:nowrap;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.date-tile>b{font-family:var(--font-heading);font-weight:700;font-size:1.5rem;letter-spacing:0;color:var(--fg0);font-variant-numeric:tabular-nums}
+/* Timeline: deadlines, a date column and a 4 px state bar; the state is also written out (.state) */
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.timeline>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;padding:.5rem .8rem .5rem 0;background:var(--bg-panel);border-left:4px solid var(--tier)}
+.timeline>li>.date-tile{width:4rem}
+.timeline>li>.what{display:flex;flex-direction:column;min-width:0;color:var(--fg1);font-size:.9rem;line-height:1.3}
+.timeline>li>.what>small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;color:var(--fg3)}
+.timeline>li>.state{font-family:var(--font-mono);font-style:normal;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.timeline>li[data-tier="red"]>.state{color:var(--danger)}
+.timeline>li[data-tier="yellow"]>.state{color:var(--warn)}
+
+/* Edit bar: the edit mode of a page (save, discard, history). Cyan, because editing is selection; .is-sticky sticks to the top, .is-fixed to the bottom edge */
+.editbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;background:var(--bg1);border-top:4px solid var(--cyan);padding:.5rem .8rem;
+  --cut:var(--cut-m);clip-path:var(--cut-shape)}
+/* Popovers hanging below the bar need the clip off: the cut corner is given up */
+.editbar.has-menu{clip-path:none}
+.editbar>.mode{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
+.editbar>.mode::before{content:"";width:10px;height:10px;background:var(--cyan)}
+.editbar>.mode small{font-family:var(--font-mono);font-size:.64rem;font-weight:400;letter-spacing:.1em;color:var(--fg3)}
+.editbar>.grow{flex:1}
+.editbar.is-sticky{position:sticky;top:var(--editbar-top,0);z-index:5}
+.editbar.is-fixed{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
+:root:has(.editbar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--bar-h,3.6rem) + var(--safe-bottom))}
+/* Share dialog: one row per subject (user or team) with a right select; a warning callout when credentials go along */
+.share{display:flex;flex-direction:column}
+.share>.row{display:grid;grid-template-columns:minmax(0,1fr) 10rem auto;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--bg1)}
+.share .subject{display:flex;align-items:center;gap:.6rem;min-width:0;color:var(--fg0);font-size:.92rem}
+.share .subject::before{content:"";flex:none;width:10px;height:10px;background:var(--fg3)}
+.share .subject[data-kind="team"]::before{background:var(--purple);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.share .subject>small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.share>.callout{margin:.8rem 0 0}
+/* The field takes its own line when the row is narrow (phone, small dialog) */
+.share>.add{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.share>.add>.input{flex:1 1 12rem;min-width:0}
+/* Login: card on a centred page; setup and second factor use the same card. .login-code is one input drawn as six digit boxes */
+.login-wrap{min-height:var(--login-min-h,100vh);display:grid;place-items:center;padding:2rem var(--gutter)}
+.login{--edge:var(--yellow);width:100%;max-width:24rem;display:flex;flex-direction:column;gap:1rem;padding:1.6rem 1.6rem 1.4rem;background:var(--bg-panel);border-top:4px solid var(--yellow);
+  clip-path:var(--cut-shape)}
+.login.is-wide{max-width:30rem}
+.login>.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-heading);font-weight:700;font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.login>.brand>:is(img,svg){width:30px;height:30px}
+.login>h1{font-family:var(--font-heading);font-weight:700;font-size:var(--title-m);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0);line-height:1.05}
+.login form{display:flex;flex-direction:column;gap:.8rem}
+.login label{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.login .btn{width:100%}
+.login .error{color:var(--danger);font-size:.85rem;border-left:3px solid var(--danger);padding-left:.6rem}
+.login>.links{display:flex;justify-content:space-between;gap:1rem;font-size:.78rem}
+.login-secret{padding:.6rem .8rem;background:var(--bg-hard);border:1px solid var(--bg1);color:var(--cyan);font-family:var(--font-mono);font-size:.8rem;letter-spacing:.12em;overflow-wrap:anywhere}
+.login-code{--cell:3rem;--gap:.5rem;--pitch:calc(var(--cell) + var(--gap));display:block;width:calc(6 * var(--pitch) - var(--gap));max-width:100%;height:3.4rem;border:0;border-radius:0;
+  padding:0 0 0 calc((var(--cell) - 1ch) / 2);color:var(--fg0);caret-color:var(--cyan);font-family:var(--font-mono);font-size:1.7rem;letter-spacing:calc(var(--pitch) - 1ch);font-variant-numeric:tabular-nums;
+  background:linear-gradient(90deg,var(--field) var(--cell),transparent 0) 0 0/var(--pitch) 100% repeat-x,linear-gradient(90deg,var(--bg2) var(--cell),transparent 0) 0 100%/var(--pitch) 2px repeat-x}
+.login-code:focus{outline:none;background:linear-gradient(90deg,var(--cyan-tint) var(--cell),transparent 0) 0 0/var(--pitch) 100% repeat-x,linear-gradient(90deg,var(--cyan) var(--cell),transparent 0) 0 100%/var(--pitch) 2px repeat-x}
+.login-code[aria-invalid="true"]{background:linear-gradient(90deg,var(--field) var(--cell),transparent 0) 0 0/var(--pitch) 100% repeat-x,linear-gradient(90deg,var(--danger) var(--cell),transparent 0) 0 100%/var(--pitch) 2px repeat-x}
+/* Contrast read-out (theme editor): sample, ratio and a badge; the badge carries a mark and text, so colour is never alone */
+.contrast{display:inline-flex;align-items:center;gap:.8rem;padding:.35rem .6rem .35rem .35rem;border:1px solid var(--bg2);background:var(--bg-panel)}
+.contrast>.sample{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid var(--bg2);font-family:var(--font-heading);font-weight:700;font-size:1.2rem}
+.contrast>.ratio{font-family:var(--font-mono);font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--fg0)}
+.contrast>.badge{--k:var(--fg3);display:inline-flex;align-items:center;gap:.3rem;padding:.1rem .45rem;border:1px solid var(--k);color:var(--k);font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.1em}
+.contrast>.badge::before{content:"✓";font-size:.75rem;line-height:1}
+.contrast[data-level="aaa"]>.badge{--k:var(--aqua);background:var(--k);color:var(--on-state)}
+.contrast[data-level="aa"]>.badge{--k:var(--aqua)}
+.contrast[data-level="fail"]>.badge{--k:var(--danger)}
+.contrast[data-level="fail"]>.badge::before{content:"✕"}

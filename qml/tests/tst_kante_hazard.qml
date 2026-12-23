@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteHazard: the march moves one track, not each stripe. Before, each stripe's x was a binding
@@ -21,14 +22,7 @@ TestCase {
     }
 
     function stripes(item) {
-        const found = []
-        for (const child of item.children) {
-            if (child.rotation === 45) {
-                found.push(child)
-            }
-            found.push(...stripes(child))
-        }
-        return found
+        return Parts.all(item, c => c.rotation === 45)
     }
 
     function test_marchKeepsStripesStill() {

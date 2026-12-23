@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteShapeCanvas.captionHalo: off by default; on, every caption is outlined in the theme's
@@ -39,18 +40,7 @@ TestCase {
     }
 
     function texts(item) {
-        const found = []
-        const walk = function (it) {
-            for (let i = 0; i < it.children.length; i++) {
-                const child = it.children[i]
-                if (child.lineHeightMode !== undefined) {
-                    found.push(child)
-                }
-                walk(child)
-            }
-        }
-        walk(item)
-        return found
+        return Parts.all(item, c => c.lineHeightMode !== undefined)
     }
 
     function make() {

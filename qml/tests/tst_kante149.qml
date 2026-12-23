@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.49, from Kontra's QA night (27.10.2026: keyboard only, 200 %, deuteranopia):
@@ -88,18 +89,6 @@ TestCase {
     Component { id: histComponent; KanteTimingHistogram { width: 500; height: 220 } }
     Component { id: laneComponent; KanteTabLane { width: 500; height: 200 } }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
-
     function cleanup() {
         KanteStyle.kind = KanteStyle.Kind.System
     }
@@ -176,10 +165,10 @@ TestCase {
         const s = createTemporaryObject(stepsComponent, tc.Window.contentItem, {
             model: ["Instrument", "Eingang", "Latenz", "Fertig"], current: 3, skipped: [2]
         })
-        const names = findAll(s, function (c) { return c.Accessible.name !== undefined && c.Accessible.name.indexOf("Latenz") >= 0 })
+        const names = Parts.all(s, function (c) { return c.Accessible.name !== undefined && c.Accessible.name.indexOf("Latenz") >= 0 })
         verify(names.length > 0)
         verify(names[0].Accessible.name.indexOf("skipped") > 0, names[0].Accessible.name)
-        const dash = findAll(s, function (c) { return c.text === "–" && c.visible })
+        const dash = Parts.all(s, function (c) { return c.text === "–" && c.visible })
         compare(dash.length, 1)
     }
 
@@ -187,7 +176,7 @@ TestCase {
         const h = createTemporaryObject(histComponent, tc.Window.contentItem, {
             counts: [1, 3, 7, 4], firstBinMs: -20, binMs: 10, axisTitle: "Notes"
         })
-        const t = findAll(h, function (c) { return c.objectName === "kanteAxisTitle" })
+        const t = Parts.all(h, function (c) { return c.objectName === "kanteAxisTitle" })
         compare(t.length, 1)
         verify(t[0].visible)
         compare(t[0].text, "Notes")
@@ -202,7 +191,7 @@ TestCase {
         lane.setNoteState(0, "wrong")
         lane.setNoteState(1, "hit")
         tryVerify(function () {
-            return findAll(lane, function (c) { return c.objectName === "kanteWrongFrame" && c.visible }).length === 1
+            return Parts.all(lane, function (c) { return c.objectName === "kanteWrongFrame" && c.visible }).length === 1
         })
     }
 }

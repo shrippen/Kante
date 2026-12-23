@@ -207,7 +207,7 @@ Landing pages link `shrippen.css`, which carries the variables. Values: [`tokens
 | Rule | Detail |
 |---|---|
 | Heights | `--h-s` 32, `--h-m` 40, `--h-l` 48 px for every control (buttons, fields, tabs, segments); below that only `--h-xs` 24 (chips, pills, stickers, inline buttons, toast actions; `--h-s` on touch) and `--h-mark` 20 (counters, hint counts, the help "?") |
-| Cut | `--chamfer` 16 px on surfaces, `--cut-m` 10 px on buttons, tiles, tabs, menus, `--cut-s` 6 px on small parts. A second cut bottom-left only on primary and danger buttons, the dialog and the install box. The shape is written once, as `--cut-shape` (and `--cut-shape-2` for two cuts) in `css/components.css`: a surface sets `--cut` to its depth and takes `clip-path:var(--cut-shape)`; `tools/check-clip.py` tests every surface |
+| Cut | `--chamfer` 16 px on surfaces, `--cut-m` 10 px on buttons, tiles, tabs, menus, `--cut-s` 6 px on small parts. A second cut bottom-left only on primary and danger buttons, the dialog and the install box. The shape is written once, as `--cut-shape` (and `--cut-shape-2` for two cuts) in `css/landing.css`: a surface sets `--cut` to its depth and takes `clip-path:var(--cut-shape)`; `tools/check-clip.py` tests every surface |
 | Holes | Fields are sunk into the surface and stay rectangular, with a 2 px bottom edge; on focus the edge turns cyan and the field gets `--cyan-tint` |
 | Bars | 4 px for state and tier on every surface and bar (edit bar, bulk bar), 2 px for lines, underlines and popups (menu, combo list, help), 1 px for borders |
 | Focus | Cyan, 2 px. Outside with a small gap, or inside on cut shapes (`clip-path` cuts an outer ring). Tiles and linked cards show four cyan brackets |
@@ -218,7 +218,7 @@ Landing pages link `shrippen.css`, which carries the variables. Values: [`tokens
 | One primary per view | At most one filled primary button per view or dialog. Actions repeated per list item (hint cards, rows) are outline or quiet buttons |
 | Buttons | `.btn-accent` (primary), `.btn-outline`, `.btn-danger`, `.btn-data` (cyan, mono), `.btn-quiet`; `.btn-primary` / `.btn-ghost` inside the yellow box; sizes `.btn-sm` / `.btn-lg`, `.btn-icon`, `.btn-group`, `.is-busy` |
 
-**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in one block at the end of `css/components.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`. Motion that loops forever changes only `transform` or `opacity`, which the compositor runs; a moving pattern is a wider copy on a pseudo-element, shifted (`tools/check-motion.py`). In QML it moves one item, not a binding per child.
+**Motion** is warm and mechanical, modelled on devices (keys, tubes, counters, tabs, lamps), never glitch. It lives in `css/motion.css` under `prefers-reduced-motion: no-preference`; entrances also need `html.motion`, which `shrippen.js` sets, so without the script nothing is hidden. Durations `--dur-fast` 120, `--dur` 200, `--dur-slow` 450 ms; easings `--ease-out`, `--ease-snap`. Motion that loops forever changes only `transform` or `opacity`, which the compositor runs; a moving pattern is a wider copy on a pseudo-element, shifted (`tools/check-motion.py`). In QML it moves one item, not a binding per child.
 
 | Idea | Where | How |
 |---|---|---|
@@ -477,7 +477,7 @@ Web: –. The talk button as a disc over one line of words (read to screen reade
 | `KanteSplitHandle` | – | Grip between panes: `orientation`, `value` (app stores it), `from`, `to`, `step`, `defaultValue` (double click, Delete), `inverted`, `moved(value)`; `collapsible`, `collapsed`, `collapseToggled` (double click, Enter, Space ask to fold). Arrows, Page keys, Home, End; `accessibleName` |
 | `KanteEdgeGrip` | – | Strip for a folded column: `iconSource`, `title` along the `edge`, `expanded`, `toggled()`, `expandText`, `collapseText` |
 | `KanteScrollArea` | – | Vertical scrolling of its children, with a bar while content is higher (`scrollable`, `barWidth`); wheel step `wheelLines` x `lineHeight`; Page keys, Home, End; `contentY`, `scrollBy()`, `scrollTo(y, immediate)`, `scrollToTop()`, `scrollToEnd()`. Inner scrollers keep their wheel; a modifier-wheel passes to the parent. No touch flick, no horizontal. Content that shrinks with width takes it from `width - barWidth` |
-| `KanteScrollBar` | – | The bar of scroll area and list view; with `sideways: flickable` it lies flat and scrolls that sideways (heat grid, song map) |
+| `KanteScrollBar` | – | The bar of scroll area and list view: `viewLength`, `contentLength`, `position`, `pageStep`; reports `dragTo`, `page`, `grabbed`, the owner moves. With `sideways: flickable` it lies flat and scrolls that sideways (heat grid, song map) |
 | `KanteListView` | – | `ListView` with `KanteScrollBar` at its edge; delegates, sections, headers use `width: ListView.view.rowWidth`; `scrollable`, `barWidth`, `barTop` (room above the bar). Rows that get lower when narrower take `width - barWidth` instead, else the bar comes and goes without end. Drop an attached `ScrollBar.vertical` |
 | `KantePullToRefresh` | – | Pull to refresh for a `Kirigami.Page` with a `ScrollView`: `flickable`, `busy`, `refreshRequested` |
 | `KanteBento` | – | Start page grid: children with a `key` are tiles (`columnSpan`, `rowSpan`, `shown`), placed in `order`; `columns` (2, 4 when wide), `spacing`, `minCellHeight`, `maxCellHeight`, `fillHeight`, `cellWidth`, `cellHeight`, `rows`, `shownKeys`, `sizeOf(key)`. `arrangeable`: press-hold drag or Ctrl+arrow, `arranged(order)` asks the app to store it; `picking`: tap to pick (`pickedKey`), tap to place; `moveTile(key, steps)`, `cancelArranging()`, `liftedKey` |
@@ -611,6 +611,8 @@ Every chart needs an axis or a legend, and in a popup a value on hover.
 | `KanteAxisMath` | – | Round steps, decimals, ends and ticks of axes, for the charts and scale bar; `KanteStyle.niceStep` hands its step on |
 | `KanteTimeMath` | – | Time texts of the bar chart, week timeline, transport bar and track timeline: h:mm, m:ss, tenths, ruler marks |
 | `KanteHeatPlan` | – | Draws the cells of `KanteHeatGrid` |
+| `KanteHeatCells` | – | What a cell of `KanteHeatGrid` holds, says and looks like: value, level, texts, names, legend, colours. Not for apps |
+| `KanteHeatPlaces` | – | Sizes and places of the cells of `KanteHeatGrid`, and where the focus goes. Not for apps |
 
 ##### KanteScatterChart
 
@@ -691,6 +693,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | `KanteKeyboard` | – | Piano keys `low`..`high`: `noteNames`, `middleCOctave`, `keyNames` CKeys / WhiteKeys / None, `markers` [{midi, role, label, cents}] (roles as fretboard, or note states); `interactive`: arrows, Home / End, Enter or click → `activated(midi)` (`focusKey`); `roleNames`, `markerText` |
 | `KanteNoteState` | – | State, cents and technique result per note, shared by the four views: `setNoteState()`, `setTechniqueResult()`, `resetStates()`, `revision`, `stateCounts`, `techniqueCounts`, `shownState(i, revision)`, `shownTechniqueResult()`, `techniqueSummary()`, `centsSuffix()`, for the lanes `firstAtOrAfter()`, `summary()`, `drawnNotes`; an app uses the views' functions |
 | `KanteLaneNote` | – | A note of the two lanes: its changed state, and whether its mark still moves |
+| `KanteTextFieldWithPopup` | – | A `KanteTextField` with a popup, for the date, time and search field: button inside it, Escape; the popup's place for date and time. Not for apps |
 | `KanteNoteWords` | – | Words of the views; set through `KanteStyle` |
 | `KanteBarTimes` | – | Bar start, number, part in effect, for lanes and staffs |
 | `KanteStaffFrame` | – | Room, line layouts, transitions, loop split and time lookups shared by the staffs |
@@ -915,7 +918,7 @@ The noble variant, opt-in via `<html data-kante="gold">`, **only for Kintsugi** 
 | Motion | 120 / 200 / 450 ms, snap with overshoot | 160 / 280 / 700 ms, glide without overshoot |
 | Ground | plain | crackle ground behind the page (gold at 5 %, drifting 160 s; still without motion) |
 
-All text colours reach 4.5:1 on ground, cards and fields (ash `#a39885` 5.7:1 on `--bg1`, cinnabar as text `--red-text` 6.3:1). Gold is precious: up to 10 % of a view and one gold fill per view (the primary action); gold is line and type, not surface. Spectral (SIL OFL) comes with `fonts.css` as woff2 (Latin subset). Tokens in `tokens/variables.css` (`:root[data-kante="gold"]`) and `palette.json` (`gold`), the details in the "Kante Gold" block of `css/components.css`. No QML yet: Kintsugi is web only; `KanteStyle.Kind.Gold` comes with the first app that needs it.
+All text colours reach 4.5:1 on ground, cards and fields (ash `#a39885` 5.7:1 on `--bg1`, cinnabar as text `--red-text` 6.3:1). Gold is precious: up to 10 % of a view and one gold fill per view (the primary action); gold is line and type, not surface. Spectral (SIL OFL) comes with `fonts.css` as woff2 (Latin subset). Tokens in `tokens/variables.css` (`:root[data-kante="gold"]`) and `palette.json` (`gold`), the details in `css/kante-gold.css`. No QML yet: Kintsugi is web only; `KanteStyle.Kind.Gold` comes with the first app that needs it.
 
 ### Kante Light
 
@@ -929,7 +932,7 @@ The quieter variant for apps that should sit next to Breeze / Kirigami apps and 
 | Other headings (`KanteHeading` without `pageTitle`) | The Kante layouts an app offers (tiles, time lines) |
 
 - Qt: `KanteStyle.kind = KanteStyle.Kind.KanteLight`. `KanteStyle.active` is true for Kante and Kante Light (shapes, type, layouts); `KanteStyle.themed` only for Kante (palette, control skins). Views branch on `active` for layout and read colors from the roles, which stay the theme's in Kante Light. Control wrappers and skins only draw in `themed`.
-- Web: `<html data-kante="light">` with the regular stylesheet. Colours in `tokens/palette.json` (`kanteLight`), written into `tokens/variables.css` (Breeze light, and dark under `prefers-color-scheme: dark`), shape and type rules in the "Kante Light" block of `css/components.css`. App CSS uses the roles (`--primary`, `--on-primary`, `--hl`, `--bg-panel`, …), never `--yellow` for "active".
+- Web: `<html data-kante="light">` with the regular stylesheet. Colours in `tokens/palette.json` (`kanteLight`), written into `tokens/variables.css` (Breeze light, and dark under `prefers-color-scheme: dark`), shape and type rules in `css/kante-light.css`. App CSS uses the roles (`--primary`, `--on-primary`, `--hl`, `--bg-panel`, …), never `--yellow` for "active".
 - Kante Light's colors stand in `palette.json` (`kanteLight`, light and dark), like the other themes; the platform owns them, they follow Breeze.
 
 ### Web ↔ app

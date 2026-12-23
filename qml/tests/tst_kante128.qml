@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import Kante
 import "DrawnLines.js" as Drawn
+import "Parts.js" as Parts
 
 /**
  * Kante 1.28, wishes from Kontra (2): disabled segments in KanteSegmented, KanteInfoTip,
@@ -35,21 +36,8 @@ TestCase {
 
     // The delegates of the segments, left to right.
     function segmentsOf(s) {
-        var row = findChild(s, function (x) { return x instanceof Row })
+        var row = Parts.first(s, function (x) { return x instanceof Row })
         return row.children.filter(function (x) { return x.off !== undefined })
-    }
-    function findChild(item, pred) {
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) {
-                return c
-            }
-            var d = findChild(c, pred)
-            if (d) {
-                return d
-            }
-        }
-        return null
     }
 
     function test_segmentDisabledSkippedByKeys() {
@@ -91,11 +79,11 @@ TestCase {
         verify(!segs[3].off)
         compare(String(segs[2].ink), String(KanteStyle.disabledTextColor))
         // Not colour alone: a line through the label.
-        var strike = findChild(segs[1], function (x) { return x instanceof Rectangle && x.visible && x.height <= Math.max(1, KanteStyle.unit(1.5)) })
+        var strike = Parts.first(segs[1], function (x) { return x instanceof Rectangle && x.visible && x.height <= Math.max(1, KanteStyle.unit(1.5)) })
         verify(strike !== null)
-        verify(findChild(segs[3], function (x) { return x instanceof Rectangle && x.visible && x.height <= Math.max(1, KanteStyle.unit(1.5)) }) === null)
+        verify(Parts.first(segs[3], function (x) { return x instanceof Rectangle && x.visible && x.height <= Math.max(1, KanteStyle.unit(1.5)) }) === null)
         // The accessible part is disabled (screen readers hear "unavailable"), the hover stays.
-        var a = findChild(segs[1], function (x) { return x.Accessible.role === Accessible.RadioButton })
+        var a = Parts.first(segs[1], function (x) { return x.Accessible.role === Accessible.RadioButton })
         verify(a !== null)
         verify(!a.enabled)
         compare(a.Accessible.name, "Mikrofon")
@@ -111,7 +99,7 @@ TestCase {
         // The app's own opacity stays its own; the parts are dimmed.
         var s = createTemporaryObject(segComponent, stage(), { disabledIndexes: [], opacity: 0.8 })
         var spy = createTemporaryObject(spyComponent, tc, { target: s, signalName: "activated" })
-        var row = findChild(s, function (x) { return x instanceof Row })
+        var row = Parts.first(s, function (x) { return x instanceof Row })
         compare(row.opacity, 1)
         s.enabled = false
         compare(row.opacity, 0.5)
@@ -300,7 +288,7 @@ TestCase {
             KanteStyle.kind = kinds[k]
             var s = createTemporaryObject(staffComponent, stage(), { notes: notes8().slice(0, 8), bars: bars })
             waitForRendering(s)
-            var label = findChild(s, function (x) { return x.text === "1." && x.visible })
+            var label = Parts.first(s, function (x) { return x.text === "1." && x.visible })
             verify(label !== null, "the number is drawn")
         }
     }
@@ -313,15 +301,7 @@ TestCase {
     readonly property var unrolled: [{ time: 0, number: 5 }, { time: 2, number: 6 }, { time: 4, number: 5 }, { time: 6, number: "6" }]
 
     function texts(item, pred) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (c.text !== undefined && c.visible && pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(texts(c, pred))
-        }
-        return out
+        return Parts.all(item, c => c.text !== undefined && c.visible && pred(c))
     }
 
     function test_barNumbersTabStaff() {

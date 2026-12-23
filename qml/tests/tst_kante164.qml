@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.64, from the reviews of 1.63 and Mitori's technique map and exam mode:
@@ -68,24 +69,10 @@ TestCase {
         }
     }
     function focused(g, r, c) {
-        return g.currentRow === r && g.currentColumn === c && named(g, "kanteHeatCell")[0].activeFocus
+        return g.currentRow === r && g.currentColumn === c && Parts.named(g, "kanteHeatCell")[0].activeFocus
     }
     function focusedCell(g) {
-        return named(g, "kanteHeatCell").filter(c => c.activeFocus)[0] || null
-    }
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
-    function named(item, name) {
-        return findAll(item, c => c.objectName === name)
+        return Parts.named(g, "kanteHeatCell").filter(c => c.activeFocus)[0] || null
     }
 
     // 1. All cells turn into gaps while one holds the focus (Mitori: another group with no
@@ -186,7 +173,7 @@ TestCase {
         const g = o.grid
         waitForRendering(o)
         verify(g.scrolling)
-        const view = named(g, "kanteHeatView")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
         wideCells = g.cells
         o.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
@@ -284,8 +271,8 @@ TestCase {
             verify(onGround >= 1.35, tag + " frame on the ground " + onGround)
             verify(onZero >= 1.25, tag + " frame on level 0 " + onZero)
             // The legend key of level 0 has the same frame.
-            const keys = named(g, "kanteHeatLegendKeys")[0]
-            const key = findAll(keys, c => c.objectName === "kanteLegendKey")[0]
+            const keys = Parts.named(g, "kanteHeatLegendKeys")[0]
+            const key = Parts.all(keys, c => c.objectName === "kanteLegendKey")[0]
             compare(String(key.border.color), String(KanteStyle.frameColor))
         }
     }
@@ -304,7 +291,7 @@ TestCase {
     function test_rowLabelFont() {
         const g = makeChain().grid
         g.rowLabels = ["Shiho-nage omote und ura", "B", "C", "D"]
-        const label = named(g, "kanteHeatRowLabel")[0]
+        const label = Parts.named(g, "kanteHeatRowLabel")[0]
         compare(label.font.family, g.labelFont.family, "default: the label font")
         compare(label.font.pointSize, g.labelFont.pointSize)
         const mono = g.naturalLabelWidth
@@ -370,7 +357,7 @@ TestCase {
         const l = cellBox(g, 0, 10)
         verify(l.mapToItem(g, l.width, 0).x <= g.width + 0.5)
         verify(cellBox(g, 0, 0).mapToItem(g, 0, 0).x >= g.labelWidth)
-        compare(named(g, "kanteHeatRowLabel")[0].height, cellBox(g, 0, 0).height)
+        compare(Parts.named(g, "kanteHeatRowLabel")[0].height, cellBox(g, 0, 0).height)
         // Without fillWidth the cells keep cellSize.
         g.fillWidth = false
         compare(cellBox(g, 0, 0).height, g.cellSize)
@@ -399,25 +386,25 @@ TestCase {
         compare(c.scaleMax, 4)
         compare(c.scaleSpan, 3)
         // The axis starts at the floor: 1 … 4, a grid line per step.
-        const axisTexts = findAll(c, t => t.text !== undefined && t.font !== undefined && t.x < c.padLeft && t.visible && t.objectName !== "kanteAxisTitle").map(t => t.text)
+        const axisTexts = Parts.all(c, t => t.text !== undefined && t.font !== undefined && t.x < c.padLeft && t.visible && t.objectName !== "kanteAxisTitle").map(t => t.text)
         verify(axisTexts.indexOf("1") >= 0, "floor on the axis: " + axisTexts)
         verify(axisTexts.indexOf("4") >= 0, "top on the axis: " + axisTexts)
         verify(axisTexts.indexOf("0") < 0, "no 0 below the floor: " + axisTexts)
         // Bar heights from the floor.
-        const bars = named(c, "kanteBar")
+        const bars = Parts.named(c, "kanteBar")
         compare(bars.length, 4)
         tryCompare(bars[2], "height", c.plotHeight, 2000, "4 reaches the top")
         tryCompare(bars[1], "height", c.plotHeight / 2, 2000, "2.5 halfway")
         tryCompare(bars[0], "height", 4, 2000, "the floor value keeps the least height")
         // The read-out says the real value, also of the bar on the floor.
         c.hoverIndex = 0
-        const texts = findAll(c, t => t.text !== undefined && t.visible && String(t.text) === "1")
+        const texts = Parts.all(c, t => t.text !== undefined && t.visible && String(t.text) === "1")
         verify(texts.length >= 2, "1 on the axis and in the read-out")
         compare(c.partAt(0, c.plotHeight - 2), 0, "the least height takes the pointer")
         compare(c.partAt(0, c.plotHeight - 6), -1, "above it nothing")
         compare(c.barAt(c.padLeft + c.columnWidth * 0.5), 0)
         // A goal below the floor is not drawn; on the scale it is.
-        const goal = named(c, "kanteGoal")[0]
+        const goal = Parts.named(c, "kanteGoal")[0]
         c.goal = 0.5
         verify(!goal.visible, "goal below the floor hidden")
         c.goal = 2.5
@@ -442,7 +429,7 @@ TestCase {
         // Stacked: the floor cuts the bottom part; the stack's top stands at its total.
         c.values = [[1.5, 1], [0.5, 2]]
         waitForRendering(c)
-        const bars = named(c, "kanteBar")
+        const bars = Parts.named(c, "kanteBar")
         tryCompare(bars[0], "height", c.heightOf(2.5), 2000)
         tryCompare(bars[1], "height", c.heightOf(2.5), 2000)
         verify(bars[1].clip)
@@ -467,7 +454,7 @@ TestCase {
         c.maxValue = 0
         c.values = [5, -50]
         waitForRendering(c)
-        const label = findAll(c, t => t.text !== undefined && t.font !== undefined && t.visible && String(t.text) === c.format(-100))
+        const label = Parts.all(c, t => t.text !== undefined && t.font !== undefined && t.visible && String(t.text) === c.format(-100))
         verify(label.length > 0, "the floor on the axis")
         verify(label[0].x >= 0, "inside the chart: " + label[0].x)
     }

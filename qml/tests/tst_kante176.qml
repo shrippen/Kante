@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.76: KanteSongMap. Heights follow the values, a bar without data is no zero, a drag
@@ -38,22 +39,11 @@ TestCase {
         waitForRendering(m)
         return m
     }
-    function findAll(item, name) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (c.objectName === name) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, name))
-        }
-        return out
-    }
     function bars(m) {
-        return findAll(m, "kanteSongMapBar").sort((a, b) => a.index - b.index)
+        return Parts.named(m, "kanteSongMapBar").sort((a, b) => a.index - b.index)
     }
     function fillOf(bar) {
-        return findAll(bar, "kanteSongMapFill")[0]
+        return Parts.named(bar, "kanteSongMapFill")[0]
     }
 
     function test_heights_follow_the_values() {
