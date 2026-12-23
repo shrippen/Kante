@@ -76,6 +76,7 @@ KanteKeycap 1.0 KanteKeycap.qml
 KanteKpi 1.0 KanteKpi.qml
 KanteLabel 1.0 KanteLabel.qml
 KanteLamp 1.0 KanteLamp.qml
+KanteLaneNote 1.0 KanteLaneNote.qml
 KanteLegend 1.0 KanteLegend.qml
 KanteLevelDots 1.0 KanteLevelDots.qml
 KanteLevelMeter 1.0 KanteLevelMeter.qml

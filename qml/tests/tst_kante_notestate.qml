@@ -87,6 +87,29 @@ TestCase {
         }
     }
 
+    // The exact words of the lanes: the part, the next note, the states in legend order,
+    // the techniques (tab lane only).
+    function test_laneSummaryWords() {
+        const list = notes(8)
+        list[0].state = "late"
+        list[1].state = "hit"
+        list[2].techniqueResult = "played"
+        const bars = [{ time: 0, section: "Intro" }]
+        const lanes = [createTemporaryObject(tabLane, tc, { notes: list, bars: bars, position: 1.4 }),
+                       createTemporaryObject(keyLane, tc, { notes: list, bars: bars, position: 1.4 })]
+        const next = ["G 3", lanes[1].nameOf(43)]
+        const techniques = [KanteStyle.techniqueCountsText({ played: 1 }), ""]
+        for (let i = 0; i < lanes.length; i++) {
+            const words = [KanteStyle.partText.arg("Intro"), KanteStyle.noteStateName("pending") + ": " + next[i],
+                           KanteStyle.noteStateName("hit") + " 1", KanteStyle.noteStateName("late") + " 1", techniques[i]]
+            compare(lanes[i].nextIndex, 3)
+            compare(lanes[i].Accessible.description, words.filter(w => w !== "").join(", "))
+            lanes[i].position = 99
+            compare(lanes[i].nextIndex, -1)
+            verify(lanes[i].Accessible.description.indexOf(KanteStyle.noteStateName("pending")) < 0, lanes[i].Accessible.description)
+        }
+    }
+
     function test_techniqueResult() {
         for (const v of [createTemporaryObject(bass, tc, { notes: notes(8) }),
                          createTemporaryObject(tab, tc, { notes: notes(8) }),
