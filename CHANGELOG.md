@@ -5,9 +5,11 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
-## [Unreleased]
+## [1.87.0] — 2026-12-23
 
 ### English
+
+Kante shows foreign text as text: charts, messages and components no longer read markup in it or load an address from it. Take this version soon if your page or app shows names, titles or messages of others.
 
 #### New
 - `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
@@ -27,19 +29,26 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - A tile dropped into place (`Kante.settle`) glides there in Kante Gold; it went past its place, as everywhere else, though Gold has no overshoot.
 - `KantePalette.version` and the head of `knust-palette.css` name the release; they said 1.15.0 since October. `palette.json` has no `meta.version` any more, and Gold's durations there are numbers in ms, like the others.
 - A warning in the line under a board card's name (`.board-meta .is-warn`) has the warning colour; it was as grey as the text beside it.
-- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
+- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by a row per name. QML only.
 - An explanation behind a "?" (`details.help`) stays inside the window; on a phone it stuck out on the right. Needs `shrippen.js`.
 
 #### Note
+- `css/components.css` is gone, split into thirteen sheets. Who copies it takes the built `docs/v1/shrippen.css` (with variables and `base.css`) or joins the sheets in the order of `SHEETS` in `tools/build-files.sh`. Who read `meta.version` from `palette.json` takes `KantePalette.version` or the first release in `CHANGELOG.md`. The colour of the version badge there (`badges.version`) is cream now, not yellow.
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
 - A `QQC2` button, switch, check box or text field of the app's own still guesses the format: put a `KantePlatformText { owner: … }` into it if it shows text from outside, or an image tag can crash the app. In a list box it goes into the row (`delegate`), or take `KanteComboBox`. The styles Basic, Fusion and Material are checked, the desktop's (Breeze) is not.
+- The template for landing pages allows scripts only from the page's own site and the visitor counter. A page that takes the line over moves scripts written into it to a file.
+
+![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
+![A timing histogram in dark Kante: the names Mean +12 ms and Target +10…+30 ms stand in two rows above the bars, over their dashed lines](https://shrippen.github.io/Kante/shots/release-1.87-histogram.png)
 
 ### Deutsch
 
+Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen darin keine Auszeichnung mehr und laden keine Adresse daraus. Diese Version bald übernehmen, wenn eine Seite oder App Namen, Titel oder Nachrichten anderer zeigt.
+
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
-- `KanteTunerGauge.centsEnd` (nur lesbar): das rechte Ende des Cent-Texts auf seiner mittleren Höhe, damit eine App in jeder Größe ein „?“ daneben setzen kann. Beim Stimmen bleibt er seitlich stehen. Nur QML.
+- `KanteTunerGauge.centsEnd` (nur lesbar): das rechte Ende des Cent-Texts auf seiner mittleren Höhe, damit eine App in jeder Größe ein „?“ daneben setzen kann. Seine seitliche Lage bleibt beim Stimmen gleich. Nur QML.
 
 #### Verbessert
 - Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. `KanteTransportBar` schrieb immer ein Komma, `KanteTrackTimeline` immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein.
@@ -55,13 +64,18 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 - Eine abgelegte Kachel (`Kante.settle`) gleitet in Kante Gold an ihren Platz; sie schoss wie überall sonst darüber hinaus, obwohl Gold kein Überschwingen hat.
 - `KantePalette.version` und der Kopf von `knust-palette.css` nennen das Release; dort stand seit Oktober 1.15.0. `palette.json` hat kein `meta.version` mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.
 - Eine Warnung in der Zeile unter dem Namen einer Board-Karte (`.board-meta .is-warn`) hat die Warnfarbe; sie war so grau wie der Text daneben.
-- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
+- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um eine Zeile je Name niedriger. Nur QML.
 - Eine Erklärung hinter „?“ (`details.help`) bleibt im Fenster; am Handy ragte sie rechts hinaus. Braucht `shrippen.js`.
 
 #### Hinweis
+- `css/components.css` gibt es nicht mehr, sie ist in dreizehn Stylesheets geteilt. Wer sie kopiert, nimmt das gebaute `docs/v1/shrippen.css` (mit Variablen und `base.css`) oder fügt die Stylesheets in der Reihenfolge von `SHEETS` in `tools/build-files.sh` zusammen. Wer `meta.version` aus `palette.json` las, nimmt `KantePalette.version` oder das erste Release in `CHANGELOG.md`. Die Farbe der Versionsplakette dort (`badges.version`) ist jetzt Creme statt Gelb.
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
 - Ein eigener `QQC2`-Knopf, -Schalter oder ein eigenes Kontroll- oder Textfeld der App rät das Format weiter: `KantePlatformText { owner: … }` hineinsetzen, wenn es Text von außen zeigt, sonst kann ein Bild-Element die App abstürzen lassen. Bei einer Auswahlliste gehört es in die Zeile (`delegate`), oder `KanteComboBox` nehmen. Geprüft sind die Stile Basic, Fusion und Material, der des Desktops (Breeze) nicht.
+- Die Vorlage für Landing Pages erlaubt Skripte nur von der eigenen Seite und dem Besucherzähler. Eine Seite, die die Zeile übernimmt, legt hineingeschriebene Skripte in eine Datei.
+
+![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
+![A timing histogram in dark Kante: the names Mean +12 ms and Target +10…+30 ms stand in two rows above the bars, over their dashed lines](https://shrippen.github.io/Kante/shots/release-1.87-histogram.png)
 
 ## [1.86.0] — 2026-12-23
 
