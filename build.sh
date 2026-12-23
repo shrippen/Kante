@@ -29,15 +29,18 @@
 #      (tools/check-behaviour.py)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
+#
+# Without $KANTE_PY's Playwright, or without php, the last line names what did not run.
 set -euo pipefail
 cd "$(dirname "$0")"
+missing=()
 tools/build-files.sh
 python3 tools/check-tokens.py
 python3 tools/check-motion.py
 python3 tools/check-changes.py
 pipx run tools/structure-check.py
 kimai/knust/bin/check-palette.sh
-if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else echo "Knust test skipped (no php)"; fi
+if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else missing+=("Knust test (no php)"); fi
 tools/check-qml.sh
 kimai/kit/bin/lint.sh
 tools/knust-zip.test.sh
@@ -53,10 +56,11 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/check-transitions.py
   "$KANTE_PY" tools/check-behaviour.py
 else
-  echo "specimen, clip, overhang, narrow page, script speed, transition and behaviour checks skipped (no Playwright in \$KANTE_PY)"
+  missing+=("specimen, clip, overhang, narrow page, script speed, transition and behaviour checks (no Playwright in \$KANTE_PY)")
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py
 else
-  echo "busy focus check skipped (no Playwright or Pillow in \$KANTE_PY)"
+  missing+=("busy focus check (no Playwright or Pillow in \$KANTE_PY)")
 fi
+for check in "${missing[@]}"; do echo "NOT CHECKED: $check"; done
