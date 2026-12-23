@@ -27,26 +27,7 @@
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT=docs/v1
-mkdir -p "$OUT"
-python3 tools/build-variables.py
-python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
-cat js/shrippen.js js/shrippen-motion.js > "$OUT/shrippen.js"
-# Vector maps: kante-map.js and the map libraries it loads on first use (map/)
-cp js/kante-map.js "$OUT/kante-map.js"
-# Wall display transitions (Kante.wall)
-cp js/kante-wall.js "$OUT/kante-wall.js"
-mkdir -p "$OUT/map"
-cp js/map/* "$OUT/map/"
-# Offline fonts: fonts.css plus the font files next to it (opt-in, apps that must work without Google Fonts)
-mkdir -p "$OUT/fonts"
-cp fonts/*.ttf fonts/*.woff2 fonts/OFL.txt "$OUT/fonts/"
-cp css/fonts.css "$OUT/fonts.css"
-echo "built $OUT/shrippen.css ($(wc -c < "$OUT/shrippen.css") bytes), shrippen.js"
-python3 tools/build-qml.py
-tools/build-shaders.sh
-python3 tools/build-knust.py
-cp "$OUT/knust-palette.css" kimai/knust/Resources/public/css/knust-palette.css
+tools/build-files.sh
 python3 tools/check-tokens.py
 python3 tools/check-motion.py
 python3 tools/check-changes.py
@@ -54,7 +35,6 @@ pipx run tools/structure-check.py
 kimai/knust/bin/check-palette.sh
 if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else echo "Knust test skipped (no php)"; fi
 tools/check-qml.sh
-kimai/kit/bin/build-assets.sh >/dev/null
 kimai/kit/bin/lint.sh
 tools/knust-zip.test.sh
 python3 .design-sync/make-bundle.py
