@@ -15,8 +15,10 @@ import "."
  *
  * A contentItem of the app's own keeps its text and a format it names. One that shows `text`
  * when it is built and leaves the format to a guess counts as the style's.
- * Not covered: a style that builds its label only after the text is set, or whose label is a
- * bare Text that starts empty (none of Qt's Basic, Fusion and Material does).
+ * Not covered:
+ *   - A style that builds its label only after the text is set (Basic, Fusion and Material do not).
+ *   - A button whose contentItem the app exchanges at run time for an IconLabel showing `text`,
+ *     and whose text gets its first "<" after that: the new label has it before the guard.
  */
 QtObject {
     id: guard
@@ -27,6 +29,8 @@ QtObject {
     readonly property Item _content: owner.contentItem ?? null
     // The style's own label of a button: told by its text, before the guard changes that.
     property IconLabel _iconLabel: null
+    // The label of a switch or check box: a bare Text in some styles, plain from the first "<" on.
+    property Text _textLabel: null
     // Stays set: the label follows the guard from then on.
     property bool _marked: false
 
@@ -43,11 +47,17 @@ QtObject {
         _find()
         _mark()
     }
-    on_ContentChanged: _find()
+    on_ContentChanged: {
+        _find()
+        _mark()
+    }
     onTextChanged: _mark()
 
     function _mark() {
         _marked = _marked || KanteStyle.platformText(text) !== text
+        if (_marked && _textLabel !== null && _textLabel.textFormat === Text.AutoText) {
+            _textLabel.textFormat = Text.PlainText
+        }
     }
 
     function _find() {
@@ -56,6 +66,7 @@ QtObject {
         }
         const button = _content instanceof IconLabel
         _iconLabel = button && _content.text === text ? _content : null
+        _textLabel = _content instanceof Text && _content.text === text ? _content : null
         if (!button) {
             _makePlain(owner)
         }

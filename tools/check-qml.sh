@@ -19,6 +19,12 @@ export TZ="${TZ:-Europe/Berlin}"
 QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml -input qml/tests 2>&1 \
     | grep -E "^(FAIL|PASS|Totals|QWARN|QDEBUG)|qml:|Error" | grep -vE "^PASS" || true
 QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml -input qml/tests >/dev/null 2>&1
+# What a style draws of a text differs by style: this test runs in each.
+for style in Basic Fusion Material; do
+    echo "Style $style:"
+    QT_QUICK_CONTROLS_STYLE=$style QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml \
+        -input qml/tests/tst_kante_plaintext.qml 2>&1 | grep -E "^(FAIL|Totals)|^ "
+done
 # The German words: their own run, as the translation holds for a whole process.
 QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$RUNNER" -import qml -input qml/tests-de \
     -translation qml/Kante/i18n/kante_de.qm 2>&1 | grep -E "^(FAIL|Totals)|^ "
