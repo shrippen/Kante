@@ -16,9 +16,9 @@ Gruvbox-inspired, warm, dark-first.
 
 | Token | Hex | Role |
 |---|---|---|
-| `bg-hard` | `#1d2021` | Deepest background (hero, code blocks) |
-| `bg0` | `#282828` | Page / widget background |
-| `bg1` | `#3c3836` | Cards, elevated surfaces |
+| `bg-hard` | `#1d2021` | Code blocks |
+| `bg0` | `#282828` | Widget and app background; pages use `bg-void` |
+| `bg1` | `#3c3836` | Hairlines, elevated surfaces; cards on pages use `bg-panel` |
 | `bg2` | `#504945` | Borders, dividers, subtle outlines |
 | `fg0` | `#fbf1c7` | Primary heading text (sparingly) |
 | `fg1` | `#ebdbb2` | Body text |
@@ -91,14 +91,14 @@ Landing pages, README badges, social-preview images, and documentation use the f
 
 | Context | Stack | Weight | Size guidance |
 |---|---|---|---|
-| Landing hero heading | `'Rajdhani', var(--font-sans)` | 700 | `clamp(2.2rem, 5vw, 3.4rem)` |
-| Section headings (h2, h3) | `'Rajdhani', var(--font-sans)` | 600 | `1.3rem` / `1rem` |
-| Feature card headings | `'Rajdhani', var(--font-sans)` | 600 | `1rem` |
+| Landing hero heading | `'Rajdhani', var(--font-sans)` | 700 | `--title-size`, by default `clamp(4.2rem, 16.4vw, 13.1rem)` |
+| Section headings (h2) | `'Rajdhani', var(--font-sans)` | 700 | `1.6rem` |
+| Feature card headings | `'Rajdhani', var(--font-sans)` | 700 | `1.75rem` |
 | Body | System sans (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif`) | 400 | `1rem` / `16px`, line-height `1.6` |
 | Code / commands | `'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace` | 400 | `0.85rem` |
 | Plasma widget | `Kirigami.Theme.defaultFont` | — | Let Plasma decide |
 
-[Rajdhani](https://fonts.google.com/specimen/Rajdhani) is the shared heading typeface — squared, condensed, slightly futuristic. It loads via Google Fonts (`wght@600;700`) on landing pages. Body text stays on the system sans stack for readability and zero FOUT. Plasma widgets ignore Rajdhani entirely and use `Kirigami.Theme.defaultFont`.
+[Rajdhani](https://fonts.google.com/specimen/Rajdhani) is the shared heading typeface — squared, condensed, slightly futuristic. It loads via Google Fonts (`wght@500;600;700`) on landing pages. Body text stays on the system sans stack for readability and zero FOUT. Plasma widgets ignore Rajdhani entirely and use `Kirigami.Theme.defaultFont`.
 
 ---
 
@@ -131,28 +131,21 @@ Every project landing page follows the same vertical rhythm:
 
 ```
 ┌──────────────────────────────┐
-│         Icon (88px)          │
-│        Project Name          │
-│     One-line tagline         │
-│   [version] [tech] [license] │
-│                              │
-│  ┌────────────────────────┐  │
-│  │  Install one-liner     │  │
-│  │  [copy] [download]     │  │
-│  └────────────────────────┘  │
-│   [Primary CTA] [GitHub]     │
-├──────────────────────────────┤
-│       Screenshot / demo      │
-├──────────────────────────────┤
-│   Feature grid (2–3 cols)    │
+│ Nav                  EN | DE │
+├──────────────┬───────────────┤
+│ Project name │ Install box   │
+│ Tagline      │ (yellow)      │
+│              │ Screenshot    │
+├──────────────┴───────────────┤
+│   Feature grid (1–3 cols)    │
 ├──────────────────────────────┤
 │   Prerequisites / How it     │
 │   works (prose list)         │
 ├──────────────────────────────┤
 │   Changelog (#changes, 1.17) │
 ├──────────────────────────────┤
-│         Footer               │
-│  license · author · issues   │
+│ Footer: logo · link columns  │
+│ license · author · version   │
 └──────────────────────────────┘
 ```
 
@@ -173,60 +166,39 @@ Every logo comes in two versions: `icon.svg` (cream with the yellow accent) and 
 
 ### CSS variables (shared)
 
-Every landing page imports these variables (or copies them):
+Landing pages link `shrippen.css`, which carries the variables. Values: [`tokens/palette.json`](tokens/palette.json), built into [`tokens/variables.css`](tokens/variables.css).
 
-```css
-:root {
-  /* Backgrounds */
-  --bg-hard:  #1d2021;
-  --bg0:      #282828;
-  --bg1:      #3c3836;
-  --bg2:      #504945;
-
-  /* Foregrounds */
-  --fg0:      #fbf1c7;
-  --fg1:      #ebdbb2;
-  --fg2:      #d5c4a1;
-  --fg3:      #a89984;
-
-  /* Accent */
-  --accent:   #e8dcc4;
-
-  /* Semantic */
-  --blue:     #83a598;
-  --aqua:     #8ec07c;
-  --green:    #b8bb26;
-  --yellow:   #fabd2f;
-  --orange:   #fe8019;
-  --red:      #fb4934;
-  --purple:   #d3869b;
-
-  /* Layout */
-  --max-w:    860px;
-
-  /* Type */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-               Ubuntu, Cantarell, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-}
-```
+| Token | Use on a landing page |
+|---|---|
+| `--bg-void` | Page, nav, footer; ink on yellow |
+| `--bg-panel` | Cards and boxes |
+| `--bg-hard` | Code blocks, key caps |
+| `--bg1`, `--bg2` | Hairlines, borders, neutral top bars |
+| `--fg0` | Headings |
+| `--fg1` | Body text |
+| `--fg2` | Tagline, card and section text |
+| `--fg3` | Nav links, captions, footer |
+| `--accent` | Project name in the nav, feature icons, version badge |
+| `--primary`, `--yellow` | Primary action, install box, big figures |
+| `--link`, `--info` | Links, default callout and feature bar |
+| `--warn`, `--danger`, `--aqua` | Warning, error, success |
 
 ### Rules
 
-- **Background**: `--bg0` for the page, `--bg1` for cards/elevated, `--bg-hard` for hero gradient or code blocks.
-- **Text**: `--fg1` body, `--fg0` hero heading only, `--fg2` secondary, `--fg3` footer/placeholders.
+- **Background**: `--bg-void` for the page, `--bg-panel` for cards, `--bg-hard` for code blocks.
+- **Text**: `--fg1` body, `--fg0` headings, `--fg2` secondary, `--fg3` muted and footer.
 - **Links**: `--link` (cyan). **Primary buttons**: `--primary` (yellow) with ink; hover one step lighter (`--yellow-hi`), pressed `--yellow-lo`.
-- **Install card**: `--bg1` surface, `--bg2` border, `--bg-hard` inner code box, command text in `--blue`.
-- **Copy button**: `--bg2` bg, on success flash `--aqua` border + text for 1.5 s.
-- **Icons in feature cards**: inline SVG (`.feat-icon`, 24×24, stroke `currentColor`) — no emojis.
-- **Feature grid**: `--bg1` cards, `--bg2` border, `1.2rem` gap, `auto-fit minmax(240px, 1fr)`.
+- **Install box** (`.install-card`): `--yellow` with `--bg-void` ink, cut top-right and bottom-left; command in a `--bg-void` box, text `--yellow`; buttons `.btn-primary` / `.btn-ghost`.
+- **Copy button**: `--bg-void` on the yellow, on success `--aqua` border and tick for 1.5 s.
+- **Icons in feature cards**: inline SVG (`.feat-icon`, 24×24, stroke `currentColor`, `--accent`) — no emojis.
+- **Feature grid**: `--bg-panel` cards, no border, 4 px top bar in the tier colour (`data-tier`; `blue` shows `--info`, cyan), `1.5rem` gap, `auto-fit minmax(300px, 1fr)`.
 - **Screenshot**: cut corner, `1px --bg1` border, no shadow (`clip-path` would cut it off).
-- **Badges**: shields.io with `labelColor=1c1c20` and value color `fabd2f` (version), `5ccfc4` (tech tag), `a89984` (license); on pages prefer `.sticker`.
+- **Badges**: shields.io with `labelColor=1c1c20` and value color `e8dcc4` (version), `5ccfc4` (tech tag), `a89984` (license); on pages prefer `.sticker`.
 - **OG image**: dark card on `--bg-hard`, project icon centered, name below in `--fg0`, tagline in `--fg2`.
-- **Max content width**: `--max-w` (`860px`). Centered with `margin: 0 auto`.
-- **No light mode** for landing pages (matches the dark-first palette). Apps may opt in to the Light theme below; Plasma widgets use whatever the user's Plasma theme provides.
+- **Width**: centred, `--max-w-wide` (`1280px`) with `--gutter` at the sides; text in `.section` stops at `--max-w` (`860px`).
+- **No light mode** for landing pages (matches the dark-first palette). Apps may opt in to the Light theme above; Plasma widgets use whatever the user's Plasma theme provides.
 - **Changelog**: every release adds an entry at the top of `#changes` (`.changelog`, 1.17), in every language of the page: a lead, the changes grouped as new, improved, fixed and note (and breaking), and a screenshot or diagram per visible change. Older entries go into `details.changelog-more`.
-- **Mobile**: Install command box font shrinks to `0.75rem`, hero padding reduces. Feature grid collapses to 1 col.
+- **Mobile**: at ≤900px the hero is one column; at ≤640px the nav links hide (the language switch stays), the install box gets less padding and its command `0.75rem`. The feature grid drops to 1 column when two cards do not fit.
 
 ---
 
@@ -1002,7 +974,7 @@ https://img.shields.io/badge/<label>-<value>-<valueColor>?labelColor=1c1c20
 
 | Badge | Value color | Example |
 |---|---|---|
-| Version | `fabd2f` | `version-0.2.0-fabd2f?labelColor=1c1c20` |
+| Version | `e8dcc4` | `version-0.2.0-e8dcc4?labelColor=1c1c20` |
 | Tech/platform | `5ccfc4` | `Plasma-6-5ccfc4?labelColor=1c1c20` |
 | License | `a89984` | `license-GPL--3.0-a89984?labelColor=1c1c20` |
 
@@ -1026,16 +998,16 @@ https://img.shields.io/badge/<label>-<value>-<valueColor>?labelColor=1c1c20
 **Landing page**: link the central stylesheet — no copy, changes propagate to every page:
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://shrippen.github.io/v1/shrippen.css">
 <script src="https://shrippen.github.io/v1/shrippen.js"></script>  <!-- in <head>, not deferred -->
 ```
 
-`shrippen.js` handles the language switch, the nav brand reveal and the copy button. Pages are **English by default** with a DE switch: every visible text exists twice (`lang="en"` / `lang="de"`), the choice is stored in `localStorage`. The project name in the nav fades in once the hero has left the viewport. The hero carries a **watermark**: `<img class="hero-wm" src="icon-mono.svg" alt="" aria-hidden="true">` as the first child of `header.hero` (huge, 7 % opacity, bleeding off the right edge and, on a short hero, below it; scrolls with the page, never fixed). The page ends with a **signature footer** (`footer.foot`): the colour logo (`icon.svg`), project name and tagline, two link columns (Project / Source) and, under a short yellow line, license · author · version. A project that is not ready yet puts a full-width **banner** (`.banner` with `.banner-inner`, `.banner-title`, `.banner-text`; `.banner-danger` for red) as the very first element of `<body>`, above the nav. Hazard stripes on its top and bottom edge come from the component itself. A vibe-coded, experimental or unofficial project shows one notice as `<div class="section"><div class="callout callout-warn">` that is always the **first element in `<main>`**, before the facts strip and the features. A project built on or forked from another one adds “based on” or “fork of” to that line, and the name is always a link to the upstream repository (in both languages, for example `<span lang="en">based on <a href="…">name</a></span><span lang="de">basiert auf <a href="…">name</a></span>`). On tablet and phone (≤900px) the hero is one column: `<br class="split">` line breaks in the name are dropped, so the name is written out in full, and its size follows the width (`--title-size-narrow`, about `154/longest-word-length` vw). The Rajdhani font link now also loads JetBrains Mono (see the template).
+`shrippen.js` handles the language switch, the nav brand reveal and the copy button. Pages are **English by default** with a DE switch: every visible text exists twice (`lang="en"` / `lang="de"`), the choice is stored in `localStorage`. The project name in the nav fades in once the hero has left the viewport. The hero carries a **watermark**: `<img class="hero-wm" src="icon-mono.svg" alt="" aria-hidden="true">` as the first child of `header.hero` (huge, 7 % opacity, bleeding off the right edge and, on a short hero, below it; scrolls with the page, never fixed). The page ends with a **signature footer** (`footer.foot`): the colour logo (`icon.svg`), project name and tagline, two link columns (Project / Source) and, under a short yellow line, license · author · version. A project that is not ready yet puts a full-width **banner** (`.banner` with `.banner-inner`, `.banner-title`, `.banner-text`; `.banner-danger` for red) as the very first element of `<body>`, above the nav. Hazard stripes on its top and bottom edge come from the component itself. A vibe-coded, experimental or unofficial project shows one notice as `<div class="section"><div class="callout callout-warn">` that is always the **first element in `<main>`**, before the facts strip and the features. A project built on or forked from another one adds “based on” or “fork of” to the footer's license line, and the name is always a link to the upstream repository (in both languages, for example `<span lang="en">based on <a href="…">name</a></span><span lang="de">basiert auf <a href="…">name</a></span>`). On tablet and phone (≤900px) the hero is one column: `<br class="split">` line breaks in the name are dropped, so the name is written out in full, and its size follows the width (`--title-size-narrow`, about `154/longest-word-length` vw).
 
-**Every landing page carries the Umami tracker** in its `<head>`, the same tag with the same website ID on all pages (`<script defer src="https://um.arianw.de/script.js" data-website-id="056d39ee-6a9d-4b14-9902-5a1ac399df08"></script>`); it is already in the template, so do not remove or change it. The local preview strips the script, so visits there are not counted. Start from `templates/landing.html`. Components: nav (with `.lang` switch), facts strip (`.facts`), showcase rows (`.showcase`, screenshot beside text), architecture flow (`.flow`), input-syntax tokens (`.tokens`), FAQ (`.faq`), `<kbd>`, hero (big name left, yellow install box and screenshot right, both the same width), buttons, feature boxes with a colour bar on top (`data-tier="red|yellow|blue"`), prose section, steps, table, codeblock, callout, footer with a short yellow line. All boxes have only the top-right corner cut (`--chamfer`). Page ground is `--bg-void`, cards are `--bg-panel`. Breaking changes ship as `/v2/`; `/v1/` stays stable.
+**Every landing page carries the Umami tracker** in its `<head>`, the same tag with the same website ID on all pages (`<script defer src="https://um.arianw.de/script.js" data-website-id="056d39ee-6a9d-4b14-9902-5a1ac399df08"></script>`); it is already in the template, so do not remove or change it. The local preview strips the script, so visits there are not counted. Start from `templates/landing.html`. Components: nav (with `.lang` switch), facts strip (`.facts`), showcase rows (`.showcase`, screenshot beside text), architecture flow (`.flow`), input-syntax tokens (`.tokens`), FAQ (`.faq`), `<kbd>`, hero (big name left, yellow install box and screenshot right, both the same width), buttons, feature boxes with a colour bar on top (`data-tier="red|yellow|blue"`), prose section, steps, table, codeblock, callout, footer with a short yellow line. Boxes have the top-right corner cut (`--chamfer`), the install box also the bottom-left. Page ground is `--bg-void`, cards are `--bg-panel`. Breaking changes ship as `/v2/`; `/v1/` stays stable.
 
-**Kimai (Knust)**: the theme `shrippen/kimai-knust-bundle` takes its colours from `https://shrippen.github.io/v1/knust-palette.css` (vendored, never edited there); only its Tabler mapping is written by hand. A colour changes in `tokens/palette.json`, `./build.sh`, then `bin/sync-palette.sh` in Knust.
+**Kimai (Knust)**: [`kimai/knust`](kimai/knust/README.md) takes its colours from `knust-palette.css` (also at `https://shrippen.github.io/v1/knust-palette.css`); only its Tabler mapping is written by hand. A colour changes in `tokens/palette.json`, then `./build.sh`, which copies the file into `kimai/knust` (never edited there).
 
 **Plasma widget / Kirigami app**: follow the platform theme by default and use the shared accent (`#E8DCC4`) only for brand elements; for the opt-in Kante style use `qml/Kante` (see [Kante in apps](#kante-in-apps-qt-quick--kirigami)). Do not import CSS.
 
