@@ -2,6 +2,7 @@ import QtQuick
 import QtTest
 import QtQuick.Controls as QQC2
 import Kante
+import "Parts.js" as Parts
 
 /** KanteStyle.corners: the stepped pixel corners of cut surfaces. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -408,16 +409,7 @@ TestCase {
     }
 
     function findType(item, name) {
-        if (String(item).indexOf(name) === 0) {
-            return item
-        }
-        for (const child of item.children) {
-            const found = findType(child, name)
-            if (found) {
-                return found
-            }
-        }
-        return null
+        return Parts.firstWithSelf(item, c => String(c).indexOf(name) === 0)
     }
 
     function test_boxes(d) {

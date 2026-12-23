@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.81, staffs that stay fast and move (Kontra polish pass, 12.11.): lines are kept
@@ -49,11 +50,11 @@ TestCase {
         return out.sort(function (a, b) { return a.lineIndex - b.lineIndex })
     }
     function count(item) {
-        let n = 1
-        for (let i = 0; i < item.children.length; i++) {
-            n += count(item.children[i])
-        }
-        return n
+        return Parts.allWithSelf(item, () => true).length
+    }
+
+    function marksIn(item) {
+        return Parts.all(item, c => c.noteState !== undefined && c.moving !== undefined)
     }
 
     Component { id: tabComponent; KanteTabStaff { width: 1500; height: 800; systems: 3; lineSpacing: 14; minBarWidth: 200 } }
@@ -129,16 +130,6 @@ TestCase {
         const line = lineItems(staff)[0]
         verify(count(line) < 500, "items in a line: " + count(line))
     }
-    function marksIn(item, out) {
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (c.noteState !== undefined && c.moving !== undefined) {
-                out.push(c)
-            }
-            marksIn(c, out)
-        }
-        return out
-    }
     // A mark built by a state change during play moves (A4); built with the line it stays still.
     function test_markOfAStateChangeMoves_data() {
         return [{ tag: "tab", comp: tabComponent, notes: tabNotes(8) }, { tag: "notation", comp: bassComponent, notes: midiNotes(8) }]
@@ -148,17 +139,17 @@ TestCase {
         KanteStyle.motion = true
         const staff = createTemporaryObject(row.comp, tc, { bars: bars(8), notes: row.notes })
         waitForRendering(staff)
-        compare(marksIn(staff, []).length, 0, "no marks for pending notes")
+        compare(marksIn(staff).length, 0, "no marks for pending notes")
         // Past the calm after new notes: now a state comes from play.
         tryVerify(function () { return !staff.calm })
         staff.setNoteState(0, "hit")
-        tryVerify(function () { return marksIn(staff, []).length === 1 })
-        verify(marksIn(staff, [])[0].moving, "the new mark pulses")
+        tryVerify(function () { return marksIn(staff).length === 1 })
+        verify(marksIn(staff)[0].moving, "the new mark pulses")
 
         const built = createTemporaryObject(row.comp, tc, { bars: bars(8), notes: row.notes.map(function (n, i) {
             return Object.assign({}, n, i === 0 ? { state: "hit" } : {}) }) })
         waitForRendering(built)
-        const marks = marksIn(built, [])
+        const marks = marksIn(built)
         compare(marks.length, 1)
         verify(!marks[0].moving, "a mark built with its line stays still")
     }
@@ -212,12 +203,12 @@ TestCase {
         for (let i = 0; i < 6; i++) {
             staff.setNoteState(i, "hit")
         }
-        tryVerify(function () { return marksIn(staff, []).length === 6 })
-        compare(marksIn(staff, []).filter(function (m) { return m.moving }).length, 0)
+        tryVerify(function () { return marksIn(staff).length === 6 })
+        compare(marksIn(staff).filter(function (m) { return m.moving }).length, 0)
         wait(800)
         staff.setNoteState(6, "hit")
-        tryVerify(function () { return marksIn(staff, []).length === 7 })
-        compare(marksIn(staff, []).filter(function (m) { return m.moving }).length, 1)
+        tryVerify(function () { return marksIn(staff).length === 7 })
+        compare(marksIn(staff).filter(function (m) { return m.moving }).length, 1)
     }
 
     // Right after it was made the staff's room still settles (a page opening, Kontra 12.11.:

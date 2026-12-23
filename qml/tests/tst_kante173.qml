@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.73: what sits where. Icons take their colour on every platform, a button's content is in
@@ -82,11 +83,7 @@ TestCase {
     // carried them hidden: 2860 of 20650 objects at the start of the Plasmai widget.
     function test_button_builds_its_loader_while_busy() {
         function loaders(item) {
-            let n = item.size !== undefined && item.running !== undefined && item.color !== undefined ? 1 : 0
-            for (let i = 0; i < item.children.length; i++) {
-                n += loaders(item.children[i])
-            }
-            return n
+            return Parts.allWithSelf(item, c => c.size !== undefined && c.running !== undefined && c.color !== undefined).length
         }
         const b = createTemporaryObject(buttonScene, stage())
         compare(loaders(b), 0, "idle: no loader")
@@ -230,17 +227,7 @@ TestCase {
     }
 
     function findIcon(item) {
-        for (let i = 0; i < item.children.length; i++) {
-            const child = item.children[i]
-            if (child.iconSource !== undefined && child.visible) {
-                return child
-            }
-            const inner = findIcon(child)
-            if (inner) {
-                return inner
-            }
-        }
-        return null
+        return Parts.first(item, c => c.iconSource !== undefined && c.visible)
     }
 
     function test_narrow_button_keeps_its_margin() {

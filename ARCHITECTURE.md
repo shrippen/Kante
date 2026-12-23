@@ -132,8 +132,7 @@ A finding is named by its title and the date of its audit; the numbers change wi
 - The sheets in `css/` hold a few raw `rgba()` colours, which the token check does not
   see outside custom properties (not in `AUDIT.md`).
 - Not every component has a gallery entry (skins, helpers such as `KantePolygon`,
-  the Plasma components and others); `KantePageTitle` has no test either
-  (not in `AUDIT.md`).
+  the Plasma components and others; not in `AUDIT.md`).
 - Two components read `KantePalette` directly (`KanteSticker`, `KanteRehearsalMark`;
   not in `AUDIT.md`).
 - The release-notes tool of all projects lives here (audit of 14.11.2026, "Das Werkzeug

@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.36, KanteKpi for screen readers (Kontra's start page, persona P7): one name of
@@ -17,15 +18,7 @@ TestCase {
     Component { id: kpiComponent; KanteKpi {} }
 
     function textsIn(item) {
-        var out = []
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (c instanceof Text) {
-                out.push(c)
-            }
-            out = out.concat(textsIn(c))
-        }
-        return out
+        return Parts.all(item, c => c instanceof Text)
     }
 
     function test_name() {

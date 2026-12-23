@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * What a cell of KanteHeatGrid says and where the focus may go, as far as the grid's other tests
@@ -27,18 +28,6 @@ TestCase {
         const g = createTemporaryObject(gridComponent, tc, properties)
         verify(g)
         return g
-    }
-    function named(item, name) {
-        for (const child of item.children) {
-            if (child.objectName === name) {
-                return child
-            }
-            const found = named(child, name)
-            if (found) {
-                return found
-            }
-        }
-        return null
     }
 
     function test_valuesAsGiven() {
@@ -100,7 +89,7 @@ TestCase {
     // What the names, texts and legend read, they follow.
     function test_bindingsFollow() {
         const g = make({ rowLabels: ["G"], columnLabels: ["1", "2"], cells: [[1, 2]] })
-        const cursor = named(g, "kanteHeatCell")
+        const cursor = Parts.firstNamed(g, "kanteHeatCell")
         compare(cursor.Accessible.name, "G, 1: 1")
 
         g.unit = " s"

@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** KantePictureTile: a framed picture with words below, selectable. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -61,21 +62,8 @@ TestCase {
         return page
     }
 
-    function named(item, name) {
-        if (item.objectName === name) {
-            return item
-        }
-        for (let i = 0; i < item.children.length; i++) {
-            const found = named(item.children[i], name)
-            if (found) {
-                return found
-            }
-        }
-        return null
-    }
-
     function part(tile, name) {
-        const found = named(tile, name)
+        const found = Parts.firstNamed(tile, name)
         verify(found !== null, name)
         return found
     }
@@ -334,12 +322,7 @@ TestCase {
     }
 
     function badgeText(tile) {
-        return allTexts(part(tile, "badge")).find(t => t.text === KanteStyle.caps(tile.badge, t.font))
-    }
-
-    function allTexts(item) {
-        const own = item instanceof Text ? [item] : []
-        return own.concat(...Array.from(item.children).map(allTexts))
+        return Parts.allWithSelf(part(tile, "badge"), c => c instanceof Text).find(t => t.text === KanteStyle.caps(tile.badge, t.font))
     }
 
     function test_aDisabledTileIsNotPressed() {

@@ -1805,6 +1805,7 @@ Rectangle {
             }
             Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} GalleryBubble {} GalleryPictureTile {} GalleryPixelSprite {} GalleryCorners {} } }
             GalleryKlang { }
+            GalleryPageMotion { page: flick }
         }
     }
 }

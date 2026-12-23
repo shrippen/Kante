@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.59, from Mitori: KanteOptionTile as a launch tile with a glyph, and
@@ -128,17 +129,7 @@ TestCase {
     }
 
     function findSegmented(root) {
-        var stack = [root]
-        while (stack.length) {
-            var item = stack.pop()
-            if (item.model !== undefined && item.select !== undefined && item.visible) {
-                return item
-            }
-            for (var i = 0; i < item.children.length; i++) {
-                stack.push(item.children[i])
-            }
-        }
-        return null
+        return Parts.firstWithSelf(root, c => c.model !== undefined && c.select !== undefined && c.visible)
     }
 
     // After a click on a segment the row still shows the app's tempo.
@@ -178,17 +169,7 @@ TestCase {
     }
 
     function findByName(root, name) {
-        var stack = [root]
-        while (stack.length) {
-            var item = stack.pop()
-            if (item.Accessible && item.Accessible.name === name && item.visible) {
-                return item
-            }
-            for (var i = 0; i < item.children.length; i++) {
-                stack.push(item.children[i])
-            }
-        }
-        return null
+        return Parts.firstWithSelf(root, c => c.Accessible && c.Accessible.name === name && c.visible)
     }
 
     // The frame buttons draw their mark (a hollow triangle and a bar) and take clicks.

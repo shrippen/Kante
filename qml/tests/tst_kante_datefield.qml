@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteDateField as a field with a popup: the button and the room for it, the popup below or above
@@ -33,23 +34,10 @@ TestCase {
         return f
     }
 
-    function find(item, test) {
-        if (test(item)) {
-            return item
-        }
-        for (const child of item.children) {
-            const hit = find(child, test)
-            if (hit) {
-                return hit
-            }
-        }
-        return null
-    }
-
     function test_buttonAndRoom() {
         const f = make(10, 10)
-        const input = find(f, i => i.rightPadding !== undefined && i.placeholderText !== undefined && i.invalid !== undefined && i !== f)
-        const button = find(f, i => i.fillChecked !== undefined)
+        const input = Parts.firstWithSelf(f, i => i.rightPadding !== undefined && i.placeholderText !== undefined && i.invalid !== undefined && i !== f)
+        const button = Parts.firstWithSelf(f, i => i.fillChecked !== undefined)
         const size = Math.max(KanteStyle.unit(20), input.height - KanteStyle.unit(4))
         compare(input.height, f.height)
         compare(button.width, size)

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteSearchCombo as a field with a popup: the button and the room for it, the list below or above
@@ -34,23 +35,10 @@ TestCase {
         return c
     }
 
-    function find(item, test) {
-        if (test(item)) {
-            return item
-        }
-        for (const child of item.children) {
-            const hit = find(child, test)
-            if (hit) {
-                return hit
-            }
-        }
-        return null
-    }
-
     function test_buttonAndRoom() {
         const c = make(10, 10)
-        const input = find(c, i => i.cursorPosition !== undefined)
-        const button = find(c, i => i.fillChecked !== undefined)
+        const input = Parts.firstWithSelf(c, i => i.cursorPosition !== undefined)
+        const button = Parts.firstWithSelf(c, i => i.fillChecked !== undefined)
         const size = Math.max(KanteStyle.unit(20), input.height - KanteStyle.unit(4))
         compare(button.width, size)
         compare(button.height, size)

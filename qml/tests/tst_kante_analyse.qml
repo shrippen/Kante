@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** The building blocks of a camera monitor: vectorscope, waveform panes and trace, page dots, frame guide, overlay button, false colour layer, black and white layer, LUT layer. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -25,26 +26,12 @@ TestCase {
     function initTestCase() { KanteStyle.kind = KanteStyle.Kind.Kante }
     function cleanupTestCase() { KanteStyle.kind = KanteStyle.Kind.System }
 
-    function all(root, name) {
-        const found = []
-        const walk = item => {
-            for (const child of item.children) {
-                if (child.objectName === name) {
-                    found.push(child)
-                }
-                walk(child)
-            }
-        }
-        walk(root)
-        return found
-    }
-
     // Vectorscope
 
     function test_scope_targets_at_their_angles() {
         const scope = createTemporaryObject(scopeComponent, tc)
         const r = scope.radius100
-        const targets = all(scope, "kanteVectorscopeTarget")
+        const targets = Parts.named(scope, "kanteVectorscopeTarget")
         compare(targets.length, 6)
         // Rec. 709 Cb/Cr of the 75 % bars, as the formula gives them.
         const want = { R: [102.9, 0.769], Mg: [49.7, 0.893], B: [354.8, 0.753], Cy: [282.9, 0.769], G: [229.7, 0.893], Yl: [174.8, 0.753] }
@@ -64,12 +51,12 @@ TestCase {
 
     function test_scope_gain_hides_targets_that_leave_the_circle() {
         const scope = createTemporaryObject(scopeComponent, tc, { targets: [{ name: "Haut", angle: 123, radius: 0.4, color: "red" }, { name: "Weit", angle: 10, radius: 0.6, color: "red" }] })
-        compare(all(scope, "kanteVectorscopeTarget").length, 6)
-        compare(all(scope, "kanteVectorscopeOwn").length, 2)
+        compare(Parts.named(scope, "kanteVectorscopeTarget").length, 6)
+        compare(Parts.named(scope, "kanteVectorscopeOwn").length, 2)
         verify(!findChild(scope, "kanteVectorscopeGain").visible)
         scope.gain = 2
-        compare(all(scope, "kanteVectorscopeTarget").length, 0, "every radius x 2 leaves the circle")
-        compare(all(scope, "kanteVectorscopeOwn").length, 1, "0.4 x 2 stays, 0.6 x 2 leaves")
+        compare(Parts.named(scope, "kanteVectorscopeTarget").length, 0, "every radius x 2 leaves the circle")
+        compare(Parts.named(scope, "kanteVectorscopeOwn").length, 1, "0.4 x 2 stays, 0.6 x 2 leaves")
         const gain = findChild(scope, "kanteVectorscopeGain")
         verify(gain.visible)
         compare(gain.text, "2×")
@@ -79,11 +66,11 @@ TestCase {
 
     function test_scope_bars_shown() {
         const scope = createTemporaryObject(scopeComponent, tc, { targets: [{ name: "Wand", angle: 241, radius: 0.35, color: "#00ff00" }] })
-        compare(all(scope, "kanteVectorscopeTarget").length, 6)
+        compare(Parts.named(scope, "kanteVectorscopeTarget").length, 6)
         scope.barsShown = false
         tryCompare(scope, "_bars", [])
-        compare(all(scope, "kanteVectorscopeTarget").length, 0)
-        compare(all(scope, "kanteVectorscopeOwn").length, 1, "own targets stay")
+        compare(Parts.named(scope, "kanteVectorscopeTarget").length, 0)
+        compare(Parts.named(scope, "kanteVectorscopeOwn").length, 1, "own targets stay")
     }
 
     function test_scope_skin_line_and_trace() {
@@ -105,7 +92,7 @@ TestCase {
     function test_wave_panes_split_the_plot() {
         const wave = createTemporaryObject(waveComponent, tc, { panes: ["R", "G", "B"] })
         const plot = findChild(wave, "kanteWaveformPlot")
-        const panes = all(wave, "kanteWaveformPane")
+        const panes = Parts.named(wave, "kanteWaveformPane")
         compare(panes.length, 3)
         compare(panes[0].x, 0)
         fuzzyCompare(panes[1].x, plot.width / 3, 1)
@@ -114,15 +101,15 @@ TestCase {
         const colours = [wave.paneColor("R"), wave.paneColor("G"), wave.paneColor("B")].map(c => String(c))
         compare(new Set(colours).size, 3)
         compare(String(wave.paneColor("Y")), String(KanteStyle.stageTextColor))
-        compare(all(wave, "kanteWaveformPane").length, 3)
+        compare(Parts.named(wave, "kanteWaveformPane").length, 3)
         wave.panes = []
-        compare(all(wave, "kanteWaveformPane").length, 0, "default: one pane")
+        compare(Parts.named(wave, "kanteWaveformPane").length, 0, "default: one pane")
     }
 
     function test_wave_trace_replaces_model_and_keeps_band() {
         const wave = createTemporaryObject(waveComponent, tc, { model: [{ low: -1, mid: 0, high: 1 }], bandFrom: -0.5, bandTo: 0.5 })
         const plot = findChild(wave, "kanteWaveformPlot")
-        const columns = () => all(wave, "kanteWaveformColumn").length
+        const columns = () => Parts.named(wave, "kanteWaveformColumn").length
         compare(columns(), 1)
         verify(!findChild(wave, "kanteWaveformTrace").visible)
         wave.traceSource = Qt.resolvedUrl("klappe-red.png")
@@ -146,8 +133,8 @@ TestCase {
 
     function test_dots_current_wide_and_tap_target() {
         const dots = createTemporaryObject(dotsComponent, tc, { currentIndex: 1 })
-        const slots = all(dots, "kantePageDot")
-        const marks = all(dots, "kantePageDotMark")
+        const slots = Parts.named(dots, "kantePageDot")
+        const marks = Parts.named(dots, "kantePageDotMark")
         compare(slots.length, 3)
         tryCompare(marks[1], "width", dots.currentWidth)
         compare(marks[0].width, dots.dotSize)
@@ -164,7 +151,7 @@ TestCase {
     function test_dots_touch_size_48() {
         const dots = createTemporaryObject(dotsComponent, tc, { touchSize: 48 })
         compare(dots.implicitHeight, 48)
-        for (const s of all(dots, "kantePageDot")) {
+        for (const s of Parts.named(dots, "kantePageDot")) {
             compare(s.width, 48)
             compare(s.height, 48)
         }
@@ -182,7 +169,7 @@ TestCase {
     function test_dots_tap_emits_activated() {
         const dots = createTemporaryObject(dotsComponent, tc)
         const spy = createTemporaryObject(signalSpyComponent, tc, { target: dots, signalName: "activated" })
-        const slots = all(dots, "kantePageDot")
+        const slots = Parts.named(dots, "kantePageDot")
         mouseClick(slots[2], slots[2].width / 2, slots[2].height / 2)
         compare(spy.count, 1)
         compare(spy.signalArguments[0][0], 2)

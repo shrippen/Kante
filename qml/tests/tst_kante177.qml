@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.77: a stopped busy indicator leaves the window still. Material fades a stopped
@@ -37,15 +38,7 @@ TestCase {
 
     /** The BusyIndicators under `item`, built ones only. */
     function indicators(item) {
-        let found = []
-        for (let i = 0; i < item.children.length; i++) {
-            const kid = item.children[i]
-            if (kid instanceof QQC2.BusyIndicator) {
-                found.push(kid)
-            }
-            found = found.concat(indicators(kid))
-        }
-        return found
+        return Parts.all(item, c => c instanceof QQC2.BusyIndicator)
     }
 
     Component {

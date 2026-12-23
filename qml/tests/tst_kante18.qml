@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.8: day strip sky and work band, stacked hours chart, week timeline,
@@ -155,17 +156,7 @@ TestCase {
     }
 
     function timelineTexts(item) {
-        var out = []
-        if (!item.visible) {
-            return out
-        }
-        if (typeof item.text === "string" && item.text.length > 0 && item.font !== undefined) {
-            out.push(item.text)
-        }
-        for (var i = 0; i < item.children.length; i++) {
-            out = out.concat(timelineTexts(item.children[i]))
-        }
-        return out
+        return Parts.allShown(item, c => typeof c.text === "string" && c.text.length > 0 && c.font !== undefined).map(c => c.text)
     }
 
     function test_weekTimelineReadout() {

@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KantePageBar (for lmix): pages at the foot of the window, busy dots, keys, trailing items,
@@ -31,20 +32,8 @@ TestCase {
         }
     }
 
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            let c = item.children[i]
-            if (pred(c)) out.push(c)
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
     function tabs(b) {
-        return findAll(b, function (c) { return c.Accessible.role === Accessible.PageTab })
-    }
-    function named(item, name) {
-        return findAll(item, function (c) { return c.objectName === name })
+        return Parts.all(b, function (c) { return c.Accessible.role === Accessible.PageTab })
     }
 
     function test_tabs_and_accessibility() {
@@ -88,7 +77,7 @@ TestCase {
         keyClick(Qt.Key_Left)
         compare(b.currentIndex, 0)
         // the focus frame shows on the current tab only while the bar has focus
-        let frames = named(b, "kantePageFocus").filter(function (f) { return f.visible })
+        let frames = Parts.named(b, "kantePageFocus").filter(function (f) { return f.visible })
         compare(frames.length, 1)
     }
 
@@ -96,11 +85,11 @@ TestCase {
         KanteStyle.kind = KanteStyle.Kind.Kante
         let b = createTemporaryObject(barComponent, tc.Window.contentItem, { currentIndex: 1 })
         wait(10)
-        let raised = named(b, "kantePageTab").filter(function (p) { return p.visible })
+        let raised = Parts.named(b, "kantePageTab").filter(function (p) { return p.visible })
         compare(raised.length, 1)
         compare(raised[0].fillColor, KanteStyle.cardColor)
         compare(raised[0].cutTopRight, KanteStyle.chamferSmall)
-        let markers = named(b, "kantePageMarker").filter(function (m) { return m.visible })
+        let markers = Parts.named(b, "kantePageMarker").filter(function (m) { return m.visible })
         compare(markers.length, 1)
         compare(markers[0].color, KanteStyle.focusColor)
         compare(markers[0].y, 0)
@@ -110,7 +99,7 @@ TestCase {
     function test_busy_dots_by_kind() {
         KanteStyle.kind = KanteStyle.Kind.Kante
         let b = createTemporaryObject(barComponent, tc.Window.contentItem)
-        let dots = named(b, "kantePageBusy")
+        let dots = Parts.named(b, "kantePageBusy")
         compare(dots.length, 4)
         verify(!dots[0].visible)
         verify(dots[1].visible && dots[2].visible && dots[3].visible)
@@ -128,7 +117,7 @@ TestCase {
     function test_trailing_items_at_right_end() {
         let b = createTemporaryObject(barComponent, tc.Window.contentItem)
         wait(10)
-        let p = named(b, "program")
+        let p = Parts.named(b, "program")
         compare(p.length, 1)
         let r = p[0].mapToItem(b, 0, 0)
         fuzzyCompare(r.x + p[0].width, b.width - KanteStyle.unit(8), 1)
@@ -163,7 +152,7 @@ TestCase {
     function test_trailing_growth_keeps_current_in_view() {
         let b = createTemporaryObject(barComponent, tc.Window.contentItem, { width: 520, currentIndex: 3 })
         wait(300)
-        named(b, "program")[0].implicitWidth = 300
+        Parts.named(b, "program")[0].implicitWidth = 300
         wait(300)
         let t = tabs(b)[3]
         let flick = t.parent.parent.parent

@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import QtQuick.Layouts
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.27, wishes from Kontra's QA round: KanteSwitch and KanteComboBox (with the open
@@ -79,7 +80,7 @@ TestCase {
         verify(skin !== null)
         KanteStyle.kind = KanteStyle.Kind.Kante
         verify(c.implicitHeight >= KanteStyle.heightMedium)
-        var popupSkin = findChild(c, function (x) { return x.kanteCard !== undefined })
+        var popupSkin = Parts.first(c, function (x) { return x.kanteCard !== undefined })
         verify(popupSkin !== null, "the list has a Kante popup skin")
         c.popup.open()
         tryVerify(function () { return c.popup.opened })
@@ -95,7 +96,7 @@ TestCase {
         compare(kanteText.length, 1)
         compare(String(kanteText[0].color), String(KanteStyle.strongTextColor))
         // The highlighted row has a cyan edge besides its tint.
-        var edge = findChild(row, function (x) { return x.width === KanteStyle.unit(3) && x.visible })
+        var edge = Parts.first(row, function (x) { return x.width === KanteStyle.unit(3) && x.visible })
         verify(edge !== null)
         verify(row.height >= KanteStyle.heightSmall)
         c.popup.close()
@@ -188,7 +189,7 @@ TestCase {
             compare(items[0].Accessible.name, "Step 1 of 4: Instrument, done")
             // Not colour alone: done shows a tick, current a frame and a filled sign,
             // upcoming a hollow sign; the bars differ in height.
-            var tick = findChild(items[0], function (c) { return c.checked !== undefined && c.progress !== undefined })
+            var tick = Parts.first(items[0], function (c) { return c.checked !== undefined && c.progress !== undefined })
             verify(tick !== null && tick.visible)
             var frame = items[2].children.filter(function (c) { return c.border !== undefined && c.border.width === 2 })
             compare(frame.length, 1)
@@ -281,16 +282,6 @@ TestCase {
         wait(50)
         tryVerify(function () { return !s.compact && s.width >= full - KanteStyle.unit(4) }, 1000,
                   "wide again: every label back")
-    }
-
-    function findChild(item, pred) {
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (pred(c)) return c
-            var d = findChild(c, pred)
-            if (d) return d
-        }
-        return null
     }
 
     // ── Note state offpitch ──────────────────────────────────────────

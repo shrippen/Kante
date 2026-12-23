@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.43, the parts lmix was missing (QA of its Mix page, 25.10.2026): split handle,
@@ -115,17 +116,7 @@ TestCase {
     }
 
     function findKeycap(item) {
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (c.hasOwnProperty("text") && c.toString().indexOf("KanteKeycap") === 0) {
-                return c
-            }
-            const f = findKeycap(c)
-            if (f) {
-                return f
-            }
-        }
-        return null
+        return Parts.first(item, c => c.hasOwnProperty("text") && c.toString().indexOf("KanteKeycap") === 0)
     }
 
     function test_menuItemShowsValueAndKeycap() {

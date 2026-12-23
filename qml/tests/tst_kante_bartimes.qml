@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * KanteBarTimes: the bar and part rules of the two lanes and the two staffs, and the staffs'
@@ -32,15 +33,7 @@ TestCase {
     Component { id: bassStaff; KanteBassStaff { width: 760; barsPerSystem: 2; systems: 2 } }
 
     function lineItems(item) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (c.lineIndex !== undefined) {
-                out.push(c)
-            }
-            out = out.concat(lineItems(c))
-        }
-        return out
+        return Parts.all(item, c => c.lineIndex !== undefined)
     }
 
     property int kind
