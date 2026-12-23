@@ -19,6 +19,7 @@ the module.
 | `css/`, `js/`, `fonts/` | Kante for the web: the components' styles, their behaviour, the map and wall display scripts, the offline fonts. |
 | `qml/Kante/` | Kante for apps: `KanteStyle` (all roles, the one place that picks the theme), one file per component, the skins for Qt's own controls. `KantePalette.qml` is generated. |
 | `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, loop split and the x of a time, on one grid for two staffs above each other. |
+| `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/Kante/KanteOutline.qml` | The outline of every cut surface (slant or pixel stair, `KanteStyle.corners`), for the components and for an app's own shapes. |
 | `qml/KantePlasma/` | The few components for Plasma widgets, which keep Plasma's theme. |
