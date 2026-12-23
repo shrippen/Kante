@@ -4,6 +4,7 @@
 #   2. every var(--shr-*) that knust.css reads is defined in knust-palette.css or knust.css
 #   3. the vendored knust-palette.css equals Kante's build in this repo (../../docs/v1/knust-palette.css;
 #      ./build.sh in the repo root copies it)
+#   4. the colour picker of KnustExtension.php offers the colours of Kante's ../../tokens/palette.json
 # Usage: kimai/knust/bin/check-palette.sh   Exit 1 on any finding (build.sh runs it).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -38,6 +39,39 @@ if cmp -s "$src" "$CSS/knust-palette.css"; then
 else
     echo "FAIL knust-palette.css differs from Kante's build; run ./build.sh in the repo root" >&2
     diff "$CSS/knust-palette.css" "$src" | head -20 >&2 || true
+    fail=1
+fi
+
+# 4. the colour picker is typed by hand, so that the release zip needs no generated PHP
+if python3 - "$ROOT/DependencyInjection/KnustExtension.php" "$ROOT/../../tokens/palette.json" <<'PY'
+import json
+import re
+import sys
+
+php, palette = (open(path, encoding="utf-8").read() for path in sys.argv[1:])
+palette = json.loads(palette)
+
+# "Blue" and "Blue neutral" are the two shades of a semantic colour; the last three have their own names
+expected = {}
+for name in ("blue", "aqua", "green", "yellow", "orange", "red", "purple"):
+    expected[name.title()] = palette["semantic"][name]["bright"]
+    expected[name.title() + " neutral"] = palette["semantic"][name]["neutral"]
+expected["Cream"] = palette["accent"]
+expected["Grey"] = palette["foregrounds"]["fg3"]
+expected["Stone"] = palette["light"]["foregrounds"]["fg2"]
+
+choices = re.search(r"COLOR_CHOICES = \[(.*?)\];", php, re.S)
+found = dict(re.findall(r"'([^'|]+)\|([^']*)'", choices.group(1) if choices else ""))
+
+wrong = [n for n in {**expected, **found} if expected.get(n, "").lower() != found.get(n, "").lower()]
+for name in wrong:
+    print(f"FAIL colour picker '{name}': KnustExtension.php has {found.get(name, 'nothing')}, "
+          f"tokens/palette.json {expected.get(name, 'nothing')}", file=sys.stderr)
+sys.exit(1 if wrong else 0)
+PY
+then
+    echo "ok   colour picker matches tokens/palette.json"
+else
     fail=1
 fi
 exit "$fail"

@@ -78,6 +78,8 @@ Alle Web-Bausteine, die Bewegungen, die Handy-Regeln und die Eigenheiten von Kan
 Die Werkzeuge für Web, Apps und Knust lesen dieselbe Farbquelle, bauen daraus aber jedes für sich das dunkle und das helle Schema. Das Werkzeug für Knust zählt dabei sieben helle Zusatzfarben einzeln auf. Kommt eine achte dazu, übernimmt Knust im hellen Schema still den dunklen Wert, während Web und Apps den richtigen zeigen. Für die Farbfamilien gibt es seit dem letzten Audit bereits eine gemeinsame Stelle. Vorschlag: auch das Zusammensetzen der Farbschemata dorthin legen und alle drei daraus lesen lassen. Aufwand klein bis mittel. Risiko gering: Die erzeugten Dateien müssen vorher und nachher gleich sein, das prüft die automatische Prüfung. Beleg: `tools/build-variables.py:32`, `tools/build-variables.py:40`, `tools/build-qml.py:29`, `tools/build-knust.py:55`, `tools/build-knust.py:77`, `tools/families.py:1`.
 
 ### 16. Knusts Farbauswahl ist eine Handkopie der Farbquelle
+Behoben: #323
+
 Die Farben, die Kimai für Kunden, Projekte und Tätigkeiten anbietet, stehen als 17 feste Werte im Programmcode von Knust. `ARCHITECTURE.md` verbietet Farbwerte außerhalb der Farbquelle. Heute stimmen alle 17 noch überein. Ändert sich eine Farbe, bietet Kimai weiter die alte an, und keine Prüfung meldet es, denn sie liest nur das Stylesheet von Knust. Vorschlag: Der Build erzeugt die Liste, oder die Prüfung von Knust vergleicht sie mit der Farbquelle. Aufwand klein. Risiko gering; die Auswahl selbst hat keinen Test. Beleg: `kimai/knust/DependencyInjection/KnustExtension.php:28`, `kimai/knust/bin/check-palette.sh:15`, `ARCHITECTURE.md:73`.
 
 ### 17. Große Teile des Webseiten-Skripts haben keinen Test
