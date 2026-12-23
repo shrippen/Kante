@@ -72,11 +72,11 @@ TestCase {
 
     function test_names_say_the_number() {
         const m = make()
-        compare(m.tipOf(1), "Takt 2: 50 %")
-        compare(m.tipOf(2), "Takt 3: noch nicht gespielt")
+        compare(m.tipOf(1), "Bar 2: 50 %")
+        compare(m.tipOf(2), "Bar 3: not played yet")
         m.tips = ["", "Takt 2: 3 von 6 Noten"]
         compare(m.tipOf(1), "Takt 2: 3 von 6 Noten")
-        compare(m.tipOf(0), "Takt 1: 100 %")
+        compare(m.tipOf(0), "Bar 1: 100 %")
         compare(bars(m)[1].Accessible.name, "Takt 2: 3 von 6 Noten")
     }
 

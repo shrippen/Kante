@@ -80,7 +80,7 @@ TestCase {
         const m = createTemporaryObject(markComponent, tc.Window.contentItem, { text: "Strophe" })
         verify(m.implicitWidth > 0)
         verify(m.implicitHeight > 0)
-        compare(m.Accessible.name, "Teil Strophe")
+        compare(m.Accessible.name, "Part Strophe")
         verify(!m.truncated)
 
         // A long name is cut short to the room it has; screen readers still hear all of it.
@@ -90,7 +90,7 @@ TestCase {
         m.maximumWidth = full / 2
         verify(m.width <= full / 2)
         verify(m.truncated)
-        compare(m.Accessible.name, "Teil " + long)
+        compare(m.Accessible.name, "Part " + long)
     }
 
     // Review #87: without room for a letter and "…" the mark draws nothing, not an empty box.
@@ -136,11 +136,11 @@ TestCase {
         verify(lane.topPad > plain.topPad)
         tryVerify(function () { return marksOf(lane).length === 2 })
         compare(texts(marksOf(lane)), ["Intro", "Refrain · B"])
-        verify(lane.Accessible.description.indexOf("Teil Intro") >= 0)
+        verify(lane.Accessible.description.indexOf("Part Intro") >= 0)
         lane.position = 3
-        verify(lane.Accessible.description.indexOf("Teil Intro") >= 0)
+        verify(lane.Accessible.description.indexOf("Part Intro") >= 0)
         lane.position = 4.2
-        verify(lane.Accessible.description.indexOf("Teil Refrain · B") >= 0)
+        verify(lane.Accessible.description.indexOf("Part Refrain · B") >= 0)
     }
 
     function test_keyLane() {
@@ -148,7 +148,7 @@ TestCase {
         tryVerify(function () { return marksOf(lane).length === 2 })
         compare(texts(marksOf(lane)), ["Intro", "Refrain · B"])
         lane.position = 4.2
-        verify(lane.Accessible.description.indexOf("Teil Refrain · B") >= 0)
+        verify(lane.Accessible.description.indexOf("Part Refrain · B") >= 0)
     }
 
     function test_tabStaff() {
@@ -162,9 +162,9 @@ TestCase {
         verify(Math.abs(xIn(m[0], staff) - staff.headerWidth) < staff.barWidth / 4)
         verify(Math.abs(xIn(m[1], staff) - (staff.headerWidth + 2 * staff.barWidth)) < staff.barWidth / 4)
         staff.position = 2.5
-        verify(staff.Accessible.description.indexOf("Teil Intro") >= 0)
+        verify(staff.Accessible.description.indexOf("Part Intro") >= 0)
         staff.position = 4.5
-        verify(staff.Accessible.description.indexOf("Teil Refrain · B") >= 0)
+        verify(staff.Accessible.description.indexOf("Part Refrain · B") >= 0)
     }
 
     function test_bassStaff() {
@@ -174,7 +174,7 @@ TestCase {
         verify(staff.staffTop > plain.staffTop)
         compare(texts(marksOf(staff)), ["Intro", "Refrain · B"])
         staff.position = 4.5
-        verify(staff.Accessible.description.indexOf("Teil Refrain · B") >= 0)
+        verify(staff.Accessible.description.indexOf("Part Refrain · B") >= 0)
     }
 
     // Parts in neighbouring bars: a long name stops before the next mark.

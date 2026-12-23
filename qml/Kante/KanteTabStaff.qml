@@ -41,7 +41,7 @@ import "."
  *                a list ["Refrain", "B"] → "Refrain · B"), a rehearsal mark
  *                (KanteRehearsalMark) above the bar, cut short before the next mark on the
  *                line. With sections the staff moves down by their row; screen readers hear
- *                the part of the current bar ("Teil Refrain · B", KanteStyle.partText)
+ *                the part of the current bar ("Part Refrain · B", KanteStyle.partText)
  *   position     the current time in seconds
  *   barsPerSystem  bars per line, 0 = as many as fit (`minBarWidth` each)
  *   systems      lines shown
@@ -97,11 +97,11 @@ Item {
     property real minBarWidth: KanteStyle.unit(200)
     /** Ground behind the fret numbers (they interrupt the string line). */
     property color groundColor: KanteStyle.backgroundColor
-    property string accessibleName: "Tabulatur"
+    property string accessibleName: qsTr("Tablature")
     /** Text of the bar in the screen-reader description; %1 bar, %2 of. */
-    property string barText: "Takt %1 von %2"
+    property string barText: qsTr("Bar %1 of %2")
     /** Text of a bar's endings in the screen-reader description (1.28); %1 e.g. "1, 2". */
-    property string endingText: "Volta %1"
+    property string endingText: qsTr("Volta %1")
     /**
      * How note states show (Kante 1.24): Full (state colour and sign), Quiet (notes in the
      * text colour, small muted signs that tell the state by shape: Kontra's play mode),
@@ -127,7 +127,7 @@ Item {
     function techniqueResultOf(i) {
         return noteState.techniqueResultOf(i)
     }
-    /** "Technik gespielt 3, Andere Technik 1" over all notes (screen readers). Depends on stateRevision. */
+    /** "Technique played 3, Other technique 1" over all notes (screen readers). Depends on stateRevision. */
     function techniqueSummary(revision) {
         return noteState.techniqueSummary(revision)
     }

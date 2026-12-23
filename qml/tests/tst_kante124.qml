@@ -51,7 +51,7 @@ TestCase {
         compare(items[5].st, "hit")
         compare(items[4].st, "pending")
         compare(lane.stateOf(5), "hit")
-        verify(lane.Accessible.description.indexOf("Getroffen 1") >= 0, lane.Accessible.description)
+        verify(lane.Accessible.description.indexOf("Hit 1") >= 0, lane.Accessible.description)
         lane.setNoteState(6, "missed")
         verify(items[6].hollow)
         lane.resetStates()

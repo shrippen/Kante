@@ -65,7 +65,7 @@ TestCase {
         compare(f.Accessible.expandable, true)
         compare(f.Accessible.expanded, true)
         compare(f.Accessible.name, "Weniger")
-        verify(nodes(p)[2].Accessible.name.indexOf("gesperrt") > 0)
+        verify(nodes(p)[2].Accessible.name.indexOf("locked") > 0)
 
         mouseClick(f)
         compare(p.foldedOpen, false)

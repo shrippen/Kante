@@ -178,7 +178,7 @@ TestCase {
         })
         const names = findAll(s, function (c) { return c.Accessible.name !== undefined && c.Accessible.name.indexOf("Latenz") >= 0 })
         verify(names.length > 0)
-        verify(names[0].Accessible.name.indexOf("übersprungen") > 0, names[0].Accessible.name)
+        verify(names[0].Accessible.name.indexOf("skipped") > 0, names[0].Accessible.name)
         const dash = findAll(s, function (c) { return c.text === "–" && c.visible })
         compare(dash.length, 1)
     }

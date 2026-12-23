@@ -35,8 +35,8 @@ TestCase {
         compare(s.cheer, "")
         compare(s.reached.length, 0)
         const names = [0, 1, 2].map(i => findChild(s, "step" + i).Accessible.name)
-        compare(names[0], "Schritt 1 von 3: Name, aktuell")
-        compare(names[1], "Schritt 2 von 3: Origin, offen")
+        compare(names[0], "Step 1 of 3: Name, current")
+        compare(names[1], "Step 2 of 3: Origin, upcoming")
     }
 
     // A banner without slim keeps its stripes and shows no link.
@@ -122,15 +122,15 @@ TestCase {
     // A reached step that is also the current one says both.
     function test_reachedCurrentSaysBoth() {
         const s = createTemporaryObject(stepsComponent, tc, { reached: [0] })
-        compare(findChild(s, "step0").Accessible.name, "Schritt 1 von 3: Name, aktuell, erledigt")
+        compare(findChild(s, "step0").Accessible.name, "Step 1 of 3: Name, current, done")
     }
 
     // A step later in the list is done while an earlier one is open, and is heard as done.
     function test_reachedOutOfOrder() {
         const s = createTemporaryObject(stepsComponent, tc, { reached: [1] })
-        verify(findChild(s, "step1").Accessible.name.indexOf("erledigt") >= 0, findChild(s, "step1").Accessible.name)
-        verify(findChild(s, "step0").Accessible.name.indexOf("aktuell") >= 0)
-        verify(findChild(s, "step2").Accessible.name.indexOf("offen") >= 0)
+        verify(findChild(s, "step1").Accessible.name.indexOf("done") >= 0, findChild(s, "step1").Accessible.name)
+        verify(findChild(s, "step0").Accessible.name.indexOf("current") >= 0)
+        verify(findChild(s, "step2").Accessible.name.indexOf("upcoming") >= 0)
     }
 
     // The pulse goes to the step named, whatever its place, and the text shows and goes.

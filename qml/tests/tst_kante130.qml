@@ -119,10 +119,10 @@ TestCase {
     function test_keyboardMarkersRead() {
         var b = createTemporaryObject(boardComponent, stage())
         var d = b.Accessible.description
-        verify(d.indexOf("Aktuell: D2") === 0, d)
-        verify(d.indexOf("Nächste: E2") > 0)
+        verify(d.indexOf("Current: D2") === 0, d)
+        verify(d.indexOf("Next: E2") > 0)
         verify(d.indexOf(KanteStyle.noteStateName("wrong") + ": B♭1") > 0, d)
-        verify(d.indexOf("Grundton: E1") > 0)
+        verify(d.indexOf("Root: E1") > 0)
         verify(d.indexOf("90") < 0 && d.indexOf("F♯6") < 0, "out of range: left out")
         // The current key is tinted, besides its square.
         var cur = keysOf(b).filter(function (x) { return x.midi === 38 })[0]

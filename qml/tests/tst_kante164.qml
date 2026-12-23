@@ -296,7 +296,7 @@ TestCase {
         g.legendLevels = [0, 1, 2, 3, 4]
         g.legendLabels = ["0 neu", "1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif"]
         g.cells = [[{ value: 0, label: "" }, 1], [null, 4]]
-        compare(g.legendModel.map(e => e.text), ["0 neu", "1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif", "Keine Daten"])
+        compare(g.legendModel.map(e => e.text), ["0 neu", "1 gesehen", "2 geübt", "3 sicher", "4 prüfungsreif", "No data"])
         compare(g.nameOf(0, 0), "A: 0 neu", "the blank cell says the word of level 0")
     }
 

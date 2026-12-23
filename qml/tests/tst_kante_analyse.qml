@@ -97,7 +97,7 @@ TestCase {
         verify(trace.visible)
         compare(trace.width, scope.radius100 * 2)
         compare(trace.height, trace.width)
-        compare(scope.Accessible.name, "Vektorskop")
+        compare(scope.Accessible.name, "Vectorscope")
     }
 
     // Waveform

@@ -8,8 +8,8 @@ import QtQuick
 QtObject {
     /** Words for the note states (screen readers, legends); an app sets its translations once. */
     property var noteStateNames: ({
-        pending: "Offen", hit: "Getroffen", wrong: "Falscher Ton",
-        missed: "Verpasst", early: "Zu früh", late: "Zu spät", offpitch: "Unsauber"
+        pending: qsTr("Open"), hit: qsTr("Hit"), wrong: qsTr("Wrong note"),
+        missed: qsTr("Missed"), early: qsTr("Too early"), late: qsTr("Too late"), offpitch: qsTr("Off pitch")
     })
     /** Unit after a cents value ("+32 ct"); an app may translate it. */
     property string centsUnit: "ct"
@@ -32,8 +32,8 @@ QtObject {
      * noteStateNames.
      */
     property var techniqueNames: ({
-        slide: "Slide", hammer: "Hammer-on", pull: "Pull-off", slap: "Slap", pop: "Pop", ghost: "Ghost Note",
-        dead: "Dead Note"
+        slide: qsTr("Slide"), hammer: qsTr("Hammer-on"), pull: qsTr("Pull-off"), slap: qsTr("Slap"), pop: qsTr("Pop"), ghost: qsTr("Ghost Note"),
+        dead: qsTr("Dead Note")
     })
     /** Name of a technique key; "" for an unknown key. */
     function techniqueName(key) {
@@ -42,7 +42,7 @@ QtObject {
     }
     /** Words for how a technique was played (1.31): played, other, unheard. */
     property var techniqueResultNames: ({
-        played: "Technik gespielt", other: "Andere Technik", unheard: "Technik nicht gehört"
+        played: qsTr("Technique played"), other: qsTr("Other technique"), unheard: qsTr("Technique not heard")
     })
     /** Name of a technique result; "" for none or an unknown one. */
     function techniqueResultName(r) {
@@ -50,7 +50,7 @@ QtObject {
         return n !== undefined ? String(n) : ""
     }
     /**
-     * Screen-reader text of technique results (1.31): "Technik gespielt 3, Andere Technik 1"
+     * Screen-reader text of technique results (1.31): "Technique played 3, Other technique 1"
      * from counts by result; "" when there are none.
      */
     function techniqueCountsText(counts) {
@@ -84,6 +84,6 @@ QtObject {
         }
         return out.join(" \u00b7 ")
     }
-    /** A rehearsal mark for screen readers (1.50), %1 the label: "Teil Refrain · B". An app translates it once. */
-    property string partText: "Teil %1"
+    /** A rehearsal mark for screen readers (1.50), %1 the label: "Part Refrain · B". An app translates it once. */
+    property string partText: qsTr("Part %1")
 }

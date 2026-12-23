@@ -195,9 +195,9 @@ TestCase {
     function test_frameButtonsDrawn() {
         var bar = createTemporaryObject(videoBar, stage())
         spyOn(bar)
-        var on = findByName(bar, "Bild vor")
+        var on = findByName(bar, "Frame forward")
         verify(on !== null, "frame-on button")
-        verify(findByName(bar, "Bild zurück") !== null, "frame-back button")
+        verify(findByName(bar, "Frame back") !== null, "frame-back button")
         waitForRendering(bar)
         var image = grabImage(on)
         // Pixels in the button's ink (light or dark theme alike).
@@ -221,7 +221,7 @@ TestCase {
     function test_rightToLeftKeepsOrder() {
         var bar = createTemporaryObject(videoBar, stage(), { "LayoutMirroring.enabled": true, "LayoutMirroring.childrenInherit": true })
         waitForRendering(bar)
-        var back = findByName(bar, "Bild zurück"), on = findByName(bar, "Bild vor")
+        var back = findByName(bar, "Frame back"), on = findByName(bar, "Frame forward")
         verify(back.mapToItem(bar, 0, 0).x < on.mapToItem(bar, 0, 0).x)
     }
 

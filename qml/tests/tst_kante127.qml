@@ -184,8 +184,8 @@ TestCase {
             compare(items[0].stateKey, "done")
             compare(items[2].stateKey, "current")
             compare(items[3].stateKey, "upcoming")
-            compare(items[2].Accessible.name, "Schritt 3 von 4: Pegel, aktuell")
-            compare(items[0].Accessible.name, "Schritt 1 von 4: Instrument, erledigt")
+            compare(items[2].Accessible.name, "Step 3 of 4: Pegel, current")
+            compare(items[0].Accessible.name, "Step 1 of 4: Instrument, done")
             // Not colour alone: done shows a tick, current a frame and a filled sign,
             // upcoming a hollow sign; the bars differ in height.
             var tick = findChild(items[0], function (c) { return c.checked !== undefined && c.progress !== undefined })
@@ -213,7 +213,7 @@ TestCase {
         verify(!labels[0].visible && !labels[3].visible)
         // A Row lays out on the next polish.
         tryVerify(function () { return items[0].parent.width <= full * 0.7 }, 1000, "the steps fit")
-        compare(items[0].Accessible.name, "Schritt 1 von 4: Instrument, erledigt")
+        compare(items[0].Accessible.name, "Step 1 of 4: Instrument, done")
         s.width = full
         verify(!s.compact)
     }
@@ -298,7 +298,7 @@ TestCase {
 
     function test_offpitchState() {
         compare(String(KanteStyle.noteStateColor("offpitch")), String(KanteStyle.warningColor))
-        compare(KanteStyle.noteStateName("offpitch"), "Unsauber")
+        compare(KanteStyle.noteStateName("offpitch"), "Off pitch")
         verify(KanteStyle.noteStates.indexOf("offpitch") >= 0)
         compare(KanteStyle.centsText(32), "+32 ct")
         compare(KanteStyle.centsText(-18.4), "−18 ct")
@@ -316,11 +316,11 @@ TestCase {
         verify(wave !== m.pathFor("hit", 20) && wave !== m.pathFor("wrong", 20))
         compare(m.centsLabel, "")
         compare(m.centsWidth, 0)
-        compare(m.Accessible.name, "Unsauber")
+        compare(m.Accessible.name, "Off pitch")
         m.cents = 32
         compare(m.centsLabel, "+32 ct")
         verify(m.centsWidth > 0)
-        compare(m.Accessible.name, "Unsauber, +32 ct")
+        compare(m.Accessible.name, "Off pitch, +32 ct")
         m.showCents = false
         compare(m.centsWidth, 0)
         // Cents belong to offpitch only.
@@ -344,10 +344,10 @@ TestCase {
         compare(lane.stateOf(1), "offpitch")
         compare(lane.centsOf(1), 25)
         verify(isNaN(lane.centsOf(0)))
-        verify(lane.Accessible.description.indexOf("Unsauber 1") >= 0, lane.Accessible.description)
+        verify(lane.Accessible.description.indexOf("Off pitch 1") >= 0, lane.Accessible.description)
         lane.setNoteState(2, "offpitch", -40)
         compare(lane.centsOf(2), -40)
-        verify(lane.Accessible.description.indexOf("Unsauber 2") >= 0, lane.Accessible.description)
+        verify(lane.Accessible.description.indexOf("Off pitch 2") >= 0, lane.Accessible.description)
         // Without cents, the note's own cents hold.
         lane.setNoteState(1, "offpitch")
         compare(lane.centsOf(1), 25)
@@ -358,15 +358,15 @@ TestCase {
     function test_staffsOffpitch() {
         var t = createTemporaryObject(tabComponent, stage(), { notes: laneNotes(), position: 0.6 })
         compare(t.currentIndex, 1)
-        verify(t.Accessible.description.indexOf("(Unsauber, +25 ct)") > 0, t.Accessible.description)
+        verify(t.Accessible.description.indexOf("(Off pitch, +25 ct)") > 0, t.Accessible.description)
         t.setNoteState(1, "offpitch", 12)
-        verify(t.Accessible.description.indexOf("(Unsauber, +12 ct)") > 0, t.Accessible.description)
+        verify(t.Accessible.description.indexOf("(Off pitch, +12 ct)") > 0, t.Accessible.description)
         var n = laneNotes()
         for (var i = 0; i < n.length; i++) { n[i].midi = 40 + i; n[i].beats = 1 }
         var b = createTemporaryObject(bassComponent, stage(), { notes: n, position: 0.6 })
-        verify(b.Accessible.description.indexOf("(Unsauber, +25 ct)") > 0, b.Accessible.description)
+        verify(b.Accessible.description.indexOf("(Off pitch, +25 ct)") > 0, b.Accessible.description)
         b.setNoteState(1, "hit")
-        verify(b.Accessible.description.indexOf("(Getroffen)") > 0, b.Accessible.description)
+        verify(b.Accessible.description.indexOf("(Hit)") > 0, b.Accessible.description)
     }
 
     // ── Bass staff: key changes ──────────────────────────────────────
@@ -474,7 +474,7 @@ TestCase {
         compare(s.staffTop, s.sp * 7.5)
         compare(s.chordAt(1.2), "Bb7")
         compare(s.chordAt(-1), "")
-        verify(s.Accessible.description.indexOf("Akkord Bb7") > 0, s.Accessible.description)
+        verify(s.Accessible.description.indexOf("Chord Bb7") > 0, s.Accessible.description)
     }
 
     function test_chordsDoNotCollide() {

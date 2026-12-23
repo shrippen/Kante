@@ -8,7 +8,7 @@ import Kante
  * Every Kante component in one view (Kante 1.10): buttons, fields, controls,
  * tabs, display, feedback, surfaces and the motion pieces. Not part of the module;
  * load it in an app or with qml to look at the style:
- *   qml -I kante/qml kante/qml/demo/Gallery.qml
+ *   qml -I kante/qml kante/qml/demo/Gallery.qml  (German module words: --translation kante/qml/Kante/i18n/kante_de.qm)
  * `kind` picks the style (0 System, 1 Kante, 2 Kante Light).
  */
 Rectangle {
