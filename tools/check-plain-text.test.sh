@@ -18,7 +18,17 @@ QQC2.ItemDelegate { text: a }
 KanteText { textFormat: Text.StyledText; text: a }
 Item { ToolTip.text: a }
 QML
-found=$(python3 tools/check-plain-text.py "$work" | grep -o 'Bad.qml:[0-9]*' | cut -d: -f2 | sort -nu | tr '\n' ' ' || true)
+# One guard does not cover a second control in the same file.
+cat > "$work/Kante/Half.qml" <<'QML'
+QQC2.TextField { id: f; KantePlatformText { owner: f } }
+QQC2.Button { text: a }
+QML
+report=$(python3 tools/check-plain-text.py "$work" || true)
+if [[ "$report" != *Half.qml* ]]; then
+    echo "check-plain-text.test: one guard passes for two controls"
+    exit 1
+fi
+found=$(grep -o 'Bad.qml:[0-9]*' <<<"$report" | cut -d: -f2 | sort -nu | tr '\n' ' ')
 want=$(seq -s ' ' "$(wc -l < "$work/Kante/Bad.qml")")
 if [ "$found" != "$want " ]; then
     echo "check-plain-text.test: found lines $found, not $want"

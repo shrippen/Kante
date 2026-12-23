@@ -1,5 +1,7 @@
 import QtQuick
 import QtTest
+import QtQuick.Controls as QQC2
+import QtQuick.Controls.impl
 import Kante
 import "Parts.js" as Parts
 
@@ -95,6 +97,25 @@ TestCase {
         KanteStyle.kind = KanteStyle.Kind.System
     }
 
+    // The guard in controls of the app's own, as the README says: nothing but the owner to name.
+    Component { id: ownField; QQC2.TextField { id: f; placeholderText: tc.markup; KantePlatformText { owner: f } } }
+    Component { id: ownArea; QQC2.TextArea { id: a; placeholderText: tc.markup; KantePlatformText { owner: a } } }
+    Component { id: ownButton; QQC2.Button { id: b; text: tc.markup; KantePlatformText { owner: b } } }
+    Component { id: ownCheck; QQC2.CheckBox { id: c; text: tc.markup; KantePlatformText { owner: c } } }
+    Component { id: ownRow; QQC2.ItemDelegate { id: d; text: tc.markup; KantePlatformText { owner: d } } }
+
+    function test_ownControls_data() {
+        return [
+            { tag: "field", part: ownField }, { tag: "area", part: ownArea }, { tag: "button", part: ownButton },
+            { tag: "check box", part: ownCheck }, { tag: "list row", part: ownRow }
+        ]
+    }
+
+    function test_ownControls(data) {
+        failOnWarning(/none\.png|Binding loop/)
+        waitForRendering(createTemporaryObject(data.part, tc))
+    }
+
     function test_comboRows() {
         failOnWarning(/none\.png|Binding loop/)
         const box = createTemporaryObject(combo, tc)
@@ -102,6 +123,23 @@ TestCase {
         tryCompare(box.popup, "opened", true)
         compare(box.popup.contentItem.itemAtIndex(1).Accessible.name, tc.markup)
         box.popup.close()
+    }
+
+    Component { id: ownIcon; KanteButton { text: tc.markup; contentItem: IconLabel { text: "Own" } } }
+    Component { id: ownStyled; KanteSwitch { id: s; text: "<b>x</b>"; contentItem: Text { text: s.text; textFormat: Text.StyledText } } }
+
+    // An app's own content keeps its text and the format it names, also after a change.
+    function test_ownContent() {
+        const icon = createTemporaryObject(ownIcon, tc)
+        compare(icon.contentItem.text, "Own")
+        icon.text = "Name"
+        wait(20)
+        compare(icon.contentItem.text, "Own")
+
+        const styled = createTemporaryObject(ownStyled, tc)
+        styled.text = "<i>y</i>"
+        wait(20)
+        compare(styled.contentItem.textFormat, Text.StyledText)
     }
 
     // A label of the app's own, and a text without markup, stay as they are.
