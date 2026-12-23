@@ -44,7 +44,7 @@ Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen da
 
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
-- `KanteTunerGauge.centsEnd` (nur lesbar): das rechte Ende des Cent-Texts auf seiner mittleren Höhe, damit eine App in jeder Größe ein „?“ daneben setzen kann. Beim Stimmen bleibt er seitlich stehen. Nur QML.
+- `KanteTunerGauge.centsEnd` (nur lesbar): das rechte Ende des Cent-Texts auf seiner mittleren Höhe, damit eine App in jeder Größe ein „?“ daneben setzen kann. Seine seitliche Lage bleibt beim Stimmen gleich. Nur QML.
 
 #### Verbessert
 - Zeiten mit Zehnteln nehmen das Dezimalzeichen der Sprache: auf Deutsch „1:23,4“, auf Englisch „1:23.4“. `KanteTransportBar` schrieb immer ein Komma, `KanteTrackTimeline` immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein.
