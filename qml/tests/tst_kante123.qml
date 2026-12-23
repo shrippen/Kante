@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 import "Parts.js" as Parts
 
 /**
@@ -161,16 +162,17 @@ TestCase {
         compare(s.currentBar, 0)
         compare(s.firstBar, 0)
         // Page: 2 lines × 2 bars = all 4 bars, every note has a fret number.
-        compare(s.layout.frets.length, s.notes.length)
+        const L = Drawn.page(tc, s)
+        compare(L.frets.length, s.notes.length)
         // Two beams (eighths 1+2, 3+4) and one mark (the hit).
-        compare(s.layout.lines.filter(function (l) { return l.kind === "beam" }).length, 2)
-        compare(s.layout.marks.filter(function (m) { return s.shownState(m.indices[0], s.stateRevision) !== "pending" }).length, 1)
-        compare(s.layout.rects.filter(function (r) { return r.kind === "dots" }).length, 2)
+        compare(L.lines.filter(function (l) { return l.kind === "beam" }).length, 2)
+        compare(L.marks.filter(function (m) { return s.shownState(m.indices[0], s.stateRevision) !== "pending" }).length, 1)
+        compare(L.rects.filter(function (r) { return r.kind === "dots" }).length, 2)
         // The top line follows the current bar: bar 3 starts a new page.
         s.position = 9
         compare(s.currentBar, 2)
         compare(s.firstBar, 2)
-        verify(s.layout.frets.length < s.notes.length)
+        verify(Drawn.page(tc, s).frets.length < s.notes.length)
         compare(s.rhythmOf(1.5).dot, true)
         compare(s.rhythmOf(0.25).level, 2)
         compare(s.rhythmOf(4).stem, 0)
@@ -213,25 +215,27 @@ TestCase {
         ]
         var s = createTemporaryObject(bassComponent, tc, { barsPerSystem: 3, notes: n, rests: [{ time: 8, beats: 4 }],
             bars: [{ time: 0, numerator: 4, denominator: 4 }, 4, { time: 8, numerator: 3, denominator: 4 }] })
-        var sharps = s.layout.glyphs.filter(function (g) { return g.g === "" })
+        const L = Drawn.page(tc, s)
+        var sharps = L.glyphs.filter(function (g) { return g.g === "" })
         compare(sharps.length, 1, "one sharp: the second F# in the bar keeps it")
-        compare(s.layout.polys.length, 1, "one beam over the two eighths")
-        compare(s.layout.ties.length, 1)
-        compare(s.layout.marks.filter(function (m) { return s.shownState(m.index, s.stateRevision) !== "pending" }).length, 1)
+        compare(L.polys.length, 1, "one beam over the two eighths")
+        compare(L.ties.length, 1)
+        compare(L.marks.filter(function (m) { return s.shownState(m.index, s.stateRevision) !== "pending" }).length, 1)
         // E1 = pos −9: ledger lines at −2, −4, −6, −8, twice (tied note in the next bar).
-        var ledgers = s.layout.rects.filter(function (r) { return r.h === Math.max(1, Math.round(s.sp * 0.16)) && r.w < s.sp * 3 && r.w > s.sp })
+        var ledgers = L.rects.filter(function (r) { return r.h === Math.max(1, Math.round(s.sp * 0.16)) && r.w < s.sp * 3 && r.w > s.sp })
         verify(ledgers.length >= 8, "ledger lines " + ledgers.length)
         compare(s.barList[2].changed, true, "3/4 shows")
         compare(s.barList[1].changed, false)
         // Whole rest in the 3/4 bar is not a full bar: three quarters are.
-        verify(s.layout.glyphs.some(function (g) { return g.g === "" || g.g === "" }))
+        verify(L.glyphs.some(function (g) { return g.g === "" || g.g === "" }))
     }
 
     function test_bassStems() {
         var s = createTemporaryObject(bassComponent, tc, { notes: [{ time: 0, beats: 1, midi: 43 }, { time: 1, beats: 1, midi: 55 }] })
-        var stems = s.layout.rects.filter(function (r) { return r.w === Math.max(1, Math.round(s.sp * 0.12)) && r.h > s.sp * 2 })
+        const L = Drawn.page(tc, s)
+        var stems = L.rects.filter(function (r) { return r.w === Math.max(1, Math.round(s.sp * 0.12)) && r.h > s.sp * 2 })
         compare(stems.length, 2)
-        var low = s.layout.boxes[0], high = s.layout.boxes[1]
+        var low = L.boxes[0], high = L.boxes[1]
         // G2 (bottom line): stem up on the right of the head; G3 (above the middle): down on the left.
         verify(Math.abs(stems[0].x - (low.x + low.w - stems[0].w)) < 0.01)
         verify(Math.abs(stems[1].x - high.x) < 0.01)

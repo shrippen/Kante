@@ -126,7 +126,7 @@ A finding is named by its title and the date of its audit; the numbers change wi
 - What is left of "Die Notensysteme für Bass und Tabulatur führen dasselbe Gerüst
   zweimal" (audit of 14.11.2026): `KanteBassStaff` and `KanteTabStaff` each have their
   own `computeLayout`, `normalizeBars`, `layoutBeams` and `layoutSections`,
-  which differ in the notation (staff lines against strings, `sys` in the sections).
+  which differ in the notation (staff lines against strings).
 - Tests and gallery are filed by version number, not by component
   (audit of 14.11.2026, "Tests und Galerie sind nach Versionsnummer geordnet").
 - The sheets in `css/` hold a few raw `rgba()` colours, which the token check does not

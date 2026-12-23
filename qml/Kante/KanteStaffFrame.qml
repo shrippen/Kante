@@ -216,36 +216,27 @@ QtObject {
     }
 
     /**
-     * The loop cut into lines: per line the part of [from, to] it shows: [{x, w, sys, left,
-     * right}]. left / right: the loop starts / ends on this line (bracket edge), else it runs
-     * on (open edge). `bl` the bars with `time` and `end`; `xOf(t, b)` the staff's x of a time
-     * in a bar.
+     * The part of the loop [from, to] on the line that starts at bar `first`: [{x, w, left,
+     * right}], none or one. left / right: the loop starts / ends on this line (bracket edge),
+     * else it runs on (open edge). `bl` the bars with `time` and `end`; `xOf(t, b)` the
+     * staff's x of a time in a bar.
      */
-    function cutLoop(first, per, nsys, w, bl, from, to, xOf) {
-        const out = []
-        if (w <= 0 || bl.length === 0 || from < 0 || to <= from) {
-            return out
+    function cutLoop(first, per, w, bl, from, to, xOf) {
+        const last = Math.min(bl.length - 1, first + per - 1)
+        if (w <= 0 || last < first || from < 0 || to <= from) {
+            return []
         }
 
-        const last = Math.min(bl.length - 1, first + per * nsys - 1)
-        for (let s = 0; s < nsys; s++) {
-            const b0 = first + s * per
-            const b1 = Math.min(last, b0 + per - 1)
-            if (b1 < b0) {
-                break
-            }
-            const t0 = Math.max(from, bl[b0].time)
-            const t1 = Math.min(to, bl[b1].end)
-            if (t1 <= t0 + 1e-6) {
-                continue
-            }
-
-            // The bar of each edge, kept on this line; the end belongs to the bar before it.
-            const x0 = loopX(bl, t0, Math.max(b0, Math.min(b1, barAt(bl, t0))), xOf)
-            const x1 = loopX(bl, t1, Math.max(b0, Math.min(b1, barAt(bl, t1 - 1e-3))), xOf)
-            out.push({ x: x0, w: Math.max(1, x1 - x0), sys: s, left: from >= bl[b0].time - 1e-6,
-                       right: to <= bl[b1].end + 1e-6 })
+        const t0 = Math.max(from, bl[first].time)
+        const t1 = Math.min(to, bl[last].end)
+        if (t1 <= t0 + 1e-6) {
+            return []
         }
-        return out
+
+        // The bar of each edge, kept on this line; the end belongs to the bar before it.
+        const x0 = loopX(bl, t0, Math.max(first, Math.min(last, barAt(bl, t0))), xOf)
+        const x1 = loopX(bl, t1, Math.max(first, Math.min(last, barAt(bl, t1 - 1e-3))), xOf)
+        return [{ x: x0, w: Math.max(1, x1 - x0), left: from >= bl[first].time - 1e-6,
+                  right: to <= bl[last].end + 1e-6 }]
     }
 }

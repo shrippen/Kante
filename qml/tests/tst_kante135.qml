@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 import "Parts.js" as Parts
 
 /**
@@ -39,10 +40,9 @@ TestCase {
     }
 
     function checkAcrossLines(s) {
-        var p = s.loopParts
-        compare(p.length, 2, "one part per line")
-        compare(p[0].sys, 0)
-        compare(p[1].sys, 1)
+        compare(Drawn.lines(tc, s).map(function (l) { return l.loops.length }).join(","), "1,1", "one part per line")
+        var p = Drawn.loops(tc, s)
+        compare(p.length, 2)
         verify(p[0].left && !p[0].right, "starts on the first line, runs on")
         verify(!p[1].left && p[1].right, "goes on without bracket, ends on the second line")
         // Edges on the bar lines: bar 3 is the last of line 1, bar 4 the first of line 2.
@@ -66,18 +66,20 @@ TestCase {
 
     function test_noneAndInvalid() {
         var s = createTemporaryObject(tabComponent, stage(), { notes: notes(), bars: bars() })
-        compare(s.loopParts.length, 0, "default -1: no loop")
+        compare(Drawn.lines(tc, s).length, 2)
+        compare(Drawn.loops(tc, s).length, 0, "default -1: no loop")
         s.loopStart = 3
         s.loopEnd = 2
-        compare(s.loopParts.length, 0, "end before start: no loop")
+        compare(Drawn.loops(tc, s).length, 0, "end before start: no loop")
         var b = createTemporaryObject(bassComponent, stage(), { notes: notes(), bars: bars(), loopStart: 1, loopEnd: -1 })
-        compare(b.loopParts.length, 0)
+        compare(Drawn.lines(tc, b).length, 2)
+        compare(Drawn.loops(tc, b).length, 0)
     }
 
     function test_insideBar() {
         // From the second beat of bar 1 to the third of bar 2: both edges inside a bar, on one line.
         var s = createTemporaryObject(tabComponent, stage(), { notes: notes(), bars: bars(), loopStart: 0.3, loopEnd: 1.8 })
-        var p = s.loopParts
+        var p = Drawn.loops(tc, s)
         compare(p.length, 1)
         verify(p[0].left && p[0].right)
         fuzzyCompare(p[0].x, s.xOf(0.3, 0), 0.5)
@@ -87,7 +89,7 @@ TestCase {
     function test_offPage() {
         // The page shows bars 1 to 6; a loop after it leaves no part.
         var s = createTemporaryObject(tabComponent, stage(), { notes: notes(), bars: bars(), loopStart: 8, loopEnd: 9 })
-        compare(s.loopParts.length, 0)
+        compare(Drawn.loops(tc, s).length, 0)
     }
 
     function test_fretGroundTinted() {

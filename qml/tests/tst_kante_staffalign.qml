@@ -148,7 +148,7 @@ TestCase {
         })
         compare(seen[1].bar, seen[0].bar)
         // A loop up to the bar's end reaches the bar line in both.
-        const [low, high] = [p.tab, p.bass].map(s => s.loopLayout(0, 4, 1, s.barWidth, s.barList, 4, 6)[0])
+        const [low, high] = [p.tab, p.bass].map(s => s.loopLayout(0, 4, s.barWidth, s.barList, 4, 6)[0])
         verify(high.w > 0)
         compare(low.w, high.w)
         verify(Math.abs(seen[1].x - seen[0].x) < p.bass.barWidth * 0.06, seen[1].x + " against " + seen[0].x)

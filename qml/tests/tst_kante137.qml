@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "DrawnLines.js" as Drawn
 import "Parts.js" as Parts
 
 /**
@@ -52,7 +53,7 @@ TestCase {
         var s = createTemporaryObject(staffComponent, stage(), { notes: notes(), bars: [0] })
         waitForRendering(s)
         compare(drawnTechniques(s), ["hammer"])
-        compare(s.layout.frets.filter(function (f) { return f.text === "(3)" }).length, 1)
+        compare(Drawn.page(tc, s).frets.filter(function (f) { return f.text === "(3)" }).length, 1)
         checkGhostNamed(s)
 
         // With a result the ghost's mark frames the parenthesized fret, without a sign of its own.

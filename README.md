@@ -715,7 +715,7 @@ Web: –. Tab lines with fret numbers, rhythm below (stems, flags, beams, dots; 
 
 - `notes` (tab notes), `strings`, `stringNames`, `lowStringOnTop`, `bars` {time, repeatStart, repeatEnd, endings, number, section}, `position` (`cursor`), `barsPerSystem`, `systems`, `lineSpacing`, `minBarWidth`.
 - `endings` draw volta brackets ("1.", "1., 2."; `endingRow`, `endingText`).
-- `loopStart`, `loopEnd` (s, -1 none): tint and brackets, split over lines (`loopParts`).
+- `loopStart`, `loopEnd` (s, -1 none): tint and brackets, split over lines.
 - `fill`: as many lines as fit, grown to fill the height (`maxGrow`, `shownSystems`); the height comes from outside.
 - `settleMs` delays layout while resizing (`layoutSize`, `layoutSpacing`, `layoutMinBarWidth`, `lineRevision`); lines animate with `animate`.
 - `alignTo`: the other staff, same bar lines and x. `labelScale` (read-only): labels grow with `lineSpacing`.

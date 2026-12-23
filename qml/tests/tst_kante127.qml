@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import QtQuick.Layouts
 import Kante
+import "DrawnLines.js" as Drawn
 import "Parts.js" as Parts
 
 /**
@@ -401,7 +402,7 @@ TestCase {
         compare(s.barList[2].fromKey, 2)
         verify(!s.barList[3].keyChanged)
         compare(s.barList[3].key, -1)
-        var L = s.layout
+        var L = Drawn.page(tc, s)
         // No naturals: the change to F major shows only its flat; no note needs one.
         compare(countGlyph(L, ""), 0)
         // Sharps: 1 (header) + 2 (bar 2); flats: 1 (bar 3); F#3 (54) and C#4 (61) in D major need none.
@@ -426,7 +427,7 @@ TestCase {
             bars: [0, 2, { time: 4, keyFifths: 0 }]
         })
         compare(s.perSystem, 2)
-        var L = s.layout
+        var L = Drawn.page(tc, s)
         // Header line 1: 2 flats; line 2 starts with 2 naturals (B, E); B (46) in C needs a flat.
         compare(countGlyph(L, ""), 2)
         compare(countGlyph(L, ""), 2)
@@ -437,7 +438,7 @@ TestCase {
         var s = createTemporaryObject(bassComponent, stage(), { keyFifths: 3, notes: quarters([45, 47, 49, 50]), bars: [0] })
         compare(s.headerWidth, s.sp * (4.2 + 3 * 1.1 + 3.0))
         compare(s.staffTop, s.sp * 5.5)
-        compare(countGlyph(s.layout, ""), 3)
+        compare(countGlyph(Drawn.page(tc, s), ""), 3)
         verify(!s.hasChords)
         compare(s.barList[0].key, 3)
     }
@@ -456,7 +457,7 @@ TestCase {
         compare(s.chordLabel("F#m7b5"), "F♯m7♭5")
         compare(s.chordLabel("Cmaj7/Eb"), "Cmaj7/E♭")
         compare(s.chordLabel("Cdim"), "Cdim")
-        var shown = s.layout.glyphs.filter(function (g) { return g.chord === true })
+        var shown = Drawn.page(tc, s).glyphs.filter(function (g) { return g.chord === true })
         compare(shown.length, 4)
         compare(shown[1].text, "B♭7")
         // Left to right, above the staff, and the staff moves down for their row.
@@ -473,7 +474,7 @@ TestCase {
             notes: quarters([40, 43, 45, 47]),
             chords: [{ time: 0, text: "Cmaj7(#11)" }, { time: 0.5, text: "D7" }]
         })
-        var shown = s.layout.glyphs.filter(function (g) { return g.chord === true })
+        var shown = Drawn.page(tc, s).glyphs.filter(function (g) { return g.chord === true })
         compare(shown.length, 2)
         verify(shown[1].x >= shown[0].x + shown[0].text.length * s.sp * 0.95)
     }
