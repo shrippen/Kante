@@ -5,6 +5,18 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+#### Fixed
+- `KanteTimingHistogram`: the names of mean and target band stand above the bars, over their line, in the size of the other labels; they lay on the bars and touched the "0", which the axis says already (where zero is no bin edge, it stands above as well). The bars are lower by that row. QML only.
+
+### Deutsch
+
+#### Behoben
+- `KanteTimingHistogram`: Die Namen von Mittel und Zielbereich stehen über den Balken an ihrer Linie, so groß wie die übrigen Beschriftungen; sie lagen auf den Balken und klebten an der „0“, die schon an der Achse steht (ist null keine Balkengrenze, steht sie mit oben). Die Balken sind um diese Zeile niedriger. Nur QML.
+
 ## [1.86.0] — 2026-12-23
 
 ### English
