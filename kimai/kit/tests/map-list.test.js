@@ -72,6 +72,7 @@ const active = (el) => el.flags.has('data-kpu-active');
 
 assert.strictEqual(area.options.radius, 100, 'kleine Fläche nicht zuletzt gezeichnet');
 assert.strictEqual(pin.tooltip.textContent, '<b>A</b>', 'Beschriftung nicht als Text');
+assert.strictEqual(groups[2].layers[1].tooltip, null, 'leerer Tooltip ohne Beschriftung');
 assert.strictEqual(rows[1].style.vars['--kpu-area-color'], 'var(--x)');
 assert.ok(groups[2].layers[0].node.flags.has('data-kpu-provisional'));
 

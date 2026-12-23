@@ -46,9 +46,11 @@ window.KimaiPluginUi.MapList = window.KimaiPluginUi.MapList || class {
         const icon = window.L.divIcon({ className: 'kpu-map-pin', iconSize: [14, 14] });
         const pin = window.L.marker(at, { icon, keyboard: false });
         // Beschriftung ist Nutzertext: als Textknoten, Leaflet setzt Strings als HTML ein
-        const label = document.createElement('span');
-        label.textContent = item.label || '';
-        pin.bindTooltip(label);
+        if (item.label) {
+            const label = document.createElement('span');
+            label.textContent = item.label;
+            pin.bindTooltip(label);
+        }
 
         const layers = [pin];
         if (item.radius > 0) {
