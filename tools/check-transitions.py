@@ -149,6 +149,10 @@ def second_wipe(page, check, moving):
     page.wait_for_timeout(SETTLED_MS)
     check.that(not page.evaluate("() => document.documentElement.classList.contains('is-wiping')"), "is-wiping stays")
 
+    # Two at once: the first never starts. A rejection nobody handles would reach `pageerror`.
+    page.evaluate("() => { Kante.wipe(() => {}); Kante.wipe(() => {}) }")
+    page.wait_for_timeout(SETTLED_MS)
+
 
 def run(browser, motion):
     moving = motion == "no-preference"

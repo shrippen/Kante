@@ -68,7 +68,9 @@
       wipes -= 1;
       if (!wipes) { h.classList.remove('is-wiping'); }
     };
-    d.startViewTransition(change).finished.then(end, end);
+    var turn = d.startViewTransition(change);
+    turn.ready.catch(function () {}); // ended before it began: nothing to report
+    turn.finished.then(end, end);
   };
 
 })();
