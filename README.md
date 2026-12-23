@@ -16,9 +16,9 @@ Gruvbox-inspired, warm, dark-first.
 
 | Token | Hex | Role |
 |---|---|---|
-| `bg-hard` | `#1d2021` | Deepest background (hero, code blocks) |
-| `bg0` | `#282828` | Page / widget background |
-| `bg1` | `#3c3836` | Cards, elevated surfaces |
+| `bg-hard` | `#1d2021` | Code blocks |
+| `bg0` | `#282828` | Widget and app background; pages use `bg-void` |
+| `bg1` | `#3c3836` | Hairlines, elevated surfaces; cards on pages use `bg-panel` |
 | `bg2` | `#504945` | Borders, dividers, subtle outlines |
 | `fg0` | `#fbf1c7` | Primary heading text (sparingly) |
 | `fg1` | `#ebdbb2` | Body text |
@@ -91,14 +91,14 @@ Landing pages, README badges, social-preview images, and documentation use the f
 
 | Context | Stack | Weight | Size guidance |
 |---|---|---|---|
-| Landing hero heading | `'Rajdhani', var(--font-sans)` | 700 | `clamp(2.2rem, 5vw, 3.4rem)` |
-| Section headings (h2, h3) | `'Rajdhani', var(--font-sans)` | 600 | `1.3rem` / `1rem` |
-| Feature card headings | `'Rajdhani', var(--font-sans)` | 600 | `1rem` |
+| Landing hero heading | `'Rajdhani', var(--font-sans)` | 700 | `--title-size`, by default `clamp(4.2rem, 16.4vw, 13.1rem)` |
+| Section headings (h2) | `'Rajdhani', var(--font-sans)` | 700 | `1.6rem` |
+| Feature card headings | `'Rajdhani', var(--font-sans)` | 700 | `1.75rem` |
 | Body | System sans (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif`) | 400 | `1rem` / `16px`, line-height `1.6` |
 | Code / commands | `'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace` | 400 | `0.85rem` |
 | Plasma widget | `Kirigami.Theme.defaultFont` | — | Let Plasma decide |
 
-[Rajdhani](https://fonts.google.com/specimen/Rajdhani) is the shared heading typeface — squared, condensed, slightly futuristic. It loads via Google Fonts (`wght@600;700`) on landing pages. Body text stays on the system sans stack for readability and zero FOUT. Plasma widgets ignore Rajdhani entirely and use `Kirigami.Theme.defaultFont`.
+[Rajdhani](https://fonts.google.com/specimen/Rajdhani) is the shared heading typeface — squared, condensed, slightly futuristic. It loads via Google Fonts (`wght@500;600;700`) on landing pages. Body text stays on the system sans stack for readability and zero FOUT. Plasma widgets ignore Rajdhani entirely and use `Kirigami.Theme.defaultFont`.
 
 ---
 
