@@ -4,7 +4,8 @@ import "."
 /**
  * Timing spread (Kante 1.23, for Kontra): how early or late notes were played, as a
  * histogram in milliseconds. A KanteBarChart configured for bins: the count axis on the
- * left, bin edges in ms below (unit at the right end), a solid zero line (the axis names it)
+ * left, bin edges in ms below (unit at the right end), a solid zero line (named by the
+ * axis, or above the bars where zero is no bin edge)
  * and a dashed mean line, and the key under the chart: "◂ early" left, "late ▸" right. The
  * labels of mean and band stand in rows of their own above the bars, over their line.
  *
@@ -110,13 +111,17 @@ Item {
     Column {
         id: names
         width: hist.width
+        // Zero in the middle of a bin has no edge label.
+        readonly property bool zeroUnnamed: hist.edges().indexOf("0") < 0
         Repeater {
-            model: hist.markerList().filter(function (m) { return m.dashed })
+            model: hist.markerList().filter(function (m) { return m.dashed || names.zeroUnnamed })
                 .concat(hist.rangeList().filter(function (r) { return r.to > r.from }).map(function (r) { return { at: (r.from + r.to) / 2, label: r.label } }))
             delegate: Text {
                 required property var modelData
                 readonly property real over: bars.padLeft + modelData.at * bars.columnWidth
                 x: Math.max(0, Math.min(names.width - width, over - width / 2))
+                width: Math.min(implicitWidth, names.width)
+                elide: Text.ElideRight
                 text: modelData.label
                 color: KanteStyle.strongTextColor
                 font: KanteStyle.monoFont(KanteStyle.labelFont().pointSize, true)

@@ -32,6 +32,37 @@ TestCase {
         compare(rects(hist, "Ziel", hist).length, 0)
     }
 
+    // Zero in the middle of a bin has no edge label below it: the line keeps its name.
+    function test_zeroInsideABinIsNamed() {
+        const hist = createTemporaryObject(histComponent, tc, { counts: [1, 2, 1], firstBinMs: -15, meanMs: 0 })
+        waitForRendering(hist)
+        const zero = rects(hist, "0", hist).filter(function (r) { return r.x > hist.chart.padLeft })
+        compare(zero.length, 1)
+        verify(zero[0].y + zero[0].height <= hist.chart.y)
+    }
+
+    function test_longNameStaysInside() {
+        const hist = createTemporaryObject(histComponent, tc, { width: 110, meanMs: 0, meanText: "Mittelwert aller Noten" })
+        waitForRendering(hist)
+        const name = rects(hist, "Mittelwert", hist)[0]
+        verify(name.x + name.width <= hist.width, name.x + " + " + name.width)
+    }
+
+    // The chart's own labels, which the histogram no longer uses: only with their band.
+    Component {
+        id: chartComponent
+        KanteBarChart { width: 300; height: 150; values: [1, 2, 1] }
+    }
+    function test_chartNamesOnlyAShownBand() {
+        const chart = createTemporaryObject(chartComponent, tc, {
+            ranges: [{ from: 1, to: 2, label: "Ziel" }, { from: 5, to: 7, label: "Ziel weg" }],
+            markers: [{ at: 1, label: "Marke" }]
+        })
+        waitForRendering(chart)
+        compare(rects(chart, "Ziel", chart).length, 1)
+        compare(rects(chart, "Marke", chart).length, 1)
+    }
+
     function test_labels_data() {
         return [
             { tag: "near zero", mean: -5, from: NaN, to: NaN },
