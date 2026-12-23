@@ -19,7 +19,7 @@ OWN = {"KanteText.qml", "KanteLabel.qml"}
 
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 BARE = re.compile(r"(?<![\w.])(?:QQC2\.)?(?:Text|Label)\s*\{")
-PLATFORM = re.compile(r"\b(?:Kirigami\.Heading|PlasmaComponents3\.Label)\s*\{(?!\s*(?:id: \w+\s*)?textFormat:)")
+PLATFORM = re.compile(r"\b(?:Kirigami\.Heading|PlasmaExtras\.Heading|PlasmaComponents3\.Label)\s*\{(?!\s*(?:id: \w+\s*)?textFormat:)")
 TIP = re.compile(r"\bToolTip\.text:(?!\s*KanteStyle\.tipText\()|\bToolTip\.show\((?!KanteStyle\.tipText\()")
 RULES = (
     (BARE, "use KanteText or KanteLabel"),

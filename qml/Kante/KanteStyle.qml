@@ -689,10 +689,24 @@ QtObject {
 
     /**
      * `text` for a tool tip. The app's style draws it and guesses the format, so markup in a name
-     * would be carried out. An invisible space after "<" keeps it from starting a tag.
+     * would be carried out. An invisible space after "<" and "&" keeps them from starting a tag
+     * or a character name (&lt;).
      */
     function tipText(text) {
-        return String(text ?? "").replace(/<(?=[a-z\/!?])/gi, "<\u200b")
+        return String(text ?? "").replace(/[<&]/g, "$&\u200b")
+    }
+
+    /** Every text the app's style draws below `item` shows as it is; the style leaves the format to a guess. */
+    function setPlain(item) {
+        if (!item) {
+            return
+        }
+        if (item.textFormat !== undefined) {
+            item.textFormat = Text.PlainText
+        }
+        for (const child of item.children) {
+            setPlain(child)
+        }
     }
 
     /** Small uppercase label with letter spacing (section titles, field labels). */

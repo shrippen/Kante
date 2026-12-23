@@ -77,7 +77,8 @@ QtObject {
         if (!enabled || project === "" || version === "" || _request !== null)
             return
         const saved = _read()
-        _latest = saved.latest || null
+        // an older Kante stored it unchecked
+        _latest = saved.latest && _versionForm.test(saved.latest.version || "") ? saved.latest : null
         if (!force && saved.from === version && Date.now() - (saved.at || 0) < interval)
             return
         // remember the request before it is sent: failed or cut off by a restart, it still counts for the interval

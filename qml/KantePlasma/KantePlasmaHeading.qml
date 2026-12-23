@@ -13,6 +13,7 @@ import "../Kante"
  */
 PlasmaExtras.Heading {
     id: control
+    textFormat: Text.PlainText
 
     readonly property bool sectionLabel: level >= 4
     /** The view's own title (app or popup name): uppercase Rajdhani in Kante Light too. */

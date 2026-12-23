@@ -15,7 +15,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Note
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
-- What the platform's own style draws (buttons, switches, list boxes) still guesses the format; do not put text from outside on them unchecked.
+- What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
 
 ### Deutsch
 
@@ -25,7 +25,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Hinweis
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
-- Was der Stil der Plattform selbst zeichnet (Schaltflächen, Schalter, Auswahllisten), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen.
+- Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.
 
 ## [1.86.0] — 2026-12-23
 

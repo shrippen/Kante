@@ -304,6 +304,13 @@ QQC2.Dialog {
     // As Qt: the content item's own size first (an app's layout), else its single item's.
     contentWidth: contentItem && contentItem.implicitWidth > 0 ? contentItem.implicitWidth
                                                                 : (kanteContent ? kanteContent.implicitWidth : 0)
+    // The style's own header shows the title too. As a binding it runs before the header's text is
+    // laid out; later, a picture in the title would be loaded already.
+    readonly property bool kantePlainTitle: {
+        KanteStyle.setPlain(header)
+        return true
+    }
+
     // The height once the dialog is built (1.71): while Qt builds it, Kante's header and colours
     // arrive and a text changes its height inside the dialog's own implicitHeight (a binding loop
     // in Mitori).

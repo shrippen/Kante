@@ -22,6 +22,7 @@ TestCase {
     Component { id: row; KanteListRow { width: 400; text: tc.markup } }
     Component { id: chip; KanteChip { text: tc.markup } }
     Component { id: heard; KanteHeardLine { width: 400; text: tc.markup } }
+    Component { id: dialog; KanteDialog { title: tc.markup } }
     Component { id: message; KanteMessage { width: 400; author: tc.markup; text: tc.markup } }
     Component { id: automatic; Text { textFormat: Text.AutoText } }
     Component { id: update; KanteUpdateCheck { project: "kante"; version: "1.0.0"; enabled: false } }
@@ -54,13 +55,36 @@ TestCase {
         }
     }
 
-    // A tool tip belongs to the app's style, which guesses the format: no "<" starts a tag.
-    function test_toolTip() {
-        const guess = createTemporaryObject(automatic, tc, { text: "<b>x</b>" })
-        const bold = guess.contentWidth
-        guess.text = KanteStyle.tipText("<b>x</b>")
-        verify(guess.contentWidth > 2 * bold, guess.contentWidth + " against " + bold)
-        compare(KanteStyle.tipText("3 < 4"), "3 < 4")
+    // The style draws the title in System; asking for the picture would leave a warning.
+    function test_dialogTitle() {
+        failOnWarning(/none\.png/)
+        const item = createTemporaryObject(dialog, tc)
+        item.open()
+        tryCompare(item, "opened", true)
+        for (const text of shown(item.header)) {
+            compare(text.textFormat, Text.PlainText)
+        }
+        item.close()
+    }
+
+    // A tool tip belongs to the app's style, which guesses the format: no "<" starts a tag, and
+    // no "&" a character of its own.
+    function test_toolTip_data() {
+        return ["<b>x</b>", "&lt;< b>x", "a &lt; b", "3 < 4 & 5"].map(text => ({ tag: text, text: text }))
+    }
+
+    function test_toolTip(data) {
+        const plain = createTemporaryObject(automatic, tc, { textFormat: Text.PlainText, text: data.text })
+        const guess = createTemporaryObject(automatic, tc, { text: KanteStyle.tipText(data.text) })
+        fuzzyCompare(guess.contentWidth, plain.contentWidth, 0.5)
+    }
+
+    // Nor does one that an older Kante has put into the app's settings.
+    function test_storedVersion() {
+        const memory = JSON.stringify({ at: Date.now(), from: "1.0.0", latest: { version: "2.0.0<b>", url: "https://example.org/" } })
+        const check = createTemporaryObject(update, tc, { enabled: true, memory: memory })
+        check.check(false)
+        compare(check.latestVersion, "")
     }
 
     function test_updateVersion_data() {
