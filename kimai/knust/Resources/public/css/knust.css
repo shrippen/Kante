@@ -68,6 +68,8 @@
     --knust-map-filter: none;
     --knust-map-route: var(--shr-map-route);
     --knust-map-marker: var(--shr-map-marker);
+    --knust-map-area-fill: .14;
+    --knust-map-area-fill-active: .36;
 
     /* Kante roles and tints (1.3): same name as in Kante, prefixed */
     --knust-focus: var(--shr-focus);
@@ -1623,7 +1625,7 @@ div.kpu-bulk-bar {
 
 /* Map pin (.map-pin): square in the marker role, edged in the page ground */
 :root .kpu-map-pin {
-    background: var(--kpu-pin-color, var(--knust-map-marker));
+    background: var(--kpu-pin-color, var(--kpu-area-color, var(--knust-map-marker)));
     border-color: var(--shr-void);
     border-radius: 0;
 }

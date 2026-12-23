@@ -301,6 +301,21 @@ TestCase {
         compare(g.Accessible.description, "–")
     }
 
+    // The note name grows into the room under the scale and stays inside the gauge
+    // (Kontra 22.12.2026: read with the bass in hand).
+    function test_tunerNameGrows() {
+        const g = createTemporaryObject(tunerComponent, tc, { width: 900, height: 250, hint: "Passt" })
+        const name = findChild(g, "noteName")
+        const small = name.height
+        g.height = 480
+        verify(name.height > small * 1.5, small + " → " + name.height)
+        const column = name.parent.parent.parent
+        verify(column.y + column.height <= g.height, "inside the gauge")
+        g.width = 340
+        g.noteName = "F♯/G♭"
+        verify(name.width + KanteStyle.unit(40) <= g.width, "inside the width: " + name.width)
+    }
+
     // ── Level meter ──────────────────────────────────────────────────
     Component {
         id: levelComponent
@@ -310,6 +325,8 @@ TestCase {
     function test_levelZones() {
         var m = createTemporaryObject(levelComponent, tc, { peakDb: -50, rmsDb: -60 })
         compare(m.zone, "quiet")
+        // The zone stands once, under the track.
+        compare(findChild(m, "levelValue").text, "−50 dB")
         m.peakDb = -12
         compare(m.zone, "good")
         compare(m.peakText, "−12 dB")
