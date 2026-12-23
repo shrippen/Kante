@@ -73,7 +73,7 @@ Behoben: #338 (Suchfunktion, Galerie, Test des Seitentitels). Alte Tests und Abs
 52 von 134 Testdateien heißen nach einer Version, so viele wie beim letzten Audit; alle neuen heißen nach ihrem Baustein. Auch die meisten Abschnitte der Galerie tragen Versionsnummern. Wer einen Baustein ändert, muss suchen, wo er geprüft und gezeigt wird: Die Tests des Balkendiagramms liegen in acht Dateien, die des Datumsfelds in vier. Eine Suchfunktion für Teile eines Bausteins steht in 19 Testdateien in neun Fassungen. Vier Bausteine fehlen in der Galerie ganz: Seitentitel, Auftritt, Einrasten und Ziehen zum Neuladen; der Seitentitel hat auch keinen Test. Vorschlag: die Suchfunktion in eine gemeinsame Testdatei; alte Tests und Abschnitte umordnen, wenn ihr Baustein ohnehin geändert wird. Aufwand klein für die Hilfsfunktion, sonst klein je Baustein. Risiko gering. Beleg: `qml/tests/tst_kante163.qml:134`, `qml/tests/tst_kante131.qml:26`, `qml/tests/tst_kante_motion.qml:118`, `qml/tests/tst_kante18.qml:8`, `qml/demo/Gallery.qml:251`, `qml/demo/Gallery.qml:676`, `qml/Kante/KantePageTitle.qml:1`, `ARCHITECTURE.md:126`.
 
 ### 9. Bestandsliste
-Behoben: #337 (Wärmeraster)
+Behoben: #337 (Wärmeraster), #341 (Taktaufbereitung)
 
 Im App-Teil stehen 13 Einträge statt 14; das Streudiagramm ist heraus (846 auf 779 Zeilen). Das Wärmeraster ist trotz des ausgelagerten Zeichnens mit 1090 Zeilen noch weit über der Grenze von 800. Eine weitere natürliche Naht sind Werte, Stufen und Namen der Zellen: Sie rechnen nur und zeichnen nichts. Die Taktaufbereitung im Bass-Notensystem ist die verschachteltste Funktion des Moduls (Wert 40, erlaubt 15). Sie trennt sich in Lesen der Takte, Schätzen des Tempos und Auffüllen bis zur letzten Note. In Ordnung, wie sie sind: die flachen Tastenbelegungen in Abspielleiste und Teilergriff. Der Eintrag des Wärmerasters steht auf 1092 und kann auf den heutigen Wert sinken. Aufwand mittel für das Raster, klein für die Taktaufbereitung. Risiko gering: Beide haben Tests. Beleg: `structure.baseline:13`, `structure.baseline:14`, `structure.baseline:17`, `qml/Kante/KanteHeatGrid.qml:336`, `qml/Kante/KanteHeatGrid.qml:377`, `qml/Kante/KanteHeatGrid.qml:405`, `qml/Kante/KanteBassStaff.qml:332`.
 
@@ -130,6 +130,8 @@ andere über ein Netz erreichen: alle Eingänge und wer sie benutzen darf, Anmel
 Eingaben, Anfragen über Bande, Geheimnisse auch in der Git-Geschichte, Auslieferung samt der
 Abläufe auf GitHub und Gitea, Abhängigkeiten. Dazu, was die Web-Skripte und die App-Bausteine
 mit fremden Texten tun. Eine echte Kimai-Instanz lief dabei nicht.
+
+Behoben: #315, #316, #317, #318, #319, #320
 
 ## Seit dem letzten Audit
 
