@@ -271,7 +271,7 @@ input[type="color"]:focus-visible{outline:2px solid var(--focus);outline-offset:
 /* ── The bar runs around the corner ────────────────────────────────────
    The colour bar on top goes on down the cut: a triangle in the top right corner, a bar deeper than
    the cut (times sqrt 2, for the diagonal), of which the clip leaves the line. --edge is the
-   bar's colour, --edge-w its height. Cards also take a faint glow of it. Kante Gold gilds its cuts itself (below).
+   bar's colour, --edge-w its height. Cards also take a faint glow of it. Kante Gold gilds its cuts itself (kante-gold.css).
 
      ━━━━━━━━━━━━━╲
      │             ╲

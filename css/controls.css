@@ -11,7 +11,7 @@
   --scrim:var(--dark-scrim);--grid:var(--dark-grid);
   --rev-white:var(--rev-dark-white);--rev-blue:var(--rev-dark-blue);--rev-pink:var(--rev-dark-pink);--rev-yellow:var(--rev-dark-yellow);--rev-green:var(--rev-dark-green);--rev-goldenrod:var(--rev-dark-goldenrod);--rev-buff:var(--rev-dark-buff);--rev-salmon:var(--rev-dark-salmon);--rev-cherry:var(--rev-dark-cherry)}
 
-/* 0 · Buttons: see "Buttons" above; they work as <a> and <button>. */
+/* 0 · Buttons: see "Buttons" in landing.css; they work as <a> and <button>. */
 
 /* 1 · Bildkachel */
 .tile{--tier:var(--aqua);position:relative;display:flex;flex-direction:column;text-align:left;cursor:pointer;background:var(--bg-panel);border:0;border-top:4px solid var(--tier);padding:0;
