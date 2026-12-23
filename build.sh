@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds everything in Kante: the design system, Knust and the Kimai plugin kit.
 #   0. tokens/variables.css: tokens/variables.src.css with the colours from tokens/palette.json (tools/build-variables.py)
-#   1. Kante for the web: docs/v1/shrippen.css, shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
+#   1. Kante for the web: docs/v1/shrippen.css (without comments, tools/build-css.py), shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
 #      generated from tokens/palette.json (tools/build-qml.py); the shaders qml/Kante/*.frag.qsb from
@@ -11,16 +11,18 @@
 #   4. Token check: no raw colours or fonts outside tokens/, variables.css is current with palette.json
 #      (tools/check-tokens.py); endless animations on the compositor only (tools/check-motion.py); the landing pages' release lists (tools/check-changes.py); the structure limits (tools/structure-check.py); Knust's palette check (kimai/knust/bin/check-palette.sh), Knust test (kimai/knust/tests/assets.php)
 #   5. QML module test: qml/tests, if qmltestrunner is installed (tools/check-qml.sh)
-#   6. Kimai plugin kit: assets.html.twig from kit.css/kit.js, self test (kimai/kit/bin/lint.sh)
+#   6. Kimai plugin kit: assets.html.twig from kit.css and kit/js, self test (kimai/kit/bin/lint.sh)
 #   7. Knust plugin zip: dist/KnustBundle-<version>.zip from the committed files (tools/knust-zip.sh, checked by tools/knust-zip.test.sh)
 #   8. Claude Design upload: ds-bundle/ (.design-sync/make-bundle.py, gitignored)
 #   9. Specimen: tools/specimen.html in dark, Leinen, Kante Light and Gold -> dist/specimen/
 #      (tools/shoot-specimen.py; skipped when $KANTE_PY has no Playwright)
 #  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
-#      lets a mark stand over its edges (tools/check-overhang.py)
-#  11. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
-#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
+#      lets a mark stand over its edges (tools/check-overhang.py); nothing sticks out of a landing
+#      page from phone to laptop (tools/check-narrow.py)
+#  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
+#      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright); transitions, moving and
+#      with reduced motion (tools/check-transitions.py)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
 set -euo pipefail
@@ -28,11 +30,8 @@ cd "$(dirname "$0")"
 OUT=docs/v1
 mkdir -p "$OUT"
 python3 tools/build-variables.py
-{
-  echo "/* Kante v1 — https://github.com/shrippen/shrippen.github.io */"
-  cat tokens/variables.css css/base.css css/components.css
-} > "$OUT/shrippen.css"
-cp js/shrippen.js "$OUT/shrippen.js"
+python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
+cat js/shrippen.js js/shrippen-motion.js > "$OUT/shrippen.js"
 # Vector maps: kante-map.js and the map libraries it loads on first use (map/)
 cp js/kante-map.js "$OUT/kante-map.js"
 # Wall display transitions (Kante.wall)
@@ -65,9 +64,11 @@ if "$KANTE_PY" -c "import playwright" 2>/dev/null; then
   "$KANTE_PY" tools/shoot-specimen.py
   "$KANTE_PY" tools/check-clip.py
   "$KANTE_PY" tools/check-overhang.py
+  "$KANTE_PY" tools/check-narrow.py
   "$KANTE_PY" tools/check-js-speed.py
+  "$KANTE_PY" tools/check-transitions.py
 else
-  echo "specimen, clip, overhang and script speed checks skipped (no Playwright in \$KANTE_PY)"
+  echo "specimen, clip, overhang, narrow page, script speed and transition checks skipped (no Playwright in \$KANTE_PY)"
 fi
 if "$KANTE_PY" -c "import playwright, PIL" 2>/dev/null; then
   "$KANTE_PY" tools/check-busy-focus.py

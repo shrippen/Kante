@@ -744,12 +744,16 @@ Rectangle {
                     marks: practice.marks
                 }
                 KanteTabStaff {
+                    id: riffTab
+                    alignTo: riffStaff
                     Layout.fillWidth: true
                     notes: practice.riff; bars: practice.riffBars; position: practice.position; barsPerSystem: 4
                     loopStart: practice.looping ? 2.4 : -1; loopEnd: practice.looping ? 4.8 : -1
                     marks: practice.marks
                 }
                 KanteBassStaff {
+                    id: riffStaff
+                    alignTo: riffTab
                     Layout.fillWidth: true
                     notes: practice.riff; rests: []; keyFifths: 1; position: practice.position; barsPerSystem: 4
                     loopStart: practice.looping ? 2.4 : -1; loopEnd: practice.looping ? 4.8 : -1
@@ -1798,7 +1802,7 @@ Rectangle {
                     KanteScaleBar { pixelsPerUnit: 400; locale: Qt.locale("de_DE") }
                 }
             }
-            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} } }
+            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} GalleryBubble {} GalleryPictureTile {} GalleryPixelSprite {} GalleryCorners {} } }
             GalleryKlang { }
         }
     }

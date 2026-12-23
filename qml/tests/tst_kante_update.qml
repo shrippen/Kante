@@ -5,8 +5,9 @@ import Kante
 /**
  * Kante 1.22: KanteUpdateCheck. Version comparison, reading versions.json (format 1 only,
  * https links only), the hint after a newer version, dismissing it until the next one, and
- * the remembered answer that keeps a restart from asking again. No network: enabled is
- * false or the answer is fed through receive(). Run: kante/tools/check-qml.sh.
+ * the remembered answer that keeps a restart from asking again. No outside network: enabled
+ * is false, the answer is fed through receive(), or the request goes to a closed local port.
+ * Run: kante/tools/check-qml.sh.
  */
 TestCase {
     id: tc
@@ -84,5 +85,37 @@ TestCase {
         second.check(false)
         compare(second._request, null, "fresh answer: no request")
         verify(second.available)
+    }
+
+    /** A failed request counts for the interval too; a hint already known stays. */
+    function test_failed_request_counts() {
+        const first = make({ version: "2.5.2", url: "http://127.0.0.1:1/versions.json" })
+        first.receive(file)
+        const saved = JSON.parse(first.memory)
+        saved.at = Date.now() - 2 * first.interval
+        first.memory = JSON.stringify(saved)
+
+        first.enabled = true
+        first.check(false)
+        verify(first._request !== null, "the answer is old: a request")
+        tryVerify(() => first._request === null)
+        first.check(false)
+        compare(first._request, null, "failed a moment ago: no request")
+        verify(first.available, "the known version stays")
+
+        const second = make({ memory: first.memory, url: first.url })
+        second.enabled = true
+        second.check(false)
+        compare(second._request, null, "no request after a restart")
+        verify(second.available)
+    }
+
+    /** An unreadable answer (a Wi-Fi login page) keeps the version already known. */
+    function test_unreadable_answer_keeps_hint() {
+        const c = make()
+        c.enabled = true
+        c.receive(file)
+        c.receive("<html>login</html>")
+        verify(c.available)
     }
 }
