@@ -5,11 +5,11 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
-## [Unreleased]
+## [1.86.0] — 2026-12-23
 
 ### English
 
-Stripboard colours for shooting schedules, a bento of tiles for start pages and a thumb bar, a learning path that can be a way of cards with buttons and a folded group, captions on a plan that stay readable over what lies beneath, an edge grip for a folded column, a scale bar for a plan, a table header that sorts, pictures in an option tile, a tile of a framed picture with its words below, small pixel drawings, a heat grid that opens and updates in a fraction of the time, and for the web a shelf, a cover wall, an album hero, lyrics lines and more for a music collection.
+Kante moves: folds, menus, dialogs, themes and page changes have short transitions on the web, and the colour bar of a card runs around its cut corner. Apps get a start page of tiles, parts for a camera monitor, stripboard colours, stepped corners and a list with Kante's scroll bar. Heat grids, plans and forms open and update in a fraction of the time, and web pages load less.
 
 #### New
 - Web: transitions. Folds open their room, menus unfold, dialogs rise and fade out, tab panels come from the side of their tab, and between pages of a site the navigation stands while the rest changes. `Kante.leave(el)` and `Kante.enter(el)` let toasts and rows go and come while their neighbours glide, `Kante.wipe(change)` brings a new theme in behind a 45° edge. All of it stops with reduced motion.
@@ -17,7 +17,7 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 - `KanteStyle.corners`: apps can end Kante's cut surfaces as a pixel stair on all four corners (`Stepped`) instead of the slant (`Cut`, the default, unchanged). Two steps of `KanteStyle.cornerStep`, one on a low surface; tabs only on top. `KanteOutline` gives the outline to a shape of the app's own. QML only.
 - Stepped corners reach the controls too: text fields, text area, combo, spin, date, time and search field, tag picker, segmented control, chip, `KanteMessage` and `KanteSteps`. `Cut` is unchanged. A stepped `KanteSpeechBubble` starts its tail clear of the corner stair, so a very small one is a little larger. QML only.
 - `KanteCalendarGrid.sweepable`: a drag over days picks a stretch, tinted meanwhile; `daysSwept(from, to)` comes on release, the earlier day first. A tap stays a tap, a finger still scrolls the page. Off by default.
-- Stripboard colours for a shooting schedule: INT/day white, EXT/day yellow, INT/night blue, EXT/night green as surfaces with two inks, as `KanteStyle.stripColor(name)`, `stripInk` and `stripInkDim`, and on the web as `data-strip` and `--strip-<name>`. Both inks read at 4.5:1 or more on all four in dark and light. Write INT/EXT and day/night on every strip.
+- Stripboard colours for a shooting schedule: INT/day white, EXT/day yellow, INT/night blue, EXT/night green as surfaces with two inks, as `KanteStyle.stripColor(name)`, `stripInk` and `stripInkDim`, and on the web as `data-strip` and `--strip-*`. Both inks read at 4.5:1 or more on all four in dark and light. Write INT/EXT and day/night on every strip.
 - `KanteTabBar.signs`: an optional list with a Component per tab (a `KanteGear`), drawn before the label like an icon, in the tab's ink. A tab icon needs an icon theme, which Android and Windows may lack; a drawn sign does not. Give such a tab an empty label and its name in `names`.
 - `KanteCommandPalette.also` and `fallback`: a command may carry `also`, extra words the search finds but never shows (the name in another language, synonyms). `fallback` (`{ id, text }`) is the only entry when a search finds nothing; Enter or a click fires `triggered(fallback.id)` and `query` keeps the typed text, e.g. for "Search for …".
 - `KanteTabBar.names`: an optional list of accessible names, one per tab. A screen reader hears the name, and an icon-only tab (empty label) shows it as its tooltip. Without it a tab is named by its label, else by its icon, as before.
@@ -96,22 +96,29 @@ Stripboard colours for shooting schedules, a bento of tiles for start pages and 
 
 #### Note
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` and `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` of `KanteScatterChart` are gone; they were helpers of the charts and never described. `KanteAxisMath` has them.
+- Apps that move to 1.86: built-in texts are English until the app loads `kante_de.qm`; `KanteShapeCanvas` needs Qt 6.11 and redraws a shape only when it is a new object; an app that corrected the height of a `KanteTile` itself uses `implicitHeight` alone; the entries of `KanteCalendarHeatmap.cells` hold `year`, `month` and `day` instead of `date`.
+
+![Two cards in dark Kante: a cyan and an orange bar along the top edge run on down the cut corner, above them a heading with a short yellow bar](https://shrippen.github.io/Kante/shots/release-1.86-card-bar.png)
+![A start page of tiles in dark Kante: a large tile with bars of a week, a wide one with an orange bar and two small ones](https://shrippen.github.io/Kante/shots/release-1.86-bento.png)
+![A card, a button, a text field and a segmented control, above with cut corners, below with stepped ones](https://shrippen.github.io/Kante/shots/release-1.86-corners.png)
+![A song map and a heat grid in dark Kante, each with Kante's flat scroll bar below](https://shrippen.github.io/Kante/shots/release-1.86-scroll-bars.png)
 
 ### Deutsch
 
-Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine Daumenleiste, ein Lernpfad als Weg aus Karten mit Schaltflächen und einer zugeklappten Gruppe, Beschriftungen auf einem Plan, die über dem Darunterliegenden lesbar bleiben, ein Randgriff für eine eingeklappte Spalte, eine Maßstabsleiste für einen Plan, einen Tabellenkopf, der sortiert, Bilder in einer Auswahlkachel, eine Kachel aus gerahmtem Bild mit Worten darunter, kleine Pixelzeichnungen, eine Heat-Grid-Tabelle, die in einem Bruchteil der Zeit entsteht und sich aktualisiert, und fürs Web ein Regal, eine Coverwand, ein Albumkopf, Lyrics-Zeilen und mehr für eine Musiksammlung.
+Kante bewegt sich: Aufklapper, Menüs, Dialoge, Themen und Seitenwechsel haben im Web kurze Übergänge, und die Farbleiste einer Karte läuft um ihre geschnittene Ecke. Apps bekommen eine Startseite aus Kacheln, Bausteine für einen Kamera-Monitor, Streifenfarben für Drehpläne, gestufte Ecken und eine Liste mit Kantes Scrollleiste. Heatmaps, Pläne und Formulare öffnen und aktualisieren in einem Bruchteil der Zeit, und Webseiten laden weniger.
 
 #### Neu
 - Web: Übergänge. Aufklapper öffnen ihren Platz, Menüs klappen aus, Dialoge heben sich herein und blenden aus, Reiterinhalte kommen von der Seite ihres Reiters, und zwischen den Seiten einer Website bleibt die Navigation stehen, während der Rest wechselt. `Kante.leave(el)` und `Kante.enter(el)` lassen Meldungen und Zeilen gehen und kommen, während die Nachbarn nachrücken; `Kante.wipe(change)` zieht ein neues Thema hinter einer 45°-Kante herein. Mit reduzierter Bewegung steht alles still.
 - Web: Die Navigation zeigt den Abschnitt, der gerade gelesen wird, mit einem Strich, der von Link zu Link gleitet.
 - `KanteStyle.corners`: Apps können Kantes geschnittene Flächen an allen vier Ecken als Pixeltreppe enden lassen (`Stepped`) statt als Schräge (`Cut`, Vorgabe, unverändert). Zwei Stufen von `KanteStyle.cornerStep`, auf niedrigen Flächen eine; Reiter nur oben. `KanteOutline` gibt die Kontur an eigene Formen der App. Nur QML.
 - Die Pixeltreppe gilt jetzt auch für die Bedienelemente: Textfelder, Textbereich, Auswahl-, Zahlen-, Datums-, Zeit- und Suchfeld, Tag-Auswahl, Segmentschalter, Chip, `KanteMessage` und `KanteSteps`. `Cut` bleibt unverändert. Eine `KanteSpeechBubble` mit Treppen setzt den Zipfel deutlich hinter die Ecktreppe, eine sehr kleine wird dadurch etwas größer. Nur QML.
+- `KanteTalkRound`: der Sprechknopf als runde Scheibe über einer Zeile Text, mit einem Zeichen eigener Form je Zustand (Mikrofon, Stoppquadrat mit Pegelring, Raute, drei Balken, Dreieck). Er teilt Zustände, Wörter (`titles`, `hints`, `hint`) und Logik mit `KanteTalkButton`; die Zeile unter der Scheibe ist, was ein Screenreader liest.
 - `KanteSpeechBubble`: eine Karte mit Zipfel zum Sprecher (`side` Left, Right, Top oder Bottom), für beliebigen Inhalt, nie breiter als der Platz, den sie bekommt. Der Zipfel folgt `KanteStyle.corners`. `KanteRubyText.lineWidth()` nennt die Breite von Rubytext in einer Zeile, damit er mit dem Platz wieder wächst. Nur QML.
 - `KantePictureTile`: eine wählbare Kachel aus gerahmtem Bild (2:1) mit Titel und kleiner Zeile darunter, auf Wunsch mit Marke, gedimmt für Geschlossenes. Der Rahmen folgt `KanteStyle.corners`. Nur QML.
 - `KantePill`: schmaler als ihr Text endet sie mit „…“ statt überzulaufen; `decorative` verbirgt sie vor Screenreadern, wo ihr Text schon gesagt wird. Nur QML.
 - `KantePixelSprite`: eine kleine Zeichnung aus quadratischen Punkten, aus einer Zeichenkette je Zeile und einer Farbe je Buchstabe, auf Wunsch mit Text für Screenreader. Nur QML.
 - `KanteCalendarGrid.sweepable`: Ziehen über Tage wählt einen Zeitraum, solange getönt; `daysSwept(from, to)` kommt beim Loslassen, der frühere Tag zuerst. Ein Tipp bleibt ein Tipp, ein Finger scrollt weiter die Seite. Ohne Angabe aus.
-- Streifenfarben für den Drehplan: INT/Tag Weiß, EXT/Tag Gelb, INT/Nacht Blau, EXT/Nacht Grün als Flächen mit zwei Tinten, als `KanteStyle.stripColor(name)`, `stripInk` und `stripInkDim`, im Web als `data-strip` und `--strip-<name>`. Beide Tinten haben auf allen vier in Dunkel und Hell mindestens 4,5:1. INT/EXT und Tag/Nacht stehen auf jedem Streifen.
+- Streifenfarben für den Drehplan: INT/Tag Weiß, EXT/Tag Gelb, INT/Nacht Blau, EXT/Nacht Grün als Flächen mit zwei Tinten, als `KanteStyle.stripColor(name)`, `stripInk` und `stripInkDim`, im Web als `data-strip` und `--strip-*`. Beide Tinten haben auf allen vier in Dunkel und Hell mindestens 4,5:1. INT/EXT und Tag/Nacht stehen auf jedem Streifen.
 - `KanteTabBar.signs`: eine optionale Liste mit einer Component je Tab (etwa `KanteGear`), die vor der Beschriftung wie ein Symbol in der Tinte des Tabs gezeichnet wird. Ein Tab-Symbol braucht ein Icon-Theme, das Android und Windows nicht haben müssen; ein gezeichnetes Zeichen nicht. Ein solcher Tab bekommt eine leere Beschriftung und seinen Namen in `names`.
 - `KanteCommandPalette.also` und `fallback`: ein Befehl kann `also` tragen, zusätzliche Suchwörter, die die Suche findet, aber nie zeigt (der Name in einer anderen Sprache, Synonyme). `fallback` (`{ id, text }`) ist der einzige Eintrag, wenn eine Suche nichts findet; Enter oder Klick löst `triggered(fallback.id)` aus, und `query` behält den getippten Text, etwa für „Suche nach …“.
 - `KanteTabBar.names`: eine optionale Liste barrierefreier Namen, einer je Tab. Ein Screenreader liest den Namen, und ein Tab nur mit Symbol (leere Beschriftung) zeigt ihn als Tooltip. Ohne sie heißt ein Tab wie bisher nach seiner Beschriftung, sonst nach seinem Symbol.
@@ -185,6 +192,12 @@ Streifenfarben für Drehpläne, ein Bento aus Kacheln für Startseiten und eine 
 
 #### Hinweis
 - `KanteLineChart.decimalsOf`, `KanteScaleBar.maxDecimals` sowie `niceStepBelow`, `axisOf`, `ticksOf`, `tickItems` von `KanteScatterChart` entfallen; sie waren Helfer der Diagramme und nie beschrieben. `KanteAxisMath` hat sie.
+- Apps, die auf 1.86 wechseln: Eingebaute Texte sind englisch, bis die App `kante_de.qm` lädt; `KanteShapeCanvas` braucht Qt 6.11 und zeichnet eine Form nur neu, wenn sie ein neues Objekt ist; eine App, die die Höhe einer `KanteTile` selbst korrigiert hat, nimmt nur noch `implicitHeight`; die Einträge von `KanteCalendarHeatmap.cells` haben `year`, `month` und `day` statt `date`.
+
+![Two cards in dark Kante: a cyan and an orange bar along the top edge run on down the cut corner, above them a heading with a short yellow bar](https://shrippen.github.io/Kante/shots/release-1.86-card-bar.png)
+![A start page of tiles in dark Kante: a large tile with bars of a week, a wide one with an orange bar and two small ones](https://shrippen.github.io/Kante/shots/release-1.86-bento.png)
+![A card, a button, a text field and a segmented control, above with cut corners, below with stepped ones](https://shrippen.github.io/Kante/shots/release-1.86-corners.png)
+![A song map and a heat grid in dark Kante, each with Kante's flat scroll bar below](https://shrippen.github.io/Kante/shots/release-1.86-scroll-bars.png)
 
 ## [1.85.0] — 2026-11-27
 
