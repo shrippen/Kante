@@ -254,6 +254,7 @@ Rectangle {
                     KanteBarChart { Layout.preferredWidth: KanteStyle.unit(240); Layout.preferredHeight: KanteStyle.unit(110); values: [3, 5, 2, 6, 4]; labels: ["MO", "DI", "MI", "DO", "FR"]; goal: 4.5; goalLabel: "Ziel 4,5"; goalColor: KanteStyle.mutedTextColor; highlight: 3 }
                     KanteBarChart { Layout.preferredWidth: KanteStyle.unit(200); Layout.preferredHeight: KanteStyle.unit(110); values: [[2, 1], [3, 2], [1, 3]]; labels: ["A", "B", "C"] }
                     KanteLineChart { Layout.preferredWidth: KanteStyle.unit(240); Layout.preferredHeight: KanteStyle.unit(110); series: [[1, 3, 2, 5, 4], [2, 2, 3, 3, 4]]; labels: ["MO", "DI", "MI", "DO", "FR"]; unit: " h"; axis: true }
+                    KanteReadout { KanteReadout.Caption { text: "MO" } KanteReadout.Line { swatch: KanteStyle.dataColor(0); value: "3 h" } }
                     // Threshold line and axis captions, laid out by the chart.
                     KanteLineChart { Layout.preferredWidth: KanteStyle.unit(260); Layout.preferredHeight: KanteStyle.unit(140); series: [[1, 3, 2, 5, 4, 6]]; unit: " px"; axis: true; thresholds: [{ value: 4, series: 1, label: "Schwelle" }]; xStart: "Bild 1"; xEnd: "Bild 6"; xTitle: "Zeit"; yTitle: "Schärfe" }
                     ColumnLayout {

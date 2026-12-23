@@ -21,6 +21,7 @@ the module.
 | `qml/Kante/KanteNoteState.qml`, `KanteStaffFrame.qml` | What the note views share, without a look: the state of each note (played right, wrong, technique), kept for the two staffs and the two lanes; and the staffs' room, line layouts, line transitions, loop split and the x of a time, on one grid for two staffs above each other. |
 | `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
+| `qml/Kante/KanteReadout.qml` | The read-out box of the line chart, the bar chart and the week timeline: ground, border, padding, the caption and the line with colour square and value. Content and position are the chart's. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
 | `qml/Kante/KanteAxisMath.qml` | The arithmetic of axes, without a look: round steps, the decimals of a label, ends and ticks. The charts and the scale bar use it; `KanteStyle.niceStep` hands it on. |
 | `qml/Kante/KanteTimeMath.qml` | The arithmetic of time texts, without a look: h:mm, m:ss, the two forms with tenths and the ruler's marks, each as its component shows them. The bar chart, the week timeline, the transport bar and the track timeline use it. |

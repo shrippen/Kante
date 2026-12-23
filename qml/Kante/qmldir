@@ -112,6 +112,7 @@ KantePopover 1.0 KantePopover.qml
 KantePopupSkin 1.0 KantePopupSkin.qml
 KanteProgressBar 1.0 KanteProgressBar.qml
 KantePullToRefresh 1.0 KantePullToRefresh.qml
+KanteReadout 1.0 KanteReadout.qml
 KanteRehearsalMark 1.0 KanteRehearsalMark.qml
 KanteReveal 1.0 KanteReveal.qml
 KanteRubyText 1.0 KanteRubyText.qml
