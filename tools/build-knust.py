@@ -19,6 +19,8 @@ import json
 import re
 from pathlib import Path
 
+from themes import dark, flat
+
 KANTE = Path(__file__).resolve().parent.parent
 REPO = KANTE
 OUT = REPO / "docs/v1/knust-palette.css"
@@ -27,6 +29,9 @@ VARIABLES = (KANTE / "tokens/variables.css").read_text()
 
 # Kante token -> Knust name (everything else keeps its name)
 RENAME = {"bg-void": "void", "bg-hard": "hard", "bg-panel": "panel"}
+
+# Theme colours of the web that Knust has no use for
+WEB_ONLY = ("accent", "blue-hover")
 
 # Roles that follow the theme through var(); taken from variables.css as they are
 ROLES = ["hl", "focus", "link", "info", "warn", "danger", "score",
@@ -54,28 +59,15 @@ def knust(name):
 
 def theme_colours(theme):
     """Ordered (Kante name, hex) of one theme."""
-    dark = []
-    dark += PALETTE["backgrounds"].items()
-    dark += PALETTE["foregrounds"].items()
-    dark += [(n, v["bright"]) for n, v in PALETTE["semantic"].items()]
-    dark += [(n + "-n", v["neutral"]) for n, v in PALETTE["semantic"].items()]
-    dark += PALETTE["extra"].items()
-    tokens = dict(dark)
-    app = PALETTE["app"]["dark"]
-    dark += [("primary", tokens["yellow"]), ("on-primary", tokens["bg-void"]),
-             ("on-state", tokens[app["onState"]])]
-    if theme == "dark":
-        return dark
+    tokens = dark(PALETTE)
+    on_state = tokens[PALETTE["app"]["dark"]["onState"]]
+    values = dict(tokens, primary=tokens["yellow"])
+    values.update({"on-primary": tokens["bg-void"], "on-state": on_state})
 
     # Leinen: its own steps and inks; the quiet neutrals (-n) are the dark ones
-    light = PALETTE["light"]
-    values = dict(dark)
-    values.update(light["backgrounds"])
-    values.update(light["foregrounds"])
-    values.update({n: v for n, v in light["semantic"].items() if not n.endswith("-hover")})
-    extra = light["extra"]
-    values.update({k: extra[k] for k in ("cyan-tint", "yellow-hi", "yellow-lo", "red-text", "primary", "on-primary", "on-state")})
-    return [(n, values[n]) for n, _ in dark]
+    if theme == "light":
+        values.update(flat(PALETTE["light"]))
+    return [(n, v) for n, v in values.items() if n not in WEB_ONLY]
 
 
 def scrim(theme):

@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 from families import themed
+from themes import dark, flat
 
 KANTE = Path(__file__).resolve().parent.parent
 SRC = KANTE / "tokens/variables.src.css"
@@ -26,28 +27,6 @@ PLACEHOLDER = re.compile(r"\{\{(\w+)\.([\w-]+)\}\}")
 # A whole family on its own line, e.g. "  {{light.rev-*}}" -> "  --rev-white: #717171;" and so on
 FAMILY = re.compile(r"^( *)\{\{(\w+)\.([\w-]+)-\*\}\}$", re.M)
 OPEN = re.compile(r"\{\{[^}\n]*\}*")
-GROUPS = ("backgrounds", "foregrounds", "semantic", "extra")
-
-
-def flat(theme):
-    """Custom property name -> hex of a theme block of palette.json (light, gold, ...)."""
-    colours = {"accent": theme["accent"]}
-    for group in GROUPS:
-        colours.update(theme[group])
-    return colours
-
-
-def dark(palette):
-    """The default theme: bright and neutral (-n) semantic colours, plus the extras."""
-    colours = {"accent": palette["accent"]}
-    colours.update(palette["backgrounds"])
-    colours.update(palette["foregrounds"])
-    colours.update(palette["extra"])
-    for name, shades in palette["semantic"].items():
-        colours[name] = shades["bright"]
-        colours[name + "-n"] = shades["neutral"]
-    colours["blue-hover"] = palette["semantic"]["blue"]["hover"]
-    return colours
 
 
 def themes(palette):
