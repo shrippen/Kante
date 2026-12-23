@@ -11,6 +11,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### New
 - `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
+- `KanteTunerGauge.centsEnd` (read only): the right end of the cents text, at its middle height, so an app can put a "?" beside it at any size. It holds still while tuning. QML only.
 
 #### Fixed
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
@@ -30,6 +31,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
+- `KanteTunerGauge.centsEnd` (nur lesbar): das rechte Ende des Cent-Texts auf seiner mittleren Höhe, damit eine App in jeder Größe ein „?“ daneben setzen kann. Beim Stimmen bleibt der Punkt stehen. Nur QML.
 
 #### Behoben
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
