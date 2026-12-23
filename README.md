@@ -846,6 +846,7 @@ From klang (an experimental music player): a card that stays inside a scroll are
 | Talk control, shared | – | `KanteTalkBase` (no look): what `KanteTalkButton` and `KanteTalkRound` share: `talkState`, `mode`, `level`, the words (`titles`, `hints`, `hint`), what a press means, Space and Enter, the signals. An app uses the two buttons |
 | Wheel ground, shared | – | `KanteWheelGround`: the dark ground of `KanteDetentWheel` and `KanteZoomWheel` with the frame, or the focus ring (`focused`) in its place. An app uses the two wheels |
 | Note words, shared | – | `KanteNoteWords` (non-visual): the words of the note views (states, techniques and their results, cents, rehearsal marks). `KanteStyle` holds the one instance and hands every name on; an app sets and reads them there (`KanteStyle.noteStateNames`) |
+| Heat grid drawing, split off | – | `KanteHeatPlan`: the Canvas that draws the cells of `KanteHeatGrid` (fill, frame, plate, number), without input, labels or focus. An app uses the grid |
 
 ### Added in Kante 1.86
 
