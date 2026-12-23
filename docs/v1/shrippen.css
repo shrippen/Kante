@@ -312,7 +312,7 @@ Oxygen, Ubuntu, Cantarell, sans-serif;
 body{background:var(--bg-void);color:var(--fg1);font-family:var(--font-sans);line-height:1.6;
 -webkit-font-smoothing:antialiased}
 body{overflow-x:clip}
-body{overflow-wrap:break-word}
+:is(p,li,dd){overflow-wrap:break-word}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 code{font-family:var(--font-mono);font-size:.85em;color:var(--fg2)}
@@ -355,7 +355,9 @@ transition:opacity .35s ease,transform .35s ease}
 .nav-links:has(>.lang):not(:has(.menu)){min-width:0;gap:clamp(1rem,2.25vw,1.8rem);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:.5rem 4px;margin-block:-.5rem;margin-right:-4px;scroll-padding-inline:1rem 8rem}
 .nav-links:has(>.lang):not(:has(.menu))>*{flex:none}
 .nav-links:has(>.lang):not(:has(.menu))>.lang{position:sticky;right:0;z-index:1;background:var(--bg-void)}
-.nav-links:has(>.lang):not(:has(.menu))>.lang::before{content:"";position:absolute;inset-block:-1px;right:100%;width:1rem;background:linear-gradient(to left,var(--bg-void),transparent)}
+.nav-links:has(>.lang):not(:has(.menu))>.lang::before,.nav-links:has(>.lang):not(:has(.menu))>.lang::after{content:"";position:absolute;inset-block:-5px;pointer-events:none}
+.nav-links:has(>.lang):not(:has(.menu))>.lang::before{right:calc(100% + 1px);width:1rem;background:linear-gradient(to left,var(--bg-void),transparent)}
+.nav-links:has(>.lang):not(:has(.menu))>.lang::after{left:calc(100% + 1px);width:4px;background:var(--bg-void)}
 .nav-links a.nav-hl{color:var(--yellow)}
 .nav-inner.is-wrap{flex-wrap:wrap;gap:.5rem 1rem}
 .nav-inner.is-wrap .nav-links{flex-wrap:wrap;gap:.5rem 1.1rem;margin-left:0}
@@ -516,7 +518,7 @@ details.changelog-more .release:first-child::before{background:var(--bg2)}
 details.changelog-more .release:first-child .release-version{color:var(--fg1)}
 @media (max-width:40rem){.release{grid-template-columns:1fr;gap:.8rem}.release-head{flex-direction:row;align-items:baseline;gap:.8rem}}
 .flow{display:flex;align-items:stretch;gap:0;margin-bottom:1rem}
-.flow-node{flex:1;overflow-wrap:anywhere;background:var(--bg-panel);border-top:4px solid var(--bg2);padding:1rem 1.1rem 1.2rem;
+.flow-node{flex:1;background:var(--bg-panel);border-top:4px solid var(--bg2);padding:1rem 1.1rem 1.2rem;
 display:flex;flex-direction:column;gap:.3rem;
 clip-path:var(--cut-shape)}
 .flow-node.hl{border-top-color:var(--yellow)}
