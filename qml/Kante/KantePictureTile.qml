@@ -61,7 +61,6 @@ T.AbstractButton {
     Accessible.name: reading
     Accessible.selectable: true
     Accessible.selected: selected
-    Accessible.onPressAction: tile.clicked()
 
     // A band `thickness` wide along the item's outline, cut or stepped like every Kante surface.
     component Band: Shape {
@@ -150,7 +149,7 @@ T.AbstractButton {
                     width: parent.width
                     status: tile.badgeState
                     text: tile.badge
-                    Accessible.ignored: true
+                    decorative: true
                 }
             }
         }

@@ -252,6 +252,7 @@ TestCase {
         const shot = part(tile, "pictureFrame")
         tryVerify(() => badge.mapToItem(shot, 0, 0).x >= border)
         verify(badge.mapToItem(shot, 0, 0).x + badge.width <= shot.width - border)
+        verify(badgeText(tile).truncated)
     }
 
     function test_keysAndMouseClickWithoutSelecting_data() {
@@ -302,5 +303,22 @@ TestCase {
         verify(tile.Accessible.selected)
         verify(part(tile, "title").Accessible.ignored)
         verify(part(tile, "meta").Accessible.ignored)
+        verify(badgeText(tile).Accessible.ignored, "the badge is in the reading already")
+    }
+
+    function badgeText(tile) {
+        return allTexts(part(tile, "badge")).find(t => t.text === KanteStyle.caps(tile.badge, t.font))
+    }
+
+    function allTexts(item) {
+        const own = item instanceof Text ? [item] : []
+        return own.concat(...Array.from(item.children).map(allTexts))
+    }
+
+    function test_aDisabledTileIsNotPressed() {
+        const tile = make().tile
+        tile.enabled = false
+        tile.Accessible.pressAction()
+        compare(clicked.count, 0)
     }
 }
