@@ -783,7 +783,7 @@ Rectangle {
                     KanteTunerGauge { Layout.preferredWidth: KanteStyle.unit(270); noteName: "A"; octave: 1; cents: 2; active: true }
                     ColumnLayout {
                         spacing: KanteStyle.unit(14)
-                        KanteLevelMeter { Layout.preferredWidth: KanteStyle.unit(380); peakDb: -14; rmsDb: -22 }
+                        KanteLevelMeter { Layout.preferredWidth: KanteStyle.unit(380); peakDb: -14; rmsDb: -22; showLegend: true }
                         // scaleUnit: "dB" after each scale label; crowded ones drop.
                         KanteAudioMeter { Layout.preferredWidth: KanteStyle.unit(380); level: -14; showScale: true; scaleUnit: "dB" }
                         KanteLevelMeter { Layout.preferredWidth: KanteStyle.unit(380); peakDb: -0.4; rmsDb: -5; clipped: true }
