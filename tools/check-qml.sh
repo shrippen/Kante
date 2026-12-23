@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/check-words.py
 python3 tools/check-plain-text.py
+tools/check-plain-text.test.sh
 RUNNER=""
 for c in /usr/lib/qt6/bin/qmltestrunner qmltestrunner-qt6 qmltestrunner; do
     if command -v "$c" >/dev/null 2>&1; then RUNNER=$(command -v "$c"); break; fi

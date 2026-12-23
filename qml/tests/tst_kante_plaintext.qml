@@ -53,6 +53,64 @@ TestCase {
         }
     }
 
+    Component { id: button; KanteButton { } }
+    Component { id: toolButton; KanteToolButton { } }
+    Component { id: toggle; KanteSwitch { } }
+    Component { id: combo; KanteComboBox { model: ["a", tc.markup] } }
+    Component { id: field; KanteTextField { } }
+    Component { id: area; KanteTextArea { width: 200 } }
+    Component { id: ownLabel; KanteButton { text: "Save"; contentItem: Text { text: "<b>Own</b>" } } }
+
+    // What the app's style draws, shown or hidden under Kante's look: before, the buttons and the
+    // combo box's list crashed the app, the others asked for the picture.
+    function test_platformLabels_data() {
+        const parts = [
+            { name: "button", part: button, key: "text" }, { name: "tool button", part: toolButton, key: "text" },
+            { name: "switch", part: toggle, key: "text" }, { name: "field", part: field, key: "placeholderText" },
+            { name: "area", part: area, key: "placeholderText" }
+        ]
+        const rows = []
+        for (const p of parts) {
+            for (const kind of [KanteStyle.Kind.System, KanteStyle.Kind.Kante]) {
+                rows.push({ tag: p.name + " " + kind, part: p.part, key: p.key, kind: kind })
+            }
+        }
+        return rows
+    }
+
+    function test_platformLabels(data) {
+        failOnWarning(/none\.png|Binding loop/)
+        KanteStyle.kind = data.kind
+        const made = createTemporaryObject(data.part, tc, { [data.key]: tc.markup })
+        waitForRendering(made)
+        compare(made[data.key], tc.markup)
+
+        const changed = createTemporaryObject(data.part, tc, { [data.key]: "plain" })
+        waitForRendering(changed)
+        changed[data.key] = tc.markup
+        wait(50)
+        changed[data.key] = "plain"
+        wait(50)
+        compare(changed[data.key], "plain")
+        KanteStyle.kind = KanteStyle.Kind.System
+    }
+
+    function test_comboRows() {
+        failOnWarning(/none\.png|Binding loop/)
+        const box = createTemporaryObject(combo, tc)
+        box.popup.open()
+        tryCompare(box.popup, "opened", true)
+        compare(box.popup.contentItem.itemAtIndex(1).Accessible.name, tc.markup)
+        box.popup.close()
+    }
+
+    // A label of the app's own, and a text without markup, stay as they are.
+    function test_ownLabel() {
+        const own = createTemporaryObject(ownLabel, tc)
+        compare(own.contentItem.text, "<b>Own</b>")
+        compare(createTemporaryObject(button, tc, { text: "&Save & go" }).contentItem.text, "&Save & go")
+    }
+
     // The style draws the title in System; asking for the picture would leave a warning.
     function test_dialogTitle() {
         failOnWarning(/none\.png|Binding loop/)
@@ -90,6 +148,25 @@ TestCase {
         const check = createTemporaryObject(update, tc, { enabled: true, memory: memory })
         check.check(false)
         compare(check.latestVersion, "")
+    }
+
+    function test_updateDate_data() {
+        return [
+            { tag: "date", date: "2026-12-23", shown: "2026-12-23" },
+            { tag: "markup", date: "<img src='x'>", shown: "" }, { tag: "none", date: undefined, shown: "" }
+        ]
+    }
+
+    function test_updateDate(data) {
+        const entry = { version: "2.0.0", date: data.date, url: "https://example.org/" }
+        const asked = createTemporaryObject(update, tc)
+        asked.receive(JSON.stringify({ format: 1, projects: { kante: entry } }))
+        compare(asked.latestDate, data.shown)
+
+        const stored = JSON.stringify({ at: Date.now(), from: "1.0.0", latest: entry })
+        const kept = createTemporaryObject(update, tc, { enabled: true, memory: stored })
+        kept.check(false)
+        compare(kept.latestDate, data.shown)
     }
 
     function test_updateVersion_data() {

@@ -67,6 +67,7 @@ QQC2.ScrollView {
         }
     }
 
+    KantePlatformText { owner: area; text: area.placeholderText }
     Binding {
         target: area
         property: "color"
