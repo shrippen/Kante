@@ -59,6 +59,8 @@
 .nav-links:has(>.lang):not(:has(.menu))>.lang::before,.nav-links:has(>.lang):not(:has(.menu))>.lang::after{content:"";position:absolute;inset-block:-5px;pointer-events:none}
 .nav-links:has(>.lang):not(:has(.menu))>.lang::before{right:calc(100% + 1px);width:1rem;background:linear-gradient(to left,var(--bg-void),transparent)}
 .nav-links:has(>.lang):not(:has(.menu))>.lang::after{left:calc(100% + 1px);width:4px;background:var(--bg-void)}
+/* Its focus ring lies over both */
+.nav-links:has(>.lang):not(:has(.menu))>.lang>button:focus-visible{position:relative;z-index:1}
 .nav-links a.nav-hl{color:var(--yellow)}
 .nav-inner.is-wrap{flex-wrap:wrap;gap:.5rem 1rem}
 .nav-inner.is-wrap .nav-links{flex-wrap:wrap;gap:.5rem 1.1rem;margin-left:0}

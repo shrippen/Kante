@@ -3,7 +3,8 @@
 
   - A menu with many entries stays in its row: it scrolls in itself, the language switch stays in view.
   - The entry of the section being read comes into view in that menu, also after a change of language.
-  - Nothing of the entries shows beside the language switch.
+    or of the window's width.
+  - Nothing of the entries shows beside the language switch, but its focus ring does, on both sides.
   - A long path or address in the text wraps; a title and the words of a flow diagram stay whole.
 
 Usage: python3 tools/check-narrow.py
@@ -18,6 +19,7 @@ KANTE = Path(__file__).resolve().parent.parent
 WIDTHS = (375, 641, 800, 1024, 1280)
 MENU_FROM = 641  # below, the entries hide
 SETTLED_MS = 700
+RING_PX = 2
 STRIP_PX = 4  # the menu ends this far behind the language switch
 ENTRIES = ("Funktionen", "Funktionsweise", "Nutzung", "Terminal", "Ziele", "Scan-Tipps", "Stand", "Installation",
            "Konfiguration", "Änderungen")
@@ -41,6 +43,10 @@ PAGE = f"""<!doctype html><html lang="de"><head><meta name="viewport" content="w
 {SECTIONS}<script src="{(KANTE / 'docs/v1/shrippen.js').as_uri()}"></script></body></html>"""
 
 OVER = "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+READ_LAST = f"document.getElementById('s{len(ENTRIES) - 1}').scrollIntoView({{ block: 'center', behavior: 'instant' }})"
+# How far an entry reaches under the language switch.
+COVERED = """(a) => a.getBoundingClientRect().right
+  - document.querySelector('.lang').getBoundingClientRect().left"""
 # Words that are broken over two lines.
 BROKEN = """() => [...document.querySelectorAll('.whole')].filter((e) => { const r = document.createRange();
   r.selectNodeContents(e); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1; }).map((e) => e.textContent)"""
@@ -60,7 +66,7 @@ def problems(page, width):
         found.append(f"{width} px: the page slides sideways by {over} px")
     out = page.locator(".lang").evaluate(OUT)
     if out > 1:
-        found.append(f"{width} px: the language switch is {out:.0f} px out of view")
+        return [*found, f"{width} px: the language switch is {out:.0f} px out of view"]
     broken = page.evaluate(BROKEN)
     if broken:
         found.append(f"{width} px: broken words: {', '.join(broken)}")
@@ -71,14 +77,17 @@ def problems(page, width):
 
 def menu_problems(page, width):
     page.click('[data-lang="en"]')
-    page.evaluate(f"document.getElementById('s{len(ENTRIES) - 1}').scrollIntoView({{ block: 'center', behavior: 'instant' }})")
+    page.evaluate(READ_LAST)
     page.wait_for_timeout(SETTLED_MS)
     page.click('[data-lang="de"]')
     page.wait_for_timeout(SETTLED_MS)
+    out = page.locator(".lang").evaluate(OUT)
+    if out > 1:
+        return [f"{width} px: the language switch is {out:.0f} px out of view in German"]
     current = page.locator('.nav-links a[aria-current="location"]')
     if current.count() != 1:
         return [f"{width} px: no entry is marked"]
-    covered = current.evaluate("(a) => a.getBoundingClientRect().right - document.querySelector('.lang').getBoundingClientRect().left")
+    covered = current.evaluate(COVERED)
     out = current.evaluate(OUT)
     found = []
     if out > 1 or covered > 0:
@@ -87,7 +96,7 @@ def menu_problems(page, width):
     # From the start of the menu, step by step: every letter passes behind the end of the row.
     if any(leaks(page, left) for left in range(0, 40, 3)):
         found.append(f"{width} px: entries show beside the language switch")
-    return found
+    return found + ring_problems(page, width)
 
 
 def leaks(page, left):
@@ -103,6 +112,34 @@ def leaks(page, left):
     return marked != empty
 
 
+def ring_problems(page, width):
+    """The focus ring stands 2 px off the button and is 2 px wide: its outer sides must show."""
+    found = []
+    page.keyboard.press("Tab")  # the ring shows for the keyboard only
+    for lang, side in (("en", "left"), ("de", "right")):
+        button = page.locator(f'[data-lang="{lang}"]')
+        button.focus()
+        box = button.bounding_box()
+        x = box["x"] - STRIP_PX if side == "left" else box["x"] + box["width"] + STRIP_PX - RING_PX
+        ring = {"x": x, "y": box["y"] + 4, "width": RING_PX, "height": box["height"] - 8}
+        focused = page.screenshot(clip=ring)
+        page.evaluate("() => document.activeElement.blur()")
+        if page.screenshot(clip=ring) == focused:
+            found.append(f"{width} px: the focus ring of {lang.upper()} is hidden on its {side}")
+    return found
+
+
+def shrink_problems(page):
+    """The last entry is read in a wide window, which then gets narrow."""
+    page.set_viewport_size({"width": 1920, "height": 800})
+    page.evaluate(READ_LAST)
+    page.wait_for_timeout(SETTLED_MS)
+    page.set_viewport_size({"width": 1024, "height": 800})
+    page.wait_for_timeout(SETTLED_MS)
+    covered = page.locator('.nav-links a[aria-current="location"]').evaluate(COVERED)
+    return [f"1920 to 1024 px: the entry being read is {covered:.0f} px under the language switch"] if covered > 0 else []
+
+
 def main():
     page_file = KANTE / "dist" / "narrow.html"
     page_file.parent.mkdir(exist_ok=True)
@@ -112,7 +149,7 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page()
         page.goto(page_file.as_uri())
-        failed = [found for width in WIDTHS for found in problems(page, width)]
+        failed = [found for width in WIDTHS for found in problems(page, width)] + shrink_problems(page)
         browser.close()
 
     for line in failed:

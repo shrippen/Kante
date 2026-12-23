@@ -129,8 +129,9 @@
       place();
     }, { rootMargin: READ_LINE });
     links.forEach(function (a) { io.observe(d.getElementById(a.hash.slice(1))); });
-    // The language switch and a late font change the widths.
+    // The language switch, a late font and the window change the widths.
     var ro = new ResizeObserver(place);
+    ro.observe(box);
     links.forEach(function (a) { ro.observe(a); });
   }
 
