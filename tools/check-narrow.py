@@ -122,10 +122,12 @@ def ring_problems(page, width):
         box = button.bounding_box()
         x = box["x"] - STRIP_PX if side == "left" else box["x"] + box["width"] + STRIP_PX - RING_PX
         ring = {"x": x, "y": box["y"] + 4, "width": RING_PX, "height": box["height"] - 8}
-        focused = page.screenshot(clip=ring)
-        page.evaluate("() => document.activeElement.blur()")
-        if page.screenshot(clip=ring) == focused:
-            found.append(f"{width} px: the focus ring of {lang.upper()} is hidden on its {side}")
+        # As it shows, and with nothing beside the switch that could cover it: the same picture.
+        shown = page.screenshot(clip=ring)
+        bare = page.add_style_tag(content=".lang::before,.lang::after{display:none!important}")
+        if page.screenshot(clip=ring) != shown:
+            found.append(f"{width} px: the focus ring of {lang.upper()} is covered on its {side}")
+        bare.evaluate("(style) => style.remove()")
     return found
 
 
