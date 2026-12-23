@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds everything in Kante: the design system, Knust and the Kimai plugin kit.
 #   0. tokens/variables.css: tokens/variables.src.css with the colours from tokens/palette.json (tools/build-variables.py)
-#   1. Kante for the web: docs/v1/shrippen.css, shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
+#   1. Kante for the web: docs/v1/shrippen.css (without comments, tools/build-css.py), shrippen.js, kante-map.js and map/, kante-wall.js, fonts.css and fonts/
 #      -> shrippen.github.io copies docs/v1/ (its build.sh), served at https://shrippen.github.io/v1/
 #   2. Kante for apps: qml/Kante/KantePalette.qml, tokens/palette.qml and the bundled fonts,
 #      generated from tokens/palette.json (tools/build-qml.py); the shaders qml/Kante/*.frag.qsb from
@@ -19,7 +19,7 @@
 #  10. Cut corner: computed clip-path of tools/clip-fixture.html against tools/clip-expected.json
 #      (tools/check-clip.py; skipped when $KANTE_PY has no Playwright); a progress bar
 #      lets a mark stand over its edges (tools/check-overhang.py)
-#  11. Script speed: chart read-out and teleprinter in shrippen.js under their budgets
+#  11. Script speed: chart read-out, teleprinter and scroll meter under their budgets
 #      (tools/check-js-speed.py; skipped when $KANTE_PY has no Playwright)
 #  12. Busy buttons keep their focus ring above the marching stripes, in four themes
 #      (tools/check-busy-focus.py; skipped when $KANTE_PY has no Playwright or Pillow)
@@ -28,10 +28,7 @@ cd "$(dirname "$0")"
 OUT=docs/v1
 mkdir -p "$OUT"
 python3 tools/build-variables.py
-{
-  echo "/* Kante v1 — https://github.com/shrippen/shrippen.github.io */"
-  cat tokens/variables.css css/base.css css/components.css
-} > "$OUT/shrippen.css"
+python3 tools/build-css.py "$OUT/shrippen.css" tokens/variables.css css/base.css css/components.css
 cp js/shrippen.js "$OUT/shrippen.js"
 # Vector maps: kante-map.js and the map libraries it loads on first use (map/)
 cp js/kante-map.js "$OUT/kante-map.js"

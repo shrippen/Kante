@@ -97,7 +97,7 @@ T.AbstractButton {
         Band {
             objectName: "innerRing"
             anchors.fill: parent
-            anchors.margins: 2 * tile.ringWidth
+            anchors.margins: tile.ringWidth
             visible: tile.selected && tile.visualFocus
             color: KanteStyle.focusColor
             thickness: tile.ringWidth
@@ -126,7 +126,14 @@ T.AbstractButton {
                 visible: tile.dimmed
                 color: KanteStyle.scrimColor
             }
-            // Over the picture: the frame covers the notches of a stair and the cut.
+            // Over the picture: the frame covers the notches of a stair and the cut. A tone may be
+            // translucent, so it lies on a band of the page's colour.
+            Band {
+                anchors.fill: parent
+                color: KanteStyle.backgroundColor
+                thickness: tile.frameWidth
+                cut: tile.frameCut
+            }
             Band {
                 anchors.fill: parent
                 color: tile.tone
