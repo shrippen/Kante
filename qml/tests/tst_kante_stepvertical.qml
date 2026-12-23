@@ -205,6 +205,19 @@ TestCase {
         tryCompare(s, "cheer", "", 2000)
     }
 
+    // Qt sends the press action to a disabled item too.
+    function test_aDisabledStepIsNotPressed() {
+        const s = make({ clickable: true, enabled: false })
+        let presses = 0
+        s.activated.connect(() => presses++)
+        const first = step(s, 0)
+        first.Accessible.pressAction()
+        compare(presses, 0)
+        s.enabled = true
+        first.Accessible.pressAction()
+        compare(presses, 1)
+    }
+
     function test_clickableByKeyAndMouse() {
         const s = make({ clickable: true })
         const spy = createTemporaryObject(spyComponent, tc, { target: s, signalName: "activated" })

@@ -151,9 +151,42 @@ function testUpdates() {
         delete store['kpu.update.kimai-anfahrten'];
         const offline = updateBox('0.9.3');
         return run(offline).then(() => assert.strictEqual(offline.hidden, true));
-    }).then(() => {
-        console.log('ok   kit.js Tests (Update-Hinweis: Vergleich, Anfrage, einmal am Tag, Ausblenden, nur https, still bei Fehlern)');
+    }).then(() => testFailedRequests(store, updateBox, run)).then(() => {
+        console.log('ok   kit.js Tests (Update-Hinweis: Vergleich, Anfrage, einmal am Tag, Ausblenden, nur https, still bei Fehlern, auch gescheiterte Anfragen nur einmal am Tag)');
     }).catch((err) => { console.error(err); process.exitCode = 1; });
+}
+
+// Auch eine gescheiterte Anfrage zählt für den Tag, sonst fragt jeder Seitenaufruf erneut. Ein schon bekannter Hinweis
+// bleibt dabei stehen.
+async function testFailedRequests(store, updateBox, run) {
+    const key = 'kpu.update.kimai-anfahrten';
+    const DAY = 24 * 60 * 60 * 1000;
+    const failures = {
+        'Netzfehler': () => Promise.reject(new Error('offline')),
+        'unlesbare Antwort': () => Promise.resolve({ ok: true, json: () => Promise.reject(new SyntaxError('kein JSON')) }),
+        'HTTP-Fehler': () => Promise.resolve({ ok: false, status: 503 }),
+        'Antwort bleibt aus': () => new Promise(() => {}),
+    };
+    const wrong = [];
+
+    for (const [name, answer] of Object.entries(failures)) {
+        let requests = 0;
+        window.fetch = () => { requests++; return answer(); };
+
+        delete store[key];
+        await run(updateBox('0.9.3'));
+        await run(updateBox('0.9.3'));
+        if (requests !== 1) { wrong.push(name + ': ' + requests + ' Anfragen bei zwei Seitenaufrufen'); }
+
+        store[key] = JSON.stringify({ at: Date.now() - DAY, from: '0.9.3', latest: { version: '0.11.0', date: '', url: 'https://example.org/' } });
+        await run(updateBox('0.9.3'));
+        const known = updateBox('0.9.3');
+        await run(known);
+        if (requests !== 2) { wrong.push(name + ' am nächsten Tag: ' + (requests - 1) + ' Anfragen bei zwei Seitenaufrufen'); }
+        if (known.hidden) { wrong.push(name + ': bekannter Hinweis verschwindet'); }
+    }
+
+    assert.deepStrictEqual(wrong, []);
 }
 
 // Neu geladene Seite (window.location.reload() nach "Abrechnen", F5): Firefox setzt den Haken der Checkboxen nach ihrer

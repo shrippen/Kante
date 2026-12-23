@@ -217,6 +217,37 @@ TestCase {
         noNumbers = false
     }
 
+    // The canvas is as large as the view: after a scroll it paints the cells that came into view.
+    Component {
+        id: scrollComponent
+        Rectangle {
+            property alias grid: scrollGrid
+            width: 220
+            height: 80
+            color: KanteStyle.backgroundColor
+            KanteHeatGrid {
+                id: scrollGrid
+                width: 200
+                legend: false
+                showValues: false
+                minValue: 0
+                maxValue: 4
+                cells: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4]]
+            }
+        }
+    }
+    function test_scrollRepaints() {
+        const o = createTemporaryObject(scrollComponent, tc.Window.contentItem)
+        const g = o.grid
+        waitForRendering(o)
+        const view = named(g, "kanteHeatView")[0]
+        verify(g.scrolling)
+        view.contentX = view.contentWidth - view.width
+        const box = g.cellRect(0, 11)
+        const fill = g.fillOf(4)
+        tryVerify(() => near(grabImage(o).pixel(box.x + 6, box.y + box.height / 2), fill, 0.03), 2000, "last cell painted")
+    }
+
     // New cells that are more than the old ones: no binding reads a row that is not there yet.
     Component {
         id: plainComponent
