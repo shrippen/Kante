@@ -697,6 +697,14 @@ QtObject {
     }
 
     /**
+     * `text` for a label the app's style draws, harmless like tipText(). "&" stays where it can:
+     * the desktop style underlines the letter after it.
+     */
+    function platformText(text) {
+        return String(text ?? "").replace(/<|&(?=lt;)/g, "$&\u200b")
+    }
+
+    /**
      * The label below `item` that shows `text` takes it as it is; the app's style leaves the
      * format to a guess. It does not read textFormat: a binding that calls this would then
      * depend on what it sets.
@@ -711,6 +719,17 @@ QtObject {
         for (const child of item.children) {
             setPlain(child, text)
         }
+    }
+
+    /** The first label below `item` that shows `text`; null for none. */
+    function labelShowing(item, text) {
+        for (const child of item.children) {
+            const found = child instanceof Text && child.text === text ? child : labelShowing(child, text)
+            if (found) {
+                return found
+            }
+        }
+        return null
     }
 
     /** Small uppercase label with letter spacing (section titles, field labels). */

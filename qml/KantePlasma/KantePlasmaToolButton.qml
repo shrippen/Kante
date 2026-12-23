@@ -31,6 +31,7 @@ PlasmaComponents3.ToolButton {
         }
     }
 
+    KantePlatformText { owner: control }
     Binding {
         target: control.background
         property: "opacity"

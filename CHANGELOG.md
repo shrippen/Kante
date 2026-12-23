@@ -9,7 +9,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 ### English
 
-Kante shows foreign text as text: charts, messages and components no longer read markup in it or load an address from it, with the exceptions under Note. Take this version soon if your page or app shows names, titles or messages of others.
+Kante shows foreign text as text: charts, messages and components no longer read markup in it or load an address from it. Take this version soon if your page or app shows names, titles or messages of others.
 
 #### New
 - `KanteLevelMeter.showLegend`: a key under the meter names the bar (average) and the tick (peak, this counts). Off by default. A tooltip says the same, and screen readers hear that the zone follows the peak: the bar could end in "too quiet" while "good" was marked. `KanteLegend` takes the markers `bar` and `tick`. QML only.
@@ -19,7 +19,8 @@ Kante shows foreign text as text: charts, messages and components no longer read
 
 #### Fixed
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
-- Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
+- Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes, and only a date as date.
+- `KanteButton`, `KanteToolButton` and the list of `KanteComboBox` no longer crash the app when a text holds an image tag; `KanteSwitch` and the placeholders of the text fields no longer load its address. They hand the text to the platform's style, which read markup in it.
 - `KanteMessage` with formatted text opens only web and mail links; a link to a file or another program does nothing.
 - A tile dropped into place (`Kante.settle`) glides there in Kante Gold; it went past its place, as everywhere else, though Gold has no overshoot.
 - `KantePalette.version` and the head of `knust-palette.css` name the release; they said 1.15.0 since October. `palette.json` has no `meta.version` any more, and Gold's durations there are numbers in ms, like the others.
@@ -30,7 +31,7 @@ Kante shows foreign text as text: charts, messages and components no longer read
 - `css/components.css` is gone, split into thirteen sheets. Who copies it takes the built `docs/v1/shrippen.css` (with variables and `base.css`) or joins the sheets in the order of `SHEETS` in `tools/build-files.sh`. Who read `meta.version` from `palette.json` takes `KantePalette.version` or the first release in `CHANGELOG.md`. The colour of the version badge there (`badges.version`) is cream now, not yellow.
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
-- What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
+- A `QQC2` button, switch, check box or text field of the app's own still guesses the format: put a `KantePlatformText { owner: … }` into it if it shows text from outside. The styles Basic and Fusion are checked, the desktop's (Breeze) is not.
 - The template for landing pages allows scripts only from the page's own site and the visitor counter. A page that takes the line over moves scripts written into it to a file.
 
 ![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
@@ -38,7 +39,7 @@ Kante shows foreign text as text: charts, messages and components no longer read
 
 ### Deutsch
 
-Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen darin keine Auszeichnung mehr und laden keine Adresse daraus, bis auf die Ausnahmen unter Hinweis. Diese Version bald übernehmen, wenn eine Seite oder App Namen, Titel oder Nachrichten anderer zeigt.
+Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen darin keine Auszeichnung mehr und laden keine Adresse daraus. Diese Version bald übernehmen, wenn eine Seite oder App Namen, Titel oder Nachrichten anderer zeigt.
 
 #### Neu
 - `KanteLevelMeter.showLegend`: Eine Legende unter dem Pegel benennt Balken (Durchschnitt) und Strich (Spitze, sie zählt). Standardmäßig aus. Ein Tooltip sagt dasselbe, und Screenreader hören, dass sich der Bereich nach der Spitze richtet: Der Balken konnte in „zu leise“ enden, während „gut“ markiert war. `KanteLegend` kennt die Marker `bar` und `tick`. Nur QML.
@@ -48,7 +49,8 @@ Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen da
 
 #### Behoben
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
-- Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen.
+- Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen und als Datum nur ein Datum.
+- `KanteButton`, `KanteToolButton` und die Liste der `KanteComboBox` lassen die App nicht mehr abstürzen, wenn ein Text ein Bild-Element enthält; `KanteSwitch` und die Platzhalter der Textfelder laden dessen Adresse nicht mehr. Sie geben den Text an den Stil der Plattform weiter, und der las Auszeichnung darin.
 - `KanteMessage` mit formatiertem Text öffnet nur Web- und Mail-Links; ein Link auf eine Datei oder ein anderes Programm tut nichts.
 - Eine abgelegte Kachel (`Kante.settle`) gleitet in Kante Gold an ihren Platz; sie schoss wie überall sonst darüber hinaus, obwohl Gold kein Überschwingen hat.
 - `KantePalette.version` und der Kopf von `knust-palette.css` nennen das Release; dort stand seit Oktober 1.15.0. `palette.json` hat kein `meta.version` mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.
@@ -59,7 +61,7 @@ Kante zeigt fremden Text als Text: Diagramme, Nachrichten und Bausteine lesen da
 - `css/components.css` gibt es nicht mehr, sie ist in dreizehn Stylesheets geteilt. Wer sie kopiert, nimmt das gebaute `docs/v1/shrippen.css` (mit Variablen und `base.css`) oder fügt die Stylesheets in der Reihenfolge von `SHEETS` in `tools/build-files.sh` zusammen. Wer `meta.version` aus `palette.json` las, nimmt `KantePalette.version` oder das erste Release in `CHANGELOG.md`. Die Farbe der Versionsplakette dort (`badges.version`) ist jetzt Creme statt Gelb.
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
-- Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.
+- Ein eigener `QQC2`-Knopf, -Schalter oder ein eigenes Kontroll- oder Textfeld der App rät das Format weiter: `KantePlatformText { owner: … }` hineinsetzen, wenn es Text von außen zeigt. Geprüft sind die Stile Basic und Fusion, der des Desktops (Breeze) nicht.
 - Die Vorlage für Landing Pages erlaubt Skripte nur von der eigenen Seite und dem Besucherzähler. Eine Seite, die die Zeile übernimmt, legt hineingeschriebene Skripte in eine Datei.
 
 ![A level meter in dark Kante: a cyan bar for the average, a cream tick for the peak in the zone GOOD, and a key below that names both](https://shrippen.github.io/Kante/shots/release-1.87-level-legend.png)
