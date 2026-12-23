@@ -6,6 +6,10 @@ import Kante
 /** Gallery section (part of Gallery.qml): page title, entrance, settle, pull to refresh. */
 ColumnLayout {
     id: section
+
+    /** The scrolling page around this section; it holds still while the pull demo is pressed. */
+    property Flickable page: null
+
     Layout.fillWidth: true
     spacing: KanteStyle.unit(10)
     KanteHud { fullText: "// seitentitel, auftritt, einrasten, ziehen zum neuladen"; color: KanteStyle.accentTextColor }
@@ -77,6 +81,8 @@ ColumnLayout {
             anchors.fill: parent
             contentWidth: width
             contentHeight: height
+            flickableDirection: Flickable.VerticalFlick
+            PointHandler { id: press }
             QQC2.Label { anchors.centerIn: parent; text: "Nach unten ziehen" }
         }
         KantePullToRefresh {
@@ -86,5 +92,8 @@ ColumnLayout {
             onRefreshRequested: reload.restart()
         }
         Timer { id: reload; interval: 1500 }
+
+        // A page that scrolls takes a drag over from what lies on it.
+        Binding { target: section.page; property: "interactive"; value: !press.active; when: section.page !== null }
     }
 }

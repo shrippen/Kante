@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * The Kante 1.4 components: roles and sizes, the button variants, tabs,
@@ -200,17 +201,7 @@ TestCase {
 
     // The items under `root` a screen reader sees with `role`.
     function withRole(root, role) {
-        var found = []
-        var walk = function(item) {
-            if (item.Accessible.role === role) {
-                found.push(item)
-            }
-            for (var i = 0; i < item.children.length; i++) {
-                walk(item.children[i])
-            }
-        }
-        walk(root)
-        return found
+        return Parts.allWithSelf(root, c => c.Accessible.role === role)
     }
 
     Component {
