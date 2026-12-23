@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.9: popups of the date, time and search fields stay inside the window, the
@@ -285,33 +286,12 @@ TestCase {
     }
 
     function visibleTexts(item) {
-        var out = []
-        if (!item.visible) {
-            return out
-        }
-        if (item.text !== undefined && typeof item.text === "string" && item.text.length > 0 && item.font !== undefined) {
-            out.push(item.text)
-        }
-        for (var i = 0; i < item.children.length; i++) {
-            out = out.concat(visibleTexts(item.children[i]))
-        }
-        return out
+        return Parts.allShown(item, c => typeof c.text === "string" && c.text.length > 0 && c.font !== undefined).map(c => c.text)
     }
 
     function visibleTextItem(item, prefix) {
-        if (!item.visible) {
-            return null
-        }
-        if (typeof item.text === "string" && item.text.indexOf(prefix) === 0 && item.font !== undefined) {
-            return item
-        }
-        for (var i = 0; i < item.children.length; i++) {
-            var hit = visibleTextItem(item.children[i], prefix)
-            if (hit !== null) {
-                return hit
-            }
-        }
-        return null
+        const hits = Parts.allShown(item, c => typeof c.text === "string" && c.text.indexOf(prefix) === 0 && c.font !== undefined)
+        return hits.length > 0 ? hits[0] : null
     }
 
     function test_barChartReadout() {

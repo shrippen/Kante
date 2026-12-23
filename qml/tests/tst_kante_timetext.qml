@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** The time texts of the bar chart, the week timeline, the transport bar and the track timeline. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -21,11 +22,7 @@ TestCase {
     }
     // Every text of an item and its children.
     function texts(item) {
-        let out = typeof item.text === "string" && item.text.length > 0 ? [item.text] : []
-        for (let i = 0; i < item.children.length; i++) {
-            out = out.concat(texts(item.children[i]))
-        }
-        return out
+        return Parts.allWithSelf(item, c => typeof c.text === "string" && c.text.length > 0).map(c => c.text)
     }
 
     // Hours and minutes, rounded to the minute; `value` in hours.

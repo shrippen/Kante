@@ -1,7 +1,6 @@
 {
   "meta": {
     "name": "Kante",
-    "version": "1.15.0",
     "source": "https://github.com/shrippen/Kante",
     "base": "Gruvbox Dark (morhetz)",
     "formerly": "shrippen Design Default"
@@ -405,7 +404,8 @@
     "slow": 450,
     "easeOut": "cubic-bezier(.2,.8,.2,1)",
     "easeSnap": "cubic-bezier(.3,1.5,.5,1)",
-    "note": "warm and mechanical, never glitch; all motion only under prefers-reduced-motion: no-preference"
+    "overshoot": 1.5,
+    "note": "ms; easeSnap is the web's snap, overshoot the same in the apps (Easing.OutBack); warm and mechanical, never glitch; all motion only under prefers-reduced-motion: no-preference"
   },
   "data": [
     "cyan",
@@ -500,9 +500,9 @@
       "goldLine": "yellow at 32 %"
     },
     "motion": {
-      "fast": "160ms",
-      "base": "280ms",
-      "slow": "700ms",
+      "fast": 160,
+      "base": 280,
+      "slow": 700,
       "easeSnap": "cubic-bezier(.2,.8,.2,1)"
     }
   },

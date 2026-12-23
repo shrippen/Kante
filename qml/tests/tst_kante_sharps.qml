@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** Capital labels write ß as SS (Q3-11). Run: tools/check-qml.sh (qmltestrunner, offscreen). */
 TestCase {
@@ -90,17 +91,7 @@ TestCase {
 
     // Names of the items below `item` whose text is "MaSSe" (drawn as MASSE).
     function paintedNames(item) {
-        var found = []
-        function walk(it) {
-            if (it.text === "MaSSe") {
-                found.push(it.Accessible.name)
-            }
-            for (var i = 0; i < it.children.length; i++) {
-                walk(it.children[i])
-            }
-        }
-        walk(item)
-        return found
+        return Parts.allWithSelf(item, c => c.text === "MaSSe").map(c => c.Accessible.name)
     }
 
     // The painted text says SS; its accessible name stays the original.

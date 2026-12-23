@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.81.1: in System a button builds none of Kante's drawing. KanteToolButton built its
@@ -32,11 +33,7 @@ TestCase {
 
     // Items below `item` (itself included) for which `is` holds.
     function count(item, is) {
-        let n = is(item) ? 1 : 0
-        for (let i = 0; i < item.children.length; i++) {
-            n += count(item.children[i], is)
-        }
-        return n
+        return Parts.allWithSelf(item, is).length
     }
     function isKanteIcon(x) { return x.iconSource !== undefined && typeof x.pick === "function" }
     function isPolygon(x) { return x.cutTopRight !== undefined && x.fillColor !== undefined }

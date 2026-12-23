@@ -5,6 +5,9 @@
     somebody typed, such as "<img ...>", stays text and makes no element.
   - Content policy of the landing pages and their template: Kante's script runs, a script from
     another address or written into the page does not.
+  - Phone menu, filter panel, suggestions under a field, copy button, curve editor, counting up,
+    edit mode, folds kept by the app: behaviour_controls.py and behaviour_app.py.
+  - Map (kante-map.js) and wall display (kante-wall.js): one each, in behaviour_app.py.
 
 Usage: python3 tools/check-behaviour.py [--js path/to/shrippen.js]
 Needs Python with Playwright (Chromium); build.sh runs it when $KANTE_PY has it. Exit 1 on a miss.
@@ -12,21 +15,17 @@ Needs Python with Playwright (Chromium); build.sh runs it when $KANTE_PY has it.
 import argparse
 import html
 import sys
-from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
-KANTE = Path(__file__).resolve().parent.parent
+from behaviour_app import CHECKS as APP_CHECKS
+from behaviour_controls import CHECKS as CONTROL_CHECKS
+from behaviour_page import HOST, KANTE, WAIT_MS, Miss, serve, show
+
 DEFAULT_JS = "docs/v1/shrippen.js"
 MARKUP = "<img alt=x>"
 PAGES = ("docs/index.html", "docs/knust/index.html", "templates/landing.html")
-HOST = "https://shrippen.github.io/"
 FOREIGN = "https://example.org/foreign.js"
-
-
-def show(page, js, body):
-    """A page with the body and the script."""
-    page.set_content(f"<!doctype html><html><body>{body}<script>{js}</script></body></html>")
 
 
 def readout(page, js):
@@ -46,17 +45,12 @@ def readout(page, js):
     return ""
 
 
-def serve(route):
-    """The checkout's own files, a foreign script, nothing from anywhere else."""
-    url = route.request.url
-    if url == FOREIGN:
+def serve_policy(route):
+    """As serve, and a script from another address."""
+    if route.request.url == FOREIGN:
         route.fulfill(content_type="text/javascript", body="window.foreign = true")
         return
-    path = KANTE / url.removeprefix(HOST).replace("v1/", "docs/v1/", 1)
-    if url.startswith(HOST) and path.is_file():
-        route.fulfill(path=path)
-    else:
-        route.abort()
+    serve(route)
 
 
 ADD_SCRIPTS = """src => new Promise(done => {
@@ -69,7 +63,7 @@ def policy(page, _js):
     """Each page as built, then with a script written into it and one from elsewhere."""
     refused = []
     page.on("console", lambda m: refused.append(m.text) if "Content Security Policy" in m.text else None)
-    page.route("**/*", serve)
+    page.route("**/*", serve_policy)
     for name in PAGES:
         page.goto(HOST + name)
         if refused:
@@ -84,7 +78,21 @@ def policy(page, _js):
     return ""
 
 
-CHECKS = {"read-out": readout, "content policy": policy}
+CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS}
+
+
+def run(browser, check, js):
+    """One check on a page of its own: what it missed, empty when all is well."""
+    page = browser.new_page()
+    page.set_default_timeout(WAIT_MS)
+    try:
+        return check(page, js)
+    except Miss as miss:
+        return str(miss)
+    except PlaywrightError as error:
+        return error.message.splitlines()[0]
+    finally:
+        page.close()
 
 
 def main():
@@ -95,11 +103,9 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for name, check in CHECKS.items():
-            page = browser.new_page()
-            miss = check(page, js)
+            miss = run(browser, check, js)
             if miss:
                 bad.append(f"{name}: {miss}")
-            page.close()
         browser.close()
     for line in bad:
         print(f"check-behaviour: {line}")

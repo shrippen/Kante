@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Window
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.63, from Kontra's fretboard quiz and Mitori's technique map: KanteHeatGrid, a heat
@@ -131,20 +132,6 @@ TestCase {
         waitForRendering(g)
         return g
     }
-    function findAll(item, pred) {
-        let out = []
-        for (let i = 0; i < item.children.length; i++) {
-            const c = item.children[i]
-            if (pred(c)) {
-                out.push(c)
-            }
-            out = out.concat(findAll(c, pred))
-        }
-        return out
-    }
-    function named(item, name) {
-        return findAll(item, c => c.objectName === name)
-    }
 
     // The cells are drawn, not items: where a cell stands comes from cellRect, what it is from
     // the grid's functions. `cellBox` is a stand-in with an item's geometry.
@@ -156,7 +143,7 @@ TestCase {
         }
     }
     function focused(g, r, c) {
-        return g.currentRow === r && g.currentColumn === c && named(g, "kanteHeatCell")[0].activeFocus
+        return g.currentRow === r && g.currentColumn === c && Parts.named(g, "kanteHeatCell")[0].activeFocus
     }
     function clickCell(g, r, c, dx, dy) {
         const p = g.cellRect(r, c)
@@ -167,14 +154,14 @@ TestCase {
         const g = make()
         compare(g.rowCount, 4)
         compare(g.columnCount, 4)
-        compare(named(g, "kanteHeatRowLabel").map(t => t.text), ["G", "D", "A", "E"])
-        compare(named(g, "kanteHeatColumnLabel").map(t => t.text), ["0", "1", "2", "3"])
-        compare(named(g, "kanteHeatCell").length, 1, "one focus item, not an item per cell")
+        compare(Parts.named(g, "kanteHeatRowLabel").map(t => t.text), ["G", "D", "A", "E"])
+        compare(Parts.named(g, "kanteHeatColumnLabel").map(t => t.text), ["0", "1", "2", "3"])
+        compare(Parts.named(g, "kanteHeatCell").length, 1, "one focus item, not an item per cell")
         // Column labels stand over their cells, row labels left of them.
-        const col = named(g, "kanteHeatColumnLabel")[2]
+        const col = Parts.named(g, "kanteHeatColumnLabel")[2]
         const cell = cellBox(g, 0, 2)
         fuzzyCompare(col.mapToItem(g, col.width / 2, 0).x, cell.mapToItem(g, cell.width / 2, 0).x, 1)
-        const label = named(g, "kanteHeatRowLabel")[1]
+        const label = Parts.named(g, "kanteHeatRowLabel")[1]
         verify(label.mapToItem(g, label.width, 0).x <= cellBox(g, 1, 0).mapToItem(g, 0, 0).x)
     }
 
@@ -213,9 +200,9 @@ TestCase {
         const g = make()
         compare(g.legendModel.map(e => e.text), ["0 %", "25 %", "50 %", "75 %", "100 %", "– No data"])
         verify(g.hasEmpty)
-        const legend = named(g, "kanteHeatLegend")[0]
-        const keys = named(g, "kanteHeatLegendKeys")[0]
-        verify(findAll(keys, c => c.Accessible.name === "– No data").length === 1, "screen readers hear each key")
+        const legend = Parts.named(g, "kanteHeatLegend")[0]
+        const keys = Parts.named(g, "kanteHeatLegendKeys")[0]
+        verify(Parts.all(keys, c => c.Accessible.name === "– No data").length === 1, "screen readers hear each key")
         g.legendLabels = ["wenig", undefined, undefined, undefined, "viel"]
         compare(g.legendModel[4].text, "viel")
         compare(g.legendModel[1].text, "25 %", "an undefined label keeps the value")
@@ -227,7 +214,7 @@ TestCase {
         const g = make()
         // The focus item names the current cell.
         g.moveTo(0, 1)
-        const focus = named(g, "kanteHeatCell")[0]
+        const focus = Parts.named(g, "kanteHeatCell")[0]
         compare(focus.Accessible.role, Accessible.Cell)
         compare(focus.Accessible.name, "G, 1: 75 %")
         compare(focus.QQC2.ToolTip.text, "G, 1: 75 %", "tooltip defaults to the name")
@@ -245,7 +232,7 @@ TestCase {
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
         tryVerify(() => focused(g, 0, 0), 1000, "Tab focuses the current cell")
-        verify(named(g, "kanteHeatCell")[0].QQC2.ToolTip.visible, "focus shows the tooltip")
+        verify(Parts.named(g, "kanteHeatCell")[0].QQC2.ToolTip.visible, "focus shows the tooltip")
         keyClick(Qt.Key_Right)
         verify(focused(g, 0, 1))
         keyClick(Qt.Key_Down)
@@ -284,7 +271,7 @@ TestCase {
     // The pointer over a cell shows that cell's tooltip, after the delay; off the cells, none.
     function test_hoverTooltip() {
         const g = make()
-        const tip = named(g, "kanteHeatHover")[0]
+        const tip = Parts.named(g, "kanteHeatHover")[0]
         verify(!tip.QQC2.ToolTip.visible)
         const p = g.cellRect(1, 1)
         mouseMove(g, p.x + p.width / 2, p.y + p.height / 2)
@@ -363,8 +350,8 @@ TestCase {
     // Row title and column labels share one baseline.
     function test_headerBaseline() {
         const g = make()
-        const title = named(g, "kanteHeatRowTitle")[0]
-        const col = named(g, "kanteHeatColumnLabel")[0]
+        const title = Parts.named(g, "kanteHeatRowTitle")[0]
+        const col = Parts.named(g, "kanteHeatColumnLabel")[0]
         fuzzyCompare(title.mapToItem(g, 0, title.baselineOffset).y, col.mapToItem(g, 0, col.baselineOffset).y, 1)
     }
 
@@ -477,12 +464,12 @@ TestCase {
         const m = makeMap()
         const g = m.grid
         verify(g.scrolling, "24 columns do not fit 320 px")
-        const view = named(g, "kanteHeatView")[0]
-        const bar = named(g, "kanteHeatScrollBar")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
+        const bar = Parts.named(g, "kanteHeatScrollBar")[0]
         verify(bar.visible)
         verify(bar.height > 0)
         verify(view.width <= g.width - g.labelWidth)
-        const label = named(g, "kanteHeatRowLabel")[2]
+        const label = Parts.named(g, "kanteHeatRowLabel")[2]
         const xBefore = label.mapToItem(g, 0, 0).x
         const cell = cellBox(g, 2, 0)
         const cellBefore = cell.mapToItem(g, 0, 0).x
@@ -501,7 +488,7 @@ TestCase {
     function test_focusStaysInView() {
         const m = makeMap()
         const g = m.grid
-        const view = named(g, "kanteHeatView")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
         function inView(r, c) {
             const cell = cellBox(g, r, c)
             const x = cell.mapToItem(view, 0, 0).x
@@ -530,7 +517,7 @@ TestCase {
         const g = makeMap().grid
         g.rowTitle = "Technik"
         waitForRendering(g)
-        const labels = named(g, "kanteHeatColumnLabel")
+        const labels = Parts.named(g, "kanteHeatColumnLabel")
         compare(labels.length, 24)
         const first = cellBox(g, 0, 0).mapToItem(g, 0, 0).y
         const starts = []
@@ -551,7 +538,7 @@ TestCase {
             fuzzyCompare(y, starts[0], 0.5, "one start line")
         }
         verify(g.cellWidth < labels[0].implicitWidth, "columns narrower than their names")
-        const title = named(g, "kanteHeatRowTitle")[0]
+        const title = Parts.named(g, "kanteHeatRowTitle")[0]
         fuzzyCompare(title.mapToItem(g, 0, title.baselineOffset).y, starts[0], 1, "row title on the start line")
         // Capped: the labels elide and the full name is the tooltip.
         g.columnLabelMaxLength = 40
@@ -569,12 +556,12 @@ TestCase {
         const g = makeMap().grid
         compare(g.labelWidth, 90)
         verify(g.naturalLabelWidth > 90)
-        const label = named(g, "kanteHeatRowLabel")[2]
+        const label = Parts.named(g, "kanteHeatRowLabel")[2]
         compare(label.width, 90)
         verify(label.truncated)
         compare(label.QQC2.ToolTip.text, "Shiho-nage omote und ura")
         verify(cellBox(g, 2, 0).mapToItem(g, 0, 0).x >= label.mapToItem(g, label.width, 0).x)
-        verify(!named(g, "kanteHeatRowLabel")[1].truncated, "a short name stays whole")
+        verify(!Parts.named(g, "kanteHeatRowLabel")[1].truncated, "a short name stays whole")
         g.rowLabelWidth = 0
         compare(g.labelWidth, g.naturalLabelWidth)
         verify(!label.truncated)
@@ -595,9 +582,9 @@ TestCase {
                 compare(g.levelAt(0, l), l)
                 g.moveTo(0, l)
                 verify(focused(g, 0, l))
-                const cell = named(g, "kanteHeatCell")[0]
-                const ring = named(cell, "kanteHeatRing")[0]
-                const inner = named(cell, "kanteHeatRingInner")[0]
+                const cell = Parts.named(g, "kanteHeatCell")[0]
+                const ring = Parts.named(cell, "kanteHeatRing")[0]
+                const inner = Parts.named(cell, "kanteHeatRingInner")[0]
                 verify(ring.visible)
                 const fill = g.fillOf(l)
                 const outer = KanteStyle.contrastOf(g.over(ring.border.color, ground), ground)
@@ -631,12 +618,12 @@ TestCase {
         const g = o.grid
         waitForRendering(o)
         verify(g.scrolling)
-        const view = named(g, "kanteHeatView")[0]
+        const view = Parts.named(g, "kanteHeatView")[0]
         tryVerify(() => Math.abs(view.contentX - (view.contentWidth - view.width)) < 1, 1000, "at the right end")
         const cell = cellBox(g, 0, 0)
         const x = cell.mapToItem(view, 0, 0).x
         verify(x >= 0 && x + cell.width <= view.width + 0.5, "first column in view")
-        const label = named(g, "kanteHeatRowLabel")[0]
+        const label = Parts.named(g, "kanteHeatRowLabel")[0]
         verify(label.mapToItem(o, 0, 0).x > view.mapToItem(o, 0, 0).x, "row labels on the right")
         // A click lands on the cell standing there: the first column is on the right.
         g.activated.connect(onActivated)
@@ -660,7 +647,7 @@ TestCase {
         // Focus forced onto the grid: still no gap takes it.
         g.forceActiveFocus()
         wait(50)
-        verify(named(g, "kanteHeatCell").every(c => !c.activeFocus))
+        verify(Parts.named(g, "kanteHeatCell").every(c => !c.activeFocus))
     }
 
     // The current cell set from outside onto a gap: Tab lands on a drawn cell with its ring.
@@ -674,10 +661,10 @@ TestCase {
         g.currentColumn = 1
         chain.before.forceActiveFocus()
         keyClick(Qt.Key_Tab)
-        tryVerify(() => named(g, "kanteHeatCell").some(c => c.activeFocus), 1000, "a cell has the focus")
-        const cell = named(g, "kanteHeatCell").filter(c => c.activeFocus)[0]
+        tryVerify(() => Parts.named(g, "kanteHeatCell").some(c => c.activeFocus), 1000, "a cell has the focus")
+        const cell = Parts.named(g, "kanteHeatCell").filter(c => c.activeFocus)[0]
         verify(cell.shown, "not a gap")
-        verify(named(cell, "kanteHeatRing")[0].visible, "its ring shows")
+        verify(Parts.named(cell, "kanteHeatRing")[0].visible, "its ring shows")
         verify(g.focusable(g.currentRow, g.currentColumn))
         // moveTo onto a gap does not take the focus there either.
         g.moveTo(1, 2)
@@ -694,8 +681,8 @@ TestCase {
         const gapEntry = g.legendModel[g.legendModel.length - 1]
         compare(gapEntry.text, "keine Kombination")
         compare(gapEntry.frame, false)
-        const keys = named(g, "kanteHeatLegendKeys")[0]
-        const key = findAll(keys, c => c.objectName === "kanteLegendKey" && c.parent.Accessible.name === "keine Kombination")[0]
+        const keys = Parts.named(g, "kanteHeatLegendKeys")[0]
+        const key = Parts.all(keys, c => c.objectName === "kanteLegendKey" && c.parent.Accessible.name === "keine Kombination")[0]
         verify(key)
         compare(key.border.width, 0, "a blank key like the blank place")
         g.showEmpty = true
@@ -724,10 +711,10 @@ TestCase {
         keyClick(Qt.Key_Tab)
         tryVerify(() => focused(g, 0, 0), 1000)
         g.currentColumn = 1
-        tryVerify(() => named(g, "kanteHeatCell").some(c => c.activeFocus), 1000, "a cell has the focus again")
-        const cell = named(g, "kanteHeatCell").filter(c => c.activeFocus)[0]
+        tryVerify(() => Parts.named(g, "kanteHeatCell").some(c => c.activeFocus), 1000, "a cell has the focus again")
+        const cell = Parts.named(g, "kanteHeatCell").filter(c => c.activeFocus)[0]
         verify(cell.shown, "not a gap")
-        verify(named(cell, "kanteHeatRing")[0].visible, "its ring shows")
+        verify(Parts.named(cell, "kanteHeatRing")[0].visible, "its ring shows")
         verify(g.focusable(g.currentRow, g.currentColumn))
         // 1.64: the nearest drawn cell of the row, the one further on.
         compare([g.currentRow, g.currentColumn], [0, 2])

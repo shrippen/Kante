@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import Kante
 import "DrawnLines.js" as Drawn
+import "Parts.js" as Parts
 
 /**
  * Kante 1.23: the practice components for Kontra. Note states (colour and shape),
@@ -74,19 +75,7 @@ TestCase {
 
     function noteItems(lane) {
         // The note delegates: children of the strip with a `st` property.
-        var out = []
-        function walk(item) {
-            for (var i = 0; i < item.children.length; i++) {
-                var c = item.children[i]
-                if (c.st !== undefined && c.n !== undefined) {
-                    out.push(c)
-                } else {
-                    walk(c)
-                }
-            }
-        }
-        walk(lane)
-        return out
+        return Parts.outermost(lane, c => c.st !== undefined && c.n !== undefined)
     }
 
     function test_laneNextAndRows() {
@@ -412,13 +401,7 @@ TestCase {
     }
 
     function findToggle(item, label) {
-        for (var i = 0; i < item.children.length; i++) {
-            var c = item.children[i]
-            if (c.on !== undefined && c.text === label) return c
-            var r = findToggle(c, label)
-            if (r) return r
-        }
-        return null
+        return Parts.first(item, c => c.on !== undefined && c.text === label)
     }
 
     function test_transportAppOwnsState() {

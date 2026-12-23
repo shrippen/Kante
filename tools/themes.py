@@ -2,6 +2,15 @@
 
 build-variables.py, build-qml.py and build-knust.py each name and pick from them in their own way.
 """
+import re
+from pathlib import Path
+
+CHANGELOG = Path(__file__).resolve().parent.parent / "CHANGELOG.md"
+
+
+def released():
+    """Kante's newest version in the changelog, e.g. "1.86.0"."""
+    return re.search(r"^## \[(\d+\.\d+\.\d+)\]", CHANGELOG.read_text(), re.M).group(1)
 
 
 def dark(palette):

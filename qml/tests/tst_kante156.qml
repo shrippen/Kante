@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.kirigami as Kirigami
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Kante 1.56, from Kurrent's Agenda: line weights, markers, meters, swatches, tint levels and
@@ -37,17 +38,7 @@ TestCase {
 
     // The value the skin draws over the hidden content item.
     function drawnValue(item, value) {
-        for (let i = 0; i < item.children.length; ++i) {
-            const child = item.children[i]
-            if (child.text === value && child.elide !== undefined) {
-                return child
-            }
-            const found = drawnValue(child, value)
-            if (found) {
-                return found
-            }
-        }
-        return null
+        return Parts.first(item, c => c.text === value && c.elide !== undefined)
     }
 
     // A combo box sized by its style showed its value cut short in the Kante style ("Erledigu…"

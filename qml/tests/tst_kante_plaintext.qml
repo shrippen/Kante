@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /**
  * Text from outside (a title, a message, a file name) is shown as the text it is: markup in it
@@ -33,14 +34,7 @@ TestCase {
 
     // Every text item below `item` that shows the markup.
     function shown(item) {
-        let found = []
-        for (const child of item.children) {
-            if (child instanceof Text && /img/i.test(child.text)) {
-                found.push(child)
-            }
-            found = found.concat(shown(child))
-        }
-        return found
+        return Parts.all(item, c => c instanceof Text && /img/i.test(c.text))
     }
 
     function test_components_data() {

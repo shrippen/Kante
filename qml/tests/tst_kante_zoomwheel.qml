@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 TestCase {
     id: suite
@@ -41,11 +42,7 @@ TestCase {
     }
 
     function marks(item) {
-        let found = item.objectName === "kanteZoomMark" ? [item] : []
-        for (const child of item.children) {
-            found = found.concat(marks(child))
-        }
-        return found
+        return Parts.allWithSelf(item, c => c.objectName === "kanteZoomMark")
     }
 
     function test_drag_follows_the_finger_in_octaves() {

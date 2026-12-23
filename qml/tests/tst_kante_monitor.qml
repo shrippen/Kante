@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** The controls of a camera monitor: detent wheel, shutter, gear on an overlay button. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -41,27 +42,6 @@ TestCase {
     function cleanupTestCase() { KanteStyle.kind = KanteStyle.Kind.System }
 
     function spy(target, signalName) { return createTemporaryObject(spyComponent, tc, { target: target, signalName: signalName }) }
-
-    function child(root, name) {
-        for (const c of root.children) {
-            const found = c.objectName === name ? c : child(c, name)
-            if (found) {
-                return found
-            }
-        }
-        return null
-    }
-
-    function all(root, name) {
-        const found = []
-        for (const c of root.children) {
-            if (c.objectName === name) {
-                found.push(c)
-            }
-            found.push(...all(c, name))
-        }
-        return found
-    }
 
     function test_a_drag_clicks_into_each_option() {
         const wheel = createTemporaryObject(uprightComponent, tc)
@@ -219,7 +199,7 @@ TestCase {
     // On the phone the focus ring stayed after every touch; it is for the keys.
     function test_the_ring_is_for_the_keys() {
         const wheel = createTemporaryObject(uprightComponent, tc)
-        const ground = child(wheel, "kanteWheelGround")
+        const ground = Parts.firstNamed(wheel, "kanteWheelGround")
         mouseClick(wheel, 40, 100)
         verify(wheel.activeFocus)
         verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
@@ -274,13 +254,13 @@ TestCase {
         const wheel = createTemporaryObject(uprightComponent, tc)
         for (const kind of [KanteStyle.Kind.Kante, KanteStyle.Kind.KanteLight, KanteStyle.Kind.System]) {
             KanteStyle.kind = kind
-            const ground = Qt.tint("#ffffff", child(wheel, "kanteWheelGround").fillColor)
-            const option = all(wheel, "kanteWheelOption").find(o => o.chosen)
+            const ground = Qt.tint("#ffffff", Parts.firstNamed(wheel, "kanteWheelGround").fillColor)
+            const option = Parts.named(wheel, "kanteWheelOption").find(o => o.chosen)
             const ratio = KanteStyle.contrastOf(option.ink, ground)
             compare(option.opacity, 1)
             verify(ratio >= 4.5, "kind " + kind + ": " + ratio)
             // The mark on the bars beside the picture.
-            verify(KanteStyle.contrastOf(child(wheel, "kanteWheelMark").color, KanteStyle.stageColor) >= 4.5, "mark, kind " + kind)
+            verify(KanteStyle.contrastOf(Parts.firstNamed(wheel, "kanteWheelMark").color, KanteStyle.stageColor) >= 4.5, "mark, kind " + kind)
         }
         KanteStyle.kind = KanteStyle.Kind.Kante
     }
@@ -317,7 +297,7 @@ TestCase {
         const clicks = spy(shutter, "clicked")
         verify(shutter.width >= 64)
         compare(shutter.Accessible.name, "Festhalten")
-        const disc = child(shutter, "kanteShutterDisc")
+        const disc = Parts.firstNamed(shutter, "kanteShutterDisc")
         mousePress(shutter)
         tryVerify(() => disc.scale < 0.9)
         mouseRelease(shutter)
@@ -335,7 +315,7 @@ TestCase {
         compare(button.implicitWidth, button.minHeight)
         verify(wide > button.implicitWidth)
         compare(button.Accessible.name, "Einstellungen")
-        const gear = child(button, "gear")
+        const gear = Parts.firstNamed(button, "gear")
         verify(gear !== null, "the gear is drawn")
         compare(gear.color, button.ink)
         button.checked = true
