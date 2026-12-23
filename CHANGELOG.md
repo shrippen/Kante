@@ -18,7 +18,8 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Fixed
 - Line charts on the web show label, value and unit in the read-out as plain text; markup in them made elements.
-- Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes.
+- Components show every text as it is. Qt guessed the format, so a title, a message or a file name with an image tag in it loaded that address. `KanteUpdateCheck` takes only versions made of digits, dots and the usual suffixes, and only a date as date.
+- `KanteButton`, `KanteToolButton` and the list of `KanteComboBox` no longer crash the app when a text holds an image tag; `KanteSwitch` and the placeholders of the text fields no longer load its address. They hand the text to the platform's style, which read markup in it.
 - `KanteMessage` with formatted text opens only web and mail links; a link to a file or another program does nothing.
 - A tile dropped into place (`Kante.settle`) glides there in Kante Gold; it went past its place, as everywhere else, though Gold has no overshoot.
 - `KantePalette.version` and the head of `knust-palette.css` name the release; they said 1.15.0 since October. `palette.json` has no `meta.version` any more, and Gold's durations there are numbers in ms, like the others.
@@ -28,7 +29,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 #### Note
 - `KanteBassStaff` and `KanteTabStaff` have no `layout` and `loopParts` any more; they described a page nothing drew. `loopLayout()` takes no number of lines, `yOf()` no line.
 - An app that passes HTML to a component sees it as text now. `KanteMessage.textFormat` and `KanteSectionLabel.textFormat` turn it on; the other components have no switch.
-- What the platform's own style draws (labels of buttons, tool buttons, switches and list boxes, placeholders of text fields) still guesses the format; do not put text from outside there unchecked, an image tag on a button can crash the program.
+- A `QQC2` button, switch, check box or text field of the app's own still guesses the format: put a `KantePlatformText { owner: … }` into it if it shows text from outside, or an image tag can crash the app. In a list box it goes into the row (`delegate`), or take `KanteComboBox`. The styles Basic, Fusion and Material are checked, the desktop's (Breeze) is not.
 
 ### Deutsch
 
@@ -41,7 +42,8 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Behoben
 - Liniendiagramme im Web zeigen Beschriftung, Wert und Einheit im Ablesekästchen als reinen Text; Auszeichnung darin wurde zu Elementen.
-- Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen.
+- Bausteine zeigen jeden Text so, wie er ist. Qt riet das Format, darum lud ein Titel, eine Nachricht oder ein Dateiname mit einem Bild-Element darin dessen Adresse. `KanteUpdateCheck` nimmt nur Versionen aus Ziffern, Punkten und den üblichen Zusätzen und als Datum nur ein Datum.
+- `KanteButton`, `KanteToolButton` und die Liste der `KanteComboBox` lassen die App nicht mehr abstürzen, wenn ein Text ein Bild-Element enthält; `KanteSwitch` und die Platzhalter der Textfelder laden dessen Adresse nicht mehr. Sie geben den Text an den Stil der Plattform weiter, und der las Auszeichnung darin.
 - `KanteMessage` mit formatiertem Text öffnet nur Web- und Mail-Links; ein Link auf eine Datei oder ein anderes Programm tut nichts.
 - Eine abgelegte Kachel (`Kante.settle`) gleitet in Kante Gold an ihren Platz; sie schoss wie überall sonst darüber hinaus, obwohl Gold kein Überschwingen hat.
 - `KantePalette.version` und der Kopf von `knust-palette.css` nennen das Release; dort stand seit Oktober 1.15.0. `palette.json` hat kein `meta.version` mehr, und die Dauern von Gold sind dort Zahlen in ms wie die übrigen.
@@ -51,7 +53,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 #### Hinweis
 - `KanteBassStaff` und `KanteTabStaff` haben kein `layout` und kein `loopParts` mehr; sie beschrieben eine Seite, die nichts zeichnete. `loopLayout()` nimmt keine Zeilenzahl, `yOf()` keine Zeile.
 - Eine App, die einem Baustein HTML gibt, sieht es jetzt als Text. `KanteMessage.textFormat` und `KanteSectionLabel.textFormat` schalten es ein; die übrigen Bausteine haben keinen Schalter.
-- Was der Stil der Plattform selbst zeichnet (Beschriftungen von Schaltflächen, Werkzeugknöpfen, Schaltern und Auswahllisten, Platzhalter von Textfeldern), rät das Format weiter; dort keinen ungeprüften Text von außen zeigen, ein Bild-Element auf einer Schaltfläche kann das Programm abstürzen lassen.
+- Ein eigener `QQC2`-Knopf, -Schalter oder ein eigenes Kontroll- oder Textfeld der App rät das Format weiter: `KantePlatformText { owner: … }` hineinsetzen, wenn es Text von außen zeigt, sonst kann ein Bild-Element die App abstürzen lassen. Bei einer Auswahlliste gehört es in die Zeile (`delegate`), oder `KanteComboBox` nehmen. Geprüft sind die Stile Basic, Fusion und Material, der des Desktops (Breeze) nicht.
 
 ## [1.86.0] — 2026-12-23
 
