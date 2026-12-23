@@ -43,7 +43,9 @@ pipx run tools/structure-check.py
 kimai/knust/bin/check-palette.sh
 if command -v php >/dev/null; then php kimai/knust/tests/assets.php; else missing+=("Knust test (no php)"); fi
 tools/check-qml.sh
+command -v /usr/lib/qt6/bin/qmltestrunner qmltestrunner-qt6 qmltestrunner >/dev/null || missing+=("QML tests (no qmltestrunner)")
 kimai/kit/bin/lint.sh
+command -v node >/dev/null || missing+=("Kimai kit scripts (no node)")
 tools/knust-zip.test.sh
 python3 .design-sync/make-bundle.py
 # -s keeps the venv's python link: resolved, it named the system Python, without Playwright

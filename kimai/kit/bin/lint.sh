@@ -28,7 +28,7 @@ fi
 
 keys() { grep -o 'resname="[^"]*"' "$1" | sort; }
 python3 -c "import sys,xml.dom.minidom as m; [m.parse(f) for f in sys.argv[1:]]" kit/translations/kpu.de.xlf kit/translations/kpu.en.xlf \
-    && echo "ok   XLIFF wohlgeformt"
+    && echo "ok   XLIFF wohlgeformt" || { echo "FEHLER XLIFF nicht lesbar" >&2; fail=1; }
 if diff <(keys kit/translations/kpu.de.xlf) <(keys kit/translations/kpu.en.xlf) >/dev/null; then
     echo "ok   de/en gleicher Key-Bestand"
 else
