@@ -7,7 +7,7 @@
    the Breeze roles in tokens/variables.css (light or dark with the system). */
 :root[data-kante="light"] .btn,:root[data-kante="light"] button.btn{--cut:0px;--grow:0px;font-family:var(--font-sans);font-weight:600;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:4px;padding:.5rem 1.1rem}
 :root[data-kante="light"] .btn-accent{background:var(--primary);color:var(--on-primary)}
-:root[data-kante="light"] .btn-accent:hover{background:var(--blue)}
+:root[data-kante="light"] .btn-accent:hover{background:var(--primary-hover)}
 :root[data-kante="light"] .btn-outline{--bw:1px;border-width:1px;border-color:var(--bg2);padding-block:calc(.5rem - 1px)}
 :root[data-kante="light"] .input,:root[data-kante="light"] .select{font-family:var(--font-sans);font-size:.9rem;border-radius:4px}
 :root[data-kante="light"] .seg{border-radius:4px;overflow:hidden}

@@ -63,6 +63,7 @@
   --dark-bg0:       {{dark.bg0}};
   --dark-bg1:       {{dark.bg1}};
   --dark-bg2:       {{dark.bg2}};
+  --dark-bg-panel:  {{dark.bg-panel}};
   --dark-fg0:       {{dark.fg0}};
   --dark-fg1:       {{dark.fg1}};
   --dark-fg2:       {{dark.fg2}};
@@ -72,6 +73,7 @@
   --dark-yellow:    {{dark.yellow}};
   --dark-orange:    {{dark.orange}};
   --dark-red:       {{dark.red}};
+  --dark-red-text:  {{dark.red-text}};
   --dark-purple:    {{dark.purple}};
   --dark-cyan:      {{dark.cyan}};
   --dark-cyan-tint: {{dark.cyan-tint}};
@@ -91,6 +93,7 @@
   --on-state: var(--bg-void); /* text on a filled state colour (danger button, counters) */
   --scrim:    var(--dark-scrim); /* dimmed area behind dialogs and outside a crop */
   --primary:  var(--yellow);  /* primary action, pressed segment, switch on, focus ring */
+  --primary-hover: var(--yellow-hi); /* primary under the mouse */
   --on-primary: var(--bg-void); /* text on --primary */
   --map-marker: var(--focus);   /* pins on a map (QML mapMarkerColor) */
   --map-route:  var(--primary); /* a route or track on a map (QML mapRouteColor) */
@@ -251,6 +254,7 @@
   --scrim:    rgba(35,38,41,.5);
   --primary:  {{kanteLight.primary}};
   --on-primary: {{kanteLight.on-primary}};
+  --primary-hover: var(--blue); /* resolved here: a dark surface's --blue does not reach the button */
   --cyan:     {{kanteLight.cyan}};   /* Kante Light has no cyan: the platform's link and focus colours */
   --cyan-n:   {{kanteLight.cyan-n}};
   --cyan-tint: {{kanteLight.cyan-tint}};

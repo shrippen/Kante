@@ -12,6 +12,9 @@
   - A fill that marks "active / chosen / working" uses --primary, never --yellow: in Leinen and
     Kante Light --yellow is a text colour (ochre, orange). Only the brand marks in YELLOW_FILL_OK
     may fill with --yellow.
+  - The surfaces that stay dark in every theme (SURFACES) set what SURFACE_SETS names, in all
+    their rules: :root resolves the roles in the page's theme. No other rule draws a ground from
+    --dark-…, and the main button reads no colour a surface changes (--on-primary stays).
   - tokens/variables.css is what tools/build-variables.py writes from the palette now (the colours
     cannot be stale), and lines and levels in tokens/palette.json equal their custom property.
 
@@ -41,6 +44,25 @@ DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
 # var(--x) without a second value: --x has to stand somewhere. With one, the page may set it.
 NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
+# Surfaces that are dark in every theme, and what each has to set: colours from the dark tokens,
+# then the roles that read them
+SURFACES = (".stage", ".tile-img", ".strip button", ".hero-album")
+SURFACE_COLOURS = ("bg-void", "bg-hard", "bg-panel", "bg0", "bg1", "bg2", "fg0", "fg1", "fg2", "fg3", "aqua", "yellow", "red",
+                   "red-text", "blue", "purple", "orange", "cyan", "cyan-tint", "scrim", "grid")
+REVISIONS = themed(json.loads((KANTE / "tokens/palette.json").read_text()), "revision", "dark")
+SURFACE_SETS = {
+    **{f"--{c}": f"var(--dark-{c})" for c in SURFACE_COLOURS},
+    **{f"--rev-{c}": f"var(--rev-dark-{c})" for c in REVISIONS},
+    **{f"--{r}": f"var(--{c})" for r, c in (("link", "cyan"), ("focus", "cyan"), ("info", "cyan"), ("warn", "orange"),
+       ("danger", "red"), ("danger-text", "red-text"), ("on-state", "bg-void"), ("field", "bg-hard"))},
+    "color": "var(--fg1)",
+}
+# What Kante Gold alone has, read only by its own rules
+GOLD_ONLY = {"gold-line", "gild", "bar"}
+# What Kante Gold alone has, read only by its own rules
+GOLD_ONLY = {"gold-line", "gild", "bar"}
+RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+DECLARATION = re.compile(r"(?:^|;)\s*([\w-]+)\s*:\s*([^;]+)")
 # These the page sets on the element, always: place on a bar, columns and rows of a grid
 PAGE_VARS = {"--t", "--b", "--at", "--cols", "--from", "--to", "--p", "--rows"}
 SET_VAR = re.compile(r"(--[\w-]+)\s*:|setProperty\(\s*['\"](--[\w-]+)")
@@ -154,6 +176,79 @@ def check_names():
                 yield f"{rel}:{text.count(chr(10), 0, m.start()) + 1}: {m.group(1)} is defined nowhere"
 
 
+def css_rules():
+    """(sheet, selectors, {property: value}) of every rule in css/."""
+    for sheet in sorted(KANTE.glob("css/*.css")):
+        for m in RULE.finditer(css_regions(sheet, sheet.read_text())):
+            selectors = [" ".join(s.split()) for s in m.group(1).split(",")]
+            yield sheet.relative_to(KANTE), selectors, {k: v.strip() for k, v in DECLARATION.findall(m.group(2))}
+
+
+def surface_of(selector):
+    """(surface, qualifiers) a selector styles, e.g. ".x .stage.big:hover" -> (".stage", ".big:hover").
+    (None, "") for anything else, also a child or pseudo-element of a surface."""
+    for surface in SURFACES:
+        found = re.search(re.escape(surface) + r"((?:\.[\w-]+|\[[^\]]*\]|:[\w-]+(?:\([^)]*\))?)*)$", selector)
+        if found:
+            return surface, found.group(1)
+    return None, ""
+
+
+def surface_rules(rules):
+    """(sheet, surface, qualifiers, selector, own) per selector; surface is None for any other rule."""
+    for sheet, selectors, own in rules:
+        for selector in selectors:
+            yield sheet, *surface_of(selector), selector, own
+
+
+def check_surfaces():
+    """A role left to :root is the light one inside a dark surface, e.g. a link in Leinen."""
+    missing = {surface: set(SURFACE_SETS) for surface in SURFACES}
+    for sheet, surface, state, selector, own in surface_rules(css_rules()):
+        if not surface:
+            if any("var(--dark-" in v for k, v in own.items() if k.startswith(("--", "background"))):
+                yield f"{sheet}: {selector}: draws on --dark-…, add it to SURFACES"
+            continue
+
+        # Only the plain surface counts as setting it: a state or a class adds nothing to the others
+        if not state:
+            missing[surface] -= own.keys()
+        for name in sorted(SURFACE_SETS.keys() & own.keys()):
+            if own[name] != SURFACE_SETS[name]:
+                yield f"{sheet}: {selector}: {name} has to be {SURFACE_SETS[name]}, not {own[name]}"
+
+    for surface, names in missing.items():
+        for name in sorted(names):
+            yield f"css/: {surface}: {name} is not set to {SURFACE_SETS[name]}"
+
+
+def check_main_button():
+    """The main button's fill and text belong together: its fill may not read what a surface changes."""
+    rules = list(css_rules())
+    changed = {k for _, surface, _, _, own in surface_rules(rules) if surface for k in own if k.startswith("--")}
+    for sheet, selectors, own in rules:
+        if not any(".btn-accent" in s for s in selectors):
+            continue
+        for name in sorted(changed & set(NEEDED_VAR.findall(" ".join(own.values())))):
+            yield f"{sheet}: {selectors[0]}: reads {name}, which dark surfaces change while --on-primary stays"
+
+
+def check_current_page():
+    """The pager's current page is filled: its text stays --on-primary under the mouse."""
+    selector = '.pager [aria-current="page"]:hover'
+    if not any(selector in selectors and own.get("color") == "var(--on-primary)" for _, selectors, own in css_rules()):
+        yield f"css/: {selector} does not keep color:var(--on-primary)"
+
+
+def check_variants():
+    """A token only one variant defines draws nothing in the others, and check_names finds it defined."""
+    built = (KANTE / "tokens/variables.css").read_text()
+    everywhere = css_block(built, ":root {")
+    for variant in ('[data-theme="light"]', '[data-kante="light"]', '[data-kante="gold"]'):
+        for name in sorted(css_block(built, f":root{variant} {{").keys() - everywhere.keys() - GOLD_ONLY):
+            yield f"tokens/variables.css: --{name} of {variant} is not defined in :root"
+
+
 def render_variables():
     """variables.css as tools/build-variables.py would write it now, without writing it."""
     spec = importlib.util.spec_from_file_location("build_variables", KANTE / "tools/build-variables.py")
@@ -164,6 +259,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button()) + list(check_current_page()) + list(check_variants())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)

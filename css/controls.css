@@ -2,12 +2,14 @@
 
 /* ── App components (Companion-UI: review, edit, hand over) ─────────────
    Roles, not colours: they follow the theme (dark default, light via data-theme).
-   Image stages are dark in BOTH themes (judging colour on a beige ground is
-   misleading), so they restore the dark values locally (the colour labels' --red, --aqua … and the
+   Image stages and the album hero are dark in BOTH themes (judging colour on a beige ground is
+   misleading), so they restore the dark values locally, and the roles on them (--link, --danger-text …),
+   which :root resolves in the page's theme (the colour labels' --red, --aqua … and the
    revision colours too, so data-label and data-revision inside a stage read on it; QML: KanteStyle.stageLabelColor). Group colours:
    green = --aqua, yellow = --yellow, red = --red; status is never colour alone. */
-.stage,.tile-img,.strip button{--bg0:var(--dark-bg0);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--bg-hard:var(--dark-bg-hard);--bg-void:var(--dark-bg-void);
-  --fg2:var(--dark-fg2);--fg3:var(--dark-fg3);--aqua:var(--dark-aqua);--yellow:var(--dark-yellow);--red:var(--dark-red);--danger:var(--red);--warn:var(--orange);--info:var(--cyan);--blue:var(--dark-blue);--purple:var(--dark-purple);--orange:var(--dark-orange);--cyan:var(--dark-cyan);--cyan-tint:var(--dark-cyan-tint);
+.stage,.tile-img,.strip button,.hero-album{--bg0:var(--dark-bg0);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--bg-hard:var(--dark-bg-hard);--bg-void:var(--dark-bg-void);--bg-panel:var(--dark-bg-panel);
+  --fg0:var(--dark-fg0);--fg1:var(--dark-fg1);--fg2:var(--dark-fg2);--fg3:var(--dark-fg3);--aqua:var(--dark-aqua);--yellow:var(--dark-yellow);--red:var(--dark-red);--red-text:var(--dark-red-text);--blue:var(--dark-blue);--purple:var(--dark-purple);--orange:var(--dark-orange);--cyan:var(--dark-cyan);--cyan-tint:var(--dark-cyan-tint);
+  --link:var(--cyan);--focus:var(--cyan);--info:var(--cyan);--warn:var(--orange);--danger:var(--red);--danger-text:var(--red-text);--on-state:var(--bg-void);--field:var(--bg-hard);color:var(--fg1);
   --scrim:var(--dark-scrim);--grid:var(--dark-grid);
   --rev-white:var(--rev-dark-white);--rev-blue:var(--rev-dark-blue);--rev-pink:var(--rev-dark-pink);--rev-yellow:var(--rev-dark-yellow);--rev-green:var(--rev-dark-green);--rev-goldenrod:var(--rev-dark-goldenrod);--rev-buff:var(--rev-dark-buff);--rev-salmon:var(--rev-dark-salmon);--rev-cherry:var(--rev-dark-cherry)}
 
@@ -224,7 +226,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .pager{display:flex;flex-wrap:wrap;gap:.3rem}
 .pager :is(a,button){display:inline-grid;place-items:center;min-width:var(--h-s);height:var(--h-s);padding-inline:.4rem;background:var(--bg-hard);border:1px solid var(--bg2);color:var(--fg2);cursor:pointer;font-family:var(--font-mono);font-size:.76rem;font-variant-numeric:tabular-nums;text-decoration:none}
 .pager :is(a,button):hover{border-color:var(--fg3);color:var(--fg0)}
-.pager [aria-current="page"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pager [aria-current="page"],.pager [aria-current="page"]:hover{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 /* Menu */
 .menu{margin:0;list-style:none;background:var(--bg-panel);border-top:2px solid var(--cyan);padding:.35rem 0;min-width:15rem;
   --cut:var(--cut-m);clip-path:var(--cut-shape)}
