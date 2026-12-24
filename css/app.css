@@ -114,6 +114,27 @@ a.link-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem
 a.link-tile>img,a.link-tile>svg{width:28px;height:28px;grid-row:1/3}
 a.link-tile>.name{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
 a.link-tile>.hint{grid-column:2/4;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--fg3)}
+/* A figure in the place of the icon, a sentence in that of the hint; without either, name and sentence take the width.
+   <a class="link-tile"><b class="figure">6</b><span class="name">Inbox</span><span class="text">2 ready, 4 need you</span></a> */
+a.link-tile>.figure{grid-row:1/3;font-family:var(--font-heading);font-weight:700;font-size:min(2.2rem,14cqi);line-height:1;color:var(--fg0);font-variant-numeric:tabular-nums}
+a.link-tile>.text{grid-column:2/4;font-size:.88rem;line-height:1.35;color:var(--fg2);overflow-wrap:anywhere}
+/* Nothing stands before the name: it takes the row, or leaves its end to a state (.pill). Only with .text:
+   tiles with .hint keep their places, whatever their icon is wrapped in. */
+a.link-tile:has(>.text)>.name:first-child,a.link-tile>.name:first-child~.text{grid-column:1/-1}
+a.link-tile:has(>.text)>.name:first-child:has(+.pill){grid-column:1/3}
+/* A long name wraps: in the new tiles (.text) and beside a figure.
+   A figure keeps its width and shrinks with the tile; a narrow tile puts the words below. The tile is a container
+   for that; where a layout asks its content, it counts as 15rem, and min-width:0 still lets a row shrink it. */
+a.link-tile:has(>.text)>.name,a.link-tile>.figure~.name{overflow-wrap:anywhere}
+a.link-tile:has(>.figure){min-width:0;container-type:inline-size;contain-intrinsic-inline-size:auto 15rem}
+/* A state goes under the name before the two squeeze it */
+@container (max-width:18rem){
+  a.link-tile>.figure~.name:has(+.pill),a.link-tile>.figure~.pill{grid-column:2/4;justify-self:start}
+}
+@container (max-width:12rem){
+  a.link-tile>.figure{grid-row:auto;grid-column:1/-1;font-size:min(2.2rem,17cqi)}
+  a.link-tile>.figure~:is(.name,.pill,.hint,.text),a.link-tile>.figure~.name:has(+.pill){grid-column:1/-1}
+}
 /* List row: marker, text, meta; selected = cyan tint with a bar */
 .list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;min-height:var(--h-m);padding-inline:.8rem;border-bottom:1px solid var(--bg1);color:var(--fg1);cursor:pointer}
 .list-row:hover{background:var(--tint-1)}
