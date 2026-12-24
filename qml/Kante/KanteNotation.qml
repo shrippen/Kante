@@ -76,6 +76,11 @@ QtObject {
     function rhythmOf(beats) {
         const b = Number(beats) || 0
         const bases = [[4, 0, 0], [2, 0, 1], [1, 0, 2], [0.5, 1, 2], [0.25, 2, 2], [0.125, 3, 2]]
+        // A triplet takes the beams of the value it is written as: 1/3 an eighth.
+        const value = valueOf(b)
+        if (value.triplet) {
+            return { level: bases[value.type][1], stem: bases[value.type][2], dot: false, triplet: true }
+        }
         for (let i = 0; i < bases.length; i++) {
             const base = bases[i][0]
             if (Math.abs(b - base * 1.5) < 1e-3) {
@@ -86,6 +91,16 @@ QtObject {
             }
         }
         return { level: 3, stem: 2, dot: false }
+    }
+
+    /** Adds to `flags` the 3 under a beamed group or a single stem when `onsets` g..h are all triplets. */
+    function markTriplet(flags, onsets, g, h, ls) {
+        for (let q = g; q <= h; q++) {
+            if (!onsets[q].r.triplet) {
+                return
+            }
+        }
+        flags.push({ x: (onsets[g].x + onsets[h].x) / 2 - ls * 0.35, y: onsets[g].y1 + ls * 0.85, glyph: String.fromCharCode(0xE883) })
     }
 
     /** The fret as written: a ghost note's in parentheses (1.31), a dead note's as x (1.32). */
@@ -235,6 +250,45 @@ QtObject {
             }
         }
     }
+    /** `notes` or frets by time: a list per onset, the lowest string first. */
+    function onsetsOf(items) {
+        const found = []
+        for (let i = 0; items && i < items.length; i++) {
+            const last = found[found.length - 1]
+            if (last && Math.abs(items[i].time - last[0].time) <= 1e-3) {
+                last.push(items[i])
+                continue
+            }
+            found.push([items[i]])
+        }
+        for (const onset of found) {
+            onset.sort(function (a, b) { return a.string - b.string || a.str - b.str })
+        }
+        return found
+    }
+    /**
+     * The number says the sign itself: a ghost note's parentheses, and the x of several dead
+     * notes struck at once.
+     */
+    function onNumber(technique, onset) {
+        return technique === "ghost"
+            || (technique === "dead" && onset.filter(function (n) { return n.technique === "dead" }).length > 1)
+    }
+    /** A sign of its own to place. */
+    function takesRoom(technique, onset) {
+        const known = ["slide", "hammer", "pull", "slap", "pop", "dead"].indexOf(technique) >= 0
+        return known && !onNumber(technique, onset)
+    }
+    /**
+     * The most signs at one time in the piece: the rows above the staff. From the notes
+     * alone, so a line keeps its height while results come in.
+     */
+    function signLevels(notes) {
+        return onsetsOf(notes).reduce(function (most, onset) {
+            const signs = onset.filter(function (n) { return takesRoom(n.technique, onset) })
+            return Math.max(most, signs.length)
+        }, 0)
+    }
     /** The box of fret number `f` at spacing `ls`. */
     function fretRect(f, ls) {
         const w = f.text.length * glyphWidth * Math.round(ls * 0.9) + ls * 0.3, h = Math.round(ls * 0.95)
@@ -268,22 +322,30 @@ QtObject {
      * Where a sign of width `w` may stand, best first, as [left, top, box above]. "h" and "p"
      * between the two notes (beside the string, a row up, right before the note), the others
      * right of their number (or a row up, towards the next); last over the own note in the
-     * row above the staff, which only that row's signs use.
+     * rows above the staff (`line.levels`), which only their signs use.
      */
     function slots(f, w, step, line) {
+        const above = []
+        for (let k = 0; k < line.levels; k++) {
+            above.push([f.x - w / 2, line.topRow - k * line.ls * 1.8 - Math.round(line.ls * 0.95), true, "top"])
+        }
+        return near(f, w, step, line).concat(above)
+    }
+    /** The slots beside the note. */
+    function near(f, w, step, line) {
         const ls = line.ls, h = Math.round(ls * 0.95), box = fretRect(f, ls)
-        const level = f.y - h, up = box.y - h, top = [f.x - w / 2, line.topRow - h, true]
+        const level = f.y - h, up = box.y - h
         if (!isLinked(f.technique)) {
             const next = f.x + (step - w) / 2
-            return [[box.x + box.w, level, false], [box.x + box.w, level, true], [next, up, false], [next, up, true], top]
+            return [[box.x + box.w, level, false], [box.x + box.w, level, true], [next, up, false], [next, up, true]]
         }
 
         const before = [box.x - w, level, true]
         if (isNaN(f.fromX)) {
-            return [before, top]
+            return [before]
         }
         const mid = (f.fromX + f.x - w) / 2
-        return [[mid, level, false], [mid, level, true], [mid, up, false], [mid, up, true], before, top]
+        return [[mid, level, false], [mid, level, true], [mid, up, false], [mid, up, true], before]
     }
     /** The sign and the box of "unheard" at a slot, both counted: a result must not move a sign. */
     function slotRects(slot, w, ls) {
@@ -293,39 +355,42 @@ QtObject {
         return [{ x: x, y: y, w: w, h: h }, slot[2] ? above : beside]
     }
     /**
-     * Sets `place` {x, y, above} (the sign's left and top on the line) on each fret with a
-     * technique sign: the first of its slots that covers nothing. `line`: {ls, left, right
-     * (the room for signs), topRow (the bottom of the row above the staff), markY (middle of
-     * the state signs), heads}. A ghost note's parentheses are its sign.
+     * Sets `onNumber` on each fret and `place` {x, y, above} (the sign's left and top on the
+     * line) on each with a sign of its own: the first of its slots that covers nothing.
+     * `line`: {ls, left, right (the room for signs), topRow (the bottom of the rows above the
+     * staff), levels (their number), markY (middle of the state signs), heads}.
      */
     function placeSigns(frets, line) {
-        const ls = line.ls, h = Math.round(ls * 0.95), taken = obstacles(frets, line)
+        const taken = obstacles(frets, line)
+
+        const onsets = onsetsOf(frets)
+        onsets.forEach(function (onset, i) {
+            const after = i + 1 < onsets.length ? onsets[i + 1][0].x : line.end
+            for (const f of onset) {
+                f.onNumber = onNumber(f.technique, onset)
+                if (takesRoom(f.technique, onset)) {
+                    place(f, after - f.x, line, taken)
+                }
+            }
+        })
+    }
+    /** The place of one sign, taken from then on. */
+    function place(f, step, line, taken) {
+        const ls = line.ls, h = Math.round(ls * 0.95)
         const fits = function (r) {
             return r.x >= line.left && r.x + r.w <= line.right && taken.free(r)
         }
 
-        let next = 0
-        for (let i = 0; i < frets.length; i++) {
-            const f = frets[i]
-            while (next < frets.length && frets[next].time - f.time <= 1e-3) {
-                next++
-            }
-            if (f.technique === "" || f.technique === "ghost") {
-                continue
-            }
-
-            const chars = f.technique === "slide" ? 2 : 1
-            const w = Math.max(h, chars * glyphWidth * Math.max(7, Math.round(h * 0.68)) + h * 0.5)
-            const step = (next < frets.length ? frets[next].x : line.end) - f.x
-            const all = slots(f, w, step, line)
-            // Only the row above the staff reaches higher than the state signs' top.
-            const slot = all.find(function (s, k) {
-                return slotRects(s, w, ls).every(function (r) { return (k === all.length - 1 || r.y >= line.topRow) && fits(r) })
-            }) || all[all.length - 1]
-            f.place = { x: slot[0], y: slot[1], above: slot[2] }
-            for (const r of slotRects(slot, w, ls)) {
-                taken.add(r)
-            }
+        const chars = f.technique === "slide" ? 2 : 1
+        const w = Math.max(h, chars * glyphWidth * Math.max(7, Math.round(h * 0.68)) + h * 0.5)
+        const all = slots(f, w, step, line)
+        // Only the rows above the staff reach higher than the state signs' top.
+        const slot = all.find(function (s) {
+            return slotRects(s, w, ls).every(function (r) { return (s[3] === "top" || r.y >= line.topRow) && fits(r) })
+        }) || all[all.length - 1]
+        f.place = { x: slot[0], y: slot[1], above: slot[2] }
+        for (const r of slotRects(slot, w, ls)) {
+            taken.add(r)
         }
     }
 }

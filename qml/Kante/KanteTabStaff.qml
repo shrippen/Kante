@@ -26,8 +26,7 @@ import "."
  *                a dead note's (1.32, "dead") as x;
  *                setTechniqueResult(index, result) changes a result without a new layout
  *                "h" and "p" (1.88) stand between the note before on the same string and
- *                their note; a sign that would cover a number or a sign stands elsewhere,
- *                at last in a row above the staff (the staff moves down by it); finger: the written fingering ("1".."4", "T"), below right of
+ *                their note; a covering sign moves, at last above the staff, which moves down; finger: the written fingering ("1".."4", "T"), below right of
  *                the fret number
  *   bars         bar start times in seconds, numbers or {time, number, repeatStart, repeatEnd,
  *                endings}; number (Kante 1.28): the bar's label, e.g. the written bar number,
@@ -181,7 +180,7 @@ Item {
     readonly property real baseLs: Math.max(6, layoutSpacing)
     // A line's height per unit of spacing: every row scales with it, the rehearsal mark too.
     readonly property real lineUnits: (hasSections ? markProbe.implicitHeight / baseLs + 0.4 : 0)
-        + (hasEndings ? 1.6 : 0) + (hasSigns ? 1.8 : 0) + 1.3 + 0.5 + (Math.max(1, strings) - 1) + (rhythm ? 3.2 : 0.8) + 0.4
+        + (hasEndings ? 1.6 : 0) + signLevels * 1.8 + 1.3 + 0.5 + (Math.max(1, strings) - 1) + (rhythm ? 3.2 : 0.8) + 0.4
     // Bars per line at the wanted spacing; fill mode keeps them while the spacing grows, so
     // the lines do not change with it (a grown header only narrows the bars a little).
     readonly property int basePerSystem: barsPerSystem > 0 ? barsPerSystem
@@ -204,8 +203,8 @@ Item {
     /** Any bar with a section: then a row for the rehearsal marks on top (1.50). */
     readonly property bool hasSections: barList.some(function (b) { return b.section !== "" })
     readonly property real sectionRow: hasSections ? markProbe.implicitHeight * ls / baseLs + ls * 0.4 : 0
-    readonly property bool hasSigns: notes.some(function (n) { return !!n.technique && n.technique !== "ghost" })
-    readonly property real signRow: hasSigns ? ls * 1.8 : 0
+    readonly property int signLevels: notation.signLevels(notes)
+    readonly property real signRow: signLevels * ls * 1.8
     readonly property real staffTop: sectionRow + endingRow + signRow + markRow + ls * 0.5
     readonly property real staffHeight: (Math.max(1, strings) - 1) * ls
     readonly property real systemHeight: staffTop + staffHeight + (rhythm ? ls * 3.2 : ls * 0.8) + ls * 0.4
@@ -288,7 +287,7 @@ Item {
             d += ", " + endingText.arg(cb.endings.join(", "))
         }
         // notes can change before currentIndex follows (e.g. emptied while playing)
-        const n = currentIndex >= 0 ? notes[currentIndex] : undefined
+        const n = currentIndex >= 0 && notes ? notes[currentIndex] : undefined
         if (n) {
             d += ", " + nameOf(Number(n.string) || 0) + " " + n.fret + " (" + KanteStyle.noteStateName(shownState(currentIndex, stateRevision)) + noteState.centsSuffix(currentIndex, stateRevision) + ")"
         }
@@ -495,7 +494,7 @@ Item {
             onsets.push(notation.onsetOf(n, i, t, x, b, c.bl[b]))
         }
         notation.placeSigns(L.frets, { ls: ls, left: ownHeaderWidth - ls * 0.4, right: c.w, heads: L.heads,
-            end: headerWidth + (c.last - c.first + 1) * barWidth, topRow: staffTop - ls * 1.8, markY: staffTop - ls * 1.15 })
+            end: headerWidth + (c.last - c.first + 1) * barWidth, topRow: staffTop - ls * 1.8, levels: signLevels, markY: staffTop - ls * 1.15 })
         return onsets
     }
     /** One state sign per onset. */
@@ -559,6 +558,7 @@ Item {
                     h++
                 }
             }
+            notation.markTriplet(L.flags, onsets, g, h, ls)
             if (h > g) {
                 var gx0 = onsets[g].x - stemW / 2, gx1 = onsets[h].x + stemW / 2
                 L.lines.push({ x: gx0, y: onsets[g].y1 - beamH, w: gx1 - gx0, h: beamH, kind: "beam" })
@@ -781,7 +781,7 @@ Item {
                     // technique, the label only with a label: most notes have neither (1.81).
                     Loader {
                         id: techniqueSlot
-                        readonly property bool ghost: fretBox.modelData.technique === "ghost"
+                        readonly property bool ghost: fretBox.modelData.onNumber === true
                         readonly property var place: fretBox.modelData.place
                         active: (fretBox.modelData.technique || "") !== ""
                         height: ghost ? fretBox.height : Math.round(staff.ls * 0.95)

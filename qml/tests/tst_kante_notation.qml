@@ -253,7 +253,7 @@ TestCase {
             const r = rectIn(c, s)
             fixed.push({ x: r.x + 0.5, y: r.y + 0.5, w: r.w - 1, h: r.h - 1 })
         }
-        const marks = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn })
+        const marks = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn && c.signVisible })
         const inks = marks.map(function (m) { return inkOf(m, s) })
         for (let i = 0; i < inks.length; i++) {
             for (const ink of inks[i]) {
@@ -376,6 +376,117 @@ TestCase {
             l.bars = [0, 2]
             compare(l.labelScale, 1)
         }
+    }
+
+    // `onsets`: per time a list of [string, fret, technique, result].
+    function chords(onsets) {
+        const notes = []
+        onsets.forEach(function (onset, i) {
+            for (const n of onset) {
+                notes.push({ time: i * 0.25, duration: 0.25, beats: 0.5, string: n[0], fret: n[1], technique: n[2],
+                             techniqueResult: n[3] !== undefined ? n[3] : n[2] ? "unheard" : "", state: "missed" })
+            }
+        })
+        return notes
+    }
+    // Sixteen eighths, two strings each, a sign on both every other time.
+    function doubleStops(first, second) {
+        const onsets = []
+        for (let i = 0; i < 16; i++) {
+            const fret = i % 2 === 0 ? 12 : 14, sign = i % 2 === 0
+            onsets.push([[3, fret, sign ? second : "", sign ? "played" : ""], [2, fret, sign ? first : ""]])
+        }
+        return chords(onsets)
+    }
+    function test_tabSignsOnChords_data() {
+        const rows = []
+        for (const width of [515, 570, 670]) {
+            for (const pair of [["slide", "hammer"], ["hammer", "pull"], ["slap", "pop"], ["slide", "slide"]]) {
+                rows.push({ tag: pair.join("+") + " " + width, width: width, first: pair[0], second: pair[1] })
+            }
+        }
+        return rows
+    }
+    function test_tabSignsOnChords(data) {
+        const notes = doubleStops(data.first, data.second)
+        const s = make(tabComponent, { width: data.width, lineSpacing: 14, bars: [0, 2], notes: notes })
+        compare(tabProblems(s, notes).slice(0, 3), [])
+    }
+
+    // One to four notes at a time.
+    function test_tabSignsOnAnyChord_data() {
+        return [{ tag: "1.7", width: 515 }, { tag: "2", width: 570 }, { tag: "2.4", width: 670 }, { tag: "3", width: 800 }]
+    }
+    function test_tabSignsOnAnyChord(data) {
+        const s = make(tabComponent, { width: data.width, lineSpacing: 14, bars: [0, 2] })
+        const techniques = ["slide", "pop", "hammer", "pull", "dead", ""]
+        let seed = 7
+        const next = function (n) {
+            seed = (seed * 48271) % 2147483647
+            return seed % n
+        }
+        for (let m = 0; m < 60; m++) {
+            const onsets = []
+            for (let i = 0; i < 16; i++) {
+                const first = next(4)
+                const onset = []
+                for (let k = next(4); k >= 0; k--) {
+                    onset.push([(first + k) % 4, [0, 7, 12, 24][next(4)], techniques[next(6)]])
+                }
+                onsets.push(onset)
+            }
+            const notes = chords(onsets)
+            s.notes = notes
+            const found = tabProblems(s, notes)
+            if (found.length > 0) {
+                fail(JSON.stringify(onsets.slice(0, 3)) + " " + found.slice(0, 3).join("; "))
+            }
+        }
+    }
+    // The higher string's sign stands higher.
+    function test_stackFollowsStrings() {
+        const notes = doubleStops("slide", "hammer")
+        const s = make(tabComponent, { width: 515, lineSpacing: 14, bars: [0, 2], notes: notes })
+        const top = function (t) { return marksOf(s, t)[0].mapToItem(s, 0, 0).y }
+        verify(top("hammer") < top("slide"), top("hammer") + " " + top("slide"))
+    }
+    // A dead strum says it with its x, no signs and no row above.
+    function test_deadStrum() {
+        const strum = [0, 1, 2, 3].map(function (string) { return [string, 0, "dead", ""] })
+        const s = make(tabComponent, { bars: [0, 2], notes: chords([strum]) })
+        const plain = make(tabComponent, { bars: [0, 2], notes: chords([[[0, 0, ""]]]) })
+        compare(s.implicitHeight, plain.implicitHeight)
+        compare(Parts.all(s, function (c) { return c.sign === "x" && c.drawn }).length, 0)
+        s.setTechniqueResult(1, "played")
+        compare(Parts.all(s, function (c) { return c.sign === "x" && c.drawn }).length, 1, "framed")
+    }
+    // Only signs that are drawn make room, and no list is no error.
+    function test_rowOnlyForSigns() {
+        const note = function (t) { return chords([[[0, 3, t, ""]]]) }
+        const s = make(tabComponent, { bars: [0, 2], notes: note("") })
+        const height = s.implicitHeight
+        s.notes = note("bend")
+        compare(s.implicitHeight, height, "unknown technique")
+        s.notes = note("hammer")
+        verify(s.implicitHeight > height)
+        failOnWarning(/TypeError/)
+        s.notes = null
+        compare(s.implicitHeight, height)
+        s.notes = undefined
+        compare(s.implicitHeight, height)
+    }
+    function test_tabTriplets() {
+        const s = make(tabComponent, { bars: [0, 2], notes: [] })
+        compare(s.rhythmOf(1 / 3).level, 1, "an eighth triplet has one beam")
+        compare(s.rhythmOf(2 / 3).level, 0)
+        compare(s.rhythmOf(1 / 6).level, 2)
+        compare(s.rhythmOf(0.25).level, 2)
+        const notes = [0, 1, 2].map(function (i) {
+            return { time: i / 6, duration: 1 / 6, beats: 1 / 3, string: 0, fret: 3 }
+        })
+        s.notes = notes
+        const flags = Drawn.page(tc, s).flags
+        compare(flags.map(function (f) { return f.glyph }), [String.fromCharCode(0xE883)], "one 3 over the beam")
     }
 
     function test_slurOnStaff() {
