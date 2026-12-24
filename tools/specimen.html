@@ -145,6 +145,7 @@ section>h2{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;tex
  <input class="input" style="width:7rem" value="input">
  <div class="seg"><button aria-pressed="true">seg</button></div>
  <div class="seg"><a href="#" aria-current="true">seg a</a><a href="#">seg a</a></div>
+ <div class="seg seg-fill" style="width:14rem"><a href="#" aria-current="true">Alle Aufnahmen</a><a href="#">Nur ohne Titelbild</a></div>
  <div class="cover-wall has-two-lines" style="width:11rem"><a class="cover" href="#"><span class="cover-art"><span class="cover-title" aria-hidden="true">Die Gärtnerin von Tolm</span></span><b>Die Gärtnerin von Tolm und der lange Winter</b><small>Nora Feldkamp</small></a><a class="cover is-missing" href="#"><span class="cover-art"><span class="cover-title" aria-hidden="true">Nachtfähre</span></span><em>missing</em><b>Nachtfähre</b><small>2026</small></a></div>
  <span class="cover-art is-row" style="--c:var(--cyan)"></span>
  <div class="modebar"><button aria-pressed="true">modebar</button></div>
@@ -190,6 +191,9 @@ section>h2{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;tex
    <tr><td>Adresse</td><td class="was">https://rechnung.studio-weber.example.test</td><td class="now">https://ninja.studio-weber.example.test</td></tr>
    <tr><td>Zertifikat</td><td class="was">nicht prüfen</td><td class="now">prüfen</td></tr>
    <tr><td>Name</td><td class="same" colspan="2">unverändert · Rechnungen</td></tr>
+  </tbody></table>
+  <table class="table diff cards-sm"><thead><tr><th>Feld</th><th>Bisher</th><th>Jetzt</th></tr></thead><tbody>
+   <tr><td>Zertifikat</td><td class="was" data-label="Bisher">nicht prüfen</td><td class="now" data-label="Jetzt">prüfen</td></tr>
   </tbody></table></div>
 </div>
 <span class="cap">settings + settings-nav · table.diff</span>
