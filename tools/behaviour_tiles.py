@@ -2,7 +2,7 @@
 browser."""
 from itertools import product
 
-from behaviour_page import expect, open_page
+from behaviour_page import load_fonts, open_page
 from variants import VARIANTS
 
 ICON = '<svg viewBox="0 0 24 24"><rect width="20" height="20"/></svg>'
@@ -105,10 +105,10 @@ def crossed(page, js):
     """What sticks out or overlaps, per theme."""
     page.set_viewport_size({"width": 900, "height": 700})
     open_page(page, js, CROSS)
+    load_fonts(page)
     for theme, (data_theme, kante) in VARIANTS.items():
         page.evaluate("([t, k]) => { const d = document.documentElement.dataset;"
                       " delete d.theme; delete d.kante; if (t) d.theme = t; if (k) d.kante = k }", [data_theme, kante])
-        page.evaluate("() => document.fonts.ready")
         found = page.evaluate(CLEAR)
         if found:
             yield f"{theme}: {len(found)} faults, e.g. {', '.join(found[:3])}"
@@ -117,7 +117,7 @@ def crossed(page, js):
 def link_tiles(page, js):
     """Old tiles keep their places; figures, names and states fit."""
     open_page(page, js, LINK_TILES)
-    expect(page, "() => document.fonts.check('700 16px Rajdhani')", "Rajdhani did not load")
+    load_fonts(page)
     bad = page.evaluate(LAYOUT)
     if not page.evaluate(GOLD_FIGURE):
         bad += "; Kante Gold draws the figure unlike its other big numbers"

@@ -2,7 +2,7 @@
 compared values of a table on a phone. Style only, but their layout needs a browser."""
 from itertools import product
 
-from behaviour_page import expect, open_page
+from behaviour_page import load_fonts, open_page
 from variants import VARIANTS
 
 FONTS = '<link rel="stylesheet" href="v1/fonts.css">'
@@ -33,7 +33,6 @@ def themes(page):
         for scheme in SCHEMES if theme == "kante-light" else ("dark",):
             page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
             page.evaluate(SET_THEME, list(attrs))
-            page.evaluate("() => document.fonts.ready")
             yield f"{theme} {scheme}"
 
 
@@ -41,7 +40,7 @@ def segment_links(page, js):
     """Links look to the pixel like the buttons with the same words."""
     # Square corners: Kante Light's rounded one is smoothed differently from run to run, by one shade
     open_page(page, js, FONTS + '<style>.seg{border-radius:0!important}</style><div id="stage" style="margin:10px"></div>')
-    expect(page, "() => document.fonts.check('500 12px \"JetBrains Mono\"')", "the mono font did not load")
+    load_fonts(page)
     bad = []
     for theme in themes(page):
         for kind, width, names in product(SEG_KINDS, SEG_WIDTHS, CHOICES):
@@ -49,7 +48,6 @@ def segment_links(page, js):
             for tag in ("button", "a"):
                 page.evaluate("html => document.getElementById('stage').innerHTML = html",
                               f'<div style="width:{width}">{segment(kind, names, tag)}</div>')
-                page.evaluate("() => document.fonts.ready")
                 shots.append(page.locator("#stage").screenshot())
             if shots[0] != shots[1]:
                 bad.append(f"{theme}, .{kind.replace(' ', '.')} {width} {len(names)} choices: links differ from buttons")
@@ -143,8 +141,7 @@ HOVERED = ".cover-wall:first-of-type .cover:has(.cover-title):has(em)"
 def cover_titles(page, js):
     """Title, label and check box stand clear of each other and are readable, the small cover stays square."""
     open_page(page, js, COVERS)
-    # Every face by name: fonts.ready does not wait for one no text has asked for yet
-    page.evaluate("() => Promise.all([...document.fonts].map(face => face.load()))")
+    load_fonts(page)
     bad = []
     for theme in themes(page):
         for width in WIDTHS:
@@ -192,6 +189,7 @@ LABEL_FAULTS = """([bar, gap]) => [...document.querySelectorAll('td[data-label]'
 def diff_cards(page, js):
     """On a phone the labels stand clear of the bar and of their values."""
     open_page(page, js, DIFF)
+    load_fonts(page)
     bad = set()
     for theme, width in product(themes(page), PHONE_WIDTHS):
         page.set_viewport_size({"width": width, "height": 800})
