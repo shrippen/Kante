@@ -74,4 +74,43 @@ TestCase {
         compare(box.y, c.padTop + KanteStyle.unit(4))
         verify(box.x + box.width < c.width - KanteStyle.unit(4))
     }
+
+    // A value that was not measured: no line across, no part in the scale, "–" in the read-out.
+    function test_gapStaysOpen_data() {
+        return [
+            { tag: "NaN", none: NaN },
+            { tag: "null", none: null },
+            { tag: "undefined", none: undefined },
+        ]
+    }
+    function test_gapStaysOpen(data) {
+        const c = createTemporaryObject(lineChart, tc, { series: [[1, 3, data.none, data.none, 5, 4, data.none, 2, data.none]], unit: "", axis: true })
+        compare(c.scaleTop, 8)
+        compare(c.runsOf(c.series[0]).map(run => run.length), [2, 2, 1])
+
+        // One mark: at the end.
+        const marks = Parts.allShown(c, m => m.objectName === "kanteLineMark")
+        compare(marks.length, 1)
+        compare(marks[0].x + marks[0].width / 2, c.pointsOf(c.series[0])[7].x)
+
+        c.hoverIndex = 2
+        compare(Parts.allShown(c, m => m.objectName === "kanteHoverMark").length, 0)
+        verify(shown(c, "–") !== null)
+        c.hoverIndex = 4
+        compare(shown(c, "–"), null)
+        verify(shown(c, "5") !== null)
+        compare(Parts.allShown(c, m => m.objectName === "kanteHoverMark").length, 1)
+    }
+
+    // It has no line: without a mark it would not be seen.
+    function test_loneValueHasAMark() {
+        const c = createTemporaryObject(lineChart, tc, { series: [[1, NaN, 3, NaN, 5, 4]] })
+        compare(Parts.allShown(c, m => m.objectName === "kanteLineMark").length, 3)
+    }
+
+    function test_onlyGaps() {
+        const c = createTemporaryObject(lineChart, tc, { series: [[NaN, NaN]] })
+        compare(c.scaleTop, 1)
+        compare(Parts.allShown(c, m => m.objectName === "kanteLineMark").length, 0)
+    }
 }

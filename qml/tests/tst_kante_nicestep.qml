@@ -33,10 +33,10 @@ TestCase {
         KanteLineChart { axis: true }
     }
 
-    // A gap (NaN) in a line keeps the scale undefined, as before the shared step.
-    function test_lineWithGapHasNoScale() {
+    // A gap (NaN) in a line counts in no scale.
+    function test_lineWithGapKeepsItsScale() {
         const chart = createTemporaryObject(lineChart, this, { series: [[1, NaN, 3]] })
-        verify(isNaN(chart.scaleTop))
+        compare(chart.scaleTop, 4)
     }
 
     // A loss that stays below 1 fills the plot when `minSpan` is 0; the default keeps the floor of 1.
