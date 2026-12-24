@@ -223,7 +223,7 @@ color-scheme: light;
 --cyan:     #1d6fa5;
 --cyan-n:   #1d6fa5;
 --cyan-tint: #e3eef6;
---red-text: var(--red);
+--red-text: #b52b3a;
 --yellow-hi: #3daee9;
 --yellow-lo: #2e9bd4;
 --on-state: #ffffff;
@@ -269,7 +269,7 @@ color-scheme: dark;
 --cyan:     #3daee9;
 --cyan-n:   #3daee9;
 --cyan-tint: #1e3342;
---red-text: var(--red);
+--red-text: #ff8a95;
 --yellow-hi: #3daee9;
 --yellow-lo: #2e9bd4;
 --on-state: #202326;
@@ -784,7 +784,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .pill[data-state="reviewing"]{--c:var(--info)}.pill[data-state="reviewing"]::before{background:none;border:2px solid var(--c)}
 .pill[data-state="locked"]{--c:var(--warn)}.pill[data-state="locked"]::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
 .pill[data-state="applied"]{--c:var(--aqua)}.pill[data-state="applied"]::before{content:"✓";width:auto;height:auto;background:none;font-size:.75rem;line-height:1}
-.pill[data-state="failed"]{--c:var(--red)}.pill[data-state="failed"]::before{content:"✕";width:auto;height:auto;background:none;font-size:.75rem;line-height:1}
+.pill[data-state="failed"]{--c:var(--danger-text)}.pill[data-state="failed"]::before{content:"✕";width:auto;height:auto;background:none;font-size:.75rem;line-height:1}
 .progress{display:flex;flex-direction:column;gap:.45rem}
 .progress-head{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);font-variant-numeric:tabular-nums}
 .progress-bar{position:relative;isolation:isolate;display:flex;height:8px;background:var(--bg-hard)}
@@ -814,7 +814,7 @@ clip-path:var(--cut-shape-2)}
 .is-locked .tile-img{filter:saturate(.55) brightness(.8)}
 .is-locked [data-lockable]{opacity:.55;cursor:not-allowed;pointer-events:none}
 .tabs{position:relative;display:flex;flex-wrap:wrap;gap:2px;border-bottom:2px solid var(--bg2)}
-.tabs button,.tabs a{position:relative;z-index:1;min-height:var(--h-m);display:inline-flex;align-items:center;padding:0 1.2rem;background:var(--bg1);border:0;color:var(--fg3);cursor:pointer;
+.tabs button,.tabs a{position:relative;z-index:1;min-height:var(--h-m);display:inline-flex;align-items:center;padding:0 1.2rem;background:var(--bg1);border:0;color:var(--fg2);cursor:pointer;
 font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
 --cut:var(--cut-m);clip-path:var(--cut-shape)}
 .tabs :is(button,a):hover{color:var(--fg0);text-decoration:none}
@@ -1879,7 +1879,7 @@ background-size:var(--deep) var(--deep),100% 100%}
 font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;list-style:none}
 .bottom-nav summary::-webkit-details-marker{display:none}
 .bottom-nav svg{width:20px;height:20px;fill:none;stroke:currentColor}
-.bottom-nav :is(a,button)[aria-current="page"]{color:var(--fg0);box-shadow:inset 0 2px 0 var(--primary)}
+.bottom-nav :is(a,button,summary)[aria-current="page"],.bottom-nav summary[aria-current="true"]{color:var(--fg0);box-shadow:inset 0 2px 0 var(--primary)}
 .bottom-nav :is(a,button,summary):focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .bottom-nav details.dropdown>.menu{top:auto;bottom:calc(100% + 4px);left:auto;right:0}
 :root:has(.bottom-nav) body{padding-bottom:calc(var(--h-l) + 1rem + env(safe-area-inset-bottom,0px))}
@@ -1964,6 +1964,7 @@ color:var(--fg3);font-family:var(--font-heading);font-weight:600;font-size:1.1re
 :root[data-kante="gold"] .btn-outline:hover{--bc:var(--yellow);background-color:var(--bg1)}
 :root[data-kante="gold"] .tabs{border-bottom-width:1px;border-bottom-color:var(--gold-line)}
 :root[data-kante="gold"] .tabs :is(button,a){background:transparent}
+:root[data-kante="gold"] :where(.tabs button,.tabs a){color:var(--fg3)}
 :root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]){background:transparent;color:var(--yellow);box-shadow:inset 0 -2px 0 var(--yellow)}
 :root[data-kante="gold"] .tabs :is(button,a):is([aria-selected="true"],[aria-current="page"]) .count{background:var(--yellow);color:var(--on-primary)}
 :root[data-kante="gold"] .tabs-ind{top:calc(var(--y,0px) + var(--h,2px) - 2px);height:2px;clip-path:none}

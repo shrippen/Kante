@@ -544,7 +544,8 @@
         "on-primary": "#ffffff",
         "yellow-hi": "#3daee9",
         "yellow-lo": "#2e9bd4",
-        "on-state": "#ffffff"
+        "on-state": "#ffffff",
+        "red-text": "#b52b3a"
       }
     },
     "dark": {
@@ -579,7 +580,8 @@
         "cyan-tint": "#1e3342",
         "yellow-hi": "#3daee9",
         "yellow-lo": "#2e9bd4",
-        "on-state": "#202326"
+        "on-state": "#202326",
+        "red-text": "#ff8a95"
       }
     }
   }

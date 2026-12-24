@@ -875,7 +875,7 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Table as cards | `table.cards-sm` with `td[data-label]`, `td[data-card="title\|key"]` | Rows become cards below 640px |
 | Filters on phones | `.filter-layout` > `aside.filter-side` + `.filter-main` (`.filter-head`, `ul.filter-list`), `.filter-toggle[aria-expanded]` | Side folds behind a button below 640px (Esc closes) |
 | Nav drawer | `button.nav-burger`, `dialog.nav-drawer`, `.nav-wide`, `.nav-narrow`, `.nav-links a[aria-current]`, `.nav-drawer-head`, `nav.nav-drawer-list` | Phone navigation from the left (`shrippen.js`) |
-| App bar | `.bottom-nav` > `a` / `button`, `details.dropdown` > `.menu` | Below 640px; lifts toasts and fixed bars |
+| App bar | `.bottom-nav` > `a` / `button`, `details.dropdown` > `.menu` | Below 640px; lifts toasts and fixed bars. `aria-current="page"` marks the page; for a page in the menu its link carries it and the `summary` `aria-current="true"` |
 | Edit bar | `.editbar` (`.mode`, `.grow`, `.has-menu`), `.is-sticky`, `.is-fixed` | Save, discard, history; `--bar-h`; `[data-covers-bar]` keeps toasts down while present |
 | Buttons in rows | `.btn-row`, `.btn-status` (`data-kind="error"`), `.btn-icon` | Centred row; reserved line for "takes longer" or an error; below 640px `.btn` wraps |
 | Page load | `.page-load.is-on`, `.is-pending`, `[aria-busy="true"]` | Stripes on top, running light on a clicked link, dimmed region; shown after 150 ms (`.loading`, `.btn-status`, `.step-time` at once) |

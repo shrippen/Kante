@@ -15,6 +15,8 @@
   - The surfaces that stay dark in every theme (SURFACES) set what SURFACE_SETS names, in all
     their rules: :root resolves the roles in the page's theme. No other rule draws a ground from
     --dark-…, and the main button reads no colour a surface changes (--on-primary stays).
+  - The tabs that are not open and the pill of a failed state reach 4.5:1 in every theme
+    (tools/contrast.py), and the summary of a .bottom-nav is marked like a link.
   - tokens/variables.css is what tools/build-variables.py writes from the palette now (the colours
     cannot be stale), and lines and levels in tokens/palette.json equal their custom property.
 
@@ -28,7 +30,9 @@ import re
 import sys
 from pathlib import Path
 
+from contrast import check_contrast, check_spellings
 from families import strips, themed
+from css_selectors import split_list, unfold
 
 KANTE = Path(__file__).resolve().parent.parent
 REPO = KANTE
@@ -180,7 +184,7 @@ def css_rules():
     """(sheet, selectors, {property: value}) of every rule in css/."""
     for sheet in sorted(KANTE.glob("css/*.css")):
         for m in RULE.finditer(css_regions(sheet, sheet.read_text())):
-            selectors = [" ".join(s.split()) for s in m.group(1).split(",")]
+            selectors = [" ".join(s.split()) for s in split_list(m.group(1))]
             yield sheet.relative_to(KANTE), selectors, {k: v.strip() for k, v in DECLARATION.findall(m.group(2))}
 
 
@@ -198,7 +202,9 @@ def surface_rules(rules):
     """(sheet, surface, qualifiers, selector, own) per selector; surface is None for any other rule."""
     for sheet, selectors, own in rules:
         for selector in selectors:
-            yield sheet, *surface_of(selector), selector, own
+            # :is(.stage,.hero-album) styles both surfaces
+            for plain in unfold(selector):
+                yield sheet, *surface_of(plain), plain, own
 
 
 def check_surfaces():
@@ -240,6 +246,25 @@ def check_current_page():
         yield f"css/: {selector} does not keep color:var(--on-primary)"
 
 
+def check_menu_mark():
+    """The "more" item of a .bottom-nav shows that the current page is behind it."""
+    marked = {s for _, selectors, own in css_rules() if "box-shadow" in own for s in selectors}
+    for selector in ('.bottom-nav :is(a,button,summary)[aria-current="page"]', '.bottom-nav summary[aria-current="true"]'):
+        if selector not in marked:
+            yield f"css/: {selector} is not marked"
+
+
+def check_selectors():
+    """The check's own test: selector lists with brackets are read as a browser reads them."""
+    nested = ":is(a,d:not(.b,.c)) e,f"
+    if split_list(nested) != [":is(a,d:not(.b,.c)) e", "f"]:
+        yield f"tools/check-tokens.py splits {nested} wrongly"
+
+    rule = ("self-test", [":is(.stage,.hero-album)"], {"--link": "var(--blue)"})
+    if {surface for _, surface, *_ in surface_rules([rule])} != {".stage", ".hero-album"}:
+        yield f"tools/check-tokens.py does not see the surfaces in {rule[1][0]}"
+
+
 def check_variants():
     """A token only one variant defines draws nothing in the others, and check_names finds it defined."""
     built = (KANTE / "tokens/variables.css").read_text()
@@ -259,6 +284,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button()) + list(check_current_page()) + list(check_variants())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button()) + list(check_current_page()) + list(check_menu_mark()) + list(check_contrast(list(css_rules()))) + list(check_variants()) + list(check_selectors()) + list(check_spellings(list(css_rules())))
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)
