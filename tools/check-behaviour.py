@@ -7,6 +7,7 @@
     another address or written into the page does not.
   - Phone menu, filter panel, suggestions under a field, copy button, curve editor, explanation behind a "?", counting up,
     edit mode, folds kept by the app: behaviour_controls.py and behaviour_app.py.
+  - Link tiles: their layout in every theme, behaviour_tiles.py.
   - Map (kante-map.js) and wall display (kante-wall.js): one each, in behaviour_app.py.
 
 Usage: python3 tools/check-behaviour.py [--js path/to/shrippen.js]
@@ -21,6 +22,7 @@ from playwright.sync_api import Error as PlaywrightError, sync_playwright
 from behaviour_app import CHECKS as APP_CHECKS
 from behaviour_controls import CHECKS as CONTROL_CHECKS
 from behaviour_page import HOST, KANTE, WAIT_MS, Miss, serve, show
+from behaviour_tiles import CHECKS as TILE_CHECKS
 
 DEFAULT_JS = "docs/v1/shrippen.js"
 MARKUP = "<img alt=x>"
@@ -78,7 +80,7 @@ def policy(page, _js):
     return ""
 
 
-CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS}
+CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS, **TILE_CHECKS}
 
 
 def run(browser, check, js):

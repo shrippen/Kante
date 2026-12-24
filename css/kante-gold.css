@@ -5,8 +5,8 @@
    tokens/variables.css; here the details: serif titles with tracked capitals (controls stay
    Rajdhani via --font-control), 2 px bars, gold hairlines, a gold line on every cut edge,
    a shimmer instead of hazard stripes, and the crackle ground behind the page. */
-:root[data-kante="gold"] :is(.page-title,.block-title,.nav-brand,.hero h1,.install-card label,.fact b,.showcase h2,.flow-node b,.faq summary,.feat h3,.section h2,.steps>li::before,.banner-title,.foot-name,.dialog h3,.table tfoot td,.kpi>b,.bulk-bar>.n,.sheet>h3,.status>.name,a.link-tile>.name,.fold>summary,.tier-card>h3,.tier-card>b,.date-tile>b,.editbar>.mode,.login>.brand,.login>h1,.contrast>.sample,.launch-icon>.monogram,.launch-title,.clock-zone>strong,.weather>b){font-weight:500;letter-spacing:.06em}
-:root[data-kante="gold"] :is(.kpi>b,.fact b,.bulk-bar>.n,.date-tile>b,.clock-zone>strong,.weather>b,.steps>li::before){letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+:root[data-kante="gold"] :is(.page-title,.block-title,.nav-brand,.hero h1,.install-card label,.fact b,.showcase h2,.flow-node b,.faq summary,.feat h3,.section h2,.steps>li::before,.banner-title,.foot-name,.dialog h3,.table tfoot td,.kpi>b,.bulk-bar>.n,.sheet>h3,.status>.name,a.link-tile>.name,.fold>summary,.tier-card>h3,.tier-card>b,.date-tile>b,.editbar>.mode,.login>.brand,.login>h1,.contrast>.sample,.launch-icon>.monogram,.launch-title,.clock-zone>strong,.weather>b,a.link-tile>.figure){font-weight:500;letter-spacing:.06em}
+:root[data-kante="gold"] :is(.kpi>b,.fact b,.bulk-bar>.n,.date-tile>b,.clock-zone>strong,.weather>b,.steps>li::before,a.link-tile>.figure){letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
 :root[data-kante="gold"] :is(.nav-brand,.login>.brand,.foot-name){letter-spacing:.3em}
 :root[data-kante="gold"] .table th{font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.16em;color:var(--fg2)}
 :root[data-kante="gold"] .btn{font-weight:600}

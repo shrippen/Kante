@@ -46,6 +46,7 @@
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media(min-width:641px){.strip-covers.is-wide{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
 /* Album hero: the cover lights the head. It is dark in both themes; its colours are set with
    .stage's in controls.css. The wash over the glow keeps text above 4.5:1 even on a white cover. */
