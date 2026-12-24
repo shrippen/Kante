@@ -12,8 +12,9 @@
   - A fill that marks "active / chosen / working" uses --primary, never --yellow: in Leinen and
     Kante Light --yellow is a text colour (ochre, orange). Only the brand marks in YELLOW_FILL_OK
     may fill with --yellow.
-  - A surface that stays dark in every theme (a rule in css/ drawing on --dark-…) sets the roles
-    of SURFACE_ROLES again, each with its colour from --dark-…: :root resolves them in the page's theme.
+  - The surfaces that stay dark in every theme (SURFACES) set what SURFACE_SETS names, in all
+    their rules: :root resolves the roles in the page's theme. No other rule draws a ground from
+    --dark-…, and the main button reads no colour a surface changes (--on-primary stays).
   - tokens/variables.css is what tools/build-variables.py writes from the palette now (the colours
     cannot be stale), and lines and levels in tokens/palette.json equal their custom property.
 
@@ -43,11 +44,17 @@ DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
 # var(--x) without a second value: --x has to stand somewhere. With one, the page may set it.
 NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
-# A rule that draws on --dark-… and the roles it has to set again, with the colour each one reads
-DARK_RULE = re.compile(r"([^{}]+)\{([^{}]*:\s*var\(--dark-[^{}]*)\}")
-SURFACE_ROLES = {"link": "cyan", "focus": "cyan", "info": "cyan", "warn": "orange", "danger": "red",
-                 "danger-text": "red-text", "on-state": "bg-void",
-                 "field": "bg-hard"}
+# Surfaces that are dark in every theme, and what each has to set: colours from the dark tokens,
+# then the roles that read them
+SURFACES = (".stage", ".tile-img", ".strip button", ".hero-album")
+SURFACE_SETS = {
+    **{f"--{c}": f"var(--dark-{c})" for c in ("bg-void", "bg-hard", "bg-panel", "fg0", "fg1", "cyan", "orange", "red", "red-text")},
+    **{f"--{r}": f"var(--{c})" for r, c in (("link", "cyan"), ("focus", "cyan"), ("info", "cyan"), ("warn", "orange"),
+       ("danger", "red"), ("danger-text", "red-text"), ("on-state", "bg-void"), ("field", "bg-hard"))},
+    "color": "var(--fg1)",
+}
+RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+DECLARATION = re.compile(r"(?:^|;)\s*([\w-]+)\s*:\s*([^;]+)")
 # These the page sets on the element, always: place on a bar, columns and rows of a grid
 PAGE_VARS = {"--t", "--b", "--at", "--cols", "--from", "--to", "--p", "--rows"}
 SET_VAR = re.compile(r"(--[\w-]+)\s*:|setProperty\(\s*['\"](--[\w-]+)")
@@ -161,16 +168,54 @@ def check_names():
                 yield f"{rel}:{text.count(chr(10), 0, m.start()) + 1}: {m.group(1)} is defined nowhere"
 
 
+def css_rules():
+    """(sheet, selectors, {property: value}) of every rule in css/."""
+    for sheet in sorted(KANTE.glob("css/*.css")):
+        for m in RULE.finditer(css_regions(sheet, sheet.read_text())):
+            selectors = [" ".join(s.split()) for s in m.group(1).split(",")]
+            yield sheet.relative_to(KANTE), selectors, {k: v.strip() for k, v in DECLARATION.findall(m.group(2))}
+
+
+def surface_of(selector):
+    """The dark surface a selector styles, e.g. ".x .stage" -> ".stage", else None."""
+    return next((s for s in SURFACES if selector.endswith(s)), None)
+
+
+def surface_rules(rules):
+    """(sheet, surface, selector, own) per selector; surface is None for any other rule."""
+    for sheet, selectors, own in rules:
+        for selector in selectors:
+            yield sheet, surface_of(selector), selector, own
+
+
 def check_surfaces():
     """A role left to :root is the light one inside a dark surface, e.g. a link in Leinen."""
-    for sheet in sorted(KANTE.glob("css/*.css")):
-        text = css_regions(sheet, sheet.read_text())
-        for m in DARK_RULE.finditer(text):
-            selector = " ".join(m.group(1).split())
-            own = dict(re.findall(r"--([\w-]+)\s*:\s*([^;}]+)", m.group(2)))
-            for role, colour in SURFACE_ROLES.items():
-                if own.get(role, "").strip() != f"var(--{colour})" or own.get(colour, "").strip() != f"var(--dark-{colour})":
-                    yield f"{sheet.relative_to(KANTE)}: {selector}: --{role} has to be var(--{colour}), with --{colour} from --dark-{colour}"
+    missing = {surface: set(SURFACE_SETS) for surface in SURFACES}
+    for sheet, surface, selector, own in surface_rules(css_rules()):
+        if not surface:
+            if any("var(--dark-" in v for k, v in own.items() if k.startswith(("--", "background"))):
+                yield f"{sheet}: {selector}: draws on --dark-…, add it to SURFACES"
+            continue
+
+        missing[surface] -= own.keys()
+        for name in sorted(SURFACE_SETS.keys() & own.keys()):
+            if own[name] != SURFACE_SETS[name]:
+                yield f"{sheet}: {selector}: {name} has to be {SURFACE_SETS[name]}, not {own[name]}"
+
+    for surface, names in missing.items():
+        for name in sorted(names):
+            yield f"css/: {surface}: {name} is not set to {SURFACE_SETS[name]}"
+
+
+def check_main_button():
+    """The main button's fill and text belong together: its fill may not read what a surface changes."""
+    rules = list(css_rules())
+    changed = {k for _, surface, _, own in surface_rules(rules) if surface for k in own if k.startswith("--")}
+    for sheet, selectors, own in rules:
+        if not any(".btn-accent" in s for s in selectors):
+            continue
+        for name in sorted(changed & set(NEEDED_VAR.findall(" ".join(own.values())))):
+            yield f"{sheet}: {selectors[0]}: reads {name}, which dark surfaces change while --on-primary stays"
 
 
 def render_variables():
@@ -183,6 +228,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)

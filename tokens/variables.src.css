@@ -253,6 +253,7 @@
   --scrim:    rgba(35,38,41,.5);
   --primary:  {{kanteLight.primary}};
   --on-primary: {{kanteLight.on-primary}};
+  --primary-hover: var(--blue); /* resolved here: a dark surface's --blue does not reach the button */
   --cyan:     {{kanteLight.cyan}};   /* Kante Light has no cyan: the platform's link and focus colours */
   --cyan-n:   {{kanteLight.cyan-n}};
   --cyan-tint: {{kanteLight.cyan-tint}};

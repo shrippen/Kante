@@ -25,7 +25,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
-- Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read.
+- Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read; plain text on `.stage` and `.tile-img` did too. Kante Gold: these surfaces take Kante's dark colours, so on the album hero a link turns from patina to cyan and an outlined button's hover edge from gold to yellow.
 - `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
 - `KanteTabStaff`: triplets have the beams of their written value and a 3; eighth triplets looked like sixteenths.
 
@@ -47,7 +47,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
-- Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar.
+- Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar, auf `.stage` und `.tile-img` auch gewöhnlicher Text. Kante Gold: Diese Flächen nehmen Kantes dunkle Farben, im Album-Kopf wird ein Link so von Patina zu Cyan und der Rand eines umrandeten Knopfs beim Überfahren von Gold zu Gelb.
 - `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.
 - `KanteTabStaff`: Triolen haben die Balken ihres notierten Werts und eine 3; Achteltriolen sahen wie Sechzehntel aus.
 

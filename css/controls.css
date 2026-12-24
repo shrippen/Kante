@@ -9,7 +9,7 @@
    green = --aqua, yellow = --yellow, red = --red; status is never colour alone. */
 .stage,.tile-img,.strip button,.hero-album{--bg0:var(--dark-bg0);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--bg-hard:var(--dark-bg-hard);--bg-void:var(--dark-bg-void);--bg-panel:var(--dark-bg-panel);
   --fg0:var(--dark-fg0);--fg1:var(--dark-fg1);--fg2:var(--dark-fg2);--fg3:var(--dark-fg3);--aqua:var(--dark-aqua);--yellow:var(--dark-yellow);--red:var(--dark-red);--red-text:var(--dark-red-text);--blue:var(--dark-blue);--purple:var(--dark-purple);--orange:var(--dark-orange);--cyan:var(--dark-cyan);--cyan-tint:var(--dark-cyan-tint);
-  --link:var(--cyan);--focus:var(--cyan);--info:var(--cyan);--warn:var(--orange);--danger:var(--red);--danger-text:var(--red-text);--on-state:var(--bg-void);--field:var(--bg-hard);
+  --link:var(--cyan);--focus:var(--cyan);--info:var(--cyan);--warn:var(--orange);--danger:var(--red);--danger-text:var(--red-text);--on-state:var(--bg-void);--field:var(--bg-hard);color:var(--fg1);
   --scrim:var(--dark-scrim);--grid:var(--dark-grid);
   --rev-white:var(--rev-dark-white);--rev-blue:var(--rev-dark-blue);--rev-pink:var(--rev-dark-pink);--rev-yellow:var(--rev-dark-yellow);--rev-green:var(--rev-dark-green);--rev-goldenrod:var(--rev-dark-goldenrod);--rev-buff:var(--rev-dark-buff);--rev-salmon:var(--rev-dark-salmon);--rev-cherry:var(--rev-dark-cherry)}
 
