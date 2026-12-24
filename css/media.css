@@ -49,19 +49,23 @@
 .cover b{margin-top:.55rem;font-weight:500;font-size:.92rem;color:var(--fg0)}
 .cover small{font-size:.8rem;color:var(--fg3)}
 .cover-wall.has-two-lines .cover b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
-.cover em{position:absolute;right:0;top:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
+.cover em{position:absolute;right:0;top:0;overflow-wrap:anywhere;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
 .cover.is-missing .cover-art{opacity:.28;filter:grayscale(1)}
 .cover.is-missing em{color:var(--warn)}
 /* Without a picture the area fades, not the title on it; the label in the corner stands above the title. */
 .cover.is-missing .cover-art:has(>.cover-title){opacity:1;background:none;outline:1px dashed var(--fg3);outline-offset:-1px}
-.cover.is-missing .cover-title{color:var(--fg3)}
-.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{margin-top:1.8rem;-webkit-line-clamp:3}
+.cover.is-missing .cover-title{color:var(--fg2)}
+/* Beside a title the label takes up to two lines, and the title starts below them */
+.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{margin-top:2.5rem;-webkit-line-clamp:3}
+.cover:has(>.cover-art:not(.is-row)>.cover-title)>em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 /* It shares the corner row with a check box, and stands under the small cover, which has no room for it */
-.cover-cell:has(>.check) em{max-width:calc(100% - 2.4rem)}
-.cover:has(>.is-row) em{position:static;display:inline-block;margin-top:.3rem}
+.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem)}
+.cover:has(>.is-row) em{position:static;display:inline-block;margin-top:.3rem;overflow-wrap:normal}
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
+/* A missing picture fades with its outline: draw the selection's once more, over the area, unfaded */
+.cover-cell:has(input:checked) .cover.is-missing::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 @media(min-width:641px){.strip-covers.is-wide{grid-template-columns:repeat(8,minmax(0,1fr))}}
 

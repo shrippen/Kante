@@ -32,8 +32,8 @@
   .spines>:is(a,button){transition:transform var(--dur-fast)}
   .spines>:is(a,button):is(:hover,:focus-visible){transform:translateY(-9px)}
   .spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
-  .cover .cover-art{transition:transform var(--dur-fast)}
-  .cover:is(:hover,:focus-visible) .cover-art{transform:translateY(-4px)}
+  .cover .cover-art,.cover.is-missing::after{transition:transform var(--dur-fast)}
+  .cover:is(:hover,:focus-visible) .cover-art,.cover.is-missing:is(:hover,:focus-visible)::after{transform:translateY(-4px)}
   /* Segment display (A10): a segment switches on like a lamp when it gets .on; --i staggers a row */
   .progress-segs>i.on{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 60ms)}
   a.feat{transition:--chamfer var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}

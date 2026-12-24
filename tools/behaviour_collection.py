@@ -55,18 +55,22 @@ def segment_links(page, js):
 
 
 MIN_TEXT = 4.5  # WCAG 1.4.3, small text
+LIFT_MS = 300  # longer than --dur-fast, the lift of a cover under the mouse
 SHORT, LONG = "Nebel", "Die Gärtnerin von Tolm und der lange Winter"
 ART = '<span class="cover-art{row}"><span class="cover-title" aria-hidden="true">{title}</span></span>'
 PICTURE = '<span class="cover-art"><svg viewBox="0 0 1 1"><rect width="1" height="1" fill="#888"/></svg></span>'
-CHECK = '<label class="check"><input type="checkbox" aria-label="Select"><span class="check-box"></span></label>'
-LABELS = ("", "<em>fehlt</em>", "<em>angekündigt</em>")
+CHECK = '<label class="check"><input type="checkbox" aria-label="Select"{}><span class="check-box"></span></label>'
+CHECKS_OF_CELL = ("", CHECK.format(""), CHECK.format(" checked"))
+# The longer ones need two lines beside a check box on a phone
+LABELS = ("", *(f"<em>{t}</em>" for t in ("fehlt", "angekündigt", "unvollständig", "nicht erschienen",
+                                          "limited edition, 2 discs")))
 KINDS = ("cover", "cover is-missing")
 
 
 def covers():
     """Every combination of check box, label, missing and picture or title."""
     cells = ""
-    for check, label, kind in product(("", CHECK), LABELS, KINDS):
+    for check, label, kind in product(CHECKS_OF_CELL, LABELS, KINDS):
         for title in (SHORT, LONG, "Containerhafen"):
             for art in (ART.format(row="", title=title), PICTURE)[:1 if title != SHORT else 2]:
                 cells += (f'<div class="cover-cell">{check}<a class="{kind}" href="#">{art}{label}'
@@ -78,23 +82,31 @@ CELLS = covers()
 ROW_ART = "".join(ART.format(row=" is-row", title=title) for title in (SHORT, LONG))
 ROW_COVERS = "".join(f'<a class="{kind}" href="#">{ART.format(row=" is-row", title=LONG)}{label}<b>{LONG}</b></a>'
                      for kind, label in product(KINDS, LABELS))
+NARROW_ROWS = "".join(f'<tr><td style="width:2.6rem"><a class="cover is-missing" href="#">{ART.format(row=" is-row", title=LONG)}'
+                      f"{label}</a></td><td>{LONG}</td></tr>" for label in LABELS[1:])
 COVERS = (
     FONTS
     + f'<div class="cover-wall">{CELLS}</div><div class="cover-wall has-two-lines">{CELLS}</div>'
+    # The covers of a 320px phone with a page margin
+    + f'<div style="display:grid;grid-template-columns:repeat(auto-fill,136px);gap:1rem">{CELLS}</div>'
     # Narrower than a wall ever gets: the label may end in …, but covers nothing
     + f'<div data-narrow style="display:grid;grid-template-columns:repeat(auto-fill,90px);gap:1rem">{CELLS}</div>'
     # In rows higher than the picture, which would stretch it
     + f'<div style="display:flex;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
     + f'<div style="display:grid;grid-template-columns:auto auto 1fr;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
     + f'<table class="table"><tbody><tr><td>{ROW_ART}</td><td>{LONG}</td></tr><tr><td>{ROW_COVERS}</td><td></td></tr></tbody></table>'
+    # As the catalogue page has it: a missing cover as narrow as its picture, the name beside it
+    + f'<table class="table"><tbody id="rows">{NARROW_ROWS}</tbody></table>'
 )
 # Covers that are not square, and parts of a cover that hide each other
 COVER_FAULTS = """() => {
   const bad = [], box = e => e.getBoundingClientRect();
   const meet = (a, b) => a.right > b.left + .5 && a.left < b.right - .5 && a.bottom > b.top + .5 && a.top < b.bottom - .5;
-  // The words, not the box: a label may stand beside the end of a line. Lines past the clamp are not drawn
+  // The words, not the box: a label may stand beside the end of a line. Lines a clamp hides are not drawn
   const lines = e => { const r = document.createRange(); r.selectNodeContents(e);
-    return [...r.getClientRects()].filter(line => (line.top + line.bottom) / 2 < box(e).bottom) };
+    const hides = getComputedStyle(e).overflow !== 'visible';
+    return [...r.getClientRects()].filter(line => !hides || (line.top + line.bottom) / 2 < box(e).bottom) };
+  const count = e => Math.round(box(e).height / parseFloat(getComputedStyle(e).lineHeight));
   for (const art of document.querySelectorAll('.cover-art')) {
     const cover = art.closest('.cover'), check = art.closest('.cover-cell')?.querySelector(':scope>.check');
     const title = art.querySelector('.cover-title'), label = cover?.querySelector('em'), a = box(art);
@@ -106,14 +118,36 @@ COVER_FAULTS = """() => {
       if (t.bottom > a.bottom + .5 || t.right > a.right + .5 || !t.height || title.scrollWidth > title.clientWidth + 1)
         bad.push(`${who}: the title leaves the area`);
       if (check && meet(box(check), t)) bad.push(`${who}: the check box covers the title`);
+      if (label && !art.matches('.is-row') && count(title) > 3) bad.push(`${who}: the title takes over three lines`);
+      if (cover?.matches('.is-missing')) {
+        const s = getComputedStyle(art);
+        if (s.outlineStyle !== 'dashed' && !check?.querySelector(':checked')) bad.push(`${who}: no dashed frame`);
+        if (parseFloat(s.outlineOffset) >= 0 && !check?.querySelector(':checked')) bad.push(`${who}: the frame is not inside`);
+        if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.opacity !== '1') bad.push(`${who}: the area is not empty`);
+        const present = document.querySelector('.cover:not(.is-missing) .cover-title');
+        if (getComputedStyle(title).color === getComputedStyle(present).color) bad.push(`${who}: the title is not quieter`);
+      }
     }
     if (!label) continue;
     const l = box(label), c = box(cover);
     if (l.left < c.left - .5 || l.right > c.right + .5) bad.push(`${who}: the label leaves the cover`);
-    if (label.scrollWidth > label.clientWidth && !art.closest('[data-narrow]')) bad.push(`${who}: the label is cut`);
+    if (label.scrollWidth > label.clientWidth) bad.push(`${who}: the label is wider than its box`);
+    // Two lines beside a title; only the longest label may need a third, beside a check box on a narrow cover
+    const long = check && label.textContent.startsWith('limited') && c.width < 155;
+    const words = document.createRange();
+    words.selectNodeContents(label);
+    if (!label.textContent.includes(' ') && words.getClientRects().length > 1 && !art.closest('[data-narrow]'))
+      bad.push(`${who}: the label breaks inside its word`);
+    if (label.scrollHeight > label.clientHeight + 1 && !long && !art.closest('[data-narrow]')) bad.push(`${who}: the label is cut`);
+    if (art.matches('.is-row')) {
+      if (l.top < a.bottom + 4) bad.push(`${who}: the label is not set off below`);
+      if (label.getClientRects().length > 1) bad.push(`${who}: the label falls into pieces`);
+    } else if (label.scrollHeight > label.clientHeight + 1 && getComputedStyle(label).overflow !== 'hidden') {
+      bad.push(`${who}: a cut line of the label spills out`);
+    }
     if (check && meet(box(check), l)) bad.push(`${who}: the check box covers the label`);
     if (title && lines(title).some(t => meet(l, t))) bad.push(`${who}: the label covers the title`);
-    if (art.matches('.is-row') && [a, box(cover.querySelector('b'))].some(e => meet(l, e)))
+    if (art.matches('.is-row') && [art, cover.querySelector('b')].some(e => e && meet(l, box(e))))
       bad.push(`${who}: the label covers the row`);
   }
   return bad }"""
@@ -134,8 +168,55 @@ FAINT = """min => {
     if (ratio < min) bad.push(`${text.closest('.cover')?.className ?? 'row'} ${text.className || text.tagName}: ${ratio.toFixed(2)}:1`);
   }
   return bad }"""
-# One cover of each kind, for the mouse
+# One cover of each kind, and the table row with the small one, for the mouse
 HOVERED = ".cover-wall:first-of-type .cover:has(.cover-title):has(em)"
+# Selected covers side by side: present, missing with a picture, missing with a title
+SELECTED = "".join(
+    f'<div class="cover-cell" style="width:10rem">{CHECK.format(" checked")}<a class="{kind}" href="#">{art}<b>x</b></a></div>'
+    for kind, art in (("cover", PICTURE), ("cover is-missing", PICTURE),
+                      ("cover is-missing", ART.format(row="", title=SHORT))))
+FRAME_OUT = 2  # px outside the area, in the middle of the frame of --line-edge
+
+
+APART = """() => [...document.querySelectorAll('#picks .is-missing')].filter(cover =>
+  getComputedStyle(cover, '::after').transition !== getComputedStyle(cover.querySelector('.cover-art')).transition
+).map(() => 'the frame of a missing cover does not move as its area')"""
+
+
+def frame(page, cover):
+    """What is painted just outside the four sides of a cover's area."""
+    box = page.locator(cover).locator(".cover-art").bounding_box()
+    mid_x, mid_y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    points = ((box["x"] - FRAME_OUT, mid_y), (box["x"] + box["width"] + FRAME_OUT - 1, mid_y),
+              (mid_x, box["y"] - FRAME_OUT), (mid_x, box["y"] + box["height"] + FRAME_OUT - 1))
+    return [page.screenshot(clip={"x": x, "y": y, "width": 1, "height": 1}) for x, y in points]
+
+
+def selection(page, js):
+    """A selected missing album has the same whole frame as a present one, also lifted by the mouse."""
+    open_page(page, js, FONTS + f'<div id="picks" style="display:flex;gap:2rem;padding:1rem">{SELECTED}</div>')
+    load_fonts(page)
+    bad = set()
+    cover = "#picks>div:nth-child({}) .cover"
+    for theme in themes(page):
+        for motion in ("reduce", "no-preference"):
+            page.emulate_media(color_scheme=theme.split()[1], reduced_motion=motion)
+            # The frame of a missing cover moves as its area does
+            if motion == "no-preference":
+                bad |= set(page.evaluate(APART))
+            seen = []
+            for at in (1, 2, 3):
+                if motion == "no-preference":
+                    page.hover(cover.format(at))
+                    page.wait_for_timeout(LIFT_MS)
+                seen.append(frame(page, cover.format(at)))
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(LIFT_MS if motion == "no-preference" else 0)
+            for at, what in ((1, "a picture"), (2, "a title")):
+                if seen[at] != seen[0]:
+                    bad.add(f"{theme.split()[0]}{' under the mouse' if motion == 'no-preference' else ''}: "
+                            f"a selected missing album with {what} lacks the frame")
+    return "; ".join(sorted(bad))
 
 
 def cover_titles(page, js):
@@ -148,8 +229,8 @@ def cover_titles(page, js):
             page.set_viewport_size({"width": width, "height": 800})
             bad += [f"{theme} {width}px: {fault}" for fault in page.evaluate(COVER_FAULTS)]
         bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
-        for kind in (":not(.is-missing)", ".is-missing"):
-            page.locator(HOVERED + kind).first.hover()
+        for over in (HOVERED + ":not(.is-missing)", HOVERED + ".is-missing", "#rows td"):
+            page.locator(over).first.hover()
             bad += [f"{theme}: hovered {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
         page.mouse.move(0, 0)
     kinds = sorted({fault.split(": ", 1)[1] for fault in bad})
@@ -197,4 +278,5 @@ def diff_cards(page, js):
     return "; ".join(sorted(bad))
 
 
-CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "diff cards": diff_cards}
+CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "cover selection": selection,
+          "diff cards": diff_cards}
