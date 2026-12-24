@@ -22,7 +22,7 @@ import "."
  *               mouse is over the picture, the cell under it is marked instead
  *   shown       the cell whose value shows in the picture and is read out: the hovered or `current`
  *   formatter   function (value) -> string for that value; default to a tenth
- *   locale      its decimal point is used for that tenth; the language of the system by default
+ *   locale      how that tenth is written; the language of the system by default
  *   accessibleName   what a screen reader calls the picture; the value follows as its description
  *
  * The colours are the same in every theme: the ground is a picture, not a page.

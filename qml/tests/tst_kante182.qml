@@ -61,6 +61,13 @@ TestCase {
         compare(texts(m).join("|"), "-60|-20.5|-6|0")
     }
 
+    function test_valueOfSilence() {
+        const m = createTemporaryObject(meterComponent, tc, { level: -Infinity, locale: Qt.locale("de_DE") })
+        compare(m.valueText, "−∞ dBFS")
+        m.level = -0.04
+        compare(m.valueText, "0,0 dBFS")
+    }
+
     function test_scale_unit_shows_after_labels() {
         var m = createTemporaryObject(meterComponent, tc, { width: 1000, scaleUnit: "dB" })
         var t = texts(m)
