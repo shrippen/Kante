@@ -21,6 +21,7 @@ TestCase {
         id: gridComponent
         KanteHeatGrid {
             width: 600
+            locale: Qt.locale("en_US")
         }
     }
 
@@ -45,6 +46,18 @@ TestCase {
     function test_defaultNumberText() {
         const g = make({ unit: " %", cells: [[1.25, 2, 0.04]] })
         compare([0, 1, 2].map(c => g.textOf(0, c)), ["1.3 %", "2 %", "0 %"])
+    }
+
+    // The decimal point is the language's; thousands stay ungrouped. A formatter writes as it likes.
+    function test_numberLocale() {
+        const g = make({ unit: " %", locale: Qt.locale("de_DE"), cells: [[1.25, -2.5, 1200.5, -0.04]] })
+        compare([0, 1, 2, 3].map(c => g.textOf(0, c)), ["1,3 %", "-2,5 %", "1200,5 %", "0 %"])
+        verify(g.nameOf(0, 0).indexOf("1,3 %") >= 0, g.nameOf(0, 0))
+        verify(g.legendModel.some(e => e.text === "298,3 %"), g.legendModel.map(e => e.text).join("|"))
+        g.locale = Qt.locale("en_US")
+        compare(g.textOf(0, 0), "1.3 %")
+        g.formatter = v => v + "!"
+        compare(g.textOf(0, 0), "1.25!")
     }
 
     function test_scales() {

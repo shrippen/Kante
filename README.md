@@ -629,7 +629,7 @@ Web: –. Points on x / y, one Canvas (20 000 stay cheap).
 Web: – (`.heat` is unlabelled). A labelled grid of values, one Canvas; screen readers hear a row at a time.
 
 - `rowLabels`, `columnLabels`, `rowTitle`, `columnTitle`; `cells`: rows of number, `null` (no data) or {value, label, tip, accessibleName}.
-- Value written in the cell (`showValues`, `formatter`, `unit`), levels 0..4 between `minValue` and `maxValue`; level 0 and no data are framed (`emptyText`); `showEmpty: false` makes `null` a blank gap the keys skip.
+- Value written in the cell (`showValues`, `formatter`, `unit`, `locale` for the decimal point), levels 0..4 between `minValue` and `maxValue`; level 0 and no data are framed (`emptyText`); `showEmpty: false` makes `null` a blank gap the keys skip.
 - Legend: `legendLevels`, `legendLabels` (by level), `legendTitle`, `noDataText`, `legendModel`.
 - `interactive`: one Tab stop, arrows, Home / End, Ctrl+Home / End, Enter or click → `activated(row, column)`; `currentRow`, `currentColumn`; focus moves to the nearest drawn cell when data change. Tooltip per cell (`rowNames`, `columnNames` where labels are "").
 - Narrow: `scrollable` (`scrolling`), `rowLabelWidth`, `rowLabelFont`, `columnLabelsVertical`, `columnLabelMaxLength`, `columnTips`, `cellSize` (minimum), `fillWidth` (`cellSide`).
@@ -663,7 +663,7 @@ KanteHeatGrid {                              // a technique map: levels 0..4, ga
 
 | Component | Web | What it does |
 |---|---|---|
-| `KanteCurveEditor` | `svg.curve[data-editable]` with `.frame .line .pt` (fires `change`) | Draggable square points (fan curve): `points`, `xMin`, `xMax`, `yMin`, `yMax`, `step`, `monotonic`, `markers` {x, label, color}, `valueAt(x)`; double tap adds, Delete removes, `[` `]` pick |
+| `KanteCurveEditor` | `svg.curve[data-editable]` with `.frame .line .pt` (fires `change`) | Draggable square points (fan curve): `points`, `xMin`, `xMax`, `yMin`, `yMax`, `step`, `monotonic`, `markers` {x, label, color}, `locale` (decimal point), `valueAt(x)`; double tap adds, Delete removes, `[` `]` pick |
 | `KanteBandEditor` | `.band-editor` (`.row`, `.strip`) | Thresholds with a colour each: `bands`, `colors`, `min`, `max`, `pick` (swatch row) |
 
 #### Calendar and time
