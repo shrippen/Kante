@@ -122,10 +122,11 @@ a.link-tile>.text{grid-column:2/4;font-size:.88rem;line-height:1.35;color:var(--
    tiles with .hint keep their places, whatever their icon is wrapped in. */
 a.link-tile:has(>.text)>.name:first-child,a.link-tile>.name:first-child~.text{grid-column:1/-1}
 a.link-tile:has(>.text)>.name:first-child:has(+.pill){grid-column:1/3}
-/* A figure keeps its width and shrinks with the tile, the name wraps beside it; a narrow tile puts the words below.
-   The tile is a container for that; where a layout asks its content, it counts as 15rem. */
-a.link-tile:has(>.figure){container-type:inline-size;contain-intrinsic-inline-size:auto 15rem}
-a.link-tile>.figure~.name{overflow-wrap:anywhere}
+/* A long name wraps: in the new tiles (.text) and beside a figure.
+   A figure keeps its width and shrinks with the tile; a narrow tile puts the words below. The tile is a container
+   for that; where a layout asks its content, it counts as 15rem, and min-width:0 still lets a row shrink it. */
+a.link-tile:has(>.text)>.name,a.link-tile>.figure~.name{overflow-wrap:anywhere}
+a.link-tile:has(>.figure){min-width:0;container-type:inline-size;contain-intrinsic-inline-size:auto 15rem}
 /* A state goes under the name before the two squeeze it */
 @container (max-width:18rem){
   a.link-tile>.figure~.name:has(+.pill),a.link-tile>.figure~.pill{grid-column:2/4;justify-self:start}

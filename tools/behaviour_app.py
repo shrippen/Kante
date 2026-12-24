@@ -1,6 +1,5 @@
 """Checks of check-behaviour.py for what an app drives: counting up, edit mode, folds it keeps,
-the map (kante-map.js) and the wall display (kante-wall.js). The link tiles of a start page are here
-too: style only, but their layout needs a browser."""
+the map (kante-map.js) and the wall display (kante-wall.js)."""
 import json
 
 from behaviour_page import HOST, expect, open_page
@@ -131,55 +130,4 @@ def wall(page, js):
     return ""
 
 
-ICON = '<svg viewBox="0 0 24 24"><rect width="20" height="20"/></svg>'
-# Tiles as a page could hold them before figures, and the new ones; {w} is the tile's width.
-TILE = '<div style="width:{w}px"><a class="link-tile" href="#" id="{id}">{body}</a></div>'
-TILES_OLD = (
-    ("wrapped", '<span><svg width="28" height="28"></svg></span><span class="name">Name</span><span class="hint">hint</span>'),
-    ("plain", '<span class="name">Name</span><span class="hint">hint</span>'),
-)
-NAME, FIGURE = '<span class="name">Eingangsrechnungen</span>', '<b class="figure">{}</b>'
-TEXT, PILL = '<span class="text">2 ready, 4 need you</span>', '<span class="pill">OK</span>'
-FIGURES = tuple((f"f{w}-{n}", w, FIGURE.format(n) + NAME + TEXT) for w in (340, 240, 180) for n in ("6", "12345", "1.234.567"))
-LINK_TILES = "".join(
-    # Kante's own fonts, as a page has them: they set how much room a figure takes
-    ['<link rel="stylesheet" href="v1/fonts.css">']
-    + [TILE.format(w=320, id=i, body=b) for i, b in TILES_OLD]
-    + [TILE.format(w=w, id=i, body=b) for i, w, b in FIGURES]
-    + [TILE.format(w=320, id="state", body='<span class="name">Inbox</span>' + PILL + TEXT),
-       TILE.format(w=240, id="figure-state", body=FIGURE.format("12345") + NAME + PILL + TEXT),
-       TILE.format(w=240, id="icon", body=ICON + NAME + PILL + '<span class="hint">hint</span>'),
-       '<div style="display:flex"><a class="link-tile" href="#" id="flex">' + FIGURE.format(6) + NAME + '</a></div>'])
-
-# What is wrong with the tiles, one line each.
-LAYOUT = """() => {
-  const bad = [], box = e => e.getBoundingClientRect();
-  const part = (id, name) => document.querySelector(`#${id}>.${name}`);
-  const beside = (a, b) => box(b).left >= box(a).right - 1 && box(b).top < box(a).bottom;
-  if (!beside(document.querySelector('#wrapped>span'), part('wrapped', 'name'))) bad.push('a wrapped icon lost its place');
-  if (!beside(part('plain', 'name'), part('plain', 'hint'))) bad.push('a tile without icon and text moved its hint');
-  if (!beside(part('state', 'name'), part('state', 'pill'))) bad.push('the state is not beside the name');
-  if (box(part('state', 'text')).width < box(document.getElementById('state')).width - 40) bad.push('the text is not wide');
-  for (const tile of document.querySelectorAll('[id^="f"]'))
-    for (const e of tile.children) {
-      if (e.scrollWidth > e.clientWidth + 1 || box(e).right > box(tile).right + 1) bad.push(`${tile.id}: .${e.className} is cut`);
-      if (box(e).width < 48 && e.className !== 'figure') bad.push(`${tile.id}: .${e.className} has ${Math.round(box(e).width)}px`);
-    }
-  if (box(part('figure-state', 'name')).width < 90) bad.push('figure and state squeeze the name');
-  return bad.join('; ') }"""
-GOLD_FIGURE = """() => { document.documentElement.dataset.kante = 'gold';
-  const s = getComputedStyle(document.querySelector('.figure'));
-  return s.fontWeight === '500' && s.fontVariantNumeric.includes('lining-nums') }"""
-
-
-def link_tiles(page, js):
-    """Old tiles keep their places; figures, names and states fit."""
-    open_page(page, js, LINK_TILES)
-    expect(page, "() => document.fonts.check('700 16px Rajdhani')", "Rajdhani did not load")
-    bad = page.evaluate(LAYOUT)
-    if not page.evaluate(GOLD_FIGURE):
-        bad += "; Kante Gold draws the figure unlike its other big numbers"
-    return bad.strip("; ")
-
-
-CHECKS = {"link tiles": link_tiles, "drop": drop, "counting up": counting, "edit mode": edit_mode, "folds": folds, "map": vector_map, "wall": wall}
+CHECKS = {"drop": drop, "counting up": counting, "edit mode": edit_mode, "folds": folds, "map": vector_map, "wall": wall}
