@@ -23,6 +23,7 @@ the module.
 | `qml/Kante/KanteLoopBracket.qml` | The loop range of the two staffs and the two lanes: tint and bracket edges, across or upwards. |
 | `qml/Kante/KanteLaneNote.qml` | A note of the two lanes, without a look: its changed state and whether its mark still moves. |
 | `qml/Kante/KanteTextFieldWithPopup.qml` | What the date, time and search field share: the text field with its button, the room for it, Down and Escape; for date and time also the popup's place (the search list may hang on another item). Not for apps. |
+| `qml/Kante/KanteNotation.qml` | What the two staffs and the tab lane ask of a written note, without a look: spelling, note value, rhythm, fret text, the note before on its string, where a technique sign stands on a tab line. |
 | `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
 | `qml/Kante/KanteReadout.qml` | The read-out box of the line chart, the bar chart and the week timeline: ground, border, padding, the caption and the line with colour square and value. Content and position are the chart's. |
@@ -105,6 +106,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | The sheet in `css/` it belongs to (each says so in its first line; a new sheet also in the list in `tools/build-files.sh`), behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` (when a lane's mark moves: `KanteLaneNote.qml`), `KanteStaffFrame.qml` or `KanteStaffLines.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how a written note is spelled, valued or linked to the one before | `KanteNotation.qml` |
 | A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how the loop range looks | `KanteLoopBracket.qml` |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |

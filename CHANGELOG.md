@@ -9,15 +9,45 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 ### English
 
+The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
+
+#### New
+- `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
+- `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
+
 #### Improved
+- "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
+- In the notation a dead note has a cross as head and a ghost note its head in parentheses; the sign above shows only with a result.
+- Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
+- `KanteTabStaff`: with technique signs a line is taller, 1.8 line spacings for each sign that sounds at once (`lineUnits` says so): a sign that would cover a number stands above the lines, on chords one over the other as the strings are drawn.
+- Dead notes struck at once show their x alone, without a sign beside it.
 - `KanteAudioMeter` and `KanteFalseColor` take the decimal point of the language: "-12.5 dBFS" in English, "-12,5 dBFS" in German. They always wrote a point. `locale` sets another language than the system's. QML only.
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
+#### Fixed
+- `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
+- `KanteTabStaff`: triplets have the beams of their written value and a 3; eighth triplets looked like sixteenths.
+
 ### Deutsch
 
+Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
+
+#### Neu
+- `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
+- `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
+
 #### Verbessert
+- „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
+- In den Noten hat eine Dead Note ein Kreuz als Kopf und eine Ghost Note ihren Kopf in Klammern; das Zeichen darüber erscheint nur mit einem Ergebnis.
+- Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.
+- `KanteTabStaff`: Mit Technikzeichen ist eine Zeile höher, 1,8 Linienabstände je gleichzeitig klingendem Zeichen (`lineUnits` nennt es): Ein Zeichen, das eine Zahl verdecken würde, steht über den Linien, bei Doppelgriffen übereinander wie die Saiten gezeichnet sind.
+- Gleichzeitig angeschlagene Dead Notes zeigen nur ihr x, ohne Zeichen daneben.
 - `KanteAudioMeter` und `KanteFalseColor` nehmen das Dezimalzeichen der Sprache: auf Deutsch „-12,5 dBFS“, auf Englisch „-12.5 dBFS“. Sie schrieben immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein. Nur QML.
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
+
+#### Behoben
+- `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.
+- `KanteTabStaff`: Triolen haben die Balken ihres notierten Werts und eine 3; Achteltriolen sahen wie Sechzehntel aus.
 
 ## [1.87.0] — 2026-12-23
 
