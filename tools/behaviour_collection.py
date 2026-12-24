@@ -84,13 +84,22 @@ ROW_COVERS = "".join(f'<a class="{kind}" href="#">{ART.format(row=" is-row", tit
                      for kind, label in product(KINDS, LABELS))
 NARROW_ROWS = "".join(f'<tr><td style="width:2.6rem"><a class="cover is-missing" href="#">{ART.format(row=" is-row", title=LONG)}'
                       f"{label}</a></td><td>{LONG}</td></tr>" for label in LABELS[1:])
+STRIP = "".join(f'<a class="{kind}" href="#">{ART.format(row="", title=LONG)}{label}</a>'
+                for kind, label in product(KINDS, LABELS))
+# Page wide: four covers on a 320px phone (288px and less), eight from 641px of window (569px), 54 to 64px each
+STRIPS = (("", 256), ("", 288), (" is-wide", 569))
 COVERS = (
     FONTS
     + f'<div class="cover-wall">{CELLS}</div><div class="cover-wall has-two-lines">{CELLS}</div>'
-    # The covers of a 320px phone with a page margin
-    + f'<div style="display:grid;grid-template-columns:repeat(auto-fill,136px);gap:1rem">{CELLS}</div>'
+    # The covers of a 320px phone with --gutter as the page margin
+    + f'<div style="display:grid;grid-template-columns:repeat(auto-fill,134px);gap:1rem">{CELLS}</div>'
     # Narrower than a wall ever gets: the label may end in …, but covers nothing
     + f'<div data-narrow style="display:grid;grid-template-columns:repeat(auto-fill,90px);gap:1rem">{CELLS}</div>'
+    # Strips, whose covers get smaller still: four and eight beside each other
+    + "".join(f'<div data-narrow style="width:{width}px"><div class="strip-covers{wide}">{STRIP}</div></div>'
+              for wide, width in STRIPS)
+    # Too small for any title: the area stays square all the same
+    + f'<div data-narrow data-tiny style="display:grid;grid-template-columns:repeat(8,40px)">{STRIP}</div>'
     # In rows higher than the picture, which would stretch it
     + f'<div style="display:flex;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
     + f'<div style="display:grid;grid-template-columns:auto auto 1fr;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
@@ -113,7 +122,7 @@ COVER_FAULTS = """() => {
     const who = `${cover?.className ?? ''} ${art.className}${check ? ' +check' : ''}${label ? ' +' + label.textContent : ''}`
       + ` "${title?.textContent.slice(0, 10) ?? 'picture'}"`;
     if (Math.abs(a.width - a.height) > 1) bad.push(`${who} is ${Math.round(a.width)}x${Math.round(a.height)}`);
-    if (title) {
+    if (title && !art.closest('[data-tiny]')) {
       const t = box(title);
       if (t.bottom > a.bottom + .5 || t.right > a.right + .5 || !t.height || title.scrollWidth > title.clientWidth + 1)
         bad.push(`${who}: the title leaves the area`);
@@ -219,15 +228,24 @@ def selection(page, js):
     return "; ".join(sorted(bad))
 
 
+# Text runs wider elsewhere (another rasteriser, a fallback face): all holds with 3 % more, too.
+# A letter of the mono face is .6em wide, so .018em more
+SPACINGS = ("normal", ".018em")
+SPACE_TEXT = """spacing => { for (const text of document.querySelectorAll('.cover em, .cover b, .cover small, .cover-title'))
+  text.style.letterSpacing = spacing }"""
+
+
 def cover_titles(page, js):
     """Title, label and check box stand clear of each other and are readable, the small cover stays square."""
     open_page(page, js, COVERS)
     load_fonts(page)
     bad = []
     for theme in themes(page):
-        for width in WIDTHS:
+        for width, spacing in product(WIDTHS, SPACINGS):
             page.set_viewport_size({"width": width, "height": 800})
-            bad += [f"{theme} {width}px: {fault}" for fault in page.evaluate(COVER_FAULTS)]
+            page.evaluate(SPACE_TEXT, spacing)
+            bad += [f"{theme} {width}px {spacing}: {fault}" for fault in page.evaluate(COVER_FAULTS)]
+        page.evaluate(SPACE_TEXT, SPACINGS[0])
         bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
         for over in (HOVERED + ":not(.is-missing)", HOVERED + ".is-missing", "#rows td"):
             page.locator(over).first.hover()

@@ -12,7 +12,7 @@
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
 /* No picture: the title stands on the area, up to four lines. .is-row: beside the name in a list or table row.
    <span class="cover-art"><span class="cover-title" aria-hidden="true">The Fog</span></span> */
-.cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2)}
+.cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2);overflow:hidden} /* the title never makes it taller than wide */
 .cover-art>.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10cqi 9cqi 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(.6rem,12cqi,1.3rem);line-height:1.2;color:var(--fg0);overflow-wrap:anywhere}
 /* Both sides set: a long title or a high row would pull it out of square */
 .cover-art.is-row{width:2.6rem;height:2.6rem;flex:none}
@@ -58,8 +58,11 @@
 /* Beside a title the label takes up to two lines, and the title starts below them */
 .cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{margin-top:2.5rem;-webkit-line-clamp:3}
 .cover:has(>.cover-art:not(.is-row)>.cover-title)>em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Fewer lines where the area is small, as in a strip */
+@container (max-width:4.66rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:2}}
+@container (max-width:3.94rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:1}}
 /* It shares the corner row with a check box, and stands under the small cover, which has no room for it */
-.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem)}
+.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem);padding-inline:clamp(.2rem,50% - 4.35rem,.45rem)} /* less on a phone, so a word fits */
 .cover:has(>.is-row) em{position:static;display:inline-block;margin-top:.3rem;overflow-wrap:normal}
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
