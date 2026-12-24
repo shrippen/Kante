@@ -459,7 +459,8 @@ TestCase {
             const sign = i % 2 === 0
             onsets.push([[0, 12, sign ? "slap" : "", sign ? "played" : ""], [1, 12, sign ? "hammer" : ""]])
         }
-        const s = make(tabComponent, { width: 515, lineSpacing: 14, bars: [0, 2], lowStringOnTop: data.low,
+        // Narrow enough that no font leaves room between the notes: both signs of a time go up.
+        const s = make(tabComponent, { width: 260, lineSpacing: 14, bars: [0, 2], lowStringOnTop: data.low,
                                        notes: chords(onsets) })
         const tops = function (t) { return marksOf(s, t).map(function (m) { return m.mapToItem(s, 0, 0).y }) }
         const upper = tops(data.upper), lower = tops(data.lower)
