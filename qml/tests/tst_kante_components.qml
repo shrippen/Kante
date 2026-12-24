@@ -815,7 +815,7 @@ TestCase {
     Component {
         id: curveComponent
         KanteCurveEditor {
-            width: 300; height: 180
+            width: 300; height: 180; locale: Qt.locale("en_US")
             xMin: 0; xMax: 100; yMin: 0; yMax: 100; step: 5
             points: [{ x: 20, y: 20 }, { x: 50, y: 50 }, { x: 80, y: 80 }]
             onEdited: function (p) { points = p }

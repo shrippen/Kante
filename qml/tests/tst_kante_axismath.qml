@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "Parts.js" as Parts
 
 /** KanteAxisMath: its steps, decimals and ends, and the labels the charts and the scale bar build on it. Run: tools/check-qml.sh (offscreen). */
 TestCase {
@@ -16,7 +17,7 @@ TestCase {
     Component { id: lineChart; KanteLineChart { width: 300; height: 150; axis: true; locale: tc.german } }
     Component { id: scatterChart; KanteScatterChart { width: 400; height: 300 } }
     Component { id: scaleBar; KanteScaleBar { targetWidth: 100; locale: tc.german } }
-    Component { id: barChart; KanteBarChart { width: 300; height: 150; axis: true } }
+    Component { id: barChart; KanteBarChart { width: 300; height: 150; axis: true; locale: Qt.locale("en_US") } }
 
     function make(component, props) {
         return createTemporaryObject(component, tc, props)
@@ -120,5 +121,16 @@ TestCase {
         compare(c.axisStep, 5)
         c.values = [1]
         compare(c.axisStep, 1)
+    }
+
+    // The decimal point is the language's, on the axis too; thousands stay ungrouped.
+    function test_barLocale() {
+        const c = make(barChart, { values: [7.5], unit: " h", locale: Qt.locale("de_DE") })
+        compare([7.5, 0.25, -1.5, 1200.5, 3].map(v => c.format(v)), ["7,5 h", "0,25 h", "-1,5 h", "1200,5 h", "3 h"])
+        c.values = [0.4]
+        const shown = Parts.all(c, i => typeof i.text === "string").map(i => i.text)
+        verify(shown.indexOf("0,1 h") >= 0, shown.join("|"))
+        c.formatter = v => v + "!"
+        compare(c.format(7.5), "7.5!", "the app's own text")
     }
 }
