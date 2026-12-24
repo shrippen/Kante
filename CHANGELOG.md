@@ -27,6 +27,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 #### Fixed
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read; plain text on `.stage` and `.tile-img` did too. Kante Gold: these surfaces take Kante's dark colours, so on the album hero a link turns from patina to cyan and an outlined button's hover edge from gold to yellow.
+- Web, dark: the other tabs of `.tabs` (4.17:1) and `.pill[data-state="failed"]` (4.27:1) have text at 4.5:1 or more.
+- Web: in a `.bottom-nav`, `aria-current="page"` on the `summary` of "more" marks it as on a link.
 - `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
 - `KanteTabStaff`: triplets have the beams of their written value and a 3; eighth triplets looked like sixteenths.
 
@@ -50,6 +52,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 #### Behoben
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar, auf `.stage` und `.tile-img` auch gewöhnlicher Text. Kante Gold: Diese Flächen nehmen Kantes dunkle Farben, im Album-Kopf wird ein Link so von Patina zu Cyan und der Rand eines umrandeten Knopfs beim Überfahren von Gold zu Gelb.
+- Web, dunkler Modus: Die übrigen Reiter von `.tabs` (4,17:1) und `.pill[data-state="failed"]` (4,27:1) haben Schrift mit mindestens 4,5:1.
+- Web: In einer `.bottom-nav` hebt `aria-current="page"` auch das `summary` von „Mehr“ hervor, wie einen Link.
 - `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.
 - `KanteTabStaff`: Triolen haben die Balken ihres notierten Werts und eine 3; Achteltriolen sahen wie Sechzehntel aus.
 
