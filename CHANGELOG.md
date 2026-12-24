@@ -11,13 +11,13 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 
 #### Improved
 - `KanteAudioMeter` and `KanteFalseColor` take the decimal point of the language: "-12.5 dBFS" in English, "-12,5 dBFS" in German. They always wrote a point. `locale` sets another language than the system's. QML only.
-- `KanteCurveEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
+- `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 ### Deutsch
 
 #### Verbessert
 - `KanteAudioMeter` und `KanteFalseColor` nehmen das Dezimalzeichen der Sprache: auf Deutsch „-12,5 dBFS“, auf Englisch „-12.5 dBFS“. Sie schrieben immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein. Nur QML.
-- `KanteCurveEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
+- `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 ## [1.87.0] — 2026-12-23
 
