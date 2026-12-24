@@ -5,6 +5,18 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+#### Improved
+- `KanteAudioMeter` and `KanteFalseColor` take the decimal point of the language: "-12.5 dBFS" in English, "-12,5 dBFS" in German. They always wrote a point. `locale` sets another language than the system's. QML only.
+
+### Deutsch
+
+#### Verbessert
+- `KanteAudioMeter` und `KanteFalseColor` nehmen das Dezimalzeichen der Sprache: auf Deutsch „-12,5 dBFS“, auf Englisch „-12.5 dBFS“. Sie schrieben immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein. Nur QML.
+
 ## [1.87.0] — 2026-12-23
 
 ### English
