@@ -84,7 +84,7 @@ details.help.is-right>.help-text{left:auto;right:calc(-1 * var(--help-shift,0px)
 @media (pointer:coarse){.lang button,.switch{min-height:var(--h-s)}details.help>summary{position:relative}details.help>summary::before{content:"";position:absolute;inset:-6px}}
 
 /* ── Keyboard focus on segments and switches (they had none) ── */
-.seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.seg :is(button,a):focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .switch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 /* ── Board card: a board as a card with a floor plan of its tiles.

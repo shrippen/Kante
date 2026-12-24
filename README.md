@@ -428,7 +428,7 @@ One entry per component: what it does today. Version history: [`CHANGELOG.md`](C
 | `KanteCheckSkin` | `.check`, `.check-box`, `.check-dia` | Inside a `CheckBox`, `RadioButton` or `Switch`: box with drawn tick, diamond radio, snapping switch (`shape`); label in Kante's text colour |
 | `KanteFieldSkin` | – | Inside a combo box, spin box or text area: sunken box, drawn arrow and + / −, `invalid`. A combo box is as wide as its widest entry (at least `comboMinimumWidth`); it sets `implicitWidth`, so give a fixed width as `width` or `Layout.preferredWidth` |
 | `KanteSliderSkin` | – | Inside a slider: sunken track, accent fill, square handle; follows `orientation` (vertical fader, `vertical`); `trackColor` |
-| `KanteSegmented` | `.seg` > `button[aria-pressed]`, `.seg-fill` | One of a few: `icons`, `tooltips`, `disabledIndexes` (struck through, skipped by keys, `isDisabled(i)`, tooltip can say why), `select(i)`; `Layout.fillWidth` for the full row |
+| `KanteSegmented` | `.seg` > `button[aria-pressed]` or `a[aria-current="true"]`, `.seg-fill` | One of a few: `icons`, `tooltips`, `disabledIndexes` (struck through, skipped by keys, `isDisabled(i)`, tooltip can say why), `select(i)`; `Layout.fillWidth` for the full row |
 | `KanteChip` | `.chip` (`.is-wrap`, `.is-filter`, `[data-tier="critical\|warn"]`), `.chip-x`, `.chips-row`, `label.chip-pick`, `a.chip` | Entity or filter chip: `chipColor`, `checkable` / `checked`, `choice` (a tap only emits `clicked`, the app owns `checked`), `removable` (`removeRequested`, `removeText`), `iconName`, `compact` (colour square with tooltip), `interactive: false` (label), `toolTip`, `hovered`. Narrow it elides, then drops the name; dark colours keep a frame |
 | `KanteSwatch` | `.swatch[data-src]`, `.swatch-grid` | Colour square with origin ring: `swatchColor`, `source`, `selected`, `size` Dense 10 / Small 14 / Normal 18, `clicked` |
 | `KanteSwatchPicker` | – | Row of swatches: `colors`, `names`, `currentIndex` (-1 none), `noneText`, `size`, `picked(index)`; one tab stop, arrows, Space / Enter; radio buttons to screen readers |
@@ -863,7 +863,8 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Seam | `.seam` (`.is-short`, `.nav > .seam`) | Gold line mending a break |
 | Hero | `.hero::after`, `.section h2::after`, `.hero:has(>.hero-wm)` | 45° hatching and heading bar (pseudo-elements taken); the watermark never widens the page |
 | Ground yellow | `.ground-yellow` | Install box buttons with focus ring |
-| Cover art | `.cover-art` (`--c`) | Square base of the cover parts |
+| Cover art | `.cover-art` (`--c`), `.is-row`, `.cover-title` | Square base of the cover parts; small in a table row; the title on the area where there is no picture |
+| Long titles | `.cover-wall.has-two-lines` | Titles below the covers take up to two lines |
 | Shelf | `.shelf` > `.shelf-tools`, `.shelf-board`, `.spines` > `a` (`--c`, `--w`, `--h`, `aria-label`, `.is-lean`), `.num`, `.legend`, `.shelf-tip` | Shelf of spines; the app places the tooltip |
 | Cover wall | `.cover-wall` > `a.cover` > `.cover-art`, `b`, `small`, `em`; `.is-missing`, `.cover-cell` > `label.check`, `.strip-covers` | Album grid, selectable |
 | Album hero | `.hero-album` > `.hero-glow`, `.hero-body` | Dark in every theme, 4.5:1 even on a white cover; put it outside the page column |
