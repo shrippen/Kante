@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import Kante
+import "VersionExamples.js" as Examples
 
 /**
  * Kante 1.22: KanteUpdateCheck. Version comparison, reading versions.json (format 1 only,
@@ -117,5 +118,30 @@ TestCase {
         c.receive(file)
         c.receive("<html>login</html>")
         verify(c.available)
+    }
+
+    /** The same examples as the Kimai kit's test: a version and a day, no other text. */
+    function test_versionForm() {
+        for (const version of Examples.goodVersions) {
+            compare(answered(version, "2026-12-23").latestVersion, version)
+        }
+        for (const version of Examples.badVersions) {
+            compare(answered(version, "2026-12-23").latestVersion, "", "no version: " + version)
+        }
+        for (const date of Examples.goodDates) {
+            compare(answered("9.0.0", date).latestDate, date)
+        }
+        for (const date of Examples.badDates) {
+            const c = answered("9.0.0", date)
+            compare(c.latestVersion, "9.0.0")
+            compare(c.latestDate, "", "no day: " + date)
+        }
+    }
+
+    // A check that got this version and date from versions.json.
+    function answered(version, date) {
+        const c = make()
+        c.receive(JSON.stringify({ format: 1, projects: { plasmai: { version: version, date: date, url: "https://example.org/" } } }))
+        return c
     }
 }

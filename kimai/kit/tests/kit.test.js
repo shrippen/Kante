@@ -152,8 +152,8 @@ function testUpdates() {
         delete store['kpu.update.kimai-anfahrten'];
         const offline = updateBox('0.9.3');
         return run(offline).then(() => assert.strictEqual(offline.hidden, true));
-    }).then(() => testFailedRequests(store, updateBox, run)).then(() => {
-        console.log('ok   kit.js Tests (Update-Hinweis: Vergleich, Anfrage, einmal am Tag, Ausblenden, nur https, still bei Fehlern, auch gescheiterte Anfragen nur einmal am Tag)');
+    }).then(() => testFailedRequests(store, updateBox, run)).then(() => testVersionForm(store, updateBox, run)).then(() => {
+        console.log('ok   kit.js Tests (Update-Hinweis: Vergleich, Anfrage, einmal am Tag, Ausblenden, nur https, still bei Fehlern, auch gescheiterte Anfragen nur einmal am Tag, nur Versionen und Tage)');
     }).catch((err) => { console.error(err); process.exitCode = 1; });
 }
 
@@ -228,3 +228,35 @@ async function testFailedRequests(store, updateBox, run) {
     assert.strictEqual(form.hidden, true, 'Sammelleiste nach dem Neuladen sichtbar');
     console.log('ok   kit.js Tests (nach dem Neuladen keine Auswahl)');
 })();
+
+// Nur eine Version und ein Tag erscheinen, kein anderer Text; dieselben Beispiele prüft KanteUpdateCheck
+// (qml/tests/tst_kante_update.qml). Gilt auch für eine Antwort, die ein älteres Kit ungeprüft gemerkt hat.
+async function testVersionForm(store, updateBox, run) {
+    const key = 'kpu.update.kimai-anfahrten';
+    const examples = {};
+    vm.runInNewContext(fs.readFileSync(path.join(root, '../../qml/tests/VersionExamples.js'), 'utf8'), examples);
+    const wrong = [];
+
+    async function check(version, date, text) {
+        const latest = { version, date, url: 'https://example.org/' };
+        const sources = {
+            Antwort: () => { delete store[key]; },
+            gemerkt: () => { store[key] = JSON.stringify({ at: Date.now(), from: '0.0.1', latest }); },
+        };
+        window.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ format: 1, projects: { 'kimai-anfahrten': latest } }) });
+        for (const [source, prepare] of Object.entries(sources)) {
+            prepare();
+            const box = updateBox('0.0.1');
+            await run(box);
+            const shown = box.hidden ? null : box.parts.latest.textContent;
+            if (shown !== text) { wrong.push([source, version, date, shown]); }
+        }
+    }
+
+    for (const version of examples.goodVersions) { await check(version, '2026-12-23', version + ' · 2026-12-23'); }
+    for (const version of examples.badVersions) { await check(version, '2026-12-23', null); }
+    for (const date of examples.goodDates) { await check('9.0.0', date, '9.0.0 · ' + date); }
+    for (const date of examples.badDates) { await check('9.0.0', date, '9.0.0'); }
+
+    assert.deepStrictEqual(wrong, []);
+}
