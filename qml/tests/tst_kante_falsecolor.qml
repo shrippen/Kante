@@ -18,6 +18,7 @@ TestCase {
             height: 200
             columns: 4
             strength: 1
+            locale: Qt.locale("en_US")
             values: [-1.5, -0.5, 0, 0.5, 1.5, null, 1 / 3, -1]
         }
     }
@@ -111,6 +112,18 @@ TestCase {
         verify(!mark.visible, "nothing measured there")
         field.current = 99
         verify(!mark.visible)
+    }
+
+    // The decimal point is the language's, the sign stays.
+    function test_valueLocale() {
+        const field = createTemporaryObject(fieldComponent, tc, { current: 0 })
+        const label = findChild(field, "kanteFalseColorValue")
+        field.locale = Qt.locale("de_DE")
+        compare(label.text, "−1,5")
+        field.current = 3
+        compare(label.text, "+0,5")
+        field.locale = Qt.locale("en_US")
+        compare(label.text, "+0.5")
     }
 
     function test_touch() {

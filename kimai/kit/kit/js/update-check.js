@@ -14,6 +14,22 @@ if (!window.KimaiPluginUi.checkUpdates) {
     const UPDATE_STORAGE = 'kpu.update.';
     const UPDATE_INTERVAL = 24 * 60 * 60 * 1000;
 
+    // Dieselbe Regel wie KanteUpdateCheck: nur eine Version (1.2.0, v2.0.0-rc.1) und ein Tag (2026-12-23), kein anderer Text.
+    const VERSION_FORM = /^v?\d+(\.\d+)*([-+][\w.+-]+)?$/;
+    const DATE_FORM = /^\d{4}-\d{2}-\d{2}$/;
+
+    /** Eintrag aus versions.json oder dem Speicher als {version, date, url}; null ohne Version oder https-Link */
+    const readEntry = function (entry) {
+        if (!entry || !VERSION_FORM.test(entry.version || '') || !/^https:\/\//.test(entry.url || '')) {
+            return null;
+        }
+        return {
+            version: String(entry.version),
+            date: DATE_FORM.test(entry.date || '') ? String(entry.date) : '',
+            url: String(entry.url)
+        };
+    };
+
     /** Versionen vergleichen: Teile an "." als Zahlen, fehlende = 0, alles ab "-" oder "+" ignoriert. -1, 0, 1 */
     const compareVersions = function (a, b) {
         function parts(v) {
@@ -48,7 +64,8 @@ if (!window.KimaiPluginUi.checkUpdates) {
     /** neueste Version {version, date, url} oder null; höchstens eine Anfrage pro Projekt und Tag, vorab gemerkt: auch gescheitert oder abgebrochen zählt sie */
     const latestVersion = function (project, current, url) {
         var key = UPDATE_STORAGE + project;
-        var cached = storageGet(key) || { latest: null };
+        var cached = storageGet(key) || {};
+        cached.latest = readEntry(cached.latest); // ein älteres Kit hat es ungeprüft gemerkt
         if (cached.from === current && Date.now() - cached.at < UPDATE_INTERVAL) {
             return Promise.resolve(cached.latest);
         }
@@ -60,7 +77,7 @@ if (!window.KimaiPluginUi.checkUpdates) {
             return response.ok ? response.json() : Promise.reject(response);
         }).then(function (data) {
             var entry = data && data.format === 1 && data.projects ? data.projects[project] : null;
-            var latest = entry && entry.version && /^https:\/\//.test(entry.url || '') ? { version: String(entry.version), date: String(entry.date || ''), url: entry.url } : null;
+            var latest = readEntry(entry);
             storageSet(key, { at: Date.now(), from: current, latest: latest });
             return latest;
         }).catch(function () {

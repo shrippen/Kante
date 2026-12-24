@@ -29,7 +29,7 @@ the module.
 | `qml/Kante/KanteReadout.qml` | The read-out box of the line chart, the bar chart and the week timeline: ground, border, padding, the caption and the line with colour square and value. Content and position are the chart's. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
 | `qml/Kante/KanteAxisMath.qml` | The arithmetic of axes, without a look: round steps, the decimals of a label, ends and ticks. The charts and the scale bar use it; `KanteStyle.niceStep` hands it on. |
-| `qml/Kante/KanteTimeMath.qml` | The arithmetic of time texts, without a look: h:mm, m:ss, the two forms with tenths and the ruler's marks, each as its component shows them. The bar chart, the week timeline, the transport bar and the track timeline use it. |
+| `qml/Kante/KanteTimeMath.qml` | The arithmetic of time texts, without a look: h:mm, m:ss, the two forms with tenths and the ruler's marks, each as its component shows them. The bar chart, the week timeline, the transport bar and the track timeline use it; `KanteStyle.wholeTenths` and `tenthsPerSecond` hand it on. |
 | `qml/Kante/i18n/` | The German words: `kante_de.ts` (source) and `kante_de.qm` (built), loaded by the apps. The rule: built-in texts are English, in `qsTr()`, translated here; an app overrides the property or loads another translation. |
 | `qml/Kante/KanteShapePlan.qml` | What `KanteShapeCanvas` draws (ground, grid, shapes) in Qt's scene graph, without input or captions. |
 | `qml/Kante/KanteHeatPlan.qml` | What `KanteHeatGrid` draws (the cells and their numbers) in one Canvas, without input, labels or focus. |

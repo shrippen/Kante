@@ -21,6 +21,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
 - `KanteTabStaff`: with technique signs a line is taller, 1.8 line spacings for each sign that sounds at once (`lineUnits` says so): a sign that would cover a number stands above the lines, on chords one over the other as the strings are drawn.
 - Dead notes struck at once show their x alone, without a sign beside it.
+- `KanteAudioMeter` and `KanteFalseColor` take the decimal point of the language: "-12.5 dBFS" in English, "-12,5 dBFS" in German. They always wrote a point. `locale` sets another language than the system's. QML only.
 
 #### Fixed
 - `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
@@ -40,6 +41,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.
 - `KanteTabStaff`: Mit Technikzeichen ist eine Zeile höher, 1,8 Linienabstände je gleichzeitig klingendem Zeichen (`lineUnits` nennt es): Ein Zeichen, das eine Zahl verdecken würde, steht über den Linien, bei Doppelgriffen übereinander wie die Saiten gezeichnet sind.
 - Gleichzeitig angeschlagene Dead Notes zeigen nur ihr x, ohne Zeichen daneben.
+- `KanteAudioMeter` und `KanteFalseColor` nehmen das Dezimalzeichen der Sprache: auf Deutsch „-12,5 dBFS“, auf Englisch „-12.5 dBFS“. Sie schrieben immer einen Punkt. `locale` stellt eine andere Sprache als die des Systems ein. Nur QML.
 
 #### Behoben
 - `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.

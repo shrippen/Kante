@@ -45,7 +45,7 @@
 (function (window, document) {
     'use strict';
 
-    var VERSION = '0.11.1';
+    var VERSION = '0.11.2';
     if (window.KimaiPluginUi && window.KimaiPluginUi.version) {
         return; // bereits von einem anderen Plugin auf dieser Seite geladen
     }

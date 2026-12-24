@@ -185,13 +185,15 @@ def write_plasma_button():
     (KANTE / "qml/KantePlasma/KantePlasmaButton.qml").write_text(text)
 
 
+# The components that exist once, in the order qmldir lists them.
+SINGLETONS = ("KanteStyle", "KantePalette", "KanteOutline", "KanteAxisMath", "KanteTimeMath")
+
+
 def write_qmldir():
     """qml/Kante/qmldir lists every Kante*.qml; the singletons first."""
-    lines = ["module Kante", "singleton KanteStyle 1.0 KanteStyle.qml", "singleton KantePalette 1.0 KantePalette.qml",
-             "singleton KanteOutline 1.0 KanteOutline.qml", "singleton KanteAxisMath 1.0 KanteAxisMath.qml",
-             "singleton KanteTimeMath 1.0 KanteTimeMath.qml"]
+    lines = ["module Kante"] + [f"singleton {name} 1.0 {name}.qml" for name in SINGLETONS]
     for f in sorted(MODULE.glob("Kante*.qml")):
-        if f.stem not in ("KanteStyle", "KantePalette", "KanteOutline", "KanteAxisMath", "KanteTimeMath"):
+        if f.stem not in SINGLETONS:
             lines.append(f"{f.stem} 1.0 {f.name}")
     (MODULE / "qmldir").write_text("\n".join(lines) + "\n")
 

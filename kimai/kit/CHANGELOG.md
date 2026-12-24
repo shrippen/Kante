@@ -2,6 +2,13 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.11.2] — 2026-12-24
+
+### Behoben
+- Der Update-Hinweis zeigt nur noch eine Version aus Ziffern, Punkten und den üblichen Zusätzen und nur ein Datum wie
+  2026-12-23, wie `KanteUpdateCheck` in den Apps. Bisher erschien jeder Text aus `versions.json`, wenn er mit einer
+  höheren Zahl begann.
+
 ## [0.11.1] — 2026-12-23
 
 ### Hinweis
