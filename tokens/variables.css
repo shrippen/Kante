@@ -292,7 +292,7 @@
   --cyan:     #1d6fa5;   /* Kante Light has no cyan: the platform's link and focus colours */
   --cyan-n:   #1d6fa5;
   --cyan-tint: #e3eef6;
-  --red-text: var(--red);
+  --red-text: #b52b3a;   /* red as small text: 4.5:1, hovered rows included */
   --yellow-hi: #3daee9;
   --yellow-lo: #2e9bd4;
   --on-state: #ffffff;
@@ -344,7 +344,7 @@
     --cyan:     #3daee9;
     --cyan-n:   #3daee9;
     --cyan-tint: #1e3342;
-    --red-text: var(--red);
+    --red-text: #ff8a95;
     --yellow-hi: #3daee9;
     --yellow-lo: #2e9bd4;
     --on-state: #202326;

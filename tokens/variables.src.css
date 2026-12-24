@@ -258,7 +258,7 @@
   --cyan:     {{kanteLight.cyan}};   /* Kante Light has no cyan: the platform's link and focus colours */
   --cyan-n:   {{kanteLight.cyan-n}};
   --cyan-tint: {{kanteLight.cyan-tint}};
-  --red-text: var(--red);
+  --red-text: {{kanteLight.red-text}};   /* red as small text: 4.5:1, hovered rows included */
   --yellow-hi: {{kanteLight.yellow-hi}};
   --yellow-lo: {{kanteLight.yellow-lo}};
   --on-state: {{kanteLight.on-state}};
@@ -297,7 +297,7 @@
     --cyan:     {{kanteLightDark.cyan}};
     --cyan-n:   {{kanteLightDark.cyan-n}};
     --cyan-tint: {{kanteLightDark.cyan-tint}};
-    --red-text: var(--red);
+    --red-text: {{kanteLightDark.red-text}};
     --yellow-hi: {{kanteLightDark.yellow-hi}};
     --yellow-lo: {{kanteLightDark.yellow-lo}};
     --on-state: {{kanteLightDark.on-state}};

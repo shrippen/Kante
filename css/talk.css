@@ -31,7 +31,7 @@
 /* ── App bar for phones: the main pages of an app as a bar at the bottom (Leuchtfeuer).
    .bottom-nav > a|button (icon + label), aria-current="page" marks the page; shown below 640px only,
    the normal tabs stay for wider screens. A last item can open more pages (details.dropdown with a .menu);
-   aria-current on its summary marks it while one of them is shown. ── */
+   its summary takes aria-current="true" while one of them is shown. ── */
 .bottom-nav{display:none}
 @media(max-width:640px){
   .bottom-nav{--safe-bottom:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--bg-panel);border-top:2px solid var(--bg2);padding-bottom:var(--safe-bottom)}
@@ -40,7 +40,7 @@
     font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;list-style:none}
   .bottom-nav summary::-webkit-details-marker{display:none}
   .bottom-nav svg{width:20px;height:20px;fill:none;stroke:currentColor}
-  .bottom-nav :is(a,button,summary)[aria-current="page"]{color:var(--fg0);box-shadow:inset 0 2px 0 var(--primary)}
+  .bottom-nav :is(a,button,summary)[aria-current="page"],.bottom-nav summary[aria-current="true"]{color:var(--fg0);box-shadow:inset 0 2px 0 var(--primary)}
   .bottom-nav :is(a,button,summary):focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
   .bottom-nav details.dropdown>.menu{top:auto;bottom:calc(100% + 4px);left:auto;right:0}
   :root:has(.bottom-nav) body{padding-bottom:calc(var(--h-l) + 1rem + env(safe-area-inset-bottom,0px))}
