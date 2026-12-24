@@ -52,6 +52,15 @@ TestCase {
         verify(f.pointSize > KanteStyle.defaultFont.pointSize)
     }
 
+    function test_scaleLocale() {
+        const m = createTemporaryObject(meterComponent, tc, { width: 1000, warnAt: -20.5, level: -12.54, locale: Qt.locale("de_DE") })
+        compare(m.valueText, "-12,5 dBFS")
+        compare(texts(m).join("|"), "-60|-20,5|-6|0")
+        m.locale = Qt.locale("en_US")
+        compare(m.valueText, "-12.5 dBFS")
+        compare(texts(m).join("|"), "-60|-20.5|-6|0")
+    }
+
     function test_scale_unit_shows_after_labels() {
         var m = createTemporaryObject(meterComponent, tc, { width: 1000, scaleUnit: "dB" })
         var t = texts(m)

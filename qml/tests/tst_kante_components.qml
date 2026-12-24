@@ -1041,7 +1041,7 @@ TestCase {
 
     Component {
         id: meterComponent
-        KanteAudioMeter { width: 200; holdMs: 100000 }
+        KanteAudioMeter { width: 200; holdMs: 100000; locale: Qt.locale("en_US") }
     }
 
     function test_labelColors() {
