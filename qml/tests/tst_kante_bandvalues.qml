@@ -51,4 +51,15 @@ TestCase {
         compare(editor.bands[0].value, 7.25)
         compare(fields(editor)[0].text, "7,25")
     }
+
+    // A field that is only visited keeps its value, whatever the language's decimal point is.
+    function test_visitedField_data() {
+        return ["de_DE", "en_US", "fa_IR", "ar_EG"].map(name => ({ tag: name, locale: name }))
+    }
+    function test_visitedField(data) {
+        const editor = createTemporaryObject(component, tc, { locale: Qt.locale(data.locale) })
+        fields(editor)[0].forceActiveFocus()
+        keyClick(Qt.Key_Return)
+        compare(editor.bands.map(b => b.value), [2.5, 1200])
+    }
 }

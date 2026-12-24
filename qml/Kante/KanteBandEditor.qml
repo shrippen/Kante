@@ -39,6 +39,10 @@ ColumnLayout {
         c.sort(function (a, b) { return a.value - b.value })
         return c
     }
+    // A typed number: the language's decimal point, a comma and a point all count.
+    function _numberOf(text) {
+        return parseFloat(text.replace(locale.decimalPoint, ".").replace(",", "."))
+    }
     function setValue(i, v) {
         if (i < 0 || i >= bands.length || isNaN(v)) {
             return
@@ -116,7 +120,7 @@ ColumnLayout {
                     text: KanteAxisMath.numberText(ed.bands[row.index].value, ed.locale)
                     horizontalAlignment: Text.AlignRight
                     inputMethodHints: Qt.ImhFormattedNumbersOnly
-                    onEditingFinished: ed.setValue(row.index, parseFloat(text.replace(",", ".")))
+                    onEditingFinished: ed.setValue(row.index, ed._numberOf(text))
                 }
                 KanteText {
                     text: ed.unit
