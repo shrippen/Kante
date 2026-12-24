@@ -88,16 +88,24 @@ TestCase {
         compare(c.scaleTop, 8)
         compare(c.runsOf(c.series[0]).map(run => run.length), [2, 2, 1])
 
-        // A mark at the lone value, which has no line, and it is the last one too.
+        // One mark: at the end.
         const marks = Parts.allShown(c, m => m.objectName === "kanteLineMark")
         compare(marks.length, 1)
         compare(marks[0].x + marks[0].width / 2, c.pointsOf(c.series[0])[7].x)
 
         c.hoverIndex = 2
+        compare(Parts.allShown(c, m => m.objectName === "kanteHoverMark").length, 0)
         verify(shown(c, "–") !== null)
         c.hoverIndex = 4
         compare(shown(c, "–"), null)
         verify(shown(c, "5") !== null)
+        compare(Parts.allShown(c, m => m.objectName === "kanteHoverMark").length, 1)
+    }
+
+    // It has no line: without a mark it would not be seen.
+    function test_loneValueHasAMark() {
+        const c = createTemporaryObject(lineChart, tc, { series: [[1, NaN, 3, NaN, 5, 4]] })
+        compare(Parts.allShown(c, m => m.objectName === "kanteLineMark").length, 3)
     }
 
     function test_onlyGaps() {

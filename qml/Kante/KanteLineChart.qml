@@ -341,6 +341,7 @@ Item {
             delegate: Rectangle {
                 required property int index
                 readonly property var values: chart.series[index]
+                objectName: "kanteHoverMark"
                 visible: chart.hoverIndex >= 0 && chart.hoverIndex < values.length && !chart.isGap(values[chart.hoverIndex])
                 width: chart.mark + 2
                 height: width
