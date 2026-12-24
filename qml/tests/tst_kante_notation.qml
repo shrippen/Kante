@@ -402,14 +402,18 @@ TestCase {
         const rows = []
         for (const width of [515, 570, 670]) {
             for (const pair of [["slide", "hammer"], ["hammer", "pull"], ["slap", "pop"], ["slide", "slide"]]) {
-                rows.push({ tag: pair.join("+") + " " + width, width: width, first: pair[0], second: pair[1] })
+                for (const low of [false, true]) {
+                    rows.push({ tag: pair.join("+") + " " + width + (low ? " low on top" : ""), width: width,
+                                first: pair[0], second: pair[1], low: low })
+                }
             }
         }
         return rows
     }
     function test_tabSignsOnChords(data) {
         const notes = doubleStops(data.first, data.second)
-        const s = make(tabComponent, { width: data.width, lineSpacing: 14, bars: [0, 2], notes: notes })
+        const s = make(tabComponent, { width: data.width, lineSpacing: 14, bars: [0, 2], lowStringOnTop: data.low,
+                                       notes: notes })
         compare(tabProblems(s, notes).slice(0, 3), [])
     }
 
@@ -436,6 +440,7 @@ TestCase {
                 onsets.push(onset)
             }
             const notes = chords(onsets)
+            s.lowStringOnTop = m % 2 === 1
             s.notes = notes
             const found = tabProblems(s, notes)
             if (found.length > 0) {
@@ -443,12 +448,32 @@ TestCase {
             }
         }
     }
-    // The higher string's sign stands higher.
-    function test_stackFollowsStrings() {
-        const notes = doubleStops("slide", "hammer")
-        const s = make(tabComponent, { width: 515, lineSpacing: 14, bars: [0, 2], notes: notes })
-        const top = function (t) { return marksOf(s, t)[0].mapToItem(s, 0, 0).y }
-        verify(top("hammer") < top("slide"), top("hammer") + " " + top("slide"))
+    // Of two signs stacked above the staff, the one of the string drawn higher stands higher.
+    function test_stackFollowsStrings_data() {
+        return [{ tag: "high on top", low: false, upper: "hammer", lower: "slap" },
+                { tag: "low on top", low: true, upper: "slap", lower: "hammer" }]
+    }
+    function test_stackFollowsStrings(data) {
+        const onsets = []
+        for (let i = 0; i < 16; i++) {
+            const sign = i % 2 === 0
+            onsets.push([[0, 12, sign ? "slap" : "", sign ? "played" : ""], [1, 12, sign ? "hammer" : ""]])
+        }
+        const s = make(tabComponent, { width: 515, lineSpacing: 14, bars: [0, 2], lowStringOnTop: data.low,
+                                       notes: chords(onsets) })
+        const tops = function (t) { return marksOf(s, t).map(function (m) { return m.mapToItem(s, 0, 0).y }) }
+        const upper = tops(data.upper), lower = tops(data.lower)
+        compare(upper.length, 8)
+        // Stacked: clear of the state signs, over the first staff line.
+        const above = s.staffTop - s.ls * 1.8
+        let stacked = 0
+        for (let i = 0; i < 8; i++) {
+            if (upper[i] < above && lower[i] < above) {
+                stacked++
+                verify(upper[i] < lower[i], i + ": " + upper[i] + " " + lower[i])
+            }
+        }
+        verify(stacked > 0, "none stacked: " + upper + " / " + lower)
     }
     // A dead strum says it with its x, no signs and no row above.
     function test_deadStrum() {

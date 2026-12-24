@@ -715,7 +715,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 
 ##### KanteTabStaff
 
-Web: –. Tab lines with fret numbers, rhythm below (stems, flags, beams, dots; `beats`), chords.
+Web: –. Tab lines with fret numbers, rhythm below (stems, flags, beams, dots, the 3 of triplets; `beats`), chords.
 
 - `notes` (tab notes), `strings`, `stringNames`, `lowStringOnTop`, `bars` {time, repeatStart, repeatEnd, endings, number, section}, `position` (`cursor`), `barsPerSystem`, `systems`, `lineSpacing`, `minBarWidth`.
 - `endings` draw volta brackets ("1.", "1., 2."; `endingRow`, `endingText`).

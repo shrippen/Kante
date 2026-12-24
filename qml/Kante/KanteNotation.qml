@@ -250,7 +250,7 @@ QtObject {
             }
         }
     }
-    /** `notes` or frets by time: a list per onset, the lowest string first. */
+    /** `notes` or frets by time: a list per onset; frets from the lowest drawn line up. */
     function onsetsOf(items) {
         const found = []
         for (let i = 0; items && i < items.length; i++) {
@@ -262,7 +262,7 @@ QtObject {
             found.push([items[i]])
         }
         for (const onset of found) {
-            onset.sort(function (a, b) { return a.string - b.string || a.str - b.str })
+            onset.sort(function (a, b) { return (b.y - a.y) || 0 })
         }
         return found
     }

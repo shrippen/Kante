@@ -5,7 +5,7 @@ import "."
 /**
  * Classic tablature (Kante 1.23, for Kontra): one line per string, fret numbers on the
  * lines, bar lines, repeat signs and simple rhythm below the staff (stems, flags, beams
- * within a beat, dots). It pages line by line: the top line holds the current bar, the
+ * within a beat, dots, the 3 of triplets). It pages line by line: the top line holds the current bar, the
  * `systems - 1` lines below show what comes next, and the lines jump (no scrolling)
  * when the current bar leaves the top line. The current note sits on a selection band;
  * `cursor` adds a thin line at `position`.
@@ -777,7 +777,7 @@ Item {
                         font.pixelSize: Math.round(staff.ls * 0.9)
                     }
                     // Technique sign above right of the fret number (1.31); a ghost note's parentheses
-                    // are its sign, its result frames them (1.37). Built only for a note with a
+                    // (and the x of several dead notes at once) are its sign, its result frames them (1.37). Built only for a note with a
                     // technique, the label only with a label: most notes have neither (1.81).
                     Loader {
                         id: techniqueSlot

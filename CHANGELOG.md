@@ -19,7 +19,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
 - In the notation a dead note has a cross as head and a ghost note its head in parentheses; the sign above shows only with a result.
 - Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
-- `KanteTabStaff`: with technique signs a line is taller, 1.8 line spacings for each sign that sounds at once (`lineUnits` says so): a sign that would cover a number stands above the lines, on chords one over the other.
+- `KanteTabStaff`: with technique signs a line is taller, 1.8 line spacings for each sign that sounds at once (`lineUnits` says so): a sign that would cover a number stands above the lines, on chords one over the other as the strings are drawn.
 - Dead notes struck at once show their x alone, without a sign beside it.
 
 #### Fixed
@@ -38,7 +38,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
 - In den Noten hat eine Dead Note ein Kreuz als Kopf und eine Ghost Note ihren Kopf in Klammern; das Zeichen darüber erscheint nur mit einem Ergebnis.
 - Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.
-- `KanteTabStaff`: Mit Technikzeichen ist eine Zeile höher, 1,8 Linienabstände je gleichzeitig klingendem Zeichen (`lineUnits` nennt es): Ein Zeichen, das eine Zahl verdecken würde, steht über den Linien, bei Doppelgriffen übereinander.
+- `KanteTabStaff`: Mit Technikzeichen ist eine Zeile höher, 1,8 Linienabstände je gleichzeitig klingendem Zeichen (`lineUnits` nennt es): Ein Zeichen, das eine Zahl verdecken würde, steht über den Linien, bei Doppelgriffen übereinander wie die Saiten gezeichnet sind.
 - Gleichzeitig angeschlagene Dead Notes zeigen nur ihr x, ohne Zeichen daneben.
 
 #### Behoben
