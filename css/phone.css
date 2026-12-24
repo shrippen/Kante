@@ -90,6 +90,9 @@
   .table.cards-sm td[data-label]{position:relative;padding-left:min(42%,9rem);min-height:1.2rem}
   .table.cards-sm td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:.15em;width:calc(min(42%,9rem) - .6rem);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+  .table.diff.cards-sm td.now[data-label]:not([data-card="key"])::before{left:.6rem;width:calc(min(42%,9rem) - 1.2rem)}
+  /* As the key of its card the label stands above the value: both keep clear of the bar */
+  .table.diff.cards-sm td.now[data-card="key"]{padding-left:.6rem}
   .table.cards-sm td.num{font-family:var(--font-mono);text-align:start;white-space:normal}
   .table.cards-sm :is(td[data-card="title"],tr:not(:has(>[data-card="title"]))>td:first-child){grid-row:1;grid-column:1;padding-left:0;color:var(--fg0);font-weight:600}
   .table.cards-sm td[data-card="key"]{grid-row:1;grid-column:2;padding-left:0;text-align:end;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--fg0);white-space:nowrap}

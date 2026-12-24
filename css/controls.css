@@ -116,12 +116,15 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .input:focus-visible,.select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .select{background-image:linear-gradient(45deg,transparent 50%,var(--fg2) 50%),linear-gradient(135deg,var(--fg2) 50%,transparent 50%);background-position:calc(100% - 1.05rem) 55%,calc(100% - .75rem) 55%;background-size:.3rem .3rem;background-repeat:no-repeat;padding-right:2rem}
 .seg{display:inline-flex;border:1px solid var(--bg2);flex-wrap:wrap}
-.seg button{background:none;border:0;min-height:calc(var(--h-m) - 2px);padding:0 .9rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--fg3);cursor:pointer}
-.seg button:hover{color:var(--fg0)}.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+/* Links do the same where each choice is a page of its own: <a aria-current="true"> is the one shown. */
+/* Laid out as a button lays itself out: the words in the middle, a too long one ends in … as in .seg-fill */
+.seg a{display:block;align-content:center;text-align:center;line-height:normal;text-decoration:none}
+.seg :is(button,a){background:none;border:0;min-height:calc(var(--h-m) - 2px);padding:0 .9rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--fg3);cursor:pointer}
+.seg :is(button,a):hover{color:var(--fg0)}.seg :is(button[aria-pressed="true"],a[aria-current="true"]){background:var(--primary);color:var(--on-primary)}
 /* A segment that cannot be chosen (1.28): muted and struck through, not colour alone; title= can say why */
 .seg button:is(:disabled,[aria-disabled="true"]),.seg button:is(:disabled,[aria-disabled="true"]):hover{color:var(--fg3);opacity:.6;text-decoration:line-through;cursor:not-allowed}
 /* .seg-fill: segments share the full width in one row (narrow side panels); a label that does not fit ends in … */
-.seg.seg-fill{display:flex;flex-wrap:nowrap}.seg-fill button{flex:1 1 auto;min-width:0;padding:0 .5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg.seg-fill{display:flex;flex-wrap:nowrap}.seg-fill :is(button,a){flex:1 1 auto;min-width:0;padding:0 .5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .range{--zones:var(--bg2);display:flex;flex-direction:column;gap:.4rem}
 .range-row{display:flex;align-items:center;gap:.9rem}
 .range input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:22px;background:transparent;cursor:pointer}

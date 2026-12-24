@@ -11,7 +11,7 @@
 :root[data-kante="light"] .btn-outline{--bw:1px;border-width:1px;border-color:var(--bg2);padding-block:calc(.5rem - 1px)}
 :root[data-kante="light"] .input,:root[data-kante="light"] .select{font-family:var(--font-sans);font-size:.9rem;border-radius:4px}
 :root[data-kante="light"] .seg{border-radius:4px;overflow:hidden}
-:root[data-kante="light"] .seg button{font-family:var(--font-sans);font-size:.85rem;letter-spacing:0}
+:root[data-kante="light"] .seg :is(button,a){font-family:var(--font-sans);font-size:.85rem;letter-spacing:0}
 :root[data-kante="light"] .switch{font-family:var(--font-sans);font-size:.9rem;letter-spacing:0}
 :root[data-kante="light"] .switch-track{border-radius:.6rem}
 :root[data-kante="light"] .switch-track::after{border-radius:50%;background:var(--bg1)}

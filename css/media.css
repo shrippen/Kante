@@ -10,6 +10,15 @@
    .versus > figure, b, figure;  .path-blocks > span[--c], i;  .dirtree li > span.dir, ul */
 .cover-art{display:block;width:100%;aspect-ratio:1;background:var(--c,var(--bg-hard))}
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
+/* No picture: the title stands on the area, up to four lines. .is-row: beside the name in a list or table row.
+   <span class="cover-art"><span class="cover-title" aria-hidden="true">The Fog</span></span> */
+.cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2)}
+.cover-art>.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10cqi 9cqi 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(.6rem,12cqi,1.3rem);line-height:1.2;color:var(--fg0);overflow-wrap:anywhere}
+/* Both sides set: a long title or a high row would pull it out of square */
+.cover-art.is-row{width:2.6rem;height:2.6rem;flex:none}
+.cover-art.is-row>.cover-title{-webkit-line-clamp:3}
+/* The check box of a selectable wall lies top left: the title starts below it */
+.cover-cell:has(>.check) .cover-title{margin-top:max(10cqi,2.4rem)}
 
 /* Shelf: one board per group, one spine per entry */
 .shelf{padding:1.2rem 1.2rem .9rem;background:var(--bg-panel);clip-path:var(--cut-shape);--cut:22px}
@@ -39,6 +48,7 @@
 .cover b,.cover small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cover b{margin-top:.55rem;font-weight:500;font-size:.92rem;color:var(--fg0)}
 .cover small{font-size:.8rem;color:var(--fg3)}
+.cover-wall.has-two-lines .cover b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
 .cover em{position:absolute;right:0;top:0;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
 .cover.is-missing .cover-art{opacity:.28;filter:grayscale(1)}
 .cover.is-missing em{color:var(--warn)}

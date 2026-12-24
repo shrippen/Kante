@@ -15,6 +15,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
 - `a.link-tile`: `.figure` shows a number in the place of the icon, `.text` a sentence; a long name wraps beside the number. `.strip-covers.is-wide` has eight covers in a row above 640px. Web only.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
+- `.cover-title` in `.cover-art`: without a picture the title stands on the area. `.cover-art.is-row` is small, for a table row. `.cover-wall.has-two-lines` gives titles a second line. Web only.
+- `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
 
 #### Improved
 - "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
@@ -27,6 +29,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 
 #### Fixed
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
+- Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
 - Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read; plain text on `.stage` and `.tile-img` did too. Kante Gold: these surfaces take Kante's dark colours, so on the album hero a link turns from patina to cyan and an outlined button's hover edge from gold to yellow.
 - Web, dark: the other tabs of `.tabs` (4.17:1) and `.pill[data-state="failed"]` (4.27:1) have text at 4.5:1 or more. Kante Gold keeps its quieter tabs.
 - Web, Kante Light: error text (`--danger-text`) has a red of its own, darker in light and lighter in dark, and reaches 4.5:1 on cards and table rows, also under the mouse (before 3.28:1 in dark, 4.31:1 in light). Red fills stay.
@@ -42,6 +45,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
 - `a.link-tile`: `.figure` zeigt eine Zahl an der Stelle des Symbols, `.text` einen Satz; ein langer Name bricht neben der Zahl um. `.strip-covers.is-wide` hat über 640px acht Cover in einer Reihe. Nur Web.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
+- `.cover-title` in `.cover-art`: Ohne Bild steht der Titel auf der Fläche. `.cover-art.is-row` ist klein, für eine Tabellenzeile. `.cover-wall.has-two-lines` gibt Titeln eine zweite Zeile. Nur Web.
+- `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 
 #### Verbessert
 - „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
@@ -54,6 +59,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 
 #### Behoben
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
+- Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
 - Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar, auf `.stage` und `.tile-img` auch gewöhnlicher Text. Kante Gold: Diese Flächen nehmen Kantes dunkle Farben, im Album-Kopf wird ein Link so von Patina zu Cyan und der Rand eines umrandeten Knopfs beim Überfahren von Gold zu Gelb.
 - Web, dunkler Modus: Die übrigen Reiter von `.tabs` (4,17:1) und `.pill[data-state="failed"]` (4,27:1) haben Schrift mit mindestens 4,5:1. Kante Gold behält seine leiseren Reiter.
 - Web, Kante Light: Fehlertext (`--danger-text`) hat ein eigenes Rot, hell dunkler und dunkel heller, und erreicht 4,5:1 auf Karten und Tabellenzeilen, auch unter der Maus (vorher dunkel 3,28:1, hell 4,31:1). Rote Flächen bleiben.
