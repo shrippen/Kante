@@ -2276,6 +2276,9 @@ box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointe
 .cover em{position:absolute;right:0;top:0;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
 .cover.is-missing .cover-art{opacity:.28;filter:grayscale(1)}
 .cover.is-missing em{color:var(--warn)}
+.cover.is-missing .cover-art:has(>.cover-title){opacity:1;background:none;outline:1px dashed var(--fg3);outline-offset:-1px}
+.cover.is-missing .cover-title{color:var(--fg3)}
+.cover:has(>em) .cover-title{margin-top:1.8rem;-webkit-line-clamp:3}
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}

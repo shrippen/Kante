@@ -30,6 +30,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 #### Fixed
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
+- Web: `.cover.is-missing` without a picture keeps its title readable (1.7:1 before): the area is dashed instead of faded. The label in the corner no longer covers a title.
 - Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read; plain text on `.stage` and `.tile-img` did too. Kante Gold: these surfaces take Kante's dark colours, so on the album hero a link turns from patina to cyan and an outlined button's hover edge from gold to yellow.
 - Web, dark: the other tabs of `.tabs` (4.17:1) and `.pill[data-state="failed"]` (4.27:1) have text at 4.5:1 or more. Kante Gold keeps its quieter tabs.
 - Web, Kante Light: error text (`--danger-text`) has a red of its own, darker in light and lighter in dark, and reaches 4.5:1 on cards and table rows, also under the mouse (before 3.28:1 in dark, 4.31:1 in light). Red fills stay.
@@ -60,6 +61,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 #### Behoben
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
+- Web: `.cover.is-missing` ohne Bild lässt seinen Titel lesbar (vorher 1,7:1): Die Fläche ist gestrichelt statt blass. Das Etikett in der Ecke verdeckt keinen Titel mehr.
 - Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar, auf `.stage` und `.tile-img` auch gewöhnlicher Text. Kante Gold: Diese Flächen nehmen Kantes dunkle Farben, im Album-Kopf wird ein Link so von Patina zu Cyan und der Rand eines umrandeten Knopfs beim Überfahren von Gold zu Gelb.
 - Web, dunkler Modus: Die übrigen Reiter von `.tabs` (4,17:1) und `.pill[data-state="failed"]` (4,27:1) haben Schrift mit mindestens 4,5:1. Kante Gold behält seine leiseren Reiter.
 - Web, Kante Light: Fehlertext (`--danger-text`) hat ein eigenes Rot, hell dunkler und dunkel heller, und erreicht 4,5:1 auf Karten und Tabellenzeilen, auch unter der Maus (vorher dunkel 3,28:1, hell 4,31:1). Rote Flächen bleiben.
