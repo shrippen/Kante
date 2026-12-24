@@ -143,9 +143,108 @@ TestCase {
         const s = make(tabComponent, { width: 420, notes: [{ time: 0, duration: 0.5, beats: 1, string: 1, fret: 7, technique: "slide", techniqueResult: "unheard" },
                                                { time: 0.5, duration: 0.5, beats: 1, string: 1, fret: 5, technique: "pull" }],
                                        bars: [0, 2] })
-        const slide = marksOf(s, "slide")[0], pull = marksOf(s, "pull")[0]
-        const a = slide.mapToItem(s, 0, 0), b = pull.mapToItem(s, 0, 0)
-        verify(b.x >= a.x + slide.width || b.y + pull.height <= a.y + 0.5, a + " " + slide.width + " / " + b)
+        const slide = inkOf(marksOf(s, "slide")[0], s), pull = inkOf(marksOf(s, "pull")[0], s)
+        for (const p of pull) {
+            verify(!slide.some(function (o) { return cuts(p, o) }), JSON.stringify(p) + " " + JSON.stringify(slide))
+        }
+    }
+
+    function rectIn(item, ref) {
+        const p = item.mapToItem(ref, 0, 0)
+        return { x: p.x, y: p.y, w: item.width, h: item.height }
+    }
+    function cuts(a, b) {
+        return a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5
+    }
+    // What a mark paints: its sign and, with a result, its frame or box.
+    function inkOf(mark, ref) {
+        const parts = Parts.all(mark, function (c) {
+            return (c.text === mark.sign && c.visible) || (c.objectName === "resultFrame" && c.visible)
+        })
+        return parts.map(function (c) { return rectIn(c, ref) })
+    }
+
+    function test_techniqueClearOfChords_data() {
+        return [{ tag: "4", sp: 4 }, { tag: "6", sp: 6 }, { tag: "10", sp: 10 }, { tag: "15", sp: 15 }, { tag: "22", sp: 22 }]
+    }
+    function test_techniqueClearOfChords(data) {
+        const s = make(bassComponent, { staffSpace: data.sp, bars: [0, 4], barsPerSystem: 1,
+            chords: [{ time: 0, text: "Am7" }, { time: 1, text: "G" }, { time: 2, text: "C" }],
+            notes: [{ time: 0, beats: 2, midi: 33, technique: "slide", state: "missed" },
+                    { time: 1, beats: 2, midi: 33, technique: "dead", techniqueResult: "unheard", state: "missed" },
+                    { time: 2, beats: 2, midi: 35, technique: "slide", state: "wrong" }] })
+        const chords = ["Am7", "G", "C"].map(function (t) { return rectIn(textsOf(s, t)[0], s) })
+        const marks = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn })
+        compare(marks.length, 3)
+        for (const mark of marks) {
+            for (const ink of inkOf(mark, s)) {
+                for (const chord of chords) {
+                    verify(!cuts(ink, chord), mark.sign + " at " + JSON.stringify(ink) + " cuts " + JSON.stringify(chord))
+                }
+            }
+        }
+    }
+
+    function eighths(frets, technique, string) {
+        const notes = []
+        for (let i = 0; i < 16; i++) {
+            const n = { time: i * 0.25, duration: 0.25, beats: 0.5, string: string, fret: frets[i % frets.length], state: "missed" }
+            if (i % 2 === 0) {
+                n.technique = technique
+                n.techniqueResult = "unheard"
+            }
+            notes.push(n)
+        }
+        return notes
+    }
+    function test_tabSignsClearOfFrets_data() {
+        const rows = []
+        for (const width of [700, 900]) {
+            for (const t of ["slide", "slap", "hammer", "pull"]) {
+                rows.push({ tag: t + " " + width, width: width, technique: t, frets: [5, 7] })
+                rows.push({ tag: t + " " + width + " top string", width: width, technique: t, frets: [5, 7], string: 3 })
+                rows.push({ tag: t + " " + width + " two digits", width: width, technique: t, frets: [12, 14] })
+            }
+        }
+        return rows
+    }
+    function test_tabSignsClearOfFrets(data) {
+        const s = make(tabComponent, { width: data.width, lineSpacing: 20, bars: [0, 2],
+                                       notes: eighths(data.frets, data.technique, data.string || 1) })
+        const frets = Parts.all(s, function (c) { return c.modelData !== undefined && c.current !== undefined && c.radius !== undefined })
+        compare(frets.length, 16)
+        const marks = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn })
+        compare(marks.length, 8)
+        const states = Parts.all(s, function (c) { return c.noteState !== undefined && c.visible })
+        compare(states.length, 16)
+        const inks = marks.map(function (m) { return inkOf(m, s) })
+        for (let i = 0; i < inks.length; i++) {
+            compare(inks[i].length, 2, "sign and box")
+            for (const ink of inks[i]) {
+                for (const fret of frets) {
+                    verify(!cuts(ink, rectIn(fret, s)), "mark " + i + " " + JSON.stringify(ink) + " cuts " + JSON.stringify(rectIn(fret, s)))
+                }
+                for (const state of states) {
+                    // Half a pixel more: a state sign's strokes keep inside its square.
+                    const r = rectIn(state, s)
+                    verify(!cuts(ink, { x: r.x + 0.5, y: r.y + 0.5, w: r.w - 1, h: r.h - 1 }), "mark " + i + " on a state sign")
+                }
+                for (let k = i + 1; k < inks.length; k++) {
+                    verify(!inks[k].some(function (o) { return cuts(ink, o) }), "marks " + i + " and " + k)
+                }
+            }
+        }
+    }
+
+    // A lane at its implicit height, with a rehearsal mark: no binding loop, default labels.
+    function test_laneImplicitHeight() {
+        failOnWarning(/Binding loop/)
+        for (const strings of [4, 6]) {
+            const l = make(laneComponent, { strings: strings, bars: [{ time: 0, section: "Refrain" }, { time: 2 }] })
+            compare(l.labelScale, 1, strings + " strings")
+            l.bars = [0, 2]
+            compare(l.labelScale, 1)
+        }
     }
 
     function test_slurOnStaff() {

@@ -215,4 +215,54 @@ QtObject {
         }
         return d
     }
+
+    /**
+     * Sets on each fret of a tab line what stands to its right: `step`, the way to the next
+     * onset, and `edge`, the left side of its widest number; both end at `end` on the last.
+     */
+    function setRoom(frets, end, ls) {
+        // The box of a fret number: mono digits at 0.9 ls (0.54 ls each) and 0.3 ls around.
+        const half = function (f) { return (f.text.length * 0.54 + 0.3) * ls / 2 }
+
+        let edge = end, nextX = end, widest = 0
+        for (let i = frets.length - 1; i >= 0; i--) {
+            const f = frets[i]
+            f.edge = edge
+            f.step = nextX - f.x
+            widest = Math.max(widest, half(f))
+            if (i === 0 || f.time - frets[i - 1].time > 1e-3) {
+                nextX = f.x
+                edge = f.x - widest
+                widest = 0
+            }
+        }
+    }
+    /**
+     * Where the technique sign of fret `f` stands so that it covers no number: {x from the
+     * left of its number's box (`own` wide), row: 0 beside the number, else that many sign
+     * heights above the box, above: the box of "unheard" (`box` wide) over the sign}.
+     * "h" and "p" stand between the two notes, the others right of their number.
+     */
+    function markPlace(f, own, sign, box, ls) {
+        if (!isLinked(f.technique)) {
+            const room = f.edge - f.x - own / 2
+            if (sign <= room) {
+                return { x: own, row: 0, above: sign + box > room }
+            }
+            return { x: (own + f.step - sign) / 2, row: 1, above: true }
+        }
+
+        const back = f.x - f.fromX
+        // Clear of the state sign over this note.
+        const before = { x: -sign - ls * 0.1, row: 0, above: true }
+        if (isNaN(back)) {
+            return before
+        }
+        // A sign right of the number before takes up to 2.1 ls of the way; over it is its box.
+        const mid = (own - back - sign) / 2
+        if (back - own < sign + (f.crowded ? 2.1 * ls : 0)) {
+            return { x: mid, row: f.crowded ? 2.8 : 1, above: !f.crowded }
+        }
+        return f.crowded ? before : { x: mid, row: 0, above: mid + sign + box > 0 }
+    }
 }

@@ -26,7 +26,8 @@ import "."
  *                a dead note's (1.32, "dead") as x;
  *                setTechniqueResult(index, result) changes a result without a new layout
  *                "h" and "p" (1.88) stand between the note before on the same string and
- *                their note; finger: the written fingering ("1".."4", "T"), below right of
+ *                their note; a sign that would cover a fret number stands higher, above
+ *                the number's row, and the box of "unheard" above it; finger: the written fingering ("1".."4", "T"), below right of
  *                the fret number
  *   bars         bar start times in seconds, numbers or {time, number, repeatStart, repeatEnd,
  *                endings}; number (Kante 1.28): the bar's label, e.g. the written bar number,
@@ -492,6 +493,7 @@ Item {
             }
             onsets.push(notation.onsetOf(n, i, t, x, b, c.bl[b]))
         }
+        notation.setRoom(L.frets, headerWidth + (c.last - c.first + 1) * barWidth, ls)
         return onsets
     }
     /** One state sign per onset. */
@@ -778,26 +780,18 @@ Item {
                     Loader {
                         id: techniqueSlot
                         readonly property bool ghost: fretBox.modelData.technique === "ghost"
-                        // "h" and "p" stand between the two notes they link: halfway back, or
-                        // right before the note when the other one is on the line before.
-                        readonly property bool linked: notation.isLinked(fretBox.modelData.technique)
-                        readonly property real back: isNaN(fretBox.modelData.fromX) ? -1
-                            : fretBox.modelData.x - fretBox.modelData.fromX
-                        readonly property real signWidth: item ? item.signWidth : 0
-                        readonly property real markWidth: item ? item.width : 0
-                        // Too close to fit between the numbers (and the sign there): above them.
-                        readonly property bool above: linked && back >= 0
-                            && back - fretBox.width < markWidth + (fretBox.modelData.crowded ? 2.1 * staff.ls : 0)
+                        // Where it covers no fret number (see KanteNotation.markPlace).
+                        readonly property var place: notation.markPlace(fretBox.modelData, fretBox.width,
+                            item ? item.signWidth : 0, item && item.aside ? item.boxSize : 0, staff.ls)
                         active: (fretBox.modelData.technique || "") !== ""
                         height: ghost ? fretBox.height : Math.round(staff.ls * 0.95)
                         width: ghost ? fretBox.width : (item ? item.implicitWidth : 0)
-                        x: ghost ? 0 : !linked ? fretBox.width
-                           : back < 0 || fretBox.modelData.crowded ? -markWidth
-                           : Math.min(-markWidth, (fretBox.width - back - signWidth) / 2)
-                        y: ghost ? 0 : fretBox.height / 2 - height * (above ? 2 : 1)
+                        x: ghost ? 0 : place.x
+                        y: ghost ? 0 : place.row > 0 ? -height * place.row : fretBox.height / 2 - height
                         sourceComponent: KanteTechniqueMark {
                             technique: fretBox.modelData.technique || ""
                             signVisible: !techniqueSlot.ghost
+                            boxPlace: techniqueSlot.place.above ? KanteTechniqueMark.Box.Above : KanteTechniqueMark.Box.Beside
                             result: noteState.shownTechniqueResult(fretBox.modelData.index, staff.stateRevision)
                             color: staff.marks === KanteTabStaff.Marks.Quiet ? KanteStyle.mutedTextColor : resultColor
                         }

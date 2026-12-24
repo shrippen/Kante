@@ -97,10 +97,11 @@ Item {
     KanteNotation { id: notation }
     /** Where a hammer-on or pull-off comes from (see KanteNotation). */
     readonly property var before: notation.previousOnString(notes)
-    // Names and bar numbers grow with lanes higher than the default, at most twice; from the
-    // item's height, as the lane height follows their size.
+    // Names and bar numbers grow with lanes higher than the default, at most twice. The rows
+    // above count as fixed, sections or not (34 covers the bar numbers at 1): the implicit
+    // height gives exactly 1, and no change of `bars` loops back into it.
     readonly property real labelScale: Math.max(1, Math.min(2,
-        (height - KanteStyle.unit(30)) / Math.max(1, strings) / KanteStyle.unit(38)))
+        (height - markProbe.implicitHeight - KanteStyle.unit(34)) / Math.max(1, strings) / KanteStyle.unit(38)))
 
     // The states of the notes, apart from `notes` (see KanteNoteState); an item shows what the
     // object reports, so one change moves one note.

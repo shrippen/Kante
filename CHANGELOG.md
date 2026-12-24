@@ -21,7 +21,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
 
 #### Fixed
-- `KanteTechniqueMark` "not heard": the dashed box stands beside the sign instead of striking through "h", "p" or "sl".
+- `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
 
 ### Deutsch
 
@@ -37,7 +37,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.
 
 #### Behoben
-- `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen, statt „h“, „p“ oder „sl“ durchzustreichen.
+- `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.
 
 ## [1.87.0] — 2026-12-23
 

@@ -11,7 +11,7 @@ import "."
  *   ""         the sign alone (what the score asks for), muted
  *   "played"   a solid frame around the sign
  *   "other"    a solid frame, the sign struck through by a diagonal (another technique)
- *   "unheard"  a dashed frame, struck through, beside the sign, which stays readable
+ *   "unheard"  a dashed frame, struck through, beside the sign (`boxPlace`: or above it), which stays readable
  *              (nothing heard for the note; without a sign, `signVisible` false, around it)
  *
  *   technique  key: "slide", "hammer", "pull", "slap", "pop", "ghost", "dead"; anything else
@@ -33,6 +33,12 @@ import "."
  */
 Item {
     id: mark
+
+    /** Where the box of "unheard" stands. */
+    enum Box {
+        Beside,
+        Above
+    }
 
     property string technique: ""
     property string result: ""
@@ -70,8 +76,11 @@ Item {
     readonly property real boxSize: Math.round(height * 0.8)
     /** The part the sign takes, left of the box of "unheard". */
     readonly property real signWidth: Math.max(height, label.implicitWidth + height * 0.5)
+    /** Above where there is no room beside (1.88): over the sign, outside the item's height. */
+    property int boxPlace: KanteTechniqueMark.Box.Beside
+    readonly property bool boxAbove: aside && boxPlace === KanteTechniqueMark.Box.Above
     // As wide as the sign needs at the height it is given.
-    implicitWidth: signWidth + (aside ? boxSize : 0)
+    implicitWidth: signWidth + (aside && !boxAbove ? boxSize : 0)
 
     Accessible.role: Accessible.Graphic
     Accessible.name: KanteStyle.techniqueName(technique)
@@ -97,8 +106,8 @@ Item {
         id: box
         objectName: "resultFrame"
         visible: mark.drawn && mark.framed
-        x: mark.aside ? mark.signWidth : 0
-        y: mark.aside ? (mark.height - height) / 2 : 0
+        x: !mark.aside ? 0 : mark.boxAbove ? (mark.signWidth - width) / 2 : mark.signWidth
+        y: !mark.aside ? 0 : mark.boxAbove ? -height : (mark.height - height) / 2
         width: mark.aside ? mark.boxSize : mark.width
         height: mark.aside ? mark.boxSize : mark.height
 

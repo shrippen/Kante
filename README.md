@@ -685,7 +685,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | Component | Web | What it does |
 |---|---|---|
 | `KanteNoteMark` | – | Sign of a note state: `hit` check, `wrong` cross, `missed` dashed square, `early` / `late` arrows, `offpitch` wave with cents (`cents`, `showCents`, `centsWidth`); `badge`, `noteState`; also a legend key. A live mark pulses or shakes on change (`play()`, `moving`) |
-| `KanteTechniqueMark` | – | `technique` slide (sl), hammer (h), pull (p), slap (S), pop (P), ghost (( )), dead (x); `result` "", played, other, unheard by frame and stroke; `color`, `resultColor`, `drawn`, `signVisible: false` (frame only); the box of "unheard" stands beside the sign (`signWidth`) |
+| `KanteTechniqueMark` | – | `technique` slide (sl), hammer (h), pull (p), slap (S), pop (P), ghost (( )), dead (x); `result` "", played, other, unheard by frame and stroke; `color`, `resultColor`, `drawn`, `signVisible: false` (frame only); the box of "unheard" stands beside the sign (`signWidth`) or above it (`boxPlace`) |
 | `KanteRehearsalMark` | – | Framed part name: `text`, `pixelSize`, `maximumWidth` (`truncated`, `fits`), `groundColor`; read as "Part Refrain · B" |
 | `KanteTunerGauge` | – | Needle ±50 cents: `noteName`, `octave`, `cents`, `active`, `inTuneCents` (3), `hint`, `inTuneText`; the name grows up to `maxNameGrow`; in tune by band, check and brackets; `centsEnd` (read only) is the right end of the cents text, for a "?" beside it |
 | `KanteFretboard` | – | `strings`, `frets`, `firstFret`, `stringNames`, `stringColors`, `lowStringOnTop`, `leftHanded`, `evenFrets`, `inlays`; `markers` [{string, fret, role, label}]: current filled square, next hollow, root diamond, scale dot |
