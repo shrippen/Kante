@@ -47,12 +47,20 @@ NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
 # Surfaces that are dark in every theme, and what each has to set: colours from the dark tokens,
 # then the roles that read them
 SURFACES = (".stage", ".tile-img", ".strip button", ".hero-album")
+SURFACE_COLOURS = ("bg-void", "bg-hard", "bg-panel", "bg0", "bg1", "bg2", "fg0", "fg1", "fg2", "fg3", "aqua", "yellow", "red",
+                   "red-text", "blue", "purple", "orange", "cyan", "cyan-tint", "scrim", "grid")
+REVISIONS = themed(json.loads((KANTE / "tokens/palette.json").read_text()), "revision", "dark")
 SURFACE_SETS = {
-    **{f"--{c}": f"var(--dark-{c})" for c in ("bg-void", "bg-hard", "bg-panel", "fg0", "fg1", "cyan", "orange", "red", "red-text")},
+    **{f"--{c}": f"var(--dark-{c})" for c in SURFACE_COLOURS},
+    **{f"--rev-{c}": f"var(--rev-dark-{c})" for c in REVISIONS},
     **{f"--{r}": f"var(--{c})" for r, c in (("link", "cyan"), ("focus", "cyan"), ("info", "cyan"), ("warn", "orange"),
        ("danger", "red"), ("danger-text", "red-text"), ("on-state", "bg-void"), ("field", "bg-hard"))},
     "color": "var(--fg1)",
 }
+# What Kante Gold alone has, read only by its own rules
+GOLD_ONLY = {"gold-line", "gild", "bar"}
+# What Kante Gold alone has, read only by its own rules
+GOLD_ONLY = {"gold-line", "gild", "bar"}
 RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 DECLARATION = re.compile(r"(?:^|;)\s*([\w-]+)\s*:\s*([^;]+)")
 # These the page sets on the element, always: place on a bar, columns and rows of a grid
@@ -177,27 +185,34 @@ def css_rules():
 
 
 def surface_of(selector):
-    """The dark surface a selector styles, e.g. ".x .stage" -> ".stage", else None."""
-    return next((s for s in SURFACES if selector.endswith(s)), None)
+    """(surface, qualifiers) a selector styles, e.g. ".x .stage.big:hover" -> (".stage", ".big:hover").
+    (None, "") for anything else, also a child or pseudo-element of a surface."""
+    for surface in SURFACES:
+        found = re.search(re.escape(surface) + r"((?:\.[\w-]+|\[[^\]]*\]|:[\w-]+(?:\([^)]*\))?)*)$", selector)
+        if found:
+            return surface, found.group(1)
+    return None, ""
 
 
 def surface_rules(rules):
-    """(sheet, surface, selector, own) per selector; surface is None for any other rule."""
+    """(sheet, surface, qualifiers, selector, own) per selector; surface is None for any other rule."""
     for sheet, selectors, own in rules:
         for selector in selectors:
-            yield sheet, surface_of(selector), selector, own
+            yield sheet, *surface_of(selector), selector, own
 
 
 def check_surfaces():
     """A role left to :root is the light one inside a dark surface, e.g. a link in Leinen."""
     missing = {surface: set(SURFACE_SETS) for surface in SURFACES}
-    for sheet, surface, selector, own in surface_rules(css_rules()):
+    for sheet, surface, state, selector, own in surface_rules(css_rules()):
         if not surface:
             if any("var(--dark-" in v for k, v in own.items() if k.startswith(("--", "background"))):
                 yield f"{sheet}: {selector}: draws on --dark-…, add it to SURFACES"
             continue
 
-        missing[surface] -= own.keys()
+        # Only the plain surface counts as setting it: a state or a class adds nothing to the others
+        if not state:
+            missing[surface] -= own.keys()
         for name in sorted(SURFACE_SETS.keys() & own.keys()):
             if own[name] != SURFACE_SETS[name]:
                 yield f"{sheet}: {selector}: {name} has to be {SURFACE_SETS[name]}, not {own[name]}"
@@ -210,12 +225,28 @@ def check_surfaces():
 def check_main_button():
     """The main button's fill and text belong together: its fill may not read what a surface changes."""
     rules = list(css_rules())
-    changed = {k for _, surface, _, own in surface_rules(rules) if surface for k in own if k.startswith("--")}
+    changed = {k for _, surface, _, _, own in surface_rules(rules) if surface for k in own if k.startswith("--")}
     for sheet, selectors, own in rules:
         if not any(".btn-accent" in s for s in selectors):
             continue
         for name in sorted(changed & set(NEEDED_VAR.findall(" ".join(own.values())))):
             yield f"{sheet}: {selectors[0]}: reads {name}, which dark surfaces change while --on-primary stays"
+
+
+def check_current_page():
+    """The pager's current page is filled: its text stays --on-primary under the mouse."""
+    selector = '.pager [aria-current="page"]:hover'
+    if not any(selector in selectors and own.get("color") == "var(--on-primary)" for _, selectors, own in css_rules()):
+        yield f"css/: {selector} does not keep color:var(--on-primary)"
+
+
+def check_variants():
+    """A token only one variant defines draws nothing in the others, and check_names finds it defined."""
+    built = (KANTE / "tokens/variables.css").read_text()
+    everywhere = css_block(built, ":root {")
+    for variant in ('[data-theme="light"]', '[data-kante="light"]', '[data-kante="gold"]'):
+        for name in sorted(css_block(built, f":root{variant} {{").keys() - everywhere.keys() - GOLD_ONLY):
+            yield f"tokens/variables.css: --{name} of {variant} is not defined in :root"
 
 
 def render_variables():
@@ -228,6 +259,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces()) + list(check_main_button()) + list(check_current_page()) + list(check_variants())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)

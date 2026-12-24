@@ -89,6 +89,7 @@
 --on-state: var(--bg-void);
 --scrim:    var(--dark-scrim);
 --primary:  var(--yellow);
+--primary-hover: var(--yellow-hi);
 --on-primary: var(--bg-void);
 --map-marker: var(--focus);
 --map-route:  var(--primary);
@@ -853,7 +854,7 @@ font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transfor
 .pager{display:flex;flex-wrap:wrap;gap:.3rem}
 .pager :is(a,button){display:inline-grid;place-items:center;min-width:var(--h-s);height:var(--h-s);padding-inline:.4rem;background:var(--bg-hard);border:1px solid var(--bg2);color:var(--fg2);cursor:pointer;font-family:var(--font-mono);font-size:.76rem;font-variant-numeric:tabular-nums;text-decoration:none}
 .pager :is(a,button):hover{border-color:var(--fg3);color:var(--fg0)}
-.pager [aria-current="page"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pager [aria-current="page"],.pager [aria-current="page"]:hover{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .menu{margin:0;list-style:none;background:var(--bg-panel);border-top:2px solid var(--cyan);padding:.35rem 0;min-width:15rem;
 --cut:var(--cut-m);clip-path:var(--cut-shape)}
 .menu :is(button,a){display:flex;width:100%;align-items:center;gap:.7rem;min-height:36px;padding-inline:.9rem;background:none;border:0;color:var(--fg1);cursor:pointer;font-size:.9rem;text-align:left;text-decoration:none}
