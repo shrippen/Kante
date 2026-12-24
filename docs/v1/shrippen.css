@@ -2285,7 +2285,7 @@ box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointe
 .cover:has(>.cover-art:not(.is-row)>.cover-title)>em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @container (max-width:4.66rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:2}}
 @container (max-width:3.94rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:1}}
-.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem);padding-inline:clamp(.2rem,50% - 4.35rem,.45rem)}
+.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem);padding-inline:clamp(.1rem,50% - 4.35rem,.45rem)}
 .cover:has(>.is-row) em{position:static;display:inline-block;margin-top:.3rem;overflow-wrap:normal}
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}

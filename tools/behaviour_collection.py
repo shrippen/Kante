@@ -235,17 +235,35 @@ SPACE_TEXT = """spacing => { for (const text of document.querySelectorAll('.cove
   text.style.letterSpacing = spacing }"""
 
 
+# Glyph widths as fractions, and rounded to whole pixels: a letter of the mono face is 6.53px or 7px.
+# Chromium hints "full" where no flag says otherwise, as on a Linux desktop or a CI runner; a wrapper may
+# turn it off, so each is asked for by name
+HINTINGS = ("none", "full")
+
+
+def cover_layout(page, js):
+    """COVER_FAULTS in every theme and width, with both kinds of glyph widths."""
+    bad = []
+    for hinting in HINTINGS:
+        browser = page.context.browser.browser_type.launch(args=[f"--font-render-hinting={hinting}"])
+        own = browser.new_page()
+        open_page(own, js, COVERS)
+        load_fonts(own)
+        for theme in themes(own):
+            for width, spacing in product(WIDTHS, SPACINGS):
+                own.set_viewport_size({"width": width, "height": 800})
+                own.evaluate(SPACE_TEXT, spacing)
+                bad += [f"{theme} {width}px {hinting} {spacing}: {fault}" for fault in own.evaluate(COVER_FAULTS)]
+        browser.close()
+    return bad
+
+
 def cover_titles(page, js):
     """Title, label and check box stand clear of each other and are readable, the small cover stays square."""
+    bad = cover_layout(page, js)
     open_page(page, js, COVERS)
     load_fonts(page)
-    bad = []
     for theme in themes(page):
-        for width, spacing in product(WIDTHS, SPACINGS):
-            page.set_viewport_size({"width": width, "height": 800})
-            page.evaluate(SPACE_TEXT, spacing)
-            bad += [f"{theme} {width}px {spacing}: {fault}" for fault in page.evaluate(COVER_FAULTS)]
-        page.evaluate(SPACE_TEXT, SPACINGS[0])
         bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
         for over in (HOVERED + ":not(.is-missing)", HOVERED + ".is-missing", "#rows td"):
             page.locator(over).first.hover()
