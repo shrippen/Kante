@@ -104,10 +104,25 @@ VALUES = '<td class="was" data-label="{was}">alt</td><td class="now" data-label=
 DIFF = (FONTS + '<table class="table diff cards-sm"><thead><tr><th>Feld</th><th>Bisher</th><th>Jetzt</th></tr></thead><tbody>'
         + "".join(f"<tr><td>Name</td>{VALUES.format(was=was, now=now)}</tr>"
                   for was, now in (("Bisher", "Jetzt"), ("Bisheriger Wert", "Vorgeschlagener neuer Wert")))
+        # The new value as the key of its card: the label stands above it
+        + "".join(f'<tr><td data-card="title">Name</td><td class="now" data-card="key" data-label="{now}">7 €</td></tr>'
+                  for now in ("Neu", "Vorgeschlagener neuer Wert"))
         + "</tbody></table>")
 BAR_PX, GAP_PX = 3, 8  # the bar of the new value; the least space between a label and its value
 LABEL_FAULTS = """([bar, gap]) => [...document.querySelectorAll('td[data-label]')].flatMap(cell => {
   const label = getComputedStyle(cell, '::before'), left = parseFloat(label.left);
+  if (cell.matches('[data-card="key"]')) {
+    const whole = document.body.appendChild(document.createElement('span'));
+    // One by one: the computed "font" shorthand is empty
+    whole.style.cssText = 'position:absolute;white-space:nowrap';
+    for (const p of ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'textTransform']) whole.style[p] = label[p];
+    whole.textContent = cell.dataset.label;
+    const need = whole.getBoundingClientRect().width;
+    whole.remove();
+    const faults = [];
+    if (parseFloat(label.width) < need - .5) faults.push(`the key's label "${cell.dataset.label}" is cut`);
+    if (parseFloat(getComputedStyle(cell).paddingLeft) < bar) faults.push('the bar covers the key of the new value');
+    return faults }
   const end = left + parseFloat(label.width), value = parseFloat(getComputedStyle(cell).paddingLeft);
   const bad = [];
   if (cell.matches('.now') && left < bar) bad.push('the bar covers the label of the new value');
