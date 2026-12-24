@@ -84,6 +84,7 @@
   --dark-bg0:       #282828;
   --dark-bg1:       #3c3836;
   --dark-bg2:       #504945;
+  --dark-bg-panel:  #2a2826;
   --dark-fg0:       #fbf1c7;
   --dark-fg1:       #ebdbb2;
   --dark-fg2:       #d5c4a1;
@@ -93,6 +94,7 @@
   --dark-yellow:    #fabd2f;
   --dark-orange:    #fe8019;
   --dark-red:       #fb4934;
+  --dark-red-text:  #ff7d6b;
   --dark-purple:    #d3869b;
   --dark-cyan:      #5ccfc4;
   --dark-cyan-tint: #1e2b2a;

@@ -12,6 +12,8 @@
   - A fill that marks "active / chosen / working" uses --primary, never --yellow: in Leinen and
     Kante Light --yellow is a text colour (ochre, orange). Only the brand marks in YELLOW_FILL_OK
     may fill with --yellow.
+  - A surface that stays dark in every theme (a rule in css/ drawing on --dark-…) sets the roles
+    of SURFACE_ROLES again, each with its colour from --dark-…: :root resolves them in the page's theme.
   - tokens/variables.css is what tools/build-variables.py writes from the palette now (the colours
     cannot be stale), and lines and levels in tokens/palette.json equal their custom property.
 
@@ -41,6 +43,11 @@ DARK_REV = re.compile(r"--rev-([\w-]+):var\(--rev-dark-\1\)")  # the stage takes
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
 # var(--x) without a second value: --x has to stand somewhere. With one, the page may set it.
 NEEDED_VAR = re.compile(r"var\(\s*(--[\w-]+)\s*\)")
+# A rule that draws on --dark-… and the roles it has to set again, with the colour each one reads
+DARK_RULE = re.compile(r"([^{}]+)\{([^{}]*:\s*var\(--dark-[^{}]*)\}")
+SURFACE_ROLES = {"link": "cyan", "focus": "cyan", "info": "cyan", "warn": "orange", "danger": "red",
+                 "danger-text": "red-text", "on-state": "bg-void",
+                 "field": "bg-hard"}
 # These the page sets on the element, always: place on a bar, columns and rows of a grid
 PAGE_VARS = {"--t", "--b", "--at", "--cols", "--from", "--to", "--p", "--rows"}
 SET_VAR = re.compile(r"(--[\w-]+)\s*:|setProperty\(\s*['\"](--[\w-]+)")
@@ -154,6 +161,18 @@ def check_names():
                 yield f"{rel}:{text.count(chr(10), 0, m.start()) + 1}: {m.group(1)} is defined nowhere"
 
 
+def check_surfaces():
+    """A role left to :root is the light one inside a dark surface, e.g. a link in Leinen."""
+    for sheet in sorted(KANTE.glob("css/*.css")):
+        text = css_regions(sheet, sheet.read_text())
+        for m in DARK_RULE.finditer(text):
+            selector = " ".join(m.group(1).split())
+            own = dict(re.findall(r"--([\w-]+)\s*:\s*([^;}]+)", m.group(2)))
+            for role, colour in SURFACE_ROLES.items():
+                if own.get(role, "").strip() != f"var(--{colour})" or own.get(colour, "").strip() != f"var(--dark-{colour})":
+                    yield f"{sheet.relative_to(KANTE)}: {selector}: --{role} has to be var(--{colour}), with --{colour} from --dark-{colour}"
+
+
 def render_variables():
     """variables.css as tools/build-variables.py would write it now, without writing it."""
     spec = importlib.util.spec_from_file_location("build_variables", KANTE / "tools/build-variables.py")
@@ -164,6 +183,6 @@ def render_variables():
 
 # fonts.css declares the font families themselves: it is the one place that names them
 files = sorted(f for f in KANTE.glob("css/*.css") if f.name != "fonts.css") + sorted(KANTE.glob("templates/*.html")) + sorted(KANTE.glob("docs/**/index.html")) + [Path(a).resolve() for a in sys.argv[1:]]
-problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names())
+problems = [p for f in files if f.exists() for p in check(f)] + list(check_shared_palette()) + list(check_families()) + list(check_names()) + list(check_surfaces())
 print("\n".join(problems) or f"token check ok ({len(files)} files)")
 sys.exit(1 if problems else 0)

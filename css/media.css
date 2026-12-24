@@ -47,10 +47,9 @@
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 
-/* Album hero: the cover lights the head. The stage is dark in both themes, so the text roles are
-   set to their dark values here. The wash over the glow keeps text above 4.5:1 even on a white cover. */
-.hero-album{--bg-void:var(--dark-bg-void);--bg-hard:var(--dark-bg-hard);--bg1:var(--dark-bg1);--bg2:var(--dark-bg2);--fg0:var(--dark-fg0);--fg1:var(--dark-fg1);--fg3:var(--dark-fg3);--cyan:var(--dark-cyan);--focus:var(--cyan);--scrim:var(--dark-scrim);
-  position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
+/* Album hero: the cover lights the head. It is dark in both themes; its colours are set with
+   .stage's in controls.css. The wash over the glow keeps text above 4.5:1 even on a white cover. */
+.hero-album{position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
 .hero-album>.hero-glow{position:absolute;inset:-30%;z-index:-2;filter:blur(48px) saturate(1.4)}
 .hero-glow>.cover-art{height:100%;aspect-ratio:auto}
 .hero-album::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-void) 78%,transparent),color-mix(in srgb,var(--bg-void) 88%,transparent))}

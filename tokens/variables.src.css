@@ -63,6 +63,7 @@
   --dark-bg0:       {{dark.bg0}};
   --dark-bg1:       {{dark.bg1}};
   --dark-bg2:       {{dark.bg2}};
+  --dark-bg-panel:  {{dark.bg-panel}};
   --dark-fg0:       {{dark.fg0}};
   --dark-fg1:       {{dark.fg1}};
   --dark-fg2:       {{dark.fg2}};
@@ -72,6 +73,7 @@
   --dark-yellow:    {{dark.yellow}};
   --dark-orange:    {{dark.orange}};
   --dark-red:       {{dark.red}};
+  --dark-red-text:  {{dark.red-text}};
   --dark-purple:    {{dark.purple}};
   --dark-cyan:      {{dark.cyan}};
   --dark-cyan-tint: {{dark.cyan-tint}};

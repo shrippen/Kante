@@ -25,6 +25,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
+- Web, light theme and Kante Light: on `.hero-album`, `.stage`, `.tile-img` and `.strip button`, which stay dark, links and error text took the light theme's colours and were hard to read.
 - `KanteTechniqueMark` "not heard": the dashed box stands beside the sign (above it where the tablature is tight) instead of striking through "h", "p" or "sl".
 - `KanteTabStaff`: triplets have the beams of their written value and a 3; eighth triplets looked like sixteenths.
 
@@ -46,6 +47,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
+- Web, heller Modus und Kante Light: Auf `.hero-album`, `.stage`, `.tile-img` und `.strip button`, die dunkel bleiben, hatten Links und Fehlertexte die Farben des hellen Modus und waren schlecht lesbar.
 - `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen (in engen Tabs darüber), statt „h“, „p“ oder „sl“ durchzustreichen.
 - `KanteTabStaff`: Triolen haben die Balken ihres notierten Werts und eine 3; Achteltriolen sahen wie Sechzehntel aus.
 
