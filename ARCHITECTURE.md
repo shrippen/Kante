@@ -105,6 +105,7 @@ The KDE desktop itself is styled in its own repository, `shrippen/kante-plasma`,
 | A new role (what a colour is for) | `tokens/variables.src.css` and `qml/Kante/KanteStyle.qml`, under the same name; README |
 | A new web component | The sheet in `css/` it belongs to (each says so in its first line; a new sheet also in the list in `tools/build-files.sh`), behaviour in `js/`, README, `tools/specimen.html`, its catalogue page in `proposals/` |
 | A change to how note states work, or to how the staffs lay out lines and take their size | `KanteNoteState.qml` (when a lane's mark moves: `KanteLaneNote.qml`), `KanteStaffFrame.qml` or `KanteStaffLines.qml`, never one view alone; the views `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`, `KanteKeyLane` only hand on |
+| A change to how a written note is spelled, valued or linked to the one before | `KanteNotation.qml` |
 | A change to how a bar is timed or numbered, or to which part is in effect | `KanteBarTimes.qml`; before the first bar the lanes show no part, the staffs the first bar's |
 | A change to how the loop range looks | `KanteLoopBracket.qml` |
 | A change to how cut corners look, or a component with a cut of its own | `KanteOutline.qml`; components take their points from it (`KantePolygon` where it fits) and keep bars inside with `reach` |

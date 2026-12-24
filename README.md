@@ -685,7 +685,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | Component | Web | What it does |
 |---|---|---|
 | `KanteNoteMark` | – | Sign of a note state: `hit` check, `wrong` cross, `missed` dashed square, `early` / `late` arrows, `offpitch` wave with cents (`cents`, `showCents`, `centsWidth`); `badge`, `noteState`; also a legend key. A live mark pulses or shakes on change (`play()`, `moving`) |
-| `KanteTechniqueMark` | – | `technique` slide (sl), hammer (h), pull (p), slap (S), pop (P), ghost (( )), dead (x); `result` "", played, other, unheard by frame and stroke; `color`, `resultColor`, `drawn`, `signVisible: false` (frame only) |
+| `KanteTechniqueMark` | – | `technique` slide (sl), hammer (h), pull (p), slap (S), pop (P), ghost (( )), dead (x); `result` "", played, other, unheard by frame and stroke; `color`, `resultColor`, `drawn`, `signVisible: false` (frame only); the box of "unheard" stands beside the sign (`signWidth`) |
 | `KanteRehearsalMark` | – | Framed part name: `text`, `pixelSize`, `maximumWidth` (`truncated`, `fits`), `groundColor`; read as "Part Refrain · B" |
 | `KanteTunerGauge` | – | Needle ±50 cents: `noteName`, `octave`, `cents`, `active`, `inTuneCents` (3), `hint`, `inTuneText`; the name grows up to `maxNameGrow`; in tune by band, check and brackets; `centsEnd` (read only) is the right end of the cents text, for a "?" beside it |
 | `KanteFretboard` | – | `strings`, `frets`, `firstFret`, `stringNames`, `stringColors`, `lowStringOnTop`, `leftHanded`, `evenFrets`, `inlays`; `markers` [{string, fret, role, label}]: current filled square, next hollow, root diamond, scale dot |
@@ -695,6 +695,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 | `KanteLaneNote` | – | A note of the two lanes: its changed state, and whether its mark still moves |
 | `KanteTextFieldWithPopup` | – | A `KanteTextField` with a popup, for the date, time and search field: button inside it, Escape; the popup's place for date and time. Not for apps |
 | `KanteNoteWords` | – | Words of the views; set through `KanteStyle` |
+| `KanteNotation` | – | Spelling, note value, rhythm, bow and the note before on the string, for the note views. Not for apps |
 | `KanteBarTimes` | – | Bar start, number, part in effect, for lanes and staffs |
 | `KanteStaffFrame` | – | Room, line layouts, transitions, loop split, rehearsal mark places and time lookups shared by the staffs |
 | `KanteStaffLines` | – | The list of lines of the staffs, without notation: a `KanteStaffLines.Line` grows and shrinks with the room |
@@ -710,6 +711,7 @@ Practice components (Kontra); QML only. Bravura (SIL OFL 1.1, `fonts/OFL-Bravura
 - `bars[i].number` labels a bar (else index + 1); `bars[i].section` puts a rehearsal mark (cut before the next; lanes show it only whole). Screen readers hear bar, part and state counts.
 - `stringColors` on tab views and fretboard (0 = lowest), else `KanteStyle.stringPalette`; strings keep names and rows.
 - A wrong note's head (lanes, Full) is framed.
+- Not `KanteKeyLane`: `notes[i].finger` ("1".."4", "T") shows as a small digit; "h" and "p" link a note to the one before on its string (between them in tab, a slur in the notation).
 
 ##### KanteTabStaff
 
@@ -726,7 +728,7 @@ Web: –. Tab lines with fret numbers, rhythm below (stems, flags, beams, dots; 
 
 Web: –. Bass clef, one voice; `staffSpace` sizes it.
 
-- `notes` [{time, beats, midi, state, tied}], `rests`, `bars` [{time, numerator, denominator, keyFifths, chord, number, section}], `keyFifths`; spelling and accidentals follow the key, changes show double bar and naturals; ledger lines, beams, ties, triplets.
+- `notes` [{time, beats, midi, state, tied, letter, alter, finger, string}] (`letter` 0..6 and `alter` -2..2: the written name, else the key decides; dead notes have a cross head, ghost notes parentheses), `rests`, `bars` [{time, numerator, denominator, keyFifths, chord, number, section}], `keyFifths`; spelling and accidentals follow the key, changes show double bar and naturals; ledger lines, beams, ties, triplets.
 - `chords` [{time, text}]: symbols above (# → ♯, b → ♭), read as "Chord Am7" (`chordText`).
 - `loopStart` / `loopEnd`, `alignTo`, `settleMs` as `KanteTabStaff`.
 

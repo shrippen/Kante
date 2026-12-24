@@ -5,6 +5,40 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 [README as of 0330db6](https://github.com/shrippen/Kante/blob/0330db6b10648d07bbf35bca25e0c0c4646cf051/README.md#components-added-in-kante-14), one section per version. Knust and the plugin kit keep their own logs: `kimai/knust/CHANGELOG.md`,
 `kimai/kit/CHANGELOG.md`.
 
+## [Unreleased]
+
+### English
+
+The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
+
+#### New
+- `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
+- `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
+
+#### Improved
+- "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
+- In the notation a dead note has a cross as head and a ghost note its head in parentheses; the sign above shows only with a result.
+- Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
+
+#### Fixed
+- `KanteTechniqueMark` "not heard": the dashed box stands beside the sign instead of striking through "h", "p" or "sl".
+
+### Deutsch
+
+Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
+
+#### Neu
+- `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
+- `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
+
+#### Verbessert
+- „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
+- In den Noten hat eine Dead Note ein Kreuz als Kopf und eine Ghost Note ihren Kopf in Klammern; das Zeichen darüber erscheint nur mit einem Ergebnis.
+- Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.
+
+#### Behoben
+- `KanteTechniqueMark` „nicht gehört“: das gestrichelte Kästchen steht neben dem Zeichen, statt „h“, „p“ oder „sl“ durchzustreichen.
+
 ## [1.87.0] — 2026-12-23
 
 ### English
