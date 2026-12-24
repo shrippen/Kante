@@ -116,17 +116,6 @@ QtObject {
         return technique === "hammer" || technique === "pull"
     }
     /**
-     * Where the hammer-on or pull-off of note i comes from, `boxes` holding the notes of the
-     * line so far: {fromX, the x of that note, NaN when it is not on the line; crowded, a sign
-     * right of its fret ("sl", "S", "P") reaches into the middle between the two}.
-     */
-    function linkOf(notes, before, i, boxes) {
-        const p = isLinked(notes[i].technique) ? before[i] : -1
-        return { fromX: p >= 0 && boxes[p] ? boxes[p].x : NaN,
-                 crowded: p >= 0 && ["slide", "slap", "pop"].indexOf(String(notes[p].technique)) >= 0 }
-    }
-
-    /**
      * Seconds per quarter, from the notes (median of time step / beats; 0.5 without): sizes a
      * bar when none or only the start of the last one is given.
      */
@@ -216,53 +205,127 @@ QtObject {
         return d
     }
 
-    /**
-     * Sets on each fret of a tab line what stands to its right: `step`, the way to the next
-     * onset, and `edge`, the left side of its widest number; both end at `end` on the last.
-     */
-    function setRoom(frets, end, ls) {
-        // The box of a fret number: mono digits at 0.9 ls (0.54 ls each) and 0.3 ls around.
-        const half = function (f) { return (f.text.length * 0.54 + 0.3) * ls / 2 }
+    // ── Technique signs on a tablature line ──────────────────────────
+    // Sizes as KanteTabStaff draws: mono glyphs 0.6 of the pixel size wide.
+    readonly property real glyphWidth: 0.6
 
-        let edge = end, nextX = end, widest = 0
-        for (let i = frets.length - 1; i >= 0; i--) {
-            const f = frets[i]
-            f.edge = edge
-            f.step = nextX - f.x
-            widest = Math.max(widest, half(f))
-            if (i === 0 || f.time - frets[i - 1].time > 1e-3) {
-                nextX = f.x
-                edge = f.x - widest
-                widest = 0
+    /** Rectangles by x, so that a sign is only held against its neighbours. */
+    function grid(cell) {
+        const cells = ({})
+        const span = function (r) {
+            const found = []
+            for (let k = Math.floor(r.x / cell); k <= Math.floor((r.x + r.w) / cell); k++) {
+                found.push(k)
+            }
+            return found
+        }
+        const cuts = function (a, b) {
+            return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+        }
+
+        return {
+            add: function (r) {
+                for (const k of span(r)) {
+                    cells[k] = cells[k] || []
+                    cells[k].push(r)
+                }
+            },
+            free: function (r) {
+                return !span(r).some(function (k) { return (cells[k] || []).some(function (o) { return cuts(r, o) }) })
             }
         }
     }
-    /**
-     * Where the technique sign of fret `f` stands so that it covers no number: {x from the
-     * left of its number's box (`own` wide), row: 0 beside the number, else that many sign
-     * heights above the box, above: the box of "unheard" (`box` wide) over the sign}.
-     * "h" and "p" stand between the two notes, the others right of their number.
-     */
-    function markPlace(f, own, sign, box, ls) {
-        if (!isLinked(f.technique)) {
-            const room = f.edge - f.x - own / 2
-            if (sign <= room) {
-                return { x: own, row: 0, above: sign + box > room }
+    /** The box of fret number `f` at spacing `ls`. */
+    function fretRect(f, ls) {
+        const w = f.text.length * glyphWidth * Math.round(ls * 0.9) + ls * 0.3, h = Math.round(ls * 0.95)
+        return { x: f.x - w / 2, y: f.y - h / 2, w: w, h: h }
+    }
+    /** Everything a sign must not cover: numbers, fingerings, labels, state signs, bar numbers. */
+    function obstacles(frets, line) {
+        const ls = line.ls, taken = grid(ls * 4)
+        const small = glyphWidth * Math.round(ls * 0.6), mark = Math.round(ls * 0.95)
+        for (const f of frets) {
+            const box = fretRect(f, ls)
+            taken.add(box)
+            if (f.finger !== "") {
+                taken.add({ x: box.x + box.w - ls * 0.1, y: f.y, w: f.finger.length * small, h: ls * 0.8 })
             }
-            return { x: (own + f.step - sign) / 2, row: 1, above: true }
+            if (f.label !== "") {
+                const w = String(f.label).length * small
+                taken.add({ x: f.x - w / 2, y: box.y - ls * 0.8, w: w, h: ls * 0.8 })
+            }
+            // The state sign over the onset, shown or not: states change without a layout.
+            taken.add({ x: f.x - mark / 2, y: line.markY - mark / 2, w: mark, h: mark })
+        }
+        for (const head of line.heads) {
+            if (head.number !== undefined) {
+                taken.add({ x: head.x, y: line.markY - ls * 0.65, w: String(head.number).length * small + 4, h: ls * 0.9 })
+            }
+        }
+        return taken
+    }
+    /**
+     * Where a sign of width `w` may stand, best first, as [left, top, box above]. "h" and "p"
+     * between the two notes (beside the string, a row up, right before the note), the others
+     * right of their number (or a row up, towards the next); last over the own note in the
+     * row above the staff, which only that row's signs use.
+     */
+    function slots(f, w, step, line) {
+        const ls = line.ls, h = Math.round(ls * 0.95), box = fretRect(f, ls)
+        const level = f.y - h, up = box.y - h, top = [f.x - w / 2, line.topRow - h, true]
+        if (!isLinked(f.technique)) {
+            const next = f.x + (step - w) / 2
+            return [[box.x + box.w, level, false], [box.x + box.w, level, true], [next, up, false], [next, up, true], top]
         }
 
-        const back = f.x - f.fromX
-        // Clear of the state sign over this note.
-        const before = { x: -sign - ls * 0.1, row: 0, above: true }
-        if (isNaN(back)) {
-            return before
+        const before = [box.x - w, level, true]
+        if (isNaN(f.fromX)) {
+            return [before, top]
         }
-        // A sign right of the number before takes up to 2.1 ls of the way; over it is its box.
-        const mid = (own - back - sign) / 2
-        if (back - own < sign + (f.crowded ? 2.1 * ls : 0)) {
-            return { x: mid, row: f.crowded ? 2.8 : 1, above: !f.crowded }
+        const mid = (f.fromX + f.x - w) / 2
+        return [[mid, level, false], [mid, level, true], [mid, up, false], [mid, up, true], before, top]
+    }
+    /** The sign and the box of "unheard" at a slot, both counted: a result must not move a sign. */
+    function slotRects(slot, w, ls) {
+        const h = Math.round(ls * 0.95), box = Math.round(h * 0.8), x = slot[0], y = slot[1]
+        const beside = { x: x + w, y: y + (h - box) / 2, w: box, h: box }
+        const above = { x: x + (w - box) / 2, y: y - box, w: box, h: box }
+        return [{ x: x, y: y, w: w, h: h }, slot[2] ? above : beside]
+    }
+    /**
+     * Sets `place` {x, y, above} (the sign's left and top on the line) on each fret with a
+     * technique sign: the first of its slots that covers nothing. `line`: {ls, left, right
+     * (the room for signs), topRow (the bottom of the row above the staff), markY (middle of
+     * the state signs), heads}. A ghost note's parentheses are its sign.
+     */
+    function placeSigns(frets, line) {
+        const ls = line.ls, h = Math.round(ls * 0.95), taken = obstacles(frets, line)
+        const fits = function (r) {
+            return r.x >= line.left && r.x + r.w <= line.right && taken.free(r)
         }
-        return f.crowded ? before : { x: mid, row: 0, above: mid + sign + box > 0 }
+
+        let next = 0
+        for (let i = 0; i < frets.length; i++) {
+            const f = frets[i]
+            while (next < frets.length && frets[next].time - f.time <= 1e-3) {
+                next++
+            }
+            if (f.technique === "" || f.technique === "ghost") {
+                continue
+            }
+
+            const chars = f.technique === "slide" ? 2 : 1
+            const w = Math.max(h, chars * glyphWidth * Math.max(7, Math.round(h * 0.68)) + h * 0.5)
+            const step = (next < frets.length ? frets[next].x : line.end) - f.x
+            const all = slots(f, w, step, line)
+            // Only the row above the staff reaches higher than the state signs' top.
+            const slot = all.find(function (s, k) {
+                return slotRects(s, w, ls).every(function (r) { return (k === all.length - 1 || r.y >= line.topRow) && fits(r) })
+            }) || all[all.length - 1]
+            f.place = { x: slot[0], y: slot[1], above: slot[2] }
+            for (const r of slotRects(slot, w, ls)) {
+                taken.add(r)
+            }
+        }
     }
 }

@@ -123,11 +123,13 @@ TestCase {
     function test_hammerBetweenOnTab() {
         const s = make(tabComponent, { notes: slurNotes(), bars: [0, 2] })
         const x = Drawn.page(tc, s).frets.map(function (f) { return f.x })
-        for (const t of [["hammer", 0, 2], ["pull", 2, 3]]) {
-            const m = marksOf(s, t[0])[0]
-            const centre = m.mapToItem(s, m.signWidth / 2, 0).x
-            fuzzyCompare(centre, (x[t[1]] + x[t[2]]) / 2, 2)
+        const centre = function (technique) {
+            const m = marksOf(s, technique)[0]
+            return m.mapToItem(s, m.signWidth / 2, 0).x
         }
+        // The A string's number stands halfway: the "h" moves on towards its note.
+        verify(centre("hammer") > x[1] && centre("hammer") < x[2], centre("hammer") + " " + x)
+        fuzzyCompare(centre("pull"), (x[2] + x[3]) / 2, 2)
     }
 
     function test_hammerBetweenOnLane() {
@@ -150,8 +152,8 @@ TestCase {
     }
 
     function rectIn(item, ref) {
-        const p = item.mapToItem(ref, 0, 0)
-        return { x: p.x, y: p.y, w: item.width, h: item.height }
+        const r = item.mapToItem(ref, Qt.rect(0, 0, item.width, item.height))
+        return { x: r.x, y: r.y, w: r.width, h: r.height }
     }
     function cuts(a, b) {
         return a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5
@@ -233,6 +235,135 @@ TestCase {
                     verify(!inks[k].some(function (o) { return cuts(ink, o) }), "marks " + i + " and " + k)
                 }
             }
+        }
+    }
+
+    // What the signs of a tab line must keep clear of: every number, finger and state sign.
+    function tabProblems(s, notes) {
+        const lines = Drawn.lines(tc, s)
+        const problems = []
+        const step = function (what, a, b) {
+            if (cuts(a, b)) {
+                problems.push(what + " " + Math.round(a.x) + "," + Math.round(a.y) + " / " + Math.round(b.x) + "," + Math.round(b.y))
+            }
+        }
+        const boxes = Parts.all(s, function (c) { return c.modelData !== undefined && c.current !== undefined && c.radius !== undefined })
+        const fixed = boxes.map(function (b) { return rectIn(b, s) })
+        for (const c of Parts.all(s, function (c) { return c.noteState !== undefined && c.visible })) {
+            const r = rectIn(c, s)
+            fixed.push({ x: r.x + 0.5, y: r.y + 0.5, w: r.w - 1, h: r.h - 1 })
+        }
+        const marks = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn })
+        const inks = marks.map(function (m) { return inkOf(m, s) })
+        for (let i = 0; i < inks.length; i++) {
+            for (const ink of inks[i]) {
+                for (const f of fixed) {
+                    step("mark " + i + " " + marks[i].sign, ink, f)
+                }
+                for (let k = i + 1; k < inks.length; k++) {
+                    for (const other of inks[k]) {
+                        step("marks " + i + " " + k, ink, other)
+                    }
+                }
+                if (ink.x < 0 || ink.x + ink.w > s.width || ink.y < 0) {
+                    problems.push("outside " + marks[i].sign + " " + JSON.stringify(ink))
+                }
+            }
+        }
+        return problems.concat(lostLinks(s, notes, boxes))
+    }
+    // "h" and "p" stay between the note before on the string and their own, or over that one.
+    function lostLinks(s, notes, boxes) {
+        const frets = Drawn.page(tc, s).frets
+        const problems = []
+        for (const box of boxes) {
+            const i = box.modelData.index, t = notes[i].technique
+            if (t !== "hammer" && t !== "pull") {
+                continue
+            }
+            const mark = Parts.all(box, function (c) { return c.sign !== undefined })[0]
+            const centre = mark.mapToItem(s, mark.signWidth / 2, 0).x
+            const before = notes.slice(0, i).map(function (n) { return n.string }).lastIndexOf(notes[i].string)
+            const from = Math.min(frets[i].x - s.ls * 1.5, before >= 0 ? frets[before].x : Infinity)
+            if (centre < from - 1 || centre > frets[i].x + 1) {
+                problems.push("lost " + mark.sign + " of note " + i + ": " + centre + " not in " + from + ".." + frets[i].x)
+            }
+        }
+        return problems
+    }
+    function line(spec) {
+        return spec.map(function (n, i) {
+            return { time: i * 0.25, duration: 0.25, beats: 0.5, string: n[0], fret: n[1], technique: n[2],
+                     techniqueResult: n[2] ? "unheard" : "", state: "missed" }
+        })
+    }
+
+    function test_tabSignsOnOtherStrings_data() {
+        return [
+            { tag: "hammer under pop", width: 515, ls: 14, spec: [[0, 5, "slap"], [2, 7, "pop"], [0, 7, "hammer"], [2, 7, "pop"]] },
+            { tag: "pull under high number", width: 515, ls: 14, spec: [[0, 5, "slide"], [3, 7], [0, 7, "pull"], [3, 7]] },
+            { tag: "slide before two digits above", width: 700, ls: 20, spec: [[1, 5, "slide"], [2, 12], [1, 5, "slide"], [2, 12]] }
+        ]
+    }
+    function test_tabSignsOnOtherStrings(data) {
+        const notes = line(data.spec.concat(data.spec, data.spec, data.spec))
+        const s = make(tabComponent, { width: data.width, lineSpacing: data.ls, bars: [0, 2], notes: notes })
+        compare(tabProblems(s, notes).slice(0, 3), [])
+    }
+
+    // Every pair of strings and techniques, one and two digits, 1.7 to 3 spacings apart, and
+    // mixed lines from a fixed seed.
+    function test_tabSignsAnySequence_data() {
+        return [{ tag: "1.7", width: 515 }, { tag: "2", width: 570 }, { tag: "2.4", width: 670 }, { tag: "3", width: 800 }]
+    }
+    function test_tabSignsAnySequence(data) {
+        const s = make(tabComponent, { width: data.width, lineSpacing: 14, bars: [0, 2] })
+        const techniques = ["slide", "pop", "hammer", "pull", ""]
+        const lines = []
+        for (let a = 0; a < 4; a++) {
+            for (let b = 0; b < 4; b++) {
+                for (let t = 0; t < 25; t += (a + b) % 2 === 0 ? 1 : 3) {
+                    const fret = (t + a) % 2 === 0 ? 5 : 12
+                    const four = [[a, fret, techniques[t % 5]], [b, 17 - fret, techniques[Math.floor(t / 5)]],
+                                  [a, 7, techniques[(t + 2) % 5]], [b, fret, techniques[t % 5]]]
+                    lines.push(four.concat(four, four, four))
+                }
+            }
+        }
+        let seed = 1
+        const next = function (n) {
+            seed = (seed * 48271) % 2147483647
+            return seed % n
+        }
+        for (let m = 0; m < 100; m++) {
+            const mixed = []
+            for (let i = 0; i < 16; i++) {
+                mixed.push([next(4), [0, 7, 12, 24][next(4)], techniques[next(5)]])
+            }
+            lines.push(mixed)
+        }
+        for (const spec of lines) {
+            const notes = line(spec)
+            s.notes = notes
+            const found = tabProblems(s, notes)
+            if (found.length > 0) {
+                fail(JSON.stringify(spec.slice(0, 4)) + " " + found.slice(0, 3).join("; "))
+            }
+        }
+    }
+
+    function test_techniqueClearOfState_data() {
+        return [{ tag: "4", sp: 4 }, { tag: "5", sp: 5 }, { tag: "6", sp: 6 }, { tag: "10", sp: 10 }]
+    }
+    function test_techniqueClearOfState(data) {
+        const s = make(bassComponent, { staffSpace: data.sp, bars: [0, 4], barsPerSystem: 1, chords: [{ time: 0, text: "Am7" }],
+            notes: [{ time: 0, beats: 2, midi: 33, technique: "hammer", state: "missed", techniqueResult: "unheard" }] })
+        const mark = Parts.all(s, function (c) { return c.sign !== undefined && c.drawn })[0]
+        const state = Parts.all(s, function (c) { return c.noteState === "missed" && c.visible })[0]
+        const chord = textsOf(s, "Am7")[0]
+        for (const ink of inkOf(mark, s)) {
+            verify(!cuts(ink, rectIn(state, s)), JSON.stringify(ink) + " " + JSON.stringify(rectIn(state, s)))
+            verify(!cuts(ink, rectIn(chord, s)), "chord")
         }
     }
 

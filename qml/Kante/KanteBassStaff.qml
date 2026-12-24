@@ -582,7 +582,7 @@ Item {
             L.marks.push({ x: x + headW / 2, y: sectionRow + sp * 1.0, index: i })
             // The technique sign under the state sign, above the chord symbols (1.31).
             if (technique !== "") {
-                L.techniques.push({ x: x + headW / 2, y: sectionRow + sp * 3.15, index: i,   // bottom edge, above the chords
+                L.techniques.push({ x: x + headW / 2, y: sectionRow + sp * 3.2, index: i,   // bottom edge, above the chords
                                     technique: technique, onHead: ghost || dead })
             }
             L.boxes[i] = { x: x, w: headW }
@@ -971,10 +971,10 @@ Item {
                     // A cross head or parentheses already say it: above only with a result.
                     signVisible: !modelData.onHead || result !== ""
                     color: staff.marks === KanteBassStaff.Marks.Quiet ? KanteStyle.mutedTextColor : resultColor
-                    height: Math.max(10, Math.round(staff.sp * 1.5))   // 10: the 7 px sign fits
-                    width: implicitWidth
+                    height: Math.max(10, Math.round(staff.sp * 1.5))   // 10: the 7 px sign fits, scaled below
+                    width: implicitWidth; transformOrigin: Item.Bottom; scale: Math.min(1, staff.sp * 1.5 / height)
                     x: modelData.x - signWidth / 2
-                    y: Math.floor(modelData.y - height)
+                    y: modelData.y - height
                 }
             }
 

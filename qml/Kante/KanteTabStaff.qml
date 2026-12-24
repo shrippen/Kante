@@ -26,8 +26,8 @@ import "."
  *                a dead note's (1.32, "dead") as x;
  *                setTechniqueResult(index, result) changes a result without a new layout
  *                "h" and "p" (1.88) stand between the note before on the same string and
- *                their note; a sign that would cover a fret number stands higher, above
- *                the number's row, and the box of "unheard" above it; finger: the written fingering ("1".."4", "T"), below right of
+ *                their note; a sign that would cover a number or a sign stands elsewhere,
+ *                at last in a row above the staff (the staff moves down by it); finger: the written fingering ("1".."4", "T"), below right of
  *                the fret number
  *   bars         bar start times in seconds, numbers or {time, number, repeatStart, repeatEnd,
  *                endings}; number (Kante 1.28): the bar's label, e.g. the written bar number,
@@ -181,7 +181,7 @@ Item {
     readonly property real baseLs: Math.max(6, layoutSpacing)
     // A line's height per unit of spacing: every row scales with it, the rehearsal mark too.
     readonly property real lineUnits: (hasSections ? markProbe.implicitHeight / baseLs + 0.4 : 0)
-        + (hasEndings ? 1.6 : 0) + 1.3 + 0.5 + (Math.max(1, strings) - 1) + (rhythm ? 3.2 : 0.8) + 0.4
+        + (hasEndings ? 1.6 : 0) + (hasSigns ? 1.8 : 0) + 1.3 + 0.5 + (Math.max(1, strings) - 1) + (rhythm ? 3.2 : 0.8) + 0.4
     // Bars per line at the wanted spacing; fill mode keeps them while the spacing grows, so
     // the lines do not change with it (a grown header only narrows the bars a little).
     readonly property int basePerSystem: barsPerSystem > 0 ? barsPerSystem
@@ -204,7 +204,9 @@ Item {
     /** Any bar with a section: then a row for the rehearsal marks on top (1.50). */
     readonly property bool hasSections: barList.some(function (b) { return b.section !== "" })
     readonly property real sectionRow: hasSections ? markProbe.implicitHeight * ls / baseLs + ls * 0.4 : 0
-    readonly property real staffTop: sectionRow + endingRow + markRow + ls * 0.5
+    readonly property bool hasSigns: notes.some(function (n) { return !!n.technique && n.technique !== "ghost" })
+    readonly property real signRow: hasSigns ? ls * 1.8 : 0
+    readonly property real staffTop: sectionRow + endingRow + signRow + markRow + ls * 0.5
     readonly property real staffHeight: (Math.max(1, strings) - 1) * ls
     readonly property real systemHeight: staffTop + staffHeight + (rhythm ? ls * 3.2 : ls * 0.8) + ls * 0.4
     /** What the header and a bar's padding need by themselves (see KanteStaffFrame). */
@@ -424,7 +426,7 @@ Item {
             var bx = headerWidth + i * barWidth
             var bar = bl[first + i]
             L.lines.push({ x: bx + barWidth - 1, y: top, w: 1, h: staffHeight + 1, kind: "bar" })
-            L.heads.push({ y: sectionRow + endingRow, x: bx, number: bar.number })
+            L.heads.push({ y: sectionRow + endingRow + signRow, x: bx, number: bar.number })
             if (bar.repeatStart) {
                 L.lines.push({ x: bx, y: top, w: Math.max(2, ls * 0.25), h: staffHeight + 1, kind: "bar" })
                 L.rects.push({ x: bx + ls * 0.5, y: 0, kind: "dots" })
@@ -481,9 +483,8 @@ Item {
             var str = Math.max(0, Math.min(nstr - 1, Number(n.string) || 0))
             var y = staffTop + rowOf(str) * ls
             var technique = n.technique ? String(n.technique) : ""
-            const link = notation.linkOf(ns, before, i, L.boxes)
             L.frets.push({ x: x, y: y, text: notation.fretText(n.fret, technique), index: i, label: n.label || "",
-                           str: str, technique: technique, time: t, fromX: link.fromX, crowded: link.crowded,
+                           str: str, technique: technique, time: t, fromX: notation.isLinked(technique) && L.boxes[before[i]] ? L.boxes[before[i]].x : NaN,
                            finger: n.finger ? String(n.finger) : "" })
             L.boxes[i] = { x: x }
             var prev = onsets.length ? onsets[onsets.length - 1] : null
@@ -493,7 +494,8 @@ Item {
             }
             onsets.push(notation.onsetOf(n, i, t, x, b, c.bl[b]))
         }
-        notation.setRoom(L.frets, headerWidth + (c.last - c.first + 1) * barWidth, ls)
+        notation.placeSigns(L.frets, { ls: ls, left: ownHeaderWidth - ls * 0.4, right: c.w, heads: L.heads,
+            end: headerWidth + (c.last - c.first + 1) * barWidth, topRow: staffTop - ls * 1.8, markY: staffTop - ls * 1.15 })
         return onsets
     }
     /** One state sign per onset. */
@@ -502,7 +504,7 @@ Item {
         for (var o = 0; o < onsets.length; o++) {
             var on = onsets[o]
             // One sign per onset (a chord shows its first non-pending state); hidden while pending.
-            L.marks.push({ x: on.x, y: sectionRow + endingRow + markRow / 2, indices: on.indices })
+            L.marks.push({ x: on.x, y: sectionRow + endingRow + signRow + markRow / 2, indices: on.indices })
         }
     }
     /** Stems and dots under the staff. */
@@ -780,18 +782,16 @@ Item {
                     Loader {
                         id: techniqueSlot
                         readonly property bool ghost: fretBox.modelData.technique === "ghost"
-                        // Where it covers no fret number (see KanteNotation.markPlace).
-                        readonly property var place: notation.markPlace(fretBox.modelData, fretBox.width,
-                            item ? item.signWidth : 0, item && item.aside ? item.boxSize : 0, staff.ls)
+                        readonly property var place: fretBox.modelData.place
                         active: (fretBox.modelData.technique || "") !== ""
                         height: ghost ? fretBox.height : Math.round(staff.ls * 0.95)
                         width: ghost ? fretBox.width : (item ? item.implicitWidth : 0)
-                        x: ghost ? 0 : place.x
-                        y: ghost ? 0 : place.row > 0 ? -height * place.row : fretBox.height / 2 - height
+                        x: ghost || !place ? 0 : place.x - fretBox.x
+                        y: ghost || !place ? 0 : place.y - fretBox.y
                         sourceComponent: KanteTechniqueMark {
                             technique: fretBox.modelData.technique || ""
                             signVisible: !techniqueSlot.ghost
-                            boxPlace: techniqueSlot.place.above ? KanteTechniqueMark.Box.Above : KanteTechniqueMark.Box.Beside
+                            boxPlace: techniqueSlot.place && techniqueSlot.place.above ? KanteTechniqueMark.Box.Above : KanteTechniqueMark.Box.Beside
                             result: noteState.shownTechniqueResult(fretBox.modelData.index, staff.stateRevision)
                             color: staff.marks === KanteTabStaff.Marks.Quiet ? KanteStyle.mutedTextColor : resultColor
                         }
