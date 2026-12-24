@@ -8,7 +8,7 @@ This document defines the **palette, typographic rules, icon style, landing-page
 
 Gruvbox-inspired, warm, dark-first.
 
-> **Rule for every project.** The GUIs of all shrippen projects are generated from Kante, not inspired by it; a missing element is added to Kante first. Only the Kimai plugins are different: they use Knust, Kante's spinoff for Kimai. The rule text for the projects' `agent.md` is in [`AGENT-RULE.md`](AGENT-RULE.md).
+> **Rule for every project.** The GUIs of all shrippen projects are generated from Kante, not inspired by it; a missing element is added to Kante first. Only the Kimai plugins are different: they use Knust, Kante's spinoff for Kimai. The rule text for the projects' `RULES.md` is in [`AGENT-RULE.md`](AGENT-RULE.md).
 
 ---
 
@@ -992,7 +992,7 @@ https://img.shields.io/badge/<label>-<value>-<valueColor>?labelColor=1c1c20
 
 ## Social preview / OG image
 
-`docs/social-preview.png` in every project, referenced by `og:image` (plus `og:image:width/height` and `twitter:card=summary_large_image`). Generated, not hand-made: `python3 overview/tools/make-social.py [id ...]` (from the repo root) renders it from the project's `docs/icon.svg` (needs chromium). Run it again after a logo change. Also upload it under Settings → Social preview of the GitHub repo.
+`docs/social-preview.png` in every project, referenced by `og:image` (plus `og:image:width/height` and `twitter:card=summary_large_image`). Generated, not hand-made: `python3 overview/tools/make-social.py [id ...]` (from the root of shrippen.github.io) renders it from the project's `docs/icon.svg` (needs chromium). Run it again after a logo change. Also upload it under Settings → Social preview of the GitHub repo.
 
 - **Size**: 1280×640 px
 - **Background**: `--bg-hard` (`#1d2021`)
@@ -1031,4 +1031,4 @@ https://img.shields.io/badge/<label>-<value>-<valueColor>?labelColor=1c1c20
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Exceptions: `kimai/knust` and `kimai/kit` are GPL-3.0-or-later, the fonts are under the SIL Open Font License 1.1.
+MIT, see [LICENSE](LICENSE). Exceptions: `kimai/knust` and `kimai/kit` are GPL-3.0-or-later, the fonts are under the SIL Open Font License 1.1, the map libraries in `js/map` keep their own licenses (`js/map/LICENSE-*.txt`).
