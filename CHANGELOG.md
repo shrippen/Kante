@@ -13,6 +13,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 
 #### New
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
+- `a.link-tile`: `.figure` shows a number in the place of the icon, `.text` a sentence. `.strip-covers.is-wide` has eight covers in a row above 640px. Web only.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
 
 #### Improved
@@ -39,6 +40,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 
 #### Neu
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
+- `a.link-tile`: `.figure` zeigt eine Zahl an der Stelle des Symbols, `.text` einen Satz. `.strip-covers.is-wide` hat über 640px acht Cover in einer Reihe. Nur Web.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
 
 #### Verbessert

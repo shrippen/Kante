@@ -114,6 +114,11 @@ a.link-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem
 a.link-tile>img,a.link-tile>svg{width:28px;height:28px;grid-row:1/3}
 a.link-tile>.name{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
 a.link-tile>.hint{grid-column:2/4;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--fg3)}
+/* A figure in the place of the icon, a sentence in that of the hint; without a figure both take the whole width.
+   <a class="link-tile"><b class="figure">6</b><span class="name">Inbox</span><span class="text">2 ready, 4 need you</span></a> */
+a.link-tile>.figure{grid-row:1/3;font-family:var(--font-heading);font-weight:700;font-size:2.2rem;line-height:1;color:var(--fg0);font-variant-numeric:tabular-nums}
+a.link-tile>.text{grid-column:2/4;font-size:.88rem;line-height:1.35;color:var(--fg2);overflow-wrap:anywhere}
+a.link-tile:not(:has(>:is(.figure,img,svg)))>:is(.name,.text){grid-column:1/-1}
 /* List row: marker, text, meta; selected = cyan tint with a bar */
 .list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;min-height:var(--h-m);padding-inline:.8rem;border-bottom:1px solid var(--bg1);color:var(--fg1);cursor:pointer}
 .list-row:hover{background:var(--tint-1)}
