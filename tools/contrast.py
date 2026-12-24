@@ -1,23 +1,30 @@
 """Text contrast of parts that were too faint before, computed from the sources without a browser.
 
-Takes the colour each rule in css/ gives the part, resolves it in every theme of
-tokens/variables.css and lays translucent tints over their ground. check-tokens.py runs it.
+Cascades every rule of css/ that matches the part, resolves its colour in every theme of
+tokens/variables.css and lays translucent tints over their ground. A rule that asks for more
+around the part (".sheet .pill") is measured there too, if it names the part. check-tokens.py
+runs it.
 """
 import re
 from pathlib import Path
+
+from css_selectors import compounds, fits, simples, specificity, unfold
 
 KANTE = Path(__file__).resolve().parent.parent
 MIN_TEXT = 4.5  # WCAG 1.4.3, small text
 LIGHT, KANTE_LIGHT, GOLD = ':root[data-theme="light"]', ':root[data-kante="light"]', ':root[data-kante="gold"]'
 DARK_MEDIA = "@media (prefers-color-scheme: dark)"
-# name -> (selector prefix of the theme's own rules, its token blocks on top of :root)
+# name -> (attributes of <html>, the theme's token blocks on top of :root)
 THEMES = {
-    "dark": ("", ()),
-    "Leinen": (LIGHT, (LIGHT,)),
-    "Kante Light, light": (KANTE_LIGHT, (KANTE_LIGHT,)),
-    "Kante Light, dark": (KANTE_LIGHT, (KANTE_LIGHT, DARK_MEDIA)),
-    "Kante Gold": (GOLD, (GOLD,)),
+    "dark": ({}, ()),
+    "Leinen": ({"data-theme": "light"}, (LIGHT,)),
+    "Kante Light, light": ({"data-kante": "light"}, (KANTE_LIGHT,)),
+    "Kante Light, dark": ({"data-kante": "light"}, (KANTE_LIGHT, DARK_MEDIA)),
+    "Kante Gold": ({"data-kante": "gold"}, (GOLD,)),
 }
+# A compound that names one of these and does not fit <html> belongs to another theme
+THEME_MARKS = (":root", "data-theme", "data-kante")
+STATES = ((), (":hover",), (":focus", ":focus-visible"))
 PAGE, CARD = "var(--bg-void)", "var(--bg-panel)"  # .tile, .sheet, .status, .dialog, .menu
 # What a label lies on, bottom layer first: ground, hovered and selected table row
 LABEL_GROUNDS = ((PAGE,), (CARD,), (PAGE, "var(--tint-1)"), (CARD, "var(--tint-1)"), ("var(--cyan-tint)",))
@@ -70,36 +77,118 @@ def ratio(one, other):
     return (high + 0.05) / (low + 0.05)
 
 
-def declared(rules, prop, selectors):
-    """The property's value from the last of the selectors (weakest first) that sets it."""
-    value = None
-    for selector in selectors:
-        for _, found, own in rules:
-            if selector in found and prop in own:
-                value = own[prop]
-    return value
+def element(tag, classes="", **attrs):
+    return {"tag": tag, "classes": set(classes.split()), "attrs": {k.replace("_", "-"): v for k, v in attrs.items()}}
 
 
-def texts(rules, prefix):
-    """(part, text colour, grounds) as css/ sets them in the theme with this selector prefix."""
-    for element in ("button", "a"):
-        selectors = [f".tabs {element}", f"{prefix} :where(.tabs button,.tabs a)",
-                     f"{prefix} .tabs :is(button,a)", f"{prefix} .tabs {element}"]
-        ground = declared(rules, "background", selectors)
-        grounds = ((PAGE,), (CARD,)) if ground == "transparent" else ((ground,),)
-        yield f"closed .tabs {element}", declared(rules, "color", selectors), grounds
+TABS = element("nav", "tabs")
+# (name, what a selector names it by, the elements around it, the element, what may lie under it)
+PARTS = (
+    ("closed .tabs button", (".tabs",), (TABS,), element("button", type="button", aria_selected="false"), ((PAGE,), (CARD,))),
+    ("closed .tabs a", (".tabs",), (TABS,), element("a", href=""), ((PAGE,), (CARD,))),
+    ('.pill[data-state="failed"]', (".pill", '[data-state="failed"]'), (),
+     element("span", "pill", data_state="failed"), LABEL_GROUNDS),
+)
 
-    pill = '.pill[data-state="failed"]'
-    yield pill, declared(rules, "--c", [pill, f"{prefix} {pill}"]), LABEL_GROUNDS
+
+def context(selector, chain):
+    """What a selector asks for around the part beyond its chain; None if it is for another theme."""
+    extra = []
+    for compound, joint in compounds(selector)[:-1]:
+        if joint not in ("+", "~") and any(fits(compound, around, ()) for around in chain):
+            continue
+        if any(mark in compound for mark in THEME_MARKS):
+            return None
+        extra.append(compound)
+    return " ".join(extra)
+
+
+def names_part(selector, marks):
+    return any(name in marks for compound, _ in compounds(selector) for name, _ in simples(compound))
+
+
+def matching(rules, chain, marks, part, states):
+    """(context, weight, {property: value}) of every selector that means the part."""
+    every = ((plain, specificity(selector), own) for _, selectors, own in rules
+             for selector in selectors for plain in unfold(selector))
+    for plain, weight, own in every:
+        if not fits(compounds(plain)[-1][0], part, states):
+            continue
+        # "nav a" reaches the part as it stands, ".strip button" only somewhere it is not known to be
+        around = context(plain, chain)
+        if around is not None and (not around or names_part(plain, marks)):
+            yield around, weight, own
+
+
+def cascade(found):
+    """{property: values of the heaviest rules}; equal weights all count, whatever their order."""
+    best = {}
+    for weight, own in found:
+        for prop, value in own.items():
+            name = "background" if prop == "background-color" else prop
+            rank = (value.endswith("!important"), weight)
+            if name not in best or rank > best[name][0]:
+                best[name] = (rank, [])
+            if rank == best[name][0]:
+                best[name][1].append(value.removesuffix("!important").strip())
+    return {name: values for name, (_, values) in best.items()}
+
+
+def styles(rules, chain, marks, part):
+    """(context, cascaded properties) for every context and state a rule speaks of."""
+    for states in STATES:
+        found = list(matching(rules, chain, marks, part, states))
+        for place in sorted({c for c, _, _ in found}):
+            yield place, cascade((weight, own) for c, weight, own in found if c in ("", place))
+
+
+def measure(own, names, grounds):
+    """(text value, lowest ratio) for every colour the cascade may give the text."""
+    for text in own.get("color", ["inherit"]):
+        var = VAR.fullmatch(text)
+        for value in own.get(var.group(1), [text]) if var else [text]:
+            own_grounds = [g.replace("none", "transparent") for g in own.get("background", ["transparent"])]
+            seen = [flatten((*layers, ground), names) for layers in grounds for ground in own_grounds]
+            yield value, min(ratio(colour(value, names)[:3], ground) for ground in seen)
+
+
+def faint(rules, theme):
+    """(part, context, text value, ratio) below the minimum; ratio None if it cannot be computed."""
+    attrs, blocks = THEMES[theme]
+    html = {"tag": "html", "classes": set(), "attrs": attrs}
+    names = tokens((KANTE / "tokens/variables.css").read_text(), blocks)
+    for label, marks, around, part, grounds in PARTS:
+        for place, own in styles(rules, (html, *around), marks, part):
+            try:
+                measured = list(measure(own, names, grounds))
+            except (KeyError, ValueError):
+                yield label, place, f"{own.get('color')} on {own.get('background')}", None
+                continue
+            yield from ((label, place, value, low) for value, low in measured if low < MIN_TEXT)
+
+
+# Other spellings than css/ uses today; a faint colour set with them has to be found.
+# The border colour stands for it: no part has it as text, so the finding is the rule's own.
+SPELLINGS = ('.tabs :is(button,a)', '.pill[data-state="failed"]')
+FAINT = {"color": "var(--bg2)"}
+
+
+def check_spellings(rules):
+    """The check's own test: a rule that reads over the part is measured however it is written."""
+    clean = set(check_contrast(rules))
+    for selector in SPELLINGS:
+        if not set(check_contrast([*rules, ("self-test", [selector], FAINT)])) - clean:
+            yield f"tools/contrast.py misses {selector}"
 
 
 def check_contrast(rules):
     """rules: (sheet, selectors, {property: value}) of every rule in css/."""
-    built = (KANTE / "tokens/variables.css").read_text()
-    for theme, (prefix, blocks) in THEMES.items():
-        names = tokens(built, blocks)
-        for part, text, grounds in texts(rules, prefix):
-            seen = [flatten(layers, names) for layers in grounds]
-            worst = min(ratio(colour(text, names)[:3], ground) for ground in seen)
-            if worst < MIN_TEXT:
-                yield f"contrast, {theme}: {part} ({text}) {worst:.2f}:1, needs {MIN_TEXT}:1"
+    for theme in THEMES:
+        seen = set()
+        for label, place, value, low in faint(rules, theme):
+            if (label, value) in seen:
+                continue
+            seen.add((label, value))
+            where = f" in {place}" if place else ""
+            found = "cannot be computed" if low is None else f"{low:.2f}:1, needs {MIN_TEXT}:1"
+            yield f"contrast, {theme}: {label}{where} ({value}) {found}"
