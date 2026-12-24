@@ -18,6 +18,8 @@ ColumnLayout {
     property real min: 0
     property real max: 100
     property string unit: ""
+    /** Its decimal point is used in the fields; the language of the system by default. */
+    property var locale: Qt.locale()
     property string addText: qsTr("Add range")
     property int minBands: 1
     property bool pick: false
@@ -111,7 +113,7 @@ ColumnLayout {
                 }
                 KanteTextField {
                     Layout.preferredWidth: KanteStyle.unit(90)
-                    text: String(ed.bands[row.index].value)
+                    text: KanteAxisMath.numberText(ed.bands[row.index].value, ed.locale)
                     horizontalAlignment: Text.AlignRight
                     inputMethodHints: Qt.ImhFormattedNumbersOnly
                     onEditingFinished: ed.setValue(row.index, parseFloat(text.replace(",", ".")))

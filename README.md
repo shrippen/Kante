@@ -608,7 +608,7 @@ Every chart needs an axis or a legend, and in a popup a value on hover.
 | `KanteSparkline` | `.spark`, `path.end` | A line chart from `values`, without axes |
 | `KanteHeatmap` | `.heat` (`i.met`, `i.under`, `--rows`), `.heat.is-weeks`, `.heat-legend` | Unlabelled grid of days: `levels`, `cellSize`, `levelColor()` |
 | `KanteLegend` | `.legend` (`i.prev`, `i.goal`, `i.window`, `i.now`, `i.is-round`, `i.is-plan`, `i.is-late`, `.is-ticks`, `.is-bars`) | Key and word per item (`model` [{color, text, value, marker, frame}]), wraps balanced; `marker` fill, ring, line, hatch, bar or tick for all or per item; `frame: false` blank key; `swatchSize` keys |
-| `KanteAxisMath` | – | Round steps, decimals, ends and ticks of axes, for the charts, scale bar, heat grid and curve editor; `KanteStyle.niceStep` hands its step on |
+| `KanteAxisMath` | – | Round steps, decimals, ends and ticks of axes, for the charts, scale bar, heat grid, curve and band editor; `KanteStyle.niceStep` hands its step on |
 | `KanteTimeMath` | – | Time texts of the bar chart, week timeline, transport bar and track timeline: h:mm, m:ss, tenths, ruler marks |
 | `KanteHeatPlan` | – | Draws the cells of `KanteHeatGrid` |
 | `KanteHeatCells` | – | What a cell of `KanteHeatGrid` holds, says and looks like: value, level, texts, names, legend, colours. Not for apps |
@@ -664,7 +664,7 @@ KanteHeatGrid {                              // a technique map: levels 0..4, ga
 | Component | Web | What it does |
 |---|---|---|
 | `KanteCurveEditor` | `svg.curve[data-editable]` with `.frame .line .pt` (fires `change`) | Draggable square points (fan curve): `points`, `xMin`, `xMax`, `yMin`, `yMax`, `step`, `monotonic`, `markers` {x, label, color}, `locale` (decimal point), `valueAt(x)`; double tap adds, Delete removes, `[` `]` pick |
-| `KanteBandEditor` | `.band-editor` (`.row`, `.strip`) | Thresholds with a colour each: `bands`, `colors`, `min`, `max`, `pick` (swatch row) |
+| `KanteBandEditor` | `.band-editor` (`.row`, `.strip`) | Thresholds with a colour each: `bands`, `colors`, `min`, `max`, `locale` (decimal point), `pick` (swatch row) |
 
 #### Calendar and time
 

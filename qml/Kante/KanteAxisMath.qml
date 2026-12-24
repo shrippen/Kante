@@ -4,7 +4,7 @@ import QtQuick
 /**
  * The arithmetic of axes, without a look: round steps, the decimals a label needs, ends and
  * ticks, a number with the language's decimal point. The charts, the scale bar, the heat grid,
- * the curve editor and `KanteStyle.niceStep` use it.
+ * the curve and the band editor and `KanteStyle.niceStep` use it.
  *
  *   data 0.3 … 9.2, 4 ticks
  *   niceStep(2.2) -> 2.5   axis -> 0 … 10   ticks -> 0, 2.5, 5, 7.5, 10   decimalsOf(2.5) -> 1
