@@ -14,7 +14,11 @@
    <span class="cover-art"><span class="cover-title" aria-hidden="true">The Fog</span></span> */
 .cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2)}
 .cover-art>.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10cqi 9cqi 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(.6rem,12cqi,1.3rem);line-height:1.2;color:var(--fg0);overflow-wrap:anywhere}
-.cover-art.is-row{width:2.6rem;flex:none}
+/* Both sides set: a long title or a high row would pull it out of square */
+.cover-art.is-row{width:2.6rem;height:2.6rem;flex:none}
+.cover-art.is-row>.cover-title{-webkit-line-clamp:3}
+/* The check box of a selectable wall lies top left: the title starts below it */
+.cover-cell:has(>.check) .cover-title{margin-top:max(10cqi,2.4rem)}
 
 /* Shelf: one board per group, one spine per entry */
 .shelf{padding:1.2rem 1.2rem .9rem;background:var(--bg-panel);clip-path:var(--cut-shape);--cut:22px}

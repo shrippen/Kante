@@ -759,7 +759,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .input:focus-visible,.select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .select{background-image:linear-gradient(45deg,transparent 50%,var(--fg2) 50%),linear-gradient(135deg,var(--fg2) 50%,transparent 50%);background-position:calc(100% - 1.05rem) 55%,calc(100% - .75rem) 55%;background-size:.3rem .3rem;background-repeat:no-repeat;padding-right:2rem}
 .seg{display:inline-flex;border:1px solid var(--bg2);flex-wrap:wrap}
-.seg a{display:inline-flex;align-items:center;text-decoration:none}
+.seg a{display:block;align-content:center;text-align:center;line-height:normal;text-decoration:none}
 .seg :is(button,a){background:none;border:0;min-height:calc(var(--h-m) - 2px);padding:0 .9rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--fg3);cursor:pointer}
 .seg :is(button,a):hover{color:var(--fg0)}.seg :is(button[aria-pressed="true"],a[aria-current="true"]){background:var(--primary);color:var(--on-primary)}
 .seg button:is(:disabled,[aria-disabled="true"]),.seg button:is(:disabled,[aria-disabled="true"]):hover{color:var(--fg3);opacity:.6;text-decoration:line-through;cursor:not-allowed}
@@ -2062,7 +2062,7 @@ color:var(--fg1);font:inherit;font-size:.95rem;text-align:start;text-decoration:
 .table.cards-sm td[data-label]{position:relative;padding-left:min(42%,9rem);min-height:1.2rem}
 .table.cards-sm td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:.15em;width:calc(min(42%,9rem) - .6rem);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
-.table.diff.cards-sm td.now[data-label]::before{left:.6rem}
+.table.diff.cards-sm td.now[data-label]::before{left:.6rem;width:calc(min(42%,9rem) - 1.2rem)}
 .table.cards-sm td.num{font-family:var(--font-mono);text-align:start;white-space:normal}
 .table.cards-sm :is(td[data-card="title"],tr:not(:has(>[data-card="title"]))>td:first-child){grid-row:1;grid-column:1;padding-left:0;color:var(--fg0);font-weight:600}
 .table.cards-sm td[data-card="key"]{grid-row:1;grid-column:2;padding-left:0;text-align:end;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--fg0);white-space:nowrap}
@@ -2246,7 +2246,9 @@ letter-spacing:var(--title-track);text-transform:uppercase;text-align:left;curso
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
 .cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2)}
 .cover-art>.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10cqi 9cqi 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(.6rem,12cqi,1.3rem);line-height:1.2;color:var(--fg0);overflow-wrap:anywhere}
-.cover-art.is-row{width:2.6rem;flex:none}
+.cover-art.is-row{width:2.6rem;height:2.6rem;flex:none}
+.cover-art.is-row>.cover-title{-webkit-line-clamp:3}
+.cover-cell:has(>.check) .cover-title{margin-top:max(10cqi,2.4rem)}
 .shelf{padding:1.2rem 1.2rem .9rem;background:var(--bg-panel);clip-path:var(--cut-shape);--cut:22px}
 .shelf-tools{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
 .shelf-board{display:grid;grid-template-columns:3.6rem minmax(0,1fr) 3.4rem;gap:.7rem;align-items:end}

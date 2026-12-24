@@ -117,7 +117,8 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .select{background-image:linear-gradient(45deg,transparent 50%,var(--fg2) 50%),linear-gradient(135deg,var(--fg2) 50%,transparent 50%);background-position:calc(100% - 1.05rem) 55%,calc(100% - .75rem) 55%;background-size:.3rem .3rem;background-repeat:no-repeat;padding-right:2rem}
 .seg{display:inline-flex;border:1px solid var(--bg2);flex-wrap:wrap}
 /* Links do the same where each choice is a page of its own: <a aria-current="true"> is the one shown. */
-.seg a{display:inline-flex;align-items:center;text-decoration:none}
+/* Laid out as a button lays itself out: the words in the middle, a too long one ends in … as in .seg-fill */
+.seg a{display:block;align-content:center;text-align:center;line-height:normal;text-decoration:none}
 .seg :is(button,a){background:none;border:0;min-height:calc(var(--h-m) - 2px);padding:0 .9rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--fg3);cursor:pointer}
 .seg :is(button,a):hover{color:var(--fg0)}.seg :is(button[aria-pressed="true"],a[aria-current="true"]){background:var(--primary);color:var(--on-primary)}
 /* A segment that cannot be chosen (1.28): muted and struck through, not colour alone; title= can say why */
