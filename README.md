@@ -866,7 +866,7 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Cover art | `.cover-art` (`--c`), `.is-row`, `.cover-title` | Square base of the cover parts; small in a table row; the title on the area where there is no picture |
 | Long titles | `.cover-wall.has-two-lines` | Titles below the covers take up to two lines |
 | Shelf | `.shelf` > `.shelf-tools`, `.shelf-board`, `.spines` > `a` (`--c`, `--w`, `--h`, `aria-label`, `.is-lean`), `.num`, `.legend`, `.shelf-tip` | Shelf of spines; the app places the tooltip |
-| Cover wall | `.cover-wall` > `a.cover` > `.cover-art`, `b`, `small`, `em`; `.is-missing`, `.cover-cell` > `label.check`, `.strip-covers` (4 in a row; `.is-wide`: 8 above 640px) | Album grid, selectable |
+| Cover wall | `.cover-wall` > `a.cover` > `.cover-art`, `b`, `small`, `em`; `.is-missing` (a picture fades, a `.cover-title` gets a dashed area; `em` wraps and stands clear of title and check box, beside a title in up to two lines), `.cover-cell` > `label.check`, `.strip-covers` (4 in a row; `.is-wide`: 8 above 640px) | Album grid, selectable |
 | Album hero | `.hero-album` > `.hero-glow`, `.hero-body` | Dark in every theme, 4.5:1 even on a white cover; put it outside the page column |
 | Lyrics | `.lyrics` > `button` or `p` (`span.num`, `span`), `aria-current` | Timed lines |
 | Finds and comparison | `.finds` > `.find`, `.versus` | Findings with a figure; two pictures with an arrow |

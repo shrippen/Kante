@@ -54,47 +54,221 @@ def segment_links(page, js):
     return f"{len(bad)} faults, e.g. {'; '.join(bad[:3])}" if bad else ""
 
 
+MIN_TEXT = 4.5  # WCAG 1.4.3, small text
+LIFT_MS = 300  # longer than --dur-fast, the lift of a cover under the mouse
 SHORT, LONG = "Nebel", "Die Gärtnerin von Tolm und der lange Winter"
 ART = '<span class="cover-art{row}"><span class="cover-title" aria-hidden="true">{title}</span></span>'
-CHECK = '<label class="check"><input type="checkbox" aria-label="Select"><span class="check-box"></span></label>'
-COVER = '<a class="cover" href="#">' + ART + "<b>{title}</b><small>Nora Feldkamp</small></a>"
-CELLS = "".join(f'<div class="cover-cell">{check}{COVER.format(row="", title=title)}</div>'
-                for check, title in product(("", CHECK), (SHORT, LONG, "Containerhafen")))
+PICTURE = '<span class="cover-art"><svg viewBox="0 0 1 1"><rect width="1" height="1" fill="#888"/></svg></span>'
+CHECK = '<label class="check"><input type="checkbox" aria-label="Select"{}><span class="check-box"></span></label>'
+CHECKS_OF_CELL = ("", CHECK.format(""), CHECK.format(" checked"))
+# The longer ones need two lines beside a check box on a phone
+LABELS = ("", *(f"<em>{t}</em>" for t in ("fehlt", "angekündigt", "unvollständig", "nicht erschienen",
+                                          "limited edition, 2 discs")))
+KINDS = ("cover", "cover is-missing")
+
+
+def covers():
+    """Every combination of check box, label, missing and picture or title."""
+    cells = ""
+    for check, label, kind in product(CHECKS_OF_CELL, LABELS, KINDS):
+        for title in (SHORT, LONG, "Containerhafen"):
+            for art in (ART.format(row="", title=title), PICTURE)[:1 if title != SHORT else 2]:
+                cells += (f'<div class="cover-cell">{check}<a class="{kind}" href="#">{art}{label}'
+                          f"<b>{title}</b><small>Nora Feldkamp</small></a></div>")
+    return cells
+
+
+CELLS = covers()
 ROW_ART = "".join(ART.format(row=" is-row", title=title) for title in (SHORT, LONG))
+ROW_COVERS = "".join(f'<a class="{kind}" href="#">{ART.format(row=" is-row", title=LONG)}{label}<b>{LONG}</b></a>'
+                     for kind, label in product(KINDS, LABELS))
+NARROW_ROWS = "".join(f'<tr><td style="width:2.6rem"><a class="cover is-missing" href="#">{ART.format(row=" is-row", title=LONG)}'
+                      f"{label}</a></td><td>{LONG}</td></tr>" for label in LABELS[1:])
+STRIP = "".join(f'<a class="{kind}" href="#">{ART.format(row="", title=LONG)}{label}</a>'
+                for kind, label in product(KINDS, LABELS))
+# Page wide: four covers on a 320px phone (288px and less), eight from 641px of window (569px), 54 to 64px each
+STRIPS = (("", 256), ("", 288), (" is-wide", 569))
 COVERS = (
     FONTS
     + f'<div class="cover-wall">{CELLS}</div><div class="cover-wall has-two-lines">{CELLS}</div>'
+    # The covers of a 320px phone with --gutter as the page margin
+    + f'<div style="display:grid;grid-template-columns:repeat(auto-fill,134px);gap:1rem">{CELLS}</div>'
+    # Narrower than a wall ever gets: the label may end in …, but covers nothing
+    + f'<div data-narrow style="display:grid;grid-template-columns:repeat(auto-fill,90px);gap:1rem">{CELLS}</div>'
+    # Strips, whose covers get smaller still: four and eight beside each other
+    + "".join(f'<div data-narrow style="width:{width}px"><div class="strip-covers{wide}">{STRIP}</div></div>'
+              for wide, width in STRIPS)
+    # Too small for any title: the area stays square all the same
+    + f'<div data-narrow data-tiny style="display:grid;grid-template-columns:repeat(8,40px)">{STRIP}</div>'
     # In rows higher than the picture, which would stretch it
     + f'<div style="display:flex;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
     + f'<div style="display:grid;grid-template-columns:auto auto 1fr;height:5rem">{ROW_ART}<b>{LONG}</b></div>'
-    + f'<table class="table"><tbody><tr><td>{ROW_ART}</td><td>{LONG}</td></tr></tbody></table>'
+    + f'<table class="table"><tbody><tr><td>{ROW_ART}</td><td>{LONG}</td></tr><tr><td>{ROW_COVERS}</td><td></td></tr></tbody></table>'
+    # As the catalogue page has it: a missing cover as narrow as its picture, the name beside it
+    + f'<table class="table"><tbody id="rows">{NARROW_ROWS}</tbody></table>'
 )
-# Covers that are not square, titles outside their area or under the check box
+# Covers that are not square, and parts of a cover that hide each other
 COVER_FAULTS = """() => {
   const bad = [], box = e => e.getBoundingClientRect();
+  const meet = (a, b) => a.right > b.left + .5 && a.left < b.right - .5 && a.bottom > b.top + .5 && a.top < b.bottom - .5;
+  // The words, not the box: a label may stand beside the end of a line. Lines a clamp hides are not drawn
+  const lines = e => { const r = document.createRange(); r.selectNodeContents(e);
+    const hides = getComputedStyle(e).overflow !== 'visible';
+    return [...r.getClientRects()].filter(line => !hides || (line.top + line.bottom) / 2 < box(e).bottom) };
+  const count = e => Math.round(box(e).height / parseFloat(getComputedStyle(e).lineHeight));
   for (const art of document.querySelectorAll('.cover-art')) {
-    const title = art.querySelector('.cover-title'), a = box(art), t = box(title);
-    const who = `${art.className} "${title.textContent.slice(0, 10)}"`;
+    const cover = art.closest('.cover'), check = art.closest('.cover-cell')?.querySelector(':scope>.check');
+    const title = art.querySelector('.cover-title'), label = cover?.querySelector('em'), a = box(art);
+    const who = `${cover?.className ?? ''} ${art.className}${check ? ' +check' : ''}${label ? ' +' + label.textContent : ''}`
+      + ` "${title?.textContent.slice(0, 10) ?? 'picture'}"`;
     if (Math.abs(a.width - a.height) > 1) bad.push(`${who} is ${Math.round(a.width)}x${Math.round(a.height)}`);
-    if (t.bottom > a.bottom + .5 || t.right > a.right + .5 || !t.height || title.scrollWidth > title.clientWidth + 1)
-      bad.push(`${who}: the title leaves the area`);
-    const check = art.closest('.cover-cell')?.querySelector(':scope>.check');
-    if (!check) continue;
-    const c = box(check);
-    if (c.right > t.left && c.left < t.right && c.bottom > t.top && c.top < t.bottom)
-      bad.push(`${who}: the check box covers the title`);
+    if (title && !art.closest('[data-tiny]')) {
+      const t = box(title);
+      if (t.bottom > a.bottom + .5 || t.right > a.right + .5 || !t.height || title.scrollWidth > title.clientWidth + 1)
+        bad.push(`${who}: the title leaves the area`);
+      if (check && meet(box(check), t)) bad.push(`${who}: the check box covers the title`);
+      if (label && !art.matches('.is-row') && count(title) > 3) bad.push(`${who}: the title takes over three lines`);
+      if (cover?.matches('.is-missing')) {
+        const s = getComputedStyle(art);
+        if (s.outlineStyle !== 'dashed' && !check?.querySelector(':checked')) bad.push(`${who}: no dashed frame`);
+        if (parseFloat(s.outlineOffset) >= 0 && !check?.querySelector(':checked')) bad.push(`${who}: the frame is not inside`);
+        if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.opacity !== '1') bad.push(`${who}: the area is not empty`);
+        const present = document.querySelector('.cover:not(.is-missing) .cover-title');
+        if (getComputedStyle(title).color === getComputedStyle(present).color) bad.push(`${who}: the title is not quieter`);
+      }
+    }
+    if (!label) continue;
+    const l = box(label), c = box(cover);
+    if (l.left < c.left - .5 || l.right > c.right + .5) bad.push(`${who}: the label leaves the cover`);
+    if (label.scrollWidth > label.clientWidth) bad.push(`${who}: the label is wider than its box`);
+    // Two lines beside a title; only the longest label may need a third, beside a check box on a narrow cover
+    const long = check && label.textContent.startsWith('limited') && c.width < 155;
+    const words = document.createRange();
+    words.selectNodeContents(label);
+    if (!label.textContent.includes(' ') && words.getClientRects().length > 1 && !art.closest('[data-narrow]'))
+      bad.push(`${who}: the label breaks inside its word`);
+    if (label.scrollHeight > label.clientHeight + 1 && !long && !art.closest('[data-narrow]')) bad.push(`${who}: the label is cut`);
+    if (art.matches('.is-row')) {
+      if (l.top < a.bottom + 4) bad.push(`${who}: the label is not set off below`);
+      if (label.getClientRects().length > 1) bad.push(`${who}: the label falls into pieces`);
+    } else if (label.scrollHeight > label.clientHeight + 1 && getComputedStyle(label).overflow !== 'hidden') {
+      bad.push(`${who}: a cut line of the label spills out`);
+    }
+    if (check && meet(box(check), l)) bad.push(`${who}: the check box covers the label`);
+    if (title && lines(title).some(t => meet(l, t))) bad.push(`${who}: the label covers the title`);
+    if (art.matches('.is-row') && [art, cover.querySelector('b')].some(e => e && meet(l, box(e))))
+      bad.push(`${who}: the label covers the row`);
   }
   return bad }"""
+# Text below the contrast, whatever fades around it
+FAINT = """min => {
+  const bad = [], pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const ink = c => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data] };
+  const lum = rgb => { const [r, g, b] = rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * r + .7152 * g + .0722 * b };
+  const over = (top, under, alpha) => under.map((v, i) => top[i] * alpha + v * (1 - alpha));
+  for (const text of document.querySelectorAll('.cover-title, .cover em, .cover b, .cover small')) {
+    const up = []; for (let e = text; e; e = e.parentElement) up.unshift(e);
+    let ground = [255, 255, 255], fade = 1;
+    for (const e of up) { const s = getComputedStyle(e), c = ink(s.backgroundColor);
+      fade *= +s.opacity; ground = over(c, ground, c[3] / 255 * fade) }
+    const [low, high] = [lum(ground), lum(over(ink(getComputedStyle(text).color), ground, fade))].sort((x, y) => x - y);
+    const ratio = (high + .05) / (low + .05);
+    if (ratio < min) bad.push(`${text.closest('.cover')?.className ?? 'row'} ${text.className || text.tagName}: ${ratio.toFixed(2)}:1`);
+  }
+  return bad }"""
+# One cover of each kind, and the table row with the small one, for the mouse
+HOVERED = ".cover-wall:first-of-type .cover:has(.cover-title):has(em)"
+# Selected covers side by side: present, missing with a picture, missing with a title
+SELECTED = "".join(
+    f'<div class="cover-cell" style="width:10rem">{CHECK.format(" checked")}<a class="{kind}" href="#">{art}<b>x</b></a></div>'
+    for kind, art in (("cover", PICTURE), ("cover is-missing", PICTURE),
+                      ("cover is-missing", ART.format(row="", title=SHORT))))
+FRAME_OUT = 2  # px outside the area, in the middle of the frame of --line-edge
+
+
+APART = """() => [...document.querySelectorAll('#picks .is-missing')].filter(cover =>
+  getComputedStyle(cover, '::after').transition !== getComputedStyle(cover.querySelector('.cover-art')).transition
+).map(() => 'the frame of a missing cover does not move as its area')"""
+
+
+def frame(page, cover):
+    """What is painted just outside the four sides of a cover's area."""
+    box = page.locator(cover).locator(".cover-art").bounding_box()
+    mid_x, mid_y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    points = ((box["x"] - FRAME_OUT, mid_y), (box["x"] + box["width"] + FRAME_OUT - 1, mid_y),
+              (mid_x, box["y"] - FRAME_OUT), (mid_x, box["y"] + box["height"] + FRAME_OUT - 1))
+    return [page.screenshot(clip={"x": x, "y": y, "width": 1, "height": 1}) for x, y in points]
+
+
+def selection(page, js):
+    """A selected missing album has the same whole frame as a present one, also lifted by the mouse."""
+    open_page(page, js, FONTS + f'<div id="picks" style="display:flex;gap:2rem;padding:1rem">{SELECTED}</div>')
+    load_fonts(page)
+    bad = set()
+    cover = "#picks>div:nth-child({}) .cover"
+    for theme in themes(page):
+        for motion in ("reduce", "no-preference"):
+            page.emulate_media(color_scheme=theme.split()[1], reduced_motion=motion)
+            # The frame of a missing cover moves as its area does
+            if motion == "no-preference":
+                bad |= set(page.evaluate(APART))
+            seen = []
+            for at in (1, 2, 3):
+                if motion == "no-preference":
+                    page.hover(cover.format(at))
+                    page.wait_for_timeout(LIFT_MS)
+                seen.append(frame(page, cover.format(at)))
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(LIFT_MS if motion == "no-preference" else 0)
+            for at, what in ((1, "a picture"), (2, "a title")):
+                if seen[at] != seen[0]:
+                    bad.add(f"{theme.split()[0]}{' under the mouse' if motion == 'no-preference' else ''}: "
+                            f"a selected missing album with {what} lacks the frame")
+    return "; ".join(sorted(bad))
+
+
+# Text runs wider elsewhere (another rasteriser, a fallback face): all holds with 3 % more, too.
+# A letter of the mono face is .6em wide, so .018em more
+SPACINGS = ("normal", ".018em")
+SPACE_TEXT = """spacing => { for (const text of document.querySelectorAll('.cover em, .cover b, .cover small, .cover-title'))
+  text.style.letterSpacing = spacing }"""
+
+
+# Glyph widths as fractions, and rounded to whole pixels: a letter of the mono face is 6.53px or 7px.
+# Chromium hints "full" where no flag says otherwise, as on a Linux desktop or a CI runner; a wrapper may
+# turn it off, so each is asked for by name
+HINTINGS = ("none", "full")
+
+
+def cover_layout(page, js):
+    """COVER_FAULTS in every theme and width, with both kinds of glyph widths."""
+    bad = []
+    for hinting in HINTINGS:
+        browser = page.context.browser.browser_type.launch(args=[f"--font-render-hinting={hinting}"])
+        own = browser.new_page()
+        open_page(own, js, COVERS)
+        load_fonts(own)
+        for theme in themes(own):
+            for width, spacing in product(WIDTHS, SPACINGS):
+                own.set_viewport_size({"width": width, "height": 800})
+                own.evaluate(SPACE_TEXT, spacing)
+                bad += [f"{theme} {width}px {hinting} {spacing}: {fault}" for fault in own.evaluate(COVER_FAULTS)]
+        browser.close()
+    return bad
 
 
 def cover_titles(page, js):
-    """Titles stand clear of the check box, the small cover stays square."""
+    """Title, label and check box stand clear of each other and are readable, the small cover stays square."""
+    bad = cover_layout(page, js)
     open_page(page, js, COVERS)
     load_fonts(page)
-    bad = []
-    for theme, width in product(themes(page), WIDTHS):
-        page.set_viewport_size({"width": width, "height": 800})
-        bad += [f"{theme} {width}px: {fault}" for fault in page.evaluate(COVER_FAULTS)]
+    for theme in themes(page):
+        bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
+        for over in (HOVERED + ":not(.is-missing)", HOVERED + ".is-missing", "#rows td"):
+            page.locator(over).first.hover()
+            bad += [f"{theme}: hovered {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
+        page.mouse.move(0, 0)
     kinds = sorted({fault.split(": ", 1)[1] for fault in bad})
     return f"{len(bad)} faults, e.g. {'; '.join(kinds[:6])}" if bad else ""
 
@@ -140,4 +314,5 @@ def diff_cards(page, js):
     return "; ".join(sorted(bad))
 
 
-CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "diff cards": diff_cards}
+CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "cover selection": selection,
+          "diff cards": diff_cards}

@@ -908,8 +908,8 @@ background:inherit;pointer-events:none;animation:k-march-s .9s linear infinite}
 .spines>:is(a,button){transition:transform var(--dur-fast)}
 .spines>:is(a,button):is(:hover,:focus-visible){transform:translateY(-9px)}
 .spines>.is-lean:is(:hover,:focus-visible){transform:rotate(5deg) translateY(-9px)}
-.cover .cover-art{transition:transform var(--dur-fast)}
-.cover:is(:hover,:focus-visible) .cover-art{transform:translateY(-4px)}
+.cover .cover-art,.cover.is-missing::after{transition:transform var(--dur-fast)}
+.cover:is(:hover,:focus-visible) .cover-art,.cover.is-missing:is(:hover,:focus-visible)::after{transform:translateY(-4px)}
 .progress-segs>i.on{animation:k-lamp 260ms steps(3) both;animation-delay:calc(var(--i,0) * 60ms)}
 a.feat{transition:--chamfer var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
 a.feat .feat-tag::after{transition:opacity var(--dur-fast)}
@@ -2245,7 +2245,7 @@ letter-spacing:var(--title-track);text-transform:uppercase;text-align:left;curso
 .chart text.is-late{fill:var(--warn)}
 .cover-art{display:block;width:100%;aspect-ratio:1;background:var(--c,var(--bg-hard))}
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
-.cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2)}
+.cover-art:has(>.cover-title){container-type:inline-size;background:var(--bg2);overflow:hidden}
 .cover-art>.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10cqi 9cqi 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(.6rem,12cqi,1.3rem);line-height:1.2;color:var(--fg0);overflow-wrap:anywhere}
 .cover-art.is-row{width:2.6rem;height:2.6rem;flex:none}
 .cover-art.is-row>.cover-title{-webkit-line-clamp:3}
@@ -2276,12 +2276,21 @@ box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointe
 .cover b{margin-top:.55rem;font-weight:500;font-size:.92rem;color:var(--fg0)}
 .cover small{font-size:.8rem;color:var(--fg3)}
 .cover-wall.has-two-lines .cover b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
-.cover em{position:absolute;right:0;top:0;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
+.cover em{position:absolute;right:0;top:0;overflow-wrap:anywhere;padding:.1rem .45rem;background:var(--bg-void);color:var(--fg1);font:500 .68rem var(--font-mono)}
 .cover.is-missing .cover-art{opacity:.28;filter:grayscale(1)}
 .cover.is-missing em{color:var(--warn)}
+.cover.is-missing .cover-art:has(>.cover-title){opacity:1;background:none;outline:1px dashed var(--fg3);outline-offset:-1px}
+.cover.is-missing .cover-title{color:var(--fg2)}
+.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{margin-top:2.5rem;-webkit-line-clamp:3}
+.cover:has(>.cover-art:not(.is-row)>.cover-title)>em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@container (max-width:4.66rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:2}}
+@container (max-width:3.94rem){.cover:has(>em) :where(.cover-art:not(.is-row))>.cover-title{-webkit-line-clamp:1}}
+.cover-cell:has(>.check) em{max-width:calc(100% - 2.2rem);padding-inline:clamp(.1rem,50% - 4.35rem,.45rem)}
+.cover:has(>.is-row) em{position:static;display:inline-block;margin-top:.3rem;overflow-wrap:normal}
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
+.cover-cell:has(input:checked) .cover.is-missing::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 @media(min-width:641px){.strip-covers.is-wide{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .hero-album{position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
