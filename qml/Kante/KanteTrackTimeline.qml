@@ -366,7 +366,7 @@ FocusScope {
                 readonly property real half: Math.max(0, (width - spacing) / 2)
 
                 x: KanteStyle.unit(4)
-                width: Math.max(0, root.labelWidth - KanteStyle.unit(8))
+                width: root.labelWidth - KanteStyle.unit(8)
                 height: parent.height
                 spacing: KanteStyle.unit(4)
 
@@ -379,6 +379,8 @@ FocusScope {
                         objectName: "toggle" + row.index
                         // Words instead of the icon leave the name its half, else they ran over the lane.
                         width: Math.min(implicitWidth, iconMissing ? names.half : implicitWidth)
+                        // Too narrow even for "…", the platform's text is drawn in full.
+                        clip: iconMissing
                         icon.name: row.shown ? "view-visible" : "view-hidden"
                         display: KanteToolButton.IconOnly
                         focusPolicy: Qt.TabFocus
@@ -390,9 +392,7 @@ FocusScope {
                     }
                 }
                 KanteLabel {
-                    // No room: hidden, as a Text of width 0 is drawn in full.
-                    width: Math.max(0, parent.width - (toggle.active ? toggle.width + parent.spacing : 0))
-                    visible: width > 0
+                    width: parent.width - (toggle.active ? toggle.width + parent.spacing : 0)
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.name
                     font: KanteStyle.smallFont

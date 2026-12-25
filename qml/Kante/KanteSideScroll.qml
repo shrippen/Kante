@@ -63,6 +63,21 @@ Item {
         flick.contentX = Math.max(0, Math.min(most, scrollTarget() + direction * flick.width * 0.8))
     }
 
+    // The room or the row changed: a running slide ends, or it would go on to a place that may be
+    // gone. The row stands where the slide was going, within the new ends.
+    function _settle() {
+        const target = scrollTarget()
+        const most = Math.max(0, flick.contentWidth - flick.width)
+        const valid = Math.max(0, Math.min(most, target))
+        if (!slideMotion.running && valid === flick.contentX) {
+            return
+        }
+
+        slide.enabled = false
+        flick.contentX = valid
+        slide.enabled = true
+    }
+
     // A side with hidden items: an arrow over a fade, so a label cut at the edge never passes for
     // the last one (Kontra QA 14.11.: "Taste…" at 200 %). Not a Tab stop: the arrows of the
     // keyboard keep the selection in view, clear of the arrows (`show`).
@@ -115,6 +130,8 @@ Item {
         boundsBehavior: Flickable.StopAtBounds
         interactive: contentWidth > width
         clip: true
+        onWidthChanged: side._settle()
+        onContentWidthChanged: side._settle()
         Behavior on contentX {
             id: slide
             NumberAnimation { id: slideMotion; duration: KanteStyle.duration; easing.type: Easing.OutCubic }

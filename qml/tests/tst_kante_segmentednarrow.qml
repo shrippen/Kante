@@ -105,6 +105,43 @@ TestCase {
         verify(!findChild(seg, "moreAfter").visible)
     }
 
+    function test_resizedWhileSliding_data() {
+        const rows = []
+        for (const wait of [0, 40]) {
+            rows.push({ tag: "room for all, after " + wait + " ms", wait: wait, width: 600 })
+            rows.push({ tag: "wider, after " + wait + " ms", wait: wait, width: 330 })
+            rows.push({ tag: "narrower, after " + wait + " ms", wait: wait, width: 180 })
+        }
+        return rows
+    }
+    // Review #377: the slide went on to a place the new width no longer has.
+    function test_resizedWhileSliding(data) {
+        const seg = createTemporaryObject(narrow, tc)
+        waitForRendering(seg)
+        seg.currentIndex = 4
+        if (data.wait > 0) {
+            wait(data.wait)
+        }
+        seg.width = data.width
+        wait(KanteStyle.duration + 300)
+
+        const side = Parts.first(seg, c => c.moreAfter !== undefined)
+        const most = Math.max(0, side.contentWidth - side.width)
+        verify(side.contentX >= 0 && side.contentX <= most, "at " + side.contentX + " of " + most)
+        verify(inView(seg, 4), JSON.stringify(span(seg, 4)))
+    }
+
+    // A new choice still slides there, it does not jump.
+    function test_aNewChoiceSlides() {
+        const seg = createTemporaryObject(narrow, tc)
+        waitForRendering(seg)
+        const side = Parts.first(seg, c => c.moreAfter !== undefined)
+        seg.currentIndex = 4
+        compare(side.contentX, 0)
+        verify(side.scrollTarget() > 0)
+        tryCompare(side, "contentX", side.scrollTarget())
+    }
+
     function test_longerWordsKeepTheChoiceInView() {
         const seg = createTemporaryObject(natural, tc, { width: 246, model: ["A", "B", "C"], currentIndex: 2 })
         waitForRendering(seg)

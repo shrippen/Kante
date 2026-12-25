@@ -86,5 +86,47 @@ Item {
             var left = tab.mapToItem(bar, 0, 0).x
             verify(!before.visible || left >= before.width - 1, "starts at " + left)
         }
+
+        function cleanup() {
+            KanteStyle.kind = KanteStyle.Kind.System
+        }
+
+        function test_resizedWhileSliding_data() {
+            const rows = []
+            for (const wait of [0, 40]) {
+                rows.push({ tag: "room for all, after " + wait + " ms", wait: wait, width: 1600 })
+                rows.push({ tag: "wider, after " + wait + " ms", wait: wait, width: 500 })
+                rows.push({ tag: "narrower, after " + wait + " ms", wait: wait, width: 200 })
+            }
+            return rows
+        }
+        // Review #377: the slide went on to a place the new width no longer has.
+        function test_resizedWhileSliding(data) {
+            KanteStyle.kind = KanteStyle.Kind.Kante   // System does not slide
+            const bar = createTemporaryObject(barComponent, stage, { width: 300 })
+            waitForRendering(bar)
+            bar.currentIndex = tc.labels.length - 1
+            if (data.wait > 0) {
+                wait(data.wait)
+            }
+            bar.width = data.width
+            wait(600)
+
+            const flick = findChild(bar, "tabsFlick")
+            const most = Math.max(0, flick.contentWidth - flick.width)
+            verify(flick.contentX >= 0 && flick.contentX <= most, "at " + flick.contentX + " of " + most)
+        }
+
+        // The same when the row gets shorter.
+        function test_fewerTabsWhileSliding() {
+            KanteStyle.kind = KanteStyle.Kind.Kante
+            const bar = createTemporaryObject(barComponent, stage, { width: 300 })
+            waitForRendering(bar)
+            bar.currentIndex = tc.labels.length - 1
+            wait(40)
+            bar.model = ["Audio", "Mixer"]
+            wait(600)
+            compare(findChild(bar, "tabsFlick").contentX, 0)
+        }
     }
 }

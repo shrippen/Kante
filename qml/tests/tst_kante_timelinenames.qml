@@ -102,11 +102,40 @@ TestCase {
         verify(findChild(line, "toggle0"), "the button comes back")
     }
 
-    function test_noRoomForNames() {
-        for (const rowToggle of [true, false]) {
-            const line = createTemporaryObject(timeline, tc, { rowToggle: rowToggle, labelWidth: 0 })
-            waitForRendering(line)
-            compare(textEnds(line).filter(t => t.left < 0 || t.text !== "Aufnahme").map(t => t.text).filter(t => t.indexOf(":") >= 0 || t === longName), [])
+    function test_noRoomForNames_data() {
+        const rows = []
+        for (const kind of ["System", "Kante"]) {
+            for (const rowToggle of [true, false]) {
+                for (const labelWidth of [0, 10, 20, 30]) {
+                    rows.push({ tag: [kind, rowToggle ? "button" : "name", labelWidth].join(" "),
+                                kind: KanteStyle.Kind[kind], rowToggle: rowToggle, labelWidth: labelWidth })
+                }
+            }
+        }
+        return rows
+    }
+    // An empty lane shows its ground alone, whatever the name column has no room for. By pixel:
+    // the platform's button draws its words in full when it has no room at all.
+    function test_noRoomForNames(data) {
+        KanteStyle.kind = data.kind
+        const line = createTemporaryObject(timeline, tc, { rowToggle: data.rowToggle, labelWidth: data.labelWidth,
+            tracks: [{ name: longName, label: "", segments: [] }], position: 10 })
+        if (data.rowToggle) {
+            const toggle = findChild(line, "toggle0")
+            toggle.icon.name = "kante-no-such-icon"
+            tryVerify(() => toggle.iconMissing)
+        }
+        waitForRendering(line)
+
+        const image = grabImage(line)
+        const top = line.rulerHeight + 1, bottom = line.rulerHeight + line.trackHeight - 2
+        const ground = String(image.pixel(290, top))
+        for (let y = top; y < bottom; y++) {
+            for (let x = line.labelWidth; x < 290; x++) {
+                if (String(image.pixel(x, y)) !== ground) {
+                    fail("drawn over the lane at " + x + "," + y)
+                }
+            }
         }
     }
 }

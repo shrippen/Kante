@@ -31,6 +31,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 
 #### Fixed
 - `KanteSegmented`: without room for all segments it scrolls like `KanteTabBar`, with an arrow at each side that hides some; the last ones could not be reached with the mouse. `edgeColor` is the colour behind it. QML only.
+- `KanteTabBar`: made wider while it slides to a new tab, it shows the first tabs again; they stayed hidden although all had room. QML only.
 - `KanteTrackTimeline`: without an eye in the icon theme, the button's words stay in the name column, shortened; they ran over the track and pushed the name out. QML only.
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
@@ -66,6 +67,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 
 #### Behoben
 - `KanteSegmented`: Reicht der Platz nicht für alle Segmente, scrollt es wie `KanteTabBar`, mit einem Pfeil an jeder Seite, die welche verbirgt; die letzten waren mit der Maus nicht zu erreichen. `edgeColor` ist die Farbe dahinter. Nur QML.
+- `KanteTabBar`: Wird sie breiter, während sie zu einem neuen Tab gleitet, zeigt sie die ersten Tabs wieder; sie blieben verborgen, obwohl alle Platz hatten. Nur QML.
 - `KanteTrackTimeline`: Fehlt dem Icon-Thema das Auge, bleiben die Wörter des Knopfs gekürzt in der Namensspalte; sie liefen über die Spur und verdrängten den Namen. Nur QML.
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
