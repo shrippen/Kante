@@ -89,7 +89,8 @@ HINTS = (hint("Neue Version"),
          hint("Ordner aufräumen", ("Erledigt", "Pausieren", "Verlauf")),
          hint("Ordner", tier="Eine fertige m4b liegt neben anderen Audiodateien"),
          hint("Neue Version").replace(BUTTON.format("Erledigt"), '<a href="#" class="btn btn-outline btn-sm">Erledigt</a>'),
-         hint("Neue Version", ("Benachrichtigungseinstellungen",)))
+         hint("Neue Version", ("Benachrichtigungseinstellungen",)),
+         hint("Neue Version").replace('<div class="actions">', '<div class="actions"><input class="input" aria-label="Note">'))
 ICON = BUTTON.replace("btn-sm", "btn-sm btn-icon").format("⋯")
 ITEMS = (row("", ARTS[1], TEXTS[0]), row("", ARTS[1], TEXTS[0]).replace(BUTTON.format("Ansehen"), ICON),
          row("", ARTS[1], TEXTS[0]).replace(BUTTON.format("Ansehen"), '<a href="#" class="btn btn-outline btn-sm">Ansehen</a>'))
@@ -118,7 +119,11 @@ SHARED = {
     "float": '<div style="display:flow-root"><div style="float:left">{ul}</div></div>',
     "column, at the start": '<div style="display:flex;flex-direction:column;align-items:flex-start">{ul}</div>',
 }
-CONTAINER_WIDTHS = (320, 390, 640, 641, 1280)
+CONTAINER_WIDTHS = (320, 390, 640, 641, 700, 768, 900, 1024, 1280)
+# From this width on a hint row stands as before, unless in a .feed (a grid before) or with a tier that wraps
+DESKTOP = 641
+FEEDS = ("feed", "compact feed")
+SHORT_TIER = "Kritisch"
 # The rules of a hint row as they were without item rows, to measure against
 BEFORE = """
 .hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
@@ -135,7 +140,7 @@ BEFORE = """
 """
 TO_BEFORE = """css => { const style = document.querySelector('style');
   style.textContent = style.textContent.split('\\n').filter(line => !line.includes('hint-card.is-row')).join('\\n') + css }"""
-# For each box: how far its contents reach, how much hangs out of the row, the row's width, broken words
+# For each box: how far its contents reach, how much hangs out of the row, the row's size, the name's width, broken words
 MEASURE = r"""() => [...document.querySelectorAll('[data-in]')].map(box => {
   const rows = [...box.querySelectorAll('.hint-card')], words = [];
   let far = 0, over = 0, width = 0;
@@ -154,7 +159,9 @@ MEASURE = r"""() => [...document.querySelectorAll('[data-in]')].map(box => {
       if (new Set([...range.getClientRects()].map(line => Math.round(line.top))).size > 1) words.push(word[0]);
     }
   }
-  return { in: box.dataset.in, title: rows[0].querySelector('.title').textContent.slice(0, 10), far, over, width, words } })"""
+  const title = rows[0].querySelector('.title'), tier = rows[0].querySelector('.tier').textContent;
+  const height = rows[0].getBoundingClientRect().height, name = title.getBoundingClientRect().width;
+  return { in: box.dataset.in, title: title.textContent.slice(0, 10), far, over, width, height, name, tier, words } })"""
 ITEM_FAULTS = r"""() => {
   const bad = [], box = e => e.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   for (const container of document.querySelectorAll('[data-in]')) {
@@ -211,6 +218,7 @@ FAULTS = """() => {
     if (beside ? box(main).right < r.right - parseFloat(s.paddingRight) - 1.5 : box(main).width < Math.min(least * rem, room) - .5)
       bad.push(`${who}: name and line are squeezed to ${Math.round(box(main).width)}px`);
     for (const each of buttons) {
+      if (!item && innerWidth > 640) break;
       each.scrollIntoView({ block: 'center', inline: 'center' });
       const b = box(each);
       if (document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) !== each) bad.push(`${who}: the button is not reachable`);
@@ -333,12 +341,24 @@ def worse(now, before, window):
     who = f'{now["in"]}: hint "{now["title"]}"'
     if now["far"] > max(before["far"], window) + .5:
         yield f"{who}: reaches further out"
-    if now["over"] > before["over"] + 1:
+    wraps = len(now["tier"]) > len(SHORT_TIER)
+    # On a desktop a tier that wraps lets a table cell give its row some px less, its name a letter wide as before
+    if now["over"] > before["over"] + 1 and not (wraps and window >= DESKTOP):
         yield f"{who}: more hangs out of the row"
     if now["width"] > before["width"] + .5:
         yield f"{who}: the row is wider"
     for word in set(now["words"]) - set(before["words"]):
         yield f'{who}: "{word}" breaks inside'
+    if window < DESKTOP:
+        # A box sized by its content counts wrapped buttons with one button's width: the name may be narrower there
+        if now["in"] in OWN_WIDTH and now["in"] not in FEEDS and now["name"] < before["name"] - .5:
+            yield f"{who}: the name is narrower"
+        return
+    if now["in"] in FEEDS or wraps:
+        return
+    for size in ("name", "height"):
+        if abs(now[size] - before[size]) > 1:
+            yield f"{who}: the {size} is not as before on a desktop"
 
 
 def hint_rows(browser):

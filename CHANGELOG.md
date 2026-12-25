@@ -29,7 +29,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
-- `.hint-card.is-row`: in `ul.feed` the row is no longer laid out as a feed entry, which broke it apart; a tier written out wraps; buttons that do not fit a row together wrap; up to 640px the title gets 11rem, so buttons go below it. Rows get taller by that: on a phone with a short title and one button too, where they used to share a line. Web only.
+- `.hint-card.is-row`: in `ul.feed` the row is no longer laid out as a feed entry, which broke it apart; a tier written out wraps; up to 640px the title gets 11rem, so buttons go below it, and wrap where they do not fit a line. Rows get taller by that: on a phone with a short title and one button too, where they used to share a line. Above 640px buttons stand as before. Web only.
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
 - Web: `.cover.is-missing` without a picture keeps its title readable (1.7:1 before): the area is dashed instead of faded. The label in the corner no longer covers a title or a check box (beside a title it takes up to two lines); at `.is-row` it stands below. A selected missing album has the whole frame, no longer faded with its picture.
@@ -62,7 +62,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
-- `.hint-card.is-row`: In `ul.feed` liegt die Zeile nicht mehr im Raster eines Feed-Eintrags, das sie zerlegte; ein ausgeschriebener Stufentext bricht um; Knöpfe, die zusammen nicht in die Zeile passen, brechen um; bis 640px bekommt der Titel 11rem, die Knöpfe rutschen darunter. Die Zeilen werden dadurch höher: am Telefon auch mit kurzem Titel und einem Knopf, die bisher nebeneinander standen. Nur Web.
+- `.hint-card.is-row`: In `ul.feed` liegt die Zeile nicht mehr im Raster eines Feed-Eintrags, das sie zerlegte; ein ausgeschriebener Stufentext bricht um; bis 640px bekommt der Titel 11rem, die Knöpfe rutschen darunter und brechen um, wo sie nicht in eine Zeile passen. Die Zeilen werden dadurch höher: am Telefon auch mit kurzem Titel und einem Knopf, die bisher nebeneinander standen. Über 640px stehen die Knöpfe wie bisher. Nur Web.
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
 - Web: `.cover.is-missing` ohne Bild lässt seinen Titel lesbar (vorher 1,7:1): Die Fläche ist gestrichelt statt blass. Das Etikett in der Ecke verdeckt weder Titel noch Kästchen (neben einem Titel hat es bis zu zwei Zeilen); bei `.is-row` steht es darunter. Ein ausgewähltes fehlendes Album hat den ganzen Rahmen, nicht mehr mit dem Bild verblasst.
