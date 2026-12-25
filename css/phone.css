@@ -38,22 +38,29 @@
 .hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
 .hint-card.is-row>.tier{overflow-wrap:anywhere} /* a tier written out wraps */
 .hint-card.is-row>.tier::before{flex:none}
-.hint-card.is-row>.row-main{flex:1 1 11rem;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.hint-card.is-row>.row-main{flex:1 1 0;min-width:5rem;display:flex;flex-direction:column;gap:.1rem}
 .hint-card.is-row>.row-main>.title{color:var(--fg0);font-weight:600;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
 .hint-card.is-row>.row-main>.meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--fg3)}
-.hint-card.is-row>.actions{margin:0 0 0 auto;justify-content:flex-end}
-.hint-card.is-row>.actions>.btn{white-space:normal;overflow-wrap:anywhere;text-align:center} /* a long word wraps, it is not cut off */
+.hint-card.is-row>.actions{min-width:0;margin:0 0 0 auto;justify-content:flex-end}
+/* A button breaks between words; inside one only where the word alone is wider than the row. A button of text
+   alone is a block for this: as a flex box it cannot break a word, and "anywhere" would let a neighbour
+   squeeze it to a column of letters */
+.hint-card.is-row>.actions>.btn{min-width:0;white-space:normal;text-align:center}
+.hint-card.is-row>.actions>.btn:not(:has(*)){display:inline-block;align-content:center}
+/* On a phone the title goes below the tier before it is squeezed beside tier and buttons. A minimum, not a basis:
+   a box that takes its width from the row counts it, and does not break the row while there is room */
+@media(max-width:640px){.hint-card.is-row>.row-main{min-width:11rem}}
 .hint-card.is-row>.actions:has(>details[open]){flex:1 1 100%;flex-wrap:wrap}
 .hint-card.is-row>.actions>details[open]{flex:1 1 100%;order:1}
 .hint-card.is-row>.actions>details>summary{list-style:none;cursor:pointer;padding:0 .3rem;font-family:var(--font-mono);color:var(--fg3)}
 .hint-card.is-row>.actions>details>summary::-webkit-details-marker{display:none}
 .hint-card.is-row>.actions>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 /* A feed's rows are grids, a hint row is not */
-.feed>li.hint-card.is-row{display:flex}
+.feed>li.hint-card.is-row{display:flex;align-items:center} /* .is-compact would set them on a baseline */
 /* Item row: a hint row with a cover is a row of a list: check box (optional), cover or an empty .cover-art,
    name and line, a .pill, one button. No stripe without a tier. The row goes by its own width, not the
    window's (from 36rem one line; below it the state stands under the line):
-   It takes its width from its parent (a list, a column), never from its own content.
+   It takes its width from its parent (a list, a column); a box that asks its content gets 11 to 15rem.
      [x] [cover] Name                      [x] [cover] Name
                  line      (state) [button]            line
                                                        (state)   [button]
@@ -64,13 +71,13 @@
      <span class="cover-art is-row"><img src="…" alt=""></span>
      <div class="row-main"><span class="title">…</span><span class="meta">…</span></div>
      <span class="pill" data-state="warn">…</span><div class="actions"><button class="btn btn-outline btn-sm">…</button></div></li></ul> */
-.hint-card.is-row:has(>.cover-art){container-type:inline-size;gap:.4rem .7rem;padding:.7rem 1rem;--lead:3.7rem} /* --lead: what stands left of the name */
+.hint-card.is-row:has(>.cover-art){container-type:inline-size;contain-intrinsic-inline-size:auto clamp(11rem,45vw,15rem);gap:.4rem .7rem;padding:.7rem 1rem;--lead:3.7rem} /* --lead: what stands left of the name */
 .hint-card.is-row:has(>.cover-art):has(>.check){--lead:5.65rem}
 .hint-card.is-row:has(>.cover-art):not([data-tier]){box-shadow:none}
 .hint-card.is-row:has(>.cover-art):has(>.check>input:checked){background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
 .hint-card.is-row:has(>.cover-art):has(>.check>input:checked)>.pill{background:var(--bg-panel)} /* its colour needs the plain ground */
 .hint-card.is-row>.cover-art{--c:var(--bg2);width:3rem;height:3rem}
-.hint-card.is-row:has(>.cover-art)>.row-main{flex:1 0 calc(100% - var(--lead) - 1px)}
+.hint-card.is-row:has(>.cover-art)>.row-main{flex:1 0 calc(100% - var(--lead) - 1px);min-width:0}
 .hint-card.is-row:has(>.cover-art)>.row-main>.title{font-size:.95rem}
 .hint-card.is-row:has(>.cover-art)>.row-main>.meta{font-family:var(--font-sans);font-size:.84rem;letter-spacing:0;color:var(--fg2)}
 .hint-card.is-row:has(>.cover-art)>.pill{margin-left:var(--lead);white-space:normal;overflow-wrap:anywhere}

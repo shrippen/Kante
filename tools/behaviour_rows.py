@@ -78,6 +78,69 @@ ROWS = (FONTS + '<div style="padding:0 1rem">' + LIST
 # Columns of a set width, and Kante's own narrow one: beside a filter
 IN_COLUMNS = (FONTS + "".join(f'<div style="width:{width}px">{LIST}</div>' for width in COLUMNS)
               + f'<div class="filter-layout"><aside class="filter-side"></aside><div class="filter-main">{LIST}</div></div>')
+# What a row meets in a page: boxes of a set width, and boxes that take their width from what is in them
+SHORT = (hint("Neue Version"),
+         hint("Backup seit drei Tagen nicht gelaufen", tier="").replace(actions(["Erledigt"]),
+                '<div class="actions">' + BUTTON.format("Erledigt") + "<details><summary>⋯</summary></details></div>"),
+         hint("Zertifikat läuft ab", ("Daten prüfen", "Ablehnen")),
+         hint("Ordner", tier="Eine fertige m4b liegt neben anderen Audiodateien"),
+         row("", ARTS[1], TEXTS[0]),
+         hint("Neue Version").replace(BUTTON.format("Erledigt"), '<a href="#" class="btn btn-outline btn-sm">Erledigt</a>'))
+# Each row alone: a neighbour would hold the list wide
+UL = '<ul style="list-style:none;padding:0">{row}</ul>'
+BESIDE = "<p>Ein Absatz daneben, mit so viel Text, dass er selbst jede Breite braucht, die er bekommen kann, und noch ein Stück mehr.</p>"
+CONTAINERS = {
+    "list": UL,
+    "feed": '<ul class="feed">{row}</ul>',
+    "compact feed": '<ul class="feed is-compact">{row}</ul>',
+    "220px column": '<div style="width:220px">{ul}</div>',
+    "300px column": '<div style="width:300px">{ul}</div>',
+    "beside a filter": '<div class="filter-layout"><aside class="filter-side"></aside><div class="filter-main">{ul}</div></div>',
+    "flex, beside text": '<div style="display:flex;gap:1rem">{ul}{beside}</div>',
+    "table cell": '<table class="table"><tbody><tr><td>{ul}</td><td>{beside}</td></tr></tbody></table>',
+    "inline block": '<div style="display:inline-block">{ul}</div>',
+    "bare dialog": '<dialog open style="position:static">{ul}</dialog>',
+    "dialog": '<dialog open class="dialog" style="position:static">{ul}</dialog>',
+    "panel grid": '<div class="panel-grid"><div class="panel">{ul}</div></div>',
+    "grid, auto column": '<div style="display:grid;grid-template-columns:auto 1fr;gap:1rem">{ul}{beside}</div>',
+    "float": '<div style="display:flow-root"><div style="float:left">{ul}</div></div>',
+    "column, at the start": '<div style="display:flex;flex-direction:column;align-items:flex-start">{ul}</div>',
+}
+CONTAINER_WIDTHS = (320, 390, 640, 641, 1280)
+CONTAINER_FAULTS = r"""() => {
+  const bad = [], box = e => e.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  // Every word of these buttons fits in every one of these boxes: none may break
+  const broken = button => [...button.firstChild.data.matchAll(/\S+/g)].filter(word => {
+    const range = document.createRange();
+    range.setStart(button.firstChild, word.index); range.setEnd(button.firstChild, word.index + word[0].length);
+    return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1;
+  }).map(word => word[0]);
+  for (const container of document.querySelectorAll('[data-in]')) {
+    if (box(container).right > innerWidth + .5) bad.push(`${container.dataset.in}: wider than the window`);
+    for (const row of container.querySelectorAll('.hint-card')) {
+      const main = row.querySelector('.row-main'), title = row.querySelector('.title'), art = row.querySelector('.cover-art');
+      const who = `${container.dataset.in}: ${art ? 'item' : 'hint'} "${title.textContent.slice(0, 10)}"`, r = box(row);
+      for (const e of row.querySelectorAll('.tier, .title, .meta, .pill, .btn, summary, .cover-art'))
+        if (box(e).left < r.left - .5 || box(e).right > r.right + .5) bad.push(`${who}: something leaves the row`);
+      for (const button of row.querySelectorAll('.btn'))
+        for (const word of broken(button)) bad.push(`${who}: "${word}" breaks inside`);
+      if (box(title).width < 4 * rem) bad.push(`${who}: the name has collapsed to ${Math.round(box(title).width)}px`);
+      // On a desktop a short row is one line, however the box around it got its width
+      // At 640px: the boxes that are as wide as their content, with room to spare
+      const roomy = !/column|filter/.test(container.dataset.in);
+      const spare = innerWidth >= 1280 || (innerWidth === 640 && /float|inline|bare|at the start/.test(container.dataset.in));
+      for (const button of row.querySelectorAll('.btn')) {
+        const words = document.createRange(); words.selectNodeContents(button);
+        const text = words.getBoundingClientRect(), b = box(button);
+        if (Math.abs(text.top + text.height / 2 - b.top - b.height / 2) > 3) bad.push(`${who}: the button's words are not in its middle`);
+      }
+      if (!art && spare && roomy && title.textContent === 'Neue Version' && box(row.querySelector('.actions')).top > box(main).bottom)
+        bad.push(`${who}: two lines on a desktop`);
+      const middle = e => box(e).top + box(e).height / 2;
+      if (art && Math.abs(middle(art) - middle(main)) > 2) bad.push(`${who}: cover and name do not stand level`);
+    }
+  }
+  return bad }"""
 # .feed>li is a grid of two columns; a hint row is a .hint-card first
 TEXT = ".hint-card .title, .hint-card .meta, .hint-card .pill, .hint-card .tier"
 FAULTS = """() => {
@@ -103,7 +166,8 @@ FAULTS = """() => {
     const room = r.width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
     // A narrow item row: the name takes what check box and cover leave. A wide one: 10rem at least, a hint row 11rem
     const narrow = room < 36 * rem, beside = item && narrow;
-    if (beside ? box(main).right < r.right - parseFloat(s.paddingRight) - 1.5 : box(main).width < Math.min((item ? 10 : 11) * rem, room) - .5)
+    const least = item ? 10 : innerWidth <= 640 ? 11 : 0;
+    if (beside ? box(main).right < r.right - parseFloat(s.paddingRight) - 1.5 : box(main).width < Math.min(least * rem, room) - .5)
       bad.push(`${who}: name and line are squeezed to ${Math.round(box(main).width)}px`);
     for (const each of buttons) {
       each.scrollIntoView({ block: 'center', inline: 'center' });
@@ -208,6 +272,24 @@ def forced_colors(page):
     return bad
 
 
+def containers(browser):
+    """Short rows and an item row in each of CONTAINERS."""
+    own = browser.new_page()
+    page = FONTS
+    for (name, box), each in product(CONTAINERS.items(), SHORT):
+        inside = box.replace("{ul}", UL).replace("{row}", each).replace("{beside}", BESIDE)
+        page += f'<div data-in="{name}" style="padding:0 1rem">{inside}</div>'
+    open_page(own, "", page)
+    load_fonts(own)
+    bad = []
+    for theme in themes(own):
+        for width in CONTAINER_WIDTHS:
+            own.set_viewport_size({"width": width, "height": 800})
+            bad += [f"{theme} {width}px: {fault}" for fault in own.evaluate(CONTAINER_FAULTS)]
+    own.close()
+    return bad
+
+
 def layout(browser):
     """FAULTS in every theme: the whole page at each window width, then columns in wide windows."""
     bad = []
@@ -231,7 +313,7 @@ def item_rows(page, _js):
     bad = []
     for hinting in HINTINGS:
         browser = page.context.browser.browser_type.launch(args=[f"--font-render-hinting={hinting}"])
-        bad += [f"{hinting} {fault}" for fault in layout(browser)]
+        bad += [f"{hinting} {fault}" for fault in layout(browser) + containers(browser)]
         browser.close()
     bad += forced_colors(page)
     for width in (320, 1100):
