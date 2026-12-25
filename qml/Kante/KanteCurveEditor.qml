@@ -58,10 +58,10 @@ FocusScope {
         if (x <= points[0].x) {
             return points[0].y
         }
-        for (var i = 1; i < n; i++) {
+        for (let i = 1; i < n; i++) {
             if (x <= points[i].x) {
-                var a = points[i - 1]
-                var b = points[i]
+                const a = points[i - 1]
+                const b = points[i]
                 return b.x > a.x ? a.y + (x - a.x) / (b.x - a.x) * (b.y - a.y) : b.y
             }
         }
@@ -73,7 +73,7 @@ FocusScope {
     }
     function copy() {
         var c = []
-        for (var i = 0; i < points.length; i++) {
+        for (let i = 0; i < points.length; i++) {
             c.push({ x: points[i].x, y: points[i].y })
         }
         return c
@@ -136,7 +136,7 @@ FocusScope {
         } else if (event.key === Qt.Key_BracketRight) {
             current = Math.min(points.length - 1, current + 1)
         } else if (event.key === Qt.Key_Plus && p) {
-            var next = current < points.length - 1 ? points[current + 1] : { x: xMax, y: p.y }
+            const next = current < points.length - 1 ? points[current + 1] : { x: xMax, y: p.y }
             addPoint((p.x + next.x) / 2, (p.y + next.y) / 2)
         } else if (event.key === Qt.Key_Delete && p) {
             removePoint(current)
@@ -225,7 +225,7 @@ FocusScope {
                     var pts = []
                     if (ed.points.length > 0) {
                         pts.push(Qt.point(ed.px(ed.xMin), ed.py(ed.points[0].y)))
-                        for (var i = 0; i < ed.points.length; i++) {
+                        for (let i = 0; i < ed.points.length; i++) {
                             pts.push(Qt.point(ed.px(ed.points[i].x), ed.py(ed.points[i].y)))
                         }
                         pts.push(Qt.point(ed.px(ed.xMax), ed.py(ed.points[ed.points.length - 1].y)))
@@ -283,18 +283,15 @@ FocusScope {
 
     Repeater {
         model: ed.points.length
-        delegate: Rectangle {
+        delegate: KanteHandle {
             id: dot
             required property int index
-            readonly property bool selected: ed.current === index
-            width: ed.handle
-            height: ed.handle
+            selected: ed.current === index
+            size: ed.handle
+            // The curve shows through.
+            ground: KanteStyle.cardColor
             x: ed.px(ed.points[index].x) - width / 2
             y: ed.py(ed.points[index].y) - height / 2
-            // Not a data colour: the handles must not read as a series of a chart next to it.
-            color: selected ? KanteStyle.strongTextColor : KanteStyle.cardColor
-            border.width: 2
-            border.color: selected ? KanteStyle.focusColor : KanteStyle.strongTextColor
             z: selected ? 2 : 1
 
             DragHandler {
@@ -302,7 +299,7 @@ FocusScope {
                 onActiveChanged: if (active) ed.current = dot.index
                 onCentroidChanged: {
                     if (active) {
-                        var p = dot.mapToItem(ed, centroid.position.x, centroid.position.y)
+                        const p = dot.mapToItem(ed, centroid.position.x, centroid.position.y)
                         ed.setPoint(dot.index, ed.dataX(p.x), ed.dataY(p.y))
                     }
                 }

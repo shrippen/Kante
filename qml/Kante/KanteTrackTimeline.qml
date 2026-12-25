@@ -15,6 +15,7 @@ import "."
  *               "ground" (the app's background: a sign on a filled bar reads in every label
  *               colour); "" or an unknown name gives the text colour. shown false: the row is dimmed
  *   trackHeight height of a row, labelWidth width of the name column (KanteStyle units)
+ *   rowToggle   (Kante 1.88) false: no eye button, only the name, where there is nothing to hide
  *   hideText, showText   the app's words for the toggle: "<hideText>: <name>" while shown,
  *               "<showText>: <name>" while hidden (tooltip and name for screen readers)
  *   seek(seconds)               click or drag on the ruler or a row; Left / Right move one
@@ -50,6 +51,7 @@ import "."
  * Information never by colour alone: a segment carries its text, a selected one is framed
  * wider and in bold, a marker is a diamond with its text as a tooltip, a hidden row shows
  * the crossed eye.
+ * An icon theme without the eye: the button shows its words, in at most half the name column.
  *
  * Functions for the app and its tests: timeAt(x), xAt(seconds) (in the item's coordinates),
  * segmentAt(x, y) and markerAt(x, y), each {track, index} or null; grabAt(x, y), what a
@@ -63,6 +65,7 @@ FocusScope {
     property var tracks: []
     property real trackHeight: KanteStyle.unit(34)
     property real labelWidth: KanteStyle.unit(150)
+    property bool rowToggle: true
     property string hideText: qsTr("Hide")
     property string showText: qsTr("Show")
     /** Name for screen readers. */
@@ -359,26 +362,37 @@ FocusScope {
             }
 
             Row {
+                id: names
+                readonly property real half: Math.max(0, (width - spacing) / 2)
+
                 x: KanteStyle.unit(4)
-                width: root.labelWidth - KanteStyle.unit(8)
+                width: Math.max(0, root.labelWidth - KanteStyle.unit(8))
                 height: parent.height
                 spacing: KanteStyle.unit(4)
 
-                KanteToolButton {
+                Loader {
                     id: toggle
-                    objectName: "toggle" + row.index
                     anchors.verticalCenter: parent.verticalCenter
-                    icon.name: row.shown ? "view-visible" : "view-hidden"
-                    display: KanteToolButton.IconOnly
-                    focusPolicy: Qt.TabFocus
-                    text: (row.shown ? root.hideText : root.showText) + ": " + row.modelData.name
-                    QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.text: KanteStyle.tipText(text)
-                    Accessible.name: text
-                    onClicked: root.toggleShown(row.index)
+                    active: root.rowToggle
+                    visible: active
+                    sourceComponent: KanteToolButton {
+                        objectName: "toggle" + row.index
+                        // Words instead of the icon leave the name its half, else they ran over the lane.
+                        width: Math.min(implicitWidth, iconMissing ? names.half : implicitWidth)
+                        icon.name: row.shown ? "view-visible" : "view-hidden"
+                        display: KanteToolButton.IconOnly
+                        focusPolicy: Qt.TabFocus
+                        text: (row.shown ? root.hideText : root.showText) + ": " + row.modelData.name
+                        QQC2.ToolTip.visible: hovered
+                        QQC2.ToolTip.text: KanteStyle.tipText(text)
+                        Accessible.name: text
+                        onClicked: root.toggleShown(row.index)
+                    }
                 }
                 KanteLabel {
-                    width: parent.width - toggle.width - parent.spacing
+                    // No room: hidden, as a Text of width 0 is drawn in full.
+                    width: Math.max(0, parent.width - (toggle.active ? toggle.width + parent.spacing : 0))
+                    visible: width > 0
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.name
                     font: KanteStyle.smallFont

@@ -26,6 +26,7 @@ the module.
 | `qml/Kante/KanteNotation.qml` | What the two staffs and the tab lane ask of a written note, without a look: spelling, note value, rhythm, fret text, the note before on its string, where a technique sign stands on a tab line. |
 | `qml/Kante/KanteBarTimes.qml` | The bar and part rules of the two lanes and, through `KanteStaffFrame`, the two staffs: a bar's start and number, the bar at a time, the part in effect. |
 | `qml/Kante/KanteTalkBase.qml`, `KanteWheelGround.qml` | What the two talk buttons share, without a look (words, what a press means, the keys); and the ground of the two wheels. |
+| `qml/Kante/KanteSideScroll.qml` | What the tab bar and the segmented control share when they are too narrow: scrolling sideways, the arrows at sides with hidden items, bringing an item into view. Not for apps. |
 | `qml/Kante/KanteReadout.qml` | The read-out box of the line chart, the bar chart and the week timeline: ground, border, padding, the caption and the line with colour square and value. Content and position are the chart's. |
 | `qml/Kante/KanteNoteWords.qml` | The words of the note views and how they are put together. `KanteStyle` holds it and hands its names on, so the apps set them there. |
 | `qml/Kante/KanteAxisMath.qml` | The arithmetic of axes, without a look: round steps, the decimals of a label, ends and ticks, a number with the language's decimal point. The charts, the scale bar, the heat grid, the curve and the band editor use it; `KanteStyle.niceStep` hands it on. |

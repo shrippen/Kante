@@ -15,6 +15,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
 - `a.link-tile`: `.figure` shows a number in the place of the icon, `.text` a sentence; a long name wraps beside the number. `.strip-covers.is-wide` has eight covers in a row above 640px. Web only.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
+- `KanteHandle`: the small square that shows where to grab a corner or a point over a picture or chart, with `size`, `selected` and `ground`. It takes no input; `KanteCurveEditor` draws its points with it. QML only.
+- `KanteTrackTimeline.rowToggle`: `false` leaves out the eye button of the rows, where there is nothing to hide. QML only.
 - `.cover-title` in `.cover-art`: without a picture the title stands on the area. `.cover-art.is-row` is small, for a table row. `.cover-wall.has-two-lines` gives titles a second line. Web only.
 - `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
 
@@ -28,6 +30,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
+- `KanteSegmented`: without room for all segments it scrolls like `KanteTabBar`, with an arrow at each side that hides some; the last ones could not be reached with the mouse. `edgeColor` is the colour behind it. QML only.
+- `KanteTrackTimeline`: without an eye in the icon theme, the button's words stay in the name column, shortened; they ran over the track and pushed the name out. QML only.
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
 - Web: `.cover.is-missing` without a picture keeps its title readable (1.7:1 before): the area is dashed instead of faded. The label in the corner no longer covers a title or a check box (beside a title it takes up to two lines); at `.is-row` it stands below. A selected missing album has the whole frame, no longer faded with its picture.
@@ -46,6 +50,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
 - `a.link-tile`: `.figure` zeigt eine Zahl an der Stelle des Symbols, `.text` einen Satz; ein langer Name bricht neben der Zahl um. `.strip-covers.is-wide` hat über 640px acht Cover in einer Reihe. Nur Web.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
+- `KanteHandle`: das kleine Quadrat, das zeigt, wo man eine Ecke oder einen Punkt über einem Bild oder Diagramm greift, mit `size`, `selected` und `ground`. Es nimmt keine Eingaben; `KanteCurveEditor` zeichnet seine Punkte damit. Nur QML.
+- `KanteTrackTimeline.rowToggle`: `false` lässt den Augen-Knopf der Zeilen weg, wo es nichts auszublenden gibt. Nur QML.
 - `.cover-title` in `.cover-art`: Ohne Bild steht der Titel auf der Fläche. `.cover-art.is-row` ist klein, für eine Tabellenzeile. `.cover-wall.has-two-lines` gibt Titeln eine zweite Zeile. Nur Web.
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 
@@ -59,6 +65,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
+- `KanteSegmented`: Reicht der Platz nicht für alle Segmente, scrollt es wie `KanteTabBar`, mit einem Pfeil an jeder Seite, die welche verbirgt; die letzten waren mit der Maus nicht zu erreichen. `edgeColor` ist die Farbe dahinter. Nur QML.
+- `KanteTrackTimeline`: Fehlt dem Icon-Thema das Auge, bleiben die Wörter des Knopfs gekürzt in der Namensspalte; sie liefen über die Spur und verdrängten den Namen. Nur QML.
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
 - Web: `.cover.is-missing` ohne Bild lässt seinen Titel lesbar (vorher 1,7:1): Die Fläche ist gestrichelt statt blass. Das Etikett in der Ecke verdeckt weder Titel noch Kästchen (neben einem Titel hat es bis zu zwei Zeilen); bei `.is-row` steht es darunter. Ein ausgewähltes fehlendes Album hat den ganzen Rahmen, nicht mehr mit dem Bild verblasst.
