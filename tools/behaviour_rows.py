@@ -53,6 +53,8 @@ def hint(name, words=("Erledigt",), tier="Kritisch"):
 LONG_BUTTONS = (row("", ARTS[0], (*TEXTS[0][:4], "Angaben zu Autor und Verlag prüfen"))
                 + row(CHECKS_OF_ROW[1], ARTS[1], (*TEXTS[1][:4], "Angaben zu Autor und Verlag prüfen"))
                 + hint(TEXTS[0][0], ("Erledigt", "Pausieren", "Verlauf"))
+                # Kontor's longest state: wider than a short cap, with a whole page to stand in
+                + row("", ARTS[1], (*TEXTS[0][:2], "run", "Kommt als Nächstes", "Ansehen"))
                 + row("", ARTS[0], (*TEXTS[0][:4], "Zusammenführungsergebnisüberprüfungsassistent"))
                 # A link that looks like a button does not centre its words by itself
                 + row("", ARTS[0], TEXTS[0]).replace(BUTTON.format("Ansehen"), '<a href="#" class="btn btn-outline btn-sm">Ansehen</a>')
@@ -78,24 +80,31 @@ ROWS = (FONTS + '<div style="padding:0 1rem">' + LIST
 # Columns of a set width, and Kante's own narrow one: beside a filter
 IN_COLUMNS = (FONTS + "".join(f'<div style="width:{width}px">{LIST}</div>' for width in COLUMNS)
               + f'<div class="filter-layout"><aside class="filter-side"></aside><div class="filter-main">{LIST}</div></div>')
-# What a row meets in a page: boxes of a set width, and boxes that take their width from what is in them
-SHORT = (hint("Neue Version"),
+# What a row meets in a page. A hint row (no cover) must stand in every box as it did before there were item
+# rows; an item row is for a list or column with a width of its own, 220px and more
+HINTS = (hint("Neue Version"),
          hint("Backup seit drei Tagen nicht gelaufen", tier="").replace(actions(["Erledigt"]),
                 '<div class="actions">' + BUTTON.format("Erledigt") + "<details><summary>⋯</summary></details></div>"),
          hint("Zertifikat läuft ab", ("Daten prüfen", "Ablehnen")),
+         hint("Ordner aufräumen", ("Erledigt", "Pausieren", "Verlauf")),
          hint("Ordner", tier="Eine fertige m4b liegt neben anderen Audiodateien"),
-         row("", ARTS[1], TEXTS[0]),
-         hint("Neue Version").replace(BUTTON.format("Erledigt"), '<a href="#" class="btn btn-outline btn-sm">Erledigt</a>'))
+         hint("Neue Version").replace(BUTTON.format("Erledigt"), '<a href="#" class="btn btn-outline btn-sm">Erledigt</a>'),
+         hint("Neue Version", ("Benachrichtigungseinstellungen",)))
+ICON = BUTTON.replace("btn-sm", "btn-sm btn-icon").format("⋯")
+ITEMS = (row("", ARTS[1], TEXTS[0]), row("", ARTS[1], TEXTS[0]).replace(BUTTON.format("Ansehen"), ICON),
+         row("", ARTS[1], TEXTS[0]).replace(BUTTON.format("Ansehen"), '<a href="#" class="btn btn-outline btn-sm">Ansehen</a>'))
 # Each row alone: a neighbour would hold the list wide
 UL = '<ul style="list-style:none;padding:0">{row}</ul>'
 BESIDE = "<p>Ein Absatz daneben, mit so viel Text, dass er selbst jede Breite braucht, die er bekommen kann, und noch ein Stück mehr.</p>"
-CONTAINERS = {
+OWN_WIDTH = {
     "list": UL,
     "feed": '<ul class="feed">{row}</ul>',
     "compact feed": '<ul class="feed is-compact">{row}</ul>',
     "220px column": '<div style="width:220px">{ul}</div>',
     "300px column": '<div style="width:300px">{ul}</div>',
     "beside a filter": '<div class="filter-layout"><aside class="filter-side"></aside><div class="filter-main">{ul}</div></div>',
+}
+SHARED = {
     "flex, beside text": '<div style="display:flex;gap:1rem">{ul}{beside}</div>',
     "table cell": '<table class="table"><tbody><tr><td>{ul}</td><td>{beside}</td></tr></tbody></table>',
     "inline block": '<div style="display:inline-block">{ul}</div>',
@@ -103,41 +112,72 @@ CONTAINERS = {
     "dialog": '<dialog open class="dialog" style="position:static">{ul}</dialog>',
     "panel grid": '<div class="panel-grid"><div class="panel">{ul}</div></div>',
     "grid, auto column": '<div style="display:grid;grid-template-columns:auto 1fr;gap:1rem">{ul}{beside}</div>',
+    "two equal shares": '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem">{ul}{ul}</div>',
+    "1fr 1fr": '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">{ul}{ul}</div>',
+    "bench pair": '<div class="bench-pair">{ul}{ul}</div>',
     "float": '<div style="display:flow-root"><div style="float:left">{ul}</div></div>',
     "column, at the start": '<div style="display:flex;flex-direction:column;align-items:flex-start">{ul}</div>',
 }
 CONTAINER_WIDTHS = (320, 390, 640, 641, 1280)
-CONTAINER_FAULTS = r"""() => {
+# The rules of a hint row as they were without item rows, to measure against
+BEFORE = """
+.hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
+.hint-card.is-row>.tier{flex:none}
+.hint-card.is-row>.row-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.hint-card.is-row>.row-main>.title{color:var(--fg0);font-weight:600;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.hint-card.is-row>.row-main>.meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--fg3)}
+.hint-card.is-row>.actions{flex:none;margin:0;flex-wrap:nowrap}
+.hint-card.is-row>.actions:has(>details[open]){flex:1 1 100%;flex-wrap:wrap}
+.hint-card.is-row>.actions>details[open]{flex:1 1 100%;order:1}
+.hint-card.is-row>.actions>details>summary{list-style:none;cursor:pointer;padding:0 .3rem;font-family:var(--font-mono);color:var(--fg3)}
+.hint-card.is-row>.actions>details>summary::-webkit-details-marker{display:none}
+.hint-card.is-row>.actions>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+"""
+TO_BEFORE = """css => { const style = document.querySelector('style');
+  style.textContent = style.textContent.split('\\n').filter(line => !line.includes('hint-card.is-row')).join('\\n') + css }"""
+# For each box: how far its contents reach, how much hangs out of the row, the row's width, broken words
+MEASURE = r"""() => [...document.querySelectorAll('[data-in]')].map(box => {
+  const rows = [...box.querySelectorAll('.hint-card')], words = [];
+  let far = 0, over = 0, width = 0;
+  for (const row of rows) {
+    const r = row.getBoundingClientRect();
+    width = Math.max(width, r.width);
+    over = Math.max(over, row.scrollWidth - row.clientWidth);
+    for (const e of row.querySelectorAll('.tier, .title, .meta, .btn, summary')) {
+      const b = e.getBoundingClientRect();
+      far = Math.max(far, b.right);
+      over = Math.max(over, b.right - r.right, r.left - b.left, e.scrollWidth - e.clientWidth);
+    }
+    for (const button of row.querySelectorAll('.btn')) for (const word of button.firstChild.data.matchAll(/\S+/g)) {
+      const range = document.createRange();
+      range.setStart(button.firstChild, word.index); range.setEnd(button.firstChild, word.index + word[0].length);
+      if (new Set([...range.getClientRects()].map(line => Math.round(line.top))).size > 1) words.push(word[0]);
+    }
+  }
+  return { in: box.dataset.in, title: rows[0].querySelector('.title').textContent.slice(0, 10), far, over, width, words } })"""
+ITEM_FAULTS = r"""() => {
   const bad = [], box = e => e.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  // Every word of these buttons fits in every one of these boxes: none may break
-  const broken = button => [...button.firstChild.data.matchAll(/\S+/g)].filter(word => {
-    const range = document.createRange();
-    range.setStart(button.firstChild, word.index); range.setEnd(button.firstChild, word.index + word[0].length);
-    return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1;
-  }).map(word => word[0]);
   for (const container of document.querySelectorAll('[data-in]')) {
-    if (box(container).right > innerWidth + .5) bad.push(`${container.dataset.in}: wider than the window`);
+    if (container.scrollWidth > container.clientWidth + 1) bad.push(`${container.dataset.in}: something hangs out of the box`);
     for (const row of container.querySelectorAll('.hint-card')) {
       const main = row.querySelector('.row-main'), title = row.querySelector('.title'), art = row.querySelector('.cover-art');
-      const who = `${container.dataset.in}: ${art ? 'item' : 'hint'} "${title.textContent.slice(0, 10)}"`, r = box(row);
-      for (const e of row.querySelectorAll('.tier, .title, .meta, .pill, .btn, summary, .cover-art'))
+      const who = `${container.dataset.in}: item "${title.textContent.slice(0, 10)}"`, r = box(row);
+      for (const e of row.querySelectorAll('.title, .meta, .pill, .btn, .cover-art'))
         if (box(e).left < r.left - .5 || box(e).right > r.right + .5) bad.push(`${who}: something leaves the row`);
-      for (const button of row.querySelectorAll('.btn'))
-        for (const word of broken(button)) bad.push(`${who}: "${word}" breaks inside`);
       if (box(title).width < 4 * rem) bad.push(`${who}: the name has collapsed to ${Math.round(box(title).width)}px`);
-      // On a desktop a short row is one line, however the box around it got its width
-      // At 640px: the boxes that are as wide as their content, with room to spare
-      const roomy = !/column|filter/.test(container.dataset.in);
-      const spare = innerWidth >= 1280 || (innerWidth === 640 && /float|inline|bare|at the start/.test(container.dataset.in));
       for (const button of row.querySelectorAll('.btn')) {
         const words = document.createRange(); words.selectNodeContents(button);
         const text = words.getBoundingClientRect(), b = box(button);
-        if (Math.abs(text.top + text.height / 2 - b.top - b.height / 2) > 3) bad.push(`${who}: the button's words are not in its middle`);
+        if (Math.abs(text.top + text.height / 2 - b.top - b.height / 2) > 3 || Math.abs(text.left + text.width / 2 - b.left - b.width / 2) > 3)
+          bad.push(`${who}: the button's words are not in its middle`);
+        for (const word of button.firstChild.data.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(button.firstChild, word.index); range.setEnd(button.firstChild, word.index + word[0].length);
+          if (new Set([...range.getClientRects()].map(line => Math.round(line.top))).size > 1) bad.push(`${who}: "${word[0]}" breaks inside`);
+        }
       }
-      if (!art && spare && roomy && title.textContent === 'Neue Version' && box(row.querySelector('.actions')).top > box(main).bottom)
-        bad.push(`${who}: two lines on a desktop`);
       const middle = e => box(e).top + box(e).height / 2;
-      if (art && Math.abs(middle(art) - middle(main)) > 2) bad.push(`${who}: cover and name do not stand level`);
+      if (Math.abs(middle(art) - middle(main)) > 2) bad.push(`${who}: cover and name do not stand level`);
     }
   }
   return bad }"""
@@ -156,7 +196,8 @@ FAULTS = """() => {
     if (tier && getComputedStyle(tier, '::before').width !== '10px') bad.push(`${who}: the shape of the tier is squeezed`);
     const parts = { 'check box': check?.querySelector('.check-box'), cover: art, tier, title, line: meta, state: pill,
       ...Object.fromEntries(buttons.map((b, i) => [`button ${i + 1}`, b])) };
-    const there = Object.entries(parts).filter(([, e]) => e);
+    // On a desktop a hint row stands as it did before (hint_rows), also where a column squeezes its name
+    const there = Object.entries(parts).filter(([name, e]) => e && (item || innerWidth <= 640 || name === 'tier'));
     for (const [name, e] of there) {
       if (box(e).left < r.left - .5 || box(e).right > r.right + .5) bad.push(`${who}: the ${name} leaves the row`);
       if (e.scrollWidth > e.clientWidth + 1 && !e.matches('.cover-art')) bad.push(`${who}: the ${name} is cut`);
@@ -174,16 +215,19 @@ FAULTS = """() => {
       const b = box(each);
       if (document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) !== each) bad.push(`${who}: the button is not reachable`);
     }
+    if (!item) continue;
     // Wrapped buttons stand at the end, line by line
     const acts = box(row.querySelector('.actions'));
     for (const each of buttons) {
       const b = box(each), line = buttons.map(box).filter(o => Math.abs(o.top - b.top) < 1);
       if (Math.max(...line.map(o => o.right)) < acts.right - 1.5) bad.push(`${who}: the buttons are not at the end of their line`);
     }
-    if (!item) continue;
     if (Math.abs(box(art).width - box(art).height) > 1) bad.push(`${who}: the cover is not square`);
     const [m, p] = [box(main), box(pill)];
     if (p.width < 5 * rem && p.height > 3 * rem) bad.push(`${who}: the state is a column of letters`);
+    // With room to spare nothing is folded: not the state, not the button's words
+    if (room >= 60 * rem && p.height > 2 * rem) bad.push(`${who}: the state takes two lines with room to spare`);
+    if (room >= 60 * rem && box(button).height > 3 * rem) bad.push(`${who}: the button takes two lines with room to spare`);
     // In a wide row a long button may take a second line, the state never does; beside a short state nothing does
     const short = pill.textContent.length <= 6 || (pill.textContent.length <= 12 && button.textContent.length <= 14);
     if (pill.textContent.length <= 12 && p.height > 2 * rem) bad.push(`${who}: a short state takes two lines`);
@@ -272,22 +316,57 @@ def forced_colors(page):
     return bad
 
 
-def containers(browser):
-    """Short rows and an item row in each of CONTAINERS."""
+def boxed(browser, boxes, rows):
+    """A page with each row alone in each box."""
     own = browser.new_page()
     page = FONTS
-    for (name, box), each in product(CONTAINERS.items(), SHORT):
+    for (name, box), each in product(boxes.items(), rows):
         inside = box.replace("{ul}", UL).replace("{row}", each).replace("{beside}", BESIDE)
         page += f'<div data-in="{name}" style="padding:0 1rem">{inside}</div>'
     open_page(own, "", page)
     load_fonts(own)
+    return own
+
+
+def worse(now, before, window):
+    """What a box with a hint row lost against its state before."""
+    who = f'{now["in"]}: hint "{now["title"]}"'
+    if now["far"] > max(before["far"], window) + .5:
+        yield f"{who}: reaches further out"
+    if now["over"] > before["over"] + 1:
+        yield f"{who}: more hangs out of the row"
+    if now["width"] > before["width"] + .5:
+        yield f"{who}: the row is wider"
+    for word in set(now["words"]) - set(before["words"]):
+        yield f'{who}: "{word}" breaks inside'
+
+
+def hint_rows(browser):
+    """Hint rows in every box, against the same page with the rules of before."""
+    now, before = (boxed(browser, {**OWN_WIDTH, **SHARED}, HINTS) for _ in range(2))
+    before.evaluate(TO_BEFORE, BEFORE)
+    bad = []
+    for theme, _ in zip(themes(now), themes(before)):
+        for width in CONTAINER_WIDTHS:
+            for own in (now, before):
+                own.set_viewport_size({"width": width, "height": 800})
+            for pair in zip(now.evaluate(MEASURE), before.evaluate(MEASURE)):
+                bad += [f"{theme} {width}px: {fault}" for fault in worse(*pair, width)]
+    now.close()
+    before.close()
+    return bad
+
+
+def containers(browser):
+    """Item rows in the boxes they are meant for, and hint rows everywhere."""
+    own = boxed(browser, OWN_WIDTH, ITEMS)
     bad = []
     for theme in themes(own):
         for width in CONTAINER_WIDTHS:
             own.set_viewport_size({"width": width, "height": 800})
-            bad += [f"{theme} {width}px: {fault}" for fault in own.evaluate(CONTAINER_FAULTS)]
+            bad += [f"{theme} {width}px: {fault}" for fault in own.evaluate(ITEM_FAULTS)]
     own.close()
-    return bad
+    return bad + hint_rows(browser)
 
 
 def layout(browser):
