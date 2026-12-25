@@ -36,16 +36,62 @@
    <li class="hint-card is-row" data-tier="red"><span class="tier"><span class="sr-only">Critical</span></span>
    <div class="row-main"><span class="title">…</span><span class="meta">Kimai · 3 d</span></div><div class="actions">…</div></li> */
 .hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
-.hint-card.is-row>.tier{flex:none}
+.hint-card.is-row>.tier{flex:none;max-width:100%;overflow-wrap:anywhere} /* a tier written out wraps */
+.hint-card.is-row>.tier::before{flex:none}
 .hint-card.is-row>.row-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .hint-card.is-row>.row-main>.title{color:var(--fg0);font-weight:600;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
 .hint-card.is-row>.row-main>.meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--fg3)}
 .hint-card.is-row>.actions{flex:none;margin:0;flex-wrap:nowrap}
+/* On a phone the buttons go below the title before they squeeze it, and wrap where they do not fit a line.
+   Not on a desktop: a table cell would count with one button's width and squeeze the title to nothing */
+@media(max-width:640px){
+  .hint-card.is-row>.row-main{flex-basis:11rem}
+  .hint-card.is-row>.actions{max-width:100%;flex-wrap:wrap}
+}
 .hint-card.is-row>.actions:has(>details[open]){flex:1 1 100%;flex-wrap:wrap}
 .hint-card.is-row>.actions>details[open]{flex:1 1 100%;order:1}
 .hint-card.is-row>.actions>details>summary{list-style:none;cursor:pointer;padding:0 .3rem;font-family:var(--font-mono);color:var(--fg3)}
 .hint-card.is-row>.actions>details>summary::-webkit-details-marker{display:none}
 .hint-card.is-row>.actions>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* A feed's rows are grids, a hint row is not */
+.feed>li.hint-card.is-row{display:flex;align-items:center} /* .is-compact would set them on a baseline */
+/* Item row: a hint row with a cover is a row of a list: check box (optional), cover or an empty .cover-art,
+   name and line, a .pill, one button. No stripe without a tier. The row goes by its own width, not the
+   window's (from 36rem one line; below it the state stands under the line):
+   For a list or a column with a width of its own, 220px or more: not for a table cell or a share of 1fr 1fr.
+     [x] [cover] Name                      [x] [cover] Name
+                 line      (state) [button]            line
+                                                       (state)   [button]
+   The check box needs its <svg>, the tick: without it a checked box is a filled square, and invisible as
+   checked in forced colours.
+   <ul class="feed"><li class="hint-card is-row">
+     <label class="check"><input type="checkbox" aria-label="…"><span class="check-box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span></label>
+     <span class="cover-art is-row"><img src="…" alt=""></span>
+     <div class="row-main"><span class="title">…</span><span class="meta">…</span></div>
+     <span class="pill" data-state="warn">…</span><div class="actions"><button class="btn btn-outline btn-sm">…</button></div></li></ul> */
+.hint-card.is-row:has(>.cover-art){container-type:inline-size;contain-intrinsic-inline-size:auto clamp(11rem,45vw,15rem);gap:.4rem .7rem;padding:.7rem 1rem;--lead:3.7rem} /* --lead: what stands left of the name */
+.hint-card.is-row:has(>.cover-art):has(>.check){--lead:5.65rem}
+.hint-card.is-row:has(>.cover-art):not([data-tier]){box-shadow:none}
+.hint-card.is-row:has(>.cover-art):has(>.check>input:checked){background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.hint-card.is-row:has(>.cover-art):has(>.check>input:checked)>.pill{background:var(--bg-panel)} /* its colour needs the plain ground */
+.hint-card.is-row>.cover-art{--c:var(--bg2);width:3rem;height:3rem}
+.hint-card.is-row:has(>.cover-art)>.row-main{flex:1 0 calc(100% - var(--lead) - 1px)}
+.hint-card.is-row:has(>.cover-art)>.row-main>.title{font-size:.95rem}
+.hint-card.is-row:has(>.cover-art)>.row-main>.meta{font-family:var(--font-sans);font-size:.84rem;letter-spacing:0;color:var(--fg2)}
+.hint-card.is-row:has(>.cover-art)>.pill{margin-left:var(--lead);white-space:normal;overflow-wrap:anywhere}
+.hint-card.is-row:has(>.cover-art)>.actions{margin-left:auto;max-width:100%;flex-wrap:wrap}
+/* A button breaks between words; inside one only where the word alone is wider than the row. A button of text
+   alone is a block for this: as a flex box it cannot break a word, and "anywhere" would let a neighbour
+   squeeze it to a column of letters. A button with an icon stays a flex box, its one long word does not break */
+.hint-card.is-row:has(>.cover-art)>.actions>.btn{min-width:0;white-space:normal;text-align:center}
+.hint-card.is-row:has(>.cover-art)>.actions>.btn:not(.btn-icon,:has(*)){display:inline-block;align-content:center}
+@container (min-width:36rem){
+  .hint-card.is-row:has(>.cover-art)>.row-main{flex:1 0 10rem}
+  /* State and button take what a name of 10rem leaves: a fixed cap folded them with the page to spare */
+  .hint-card.is-row:has(>.cover-art)>.pill{margin-left:0;max-width:calc(100% - var(--lead) - 10.7rem)}
+  .hint-card.is-row:has(>.cover-art)>.actions{max-width:calc(100% - var(--lead) - 19rem)} /* 8rem of it for the state */
+}
+@container (max-width:18rem){.hint-card.is-row:has(>.cover-art)>.pill{margin-left:0}} /* no room beside the cover */
 /* Nav drawer: below 640px the nav keeps logo, a counter, search and a menu button (.nav-burger); its
    pages open from the left in a modal <dialog class="nav-drawer"> (shrippen.js: open, close on Esc,
    scrim or [data-drawer-close], focus back to the button, aria-expanded). .nav-wide marks what the
