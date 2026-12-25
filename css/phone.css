@@ -37,7 +37,7 @@
    <div class="row-main"><span class="title">…</span><span class="meta">Kimai · 3 d</span></div><div class="actions">…</div></li> */
 .hint-card.is-row{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem;padding:.45rem .6rem .45rem .8rem;border-top:0;box-shadow:inset 3px 0 0 var(--tier)}
 .hint-card.is-row>.tier{flex:none}
-.hint-card.is-row>.row-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.hint-card.is-row>.row-main{flex:1 1 11rem;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .hint-card.is-row>.row-main>.title{color:var(--fg0);font-weight:600;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
 .hint-card.is-row>.row-main>.meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--fg3)}
 .hint-card.is-row>.actions{flex:none;margin:0;flex-wrap:nowrap}
@@ -46,6 +46,32 @@
 .hint-card.is-row>.actions>details>summary{list-style:none;cursor:pointer;padding:0 .3rem;font-family:var(--font-mono);color:var(--fg3)}
 .hint-card.is-row>.actions>details>summary::-webkit-details-marker{display:none}
 .hint-card.is-row>.actions>details>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* A feed's rows are grids, a hint row is not */
+.feed>li.hint-card.is-row{display:flex}
+/* Item row: a hint row with a cover is a row of a list: check box (optional), cover or an empty .cover-art,
+   name and line, a .pill, one button. No stripe without a tier. Up to 640px the state stands below the line:
+     [x] [cover] Name                      [x] [cover] Name
+                 line      (state) [button]            line
+                                                       (state)   [button]
+   <ul class="feed"><li class="hint-card is-row"><label class="check">…</label><span class="cover-art is-row"><img src="…" alt=""></span>
+     <div class="row-main"><span class="title">…</span><span class="meta">…</span></div>
+     <span class="pill" data-state="warn">…</span><div class="actions"><button class="btn btn-outline btn-sm">…</button></div></li></ul> */
+.hint-card.is-row:has(>.cover-art){flex-wrap:nowrap;gap:.4rem .7rem;padding:.7rem 1rem;--lead:3.7rem} /* --lead: what stands left of the name */
+.hint-card.is-row:has(>.cover-art):has(>.check){--lead:5.65rem}
+.hint-card.is-row:has(>.cover-art):not([data-tier]){box-shadow:none}
+.hint-card.is-row:has(>.cover-art):has(>.check>input:checked){background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.hint-card.is-row:has(>.cover-art):has(>.check>input:checked)>.pill{background:var(--bg-panel)} /* its colour needs the plain ground */
+.hint-card.is-row>.cover-art{--c:var(--bg2);width:3rem;height:3rem}
+.hint-card.is-row:has(>.cover-art)>.row-main{flex-shrink:0}
+.hint-card.is-row:has(>.cover-art)>.row-main>.title{font-size:.95rem}
+.hint-card.is-row:has(>.cover-art)>.row-main>.meta{font-family:var(--font-sans);font-size:.84rem;letter-spacing:0;color:var(--fg2)}
+.hint-card.is-row:has(>.cover-art)>.pill{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .hint-card.is-row:has(>.cover-art){flex-wrap:wrap}
+  .hint-card.is-row:has(>.cover-art)>.row-main{flex-basis:calc(100% - var(--lead) - 1px)}
+  .hint-card.is-row:has(>.cover-art)>.pill{margin-left:var(--lead)}
+  .hint-card.is-row:has(>.cover-art)>.actions{margin-left:auto}
+}
 /* Nav drawer: below 640px the nav keeps logo, a counter, search and a menu button (.nav-burger); its
    pages open from the left in a modal <dialog class="nav-drawer"> (shrippen.js: open, close on Esc,
    scrim or [data-drawer-close], focus back to the button, aria-expanded). .nav-wide marks what the

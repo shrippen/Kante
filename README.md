@@ -882,7 +882,8 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Page load | `.page-load.is-on`, `.is-pending`, `[aria-busy="true"]` | Stripes on top, running light on a clicked link, dimmed region; shown after 150 ms (`.loading`, `.btn-status`, `.step-time` at once) |
 | Fold | `details.fold` > `summary` (`.count`) + `.body`, `details.fold[data-key][data-open]` | Collapsible section; `shrippen.js` stores state, fires `kante:fold`, `Kante.folds(root)` |
 | Menus in rows | `.menu .select`, `.menu .input`, `details.dropdown` in `.table-wrap` | Full-width fields; the menu escapes the frame |
-| Feed and timeline | `ul.feed` (`.src`, `time`, `.is-compact`; hint rows: `.hint-card.is-row` > `.row-main` > `.title`, `.meta`), `ol.timeline` > `li[data-tier]` > `.date-tile`, `.what`, `.state`; `time.date-tile` | Items with age; deadlines |
+| Feed and timeline | `ul.feed` (`.src`, `time`, `.is-compact`; hint rows: `.hint-card.is-row` > `.row-main` > `.title`, `.meta`; item rows: see below), `ol.timeline` > `li[data-tier]` > `.date-tile`, `.what`, `.state`; `time.date-tile` | Items with age; deadlines |
+| Item row | `ul.feed` > `li.hint-card.is-row` > `label.check` (optional), `.cover-art.is-row` (a picture, or empty), `.row-main` > `.title`, `.meta`, `.pill`, `.actions` (one button); a checked box marks the row, no stripe without `data-tier`. Catalogue: `proposals/2026-12-kontor/bauteile.html` | A list of things to deal with one by one; on a phone the state stands below the line |
 | Mode bar | `.modebar` > `button` / `a` (+ `small`), `.pager` | Tags with counts, scrolls sideways |
 | Share rows | `.share` > `.row` (`.subject[data-kind]`), `.add` | Share dialog |
 | Login | `.login-wrap` > `.login` (`.brand`, `form`, `.links`, `.is-wide`), `.login-secret`, `input.login-code`, `--login-min-h` | Login, setup, second factor |

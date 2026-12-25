@@ -161,13 +161,13 @@ COVER_FAULTS = """() => {
   }
   return bad }"""
 # Text below the contrast, whatever fades around it
-FAINT = """min => {
+FAINT = """([min, what]) => {
   const bad = [], pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const ink = c => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data] };
   const lum = rgb => { const [r, g, b] = rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
     return .2126 * r + .7152 * g + .0722 * b };
   const over = (top, under, alpha) => under.map((v, i) => top[i] * alpha + v * (1 - alpha));
-  for (const text of document.querySelectorAll('.cover-title, .cover em, .cover b, .cover small')) {
+  for (const text of document.querySelectorAll(what)) {
     const up = []; for (let e = text; e; e = e.parentElement) up.unshift(e);
     let ground = [255, 255, 255], fade = 1;
     for (const e of up) { const s = getComputedStyle(e), c = ink(s.backgroundColor);
@@ -177,6 +177,7 @@ FAINT = """min => {
     if (ratio < min) bad.push(`${text.closest('.cover')?.className ?? 'row'} ${text.className || text.tagName}: ${ratio.toFixed(2)}:1`);
   }
   return bad }"""
+COVER_TEXT = ".cover-title, .cover em, .cover b, .cover small"
 # One cover of each kind, and the table row with the small one, for the mouse
 HOVERED = ".cover-wall:first-of-type .cover:has(.cover-title):has(em)"
 # Selected covers side by side: present, missing with a picture, missing with a title
@@ -231,7 +232,7 @@ def selection(page, js):
 # Text runs wider elsewhere (another rasteriser, a fallback face): all holds with 3 % more, too.
 # A letter of the mono face is .6em wide, so .018em more
 SPACINGS = ("normal", ".018em")
-SPACE_TEXT = """spacing => { for (const text of document.querySelectorAll('.cover em, .cover b, .cover small, .cover-title'))
+SPACE_TEXT = """([spacing, what]) => { for (const text of document.querySelectorAll(what))
   text.style.letterSpacing = spacing }"""
 
 
@@ -252,7 +253,7 @@ def cover_layout(page, js):
         for theme in themes(own):
             for width, spacing in product(WIDTHS, SPACINGS):
                 own.set_viewport_size({"width": width, "height": 800})
-                own.evaluate(SPACE_TEXT, spacing)
+                own.evaluate(SPACE_TEXT, [spacing, COVER_TEXT])
                 bad += [f"{theme} {width}px {hinting} {spacing}: {fault}" for fault in own.evaluate(COVER_FAULTS)]
         browser.close()
     return bad
@@ -264,10 +265,10 @@ def cover_titles(page, js):
     open_page(page, js, COVERS)
     load_fonts(page)
     for theme in themes(page):
-        bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
+        bad += [f"{theme}: {fault}" for fault in page.evaluate(FAINT, [MIN_TEXT, COVER_TEXT])]
         for over in (HOVERED + ":not(.is-missing)", HOVERED + ".is-missing", "#rows td"):
             page.locator(over).first.hover()
-            bad += [f"{theme}: hovered {fault}" for fault in page.evaluate(FAINT, MIN_TEXT)]
+            bad += [f"{theme}: hovered {fault}" for fault in page.evaluate(FAINT, [MIN_TEXT, COVER_TEXT])]
         page.mouse.move(0, 0)
     kinds = sorted({fault.split(": ", 1)[1] for fault in bad})
     return f"{len(bad)} faults, e.g. {'; '.join(kinds[:6])}" if bad else ""
