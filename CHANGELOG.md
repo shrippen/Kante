@@ -12,7 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
-- Item row for a list: a `.hint-card.is-row` with a `.cover-art.is-row` holds an optional check box, the cover, name and line, a `.pill` and one button; up to 640px the pill stands below the line. Web only.
+- Item row for a list: a `.hint-card.is-row` with a `.cover-art.is-row` holds an optional check box, the cover, name and line, a `.pill` and one button; in a row under 36rem the pill stands below the line. Web only.
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
 - `a.link-tile`: `.figure` shows a number in the place of the icon, `.text` a sentence; a long name wraps beside the number. `.strip-covers.is-wide` has eight covers in a row above 640px. Web only.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` shows the written fingering as a small digit. QML only.
@@ -29,7 +29,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
-- `.hint-card.is-row`: the title is no longer squeezed beside the tier and the buttons on a phone (they wrap once it has less than 11rem); in `ul.feed` the row is no longer laid out as a feed entry, which broke it apart. Web only.
+- `.hint-card.is-row`: the title is no longer squeezed beside the tier and the buttons on a phone (they wrap once it has less than 11rem, as do long button words and several buttons; a long tier text wraps); in `ul.feed` the row is no longer laid out as a feed entry, which broke it apart. Web only.
 - Web: the current page of a `.pager` keeps its text under the mouse; it turned cream on yellow (1.49:1).
 - Web: `.table.diff.cards-sm`: on phones the bar beside the new value no longer covers its label.
 - Web: `.cover.is-missing` without a picture keeps its title readable (1.7:1 before): the area is dashed instead of faded. The label in the corner no longer covers a title or a check box (beside a title it takes up to two lines); at `.is-row` it stands below. A selected missing album has the whole frame, no longer faded with its picture.
@@ -45,7 +45,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
-- Listenzeile: eine `.hint-card.is-row` mit `.cover-art.is-row` trägt wahlweise ein Kästchen, das Cover, Name und Beschreibung, ein `.pill` und einen Knopf; bis 640px steht das Etikett unter der Beschreibung. Nur Web.
+- Listenzeile: eine `.hint-card.is-row` mit `.cover-art.is-row` trägt wahlweise ein Kästchen, das Cover, Name und Beschreibung, ein `.pill` und einen Knopf; in Zeilen unter 36rem steht das Etikett unter der Beschreibung. Nur Web.
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
 - `a.link-tile`: `.figure` zeigt eine Zahl an der Stelle des Symbols, `.text` einen Satz; ein langer Name bricht neben der Zahl um. `.strip-covers.is-wide` hat über 640px acht Cover in einer Reihe. Nur Web.
 - `KanteBassStaff`, `KanteTabStaff`, `KanteTabLane`: `notes[i].finger` zeigt den geschriebenen Fingersatz als kleine Ziffer. Nur QML.
@@ -62,7 +62,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
-- `.hint-card.is-row`: Am Telefon wird der Titel nicht mehr neben Stufe und Knöpfen gequetscht (sie brechen um, sobald er weniger als 11rem hätte); in `ul.feed` liegt die Zeile nicht mehr im Raster eines Feed-Eintrags, das sie zerlegte. Nur Web.
+- `.hint-card.is-row`: Am Telefon wird der Titel nicht mehr neben Stufe und Knöpfen gequetscht (sie brechen um, sobald er weniger als 11rem hätte, ebenso lange Knopftexte und mehrere Knöpfe; ein langer Stufentext bricht um); in `ul.feed` liegt die Zeile nicht mehr im Raster eines Feed-Eintrags, das sie zerlegte. Nur Web.
 - Web: Die aktuelle Seite eines `.pager` behält unter der Maus ihre Schriftfarbe; sie wurde creme auf Gelb (1,49:1).
 - Web: `.table.diff.cards-sm`: Am Telefon verdeckt der Balken am neuen Wert dessen Beschriftung nicht mehr.
 - Web: `.cover.is-missing` ohne Bild lässt seinen Titel lesbar (vorher 1,7:1): Die Fläche ist gestrichelt statt blass. Das Etikett in der Ecke verdeckt weder Titel noch Kästchen (neben einem Titel hat es bis zu zwei Zeilen); bei `.is-row` steht es darunter. Ein ausgewähltes fehlendes Album hat den ganzen Rahmen, nicht mehr mit dem Bild verblasst.
