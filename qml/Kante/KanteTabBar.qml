@@ -60,8 +60,8 @@ FocusScope {
     /** The ground the side arrows fade into: the colour behind the bar. */
     property color edgeColor: KanteStyle.backgroundColor
     /** Tabs hidden to the left or right (the bar is too narrow for all of them). */
-    readonly property bool moreBefore: flick.contentX > 1
-    readonly property bool moreAfter: flick.contentX + flick.width < flick.contentWidth - 1
+    readonly property bool moreBefore: flick.moreBefore
+    readonly property bool moreAfter: flick.moreAfter
     signal activated(int index)
     /** Manual arrows only (`move`): the selection changed without activating it. */
     signal moved(int index)
@@ -117,75 +117,24 @@ FocusScope {
     }
 
     // Room an arrow takes at a side that still hides tabs: the chosen tab stays clear of it.
-    readonly property real arrowWidth: KanteStyle.unit(40)
+    readonly property real arrowWidth: flick.arrowWidth
 
     function ensureVisible() {
-        var t = rep.count > 0 ? rep.itemAt(currentIndex) : null
-        if (!t) {
-            return
-        }
-        // Tabs left of this one stay hidden while it is not the first: keep the arrow's room.
-        var before = t.x > 0 ? arrowWidth : 0
-        var after = t.x + t.width < flick.contentWidth - 1 ? arrowWidth : 0
-        var most = Math.max(0, flick.contentWidth - flick.width)
-        if (t.x - before < scrollTarget()) {
-            flick.contentX = Math.max(0, t.x - before)
-        } else if (t.x + t.width + after > scrollTarget() + flick.width) {
-            // A tab wider than the room between the arrows keeps its start in view.
-            var end = Math.min(most, t.x + t.width + after - flick.width)
-            flick.contentX = Math.min(end, Math.max(0, t.x - before))
+        const t = rep.count > 0 ? rep.itemAt(currentIndex) : null
+        if (t) {
+            flick.show(t, KanteSideScroll.Motion.Slide)
         }
     }
 
     // Where the bar scrolls to: the end of a running slide, not its current point.
     function scrollTarget() {
-        return slideMotion.running ? slide.targetValue : flick.contentX
+        return flick.scrollTarget()
     }
     onCurrentIndexChanged: ensureVisible()
 
     /** Scrolls most of a width towards `direction` (-1 left, 1 right): a side arrow's tap. */
     function page(direction) {
-        var most = Math.max(0, flick.contentWidth - flick.width)
-        flick.contentX = Math.max(0, Math.min(most, scrollTarget() + direction * flick.width * 0.8))
-    }
-
-    // A side with hidden tabs: an arrow over a fade, so a label cut at the edge never passes for
-    // the last tab (Kontra QA 14.11.: "Taste…" at 200 %). Not a Tab stop: the arrows of the
-    // keyboard keep the selection in view, clear of the arrows (`ensureVisible`).
-    component Edge: Item {
-        id: edge
-        required property int direction
-        width: tabs.arrowWidth
-        height: tabs.height - 2
-        Accessible.ignored: true
-
-        Rectangle {
-            anchors.fill: parent
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: edge.direction < 0 ? tabs.edgeColor : "transparent" }
-                GradientStop { position: 0.55; color: tabs.edgeColor }
-                GradientStop { position: 1; color: edge.direction < 0 ? "transparent" : tabs.edgeColor }
-            }
-        }
-        KanteText {
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.left: edge.direction < 0 ? parent.left : undefined
-            anchors.right: edge.direction < 0 ? undefined : parent.right
-            anchors.margins: KanteStyle.unit(6)
-            text: edge.direction < 0 ? "‹" : "›"
-            font: KanteStyle.titleFont(KanteStyle.labelFont().pointSize * 1.4)
-            color: arrowArea.containsMouse ? KanteStyle.strongTextColor : KanteStyle.mutedTextColor
-        }
-        // A MouseArea, not a TapHandler: it takes the press, so the tab under the fade is not
-        // chosen as well.
-        MouseArea {
-            id: arrowArea
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: tabs.page(edge.direction)
-        }
+        flick.page(direction)
     }
 
     Rectangle {
@@ -195,20 +144,13 @@ FocusScope {
         color: KanteStyle.frameColor
     }
 
-    Flickable {
+    KanteSideScroll {
         id: flick
         objectName: "tabsFlick"
         anchors.fill: parent
         contentWidth: row.implicitWidth
-        contentHeight: height
-        flickableDirection: Flickable.HorizontalFlick
-        boundsBehavior: Flickable.StopAtBounds
-        interactive: contentWidth > width
-        clip: true
-        Behavior on contentX {
-            id: slide
-            NumberAnimation { id: slideMotion; duration: KanteStyle.duration; easing.type: Easing.OutCubic }
-        }
+        edgeColor: tabs.edgeColor
+        edgeHeight: height - 2
 
         // The sliding yellow tab.
         KantePolygon {
@@ -341,18 +283,5 @@ FocusScope {
             height: 3
             color: KanteStyle.focusColor
         }
-    }
-
-    Edge {
-        objectName: "moreBefore"
-        direction: -1
-        anchors.left: parent.left
-        visible: tabs.moreBefore
-    }
-    Edge {
-        objectName: "moreAfter"
-        direction: 1
-        anchors.right: parent.right
-        visible: tabs.moreAfter
     }
 }

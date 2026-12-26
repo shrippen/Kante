@@ -57,6 +57,7 @@ KanteFretboard 1.0 KanteFretboard.qml
 KanteGear 1.0 KanteGear.qml
 KanteGlassPanel 1.0 KanteGlassPanel.qml
 KanteGoalMeter 1.0 KanteGoalMeter.qml
+KanteHandle 1.0 KanteHandle.qml
 KanteHatch 1.0 KanteHatch.qml
 KanteHazard 1.0 KanteHazard.qml
 KanteHeading 1.0 KanteHeading.qml
@@ -139,6 +140,7 @@ KanteShapeCanvas 1.0 KanteShapeCanvas.qml
 KanteShapePlan 1.0 KanteShapePlan.qml
 KanteSheetSkin 1.0 KanteSheetSkin.qml
 KanteShutterButton 1.0 KanteShutterButton.qml
+KanteSideScroll 1.0 KanteSideScroll.qml
 KanteSkeleton 1.0 KanteSkeleton.qml
 KanteSliderSkin 1.0 KanteSliderSkin.qml
 KanteSongMap 1.0 KanteSongMap.qml

@@ -178,4 +178,5 @@ ColumnLayout {
             onActivated: index => demo.page = index
         }
     }
+    GalleryHandle {}
 }
