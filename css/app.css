@@ -136,12 +136,31 @@ a.status[aria-current]:not([aria-current="false"]):focus-visible{box-shadow:inse
 .clock .h,.clock .m{stroke:var(--fg0);stroke-linecap:butt}
 .clock .s{stroke:var(--yellow);stroke-width:1.2}
 .clock .pin{fill:var(--yellow)}
-/* Command palette: a query line with a block cursor, a result list with kbd hints */
+/* Command palette: a query line with a block cursor or a field, a result list with kbd hints.
+   .palette > .q (> .input), .l (the list, scrolls), in it or directly: .r and .g[role="group"] > .h, .r
+   A row is <span>name</span> and <kbd> or <small>; a <small> without room goes below the name. */
 .palette{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);display:flex;flex-direction:column;
   clip-path:var(--cut-shape)}
 .palette>.q{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;border-bottom:1px solid var(--bg1);font-family:var(--font-mono);font-size:.82rem;color:var(--fg0)}
-.palette>.r{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .9rem;font-size:.88rem;color:var(--fg1);cursor:pointer}
-.palette>.r[aria-selected="true"]{background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.palette>.q>.input{flex:1;min-width:0}
+.palette>.l{min-height:0;overflow:auto;overscroll-behavior:contain}
+.palette .g>.h{margin:0;padding:.7rem .9rem .25rem;font-family:var(--font-mono);font-size:.7rem;font-weight:400;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.palette .r{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .9rem;font-size:.88rem;color:var(--fg1);cursor:pointer}
+.palette .r:has(>small){flex-wrap:wrap;align-content:center;row-gap:.1rem}
+.palette .r:has(>small)>:first-child{min-width:0;overflow-wrap:anywhere}
+.palette .r>small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palette .r[aria-selected="true"]{background:var(--cyan-tint);box-shadow:inset 3px 0 0 var(--cyan)}
+.palette a.r:not([aria-selected="true"]):hover{background:var(--tint-1);text-decoration:none}
+.palette a.r:hover{text-decoration:none}
+.palette a.r:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+@media(pointer:coarse){.palette .r{min-height:var(--h-l)}}
+/* Forced colours drop tint and shadow: the marked row takes a frame */
+@media(forced-colors:active){.palette .r[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}}
+/* In a dialog the dialog is the frame: the palette brings no bar, cut or gilding, spans its width,
+   and of a tall one only the list scrolls. Start.css and kante-gold.css leave its corner undrawn. */
+.dialog>.palette{min-height:0;margin-inline:-1.5rem;border-top-style:none;clip-path:none;background-color:transparent}
+.dialog>.palette :is(.q,.r,.h){padding-inline:1.5rem}
+.dialog.detail>.palette{margin-inline:0} /* has no padding to span */
 /* Link tile: icon, name, state, hints */
 /* One surface with .launch (section 11): a.link-tile is the short form, .launch the full one */
 :is(a.link-tile,.launch){background:var(--bg-panel);border-top:4px solid var(--c,var(--bg2));color:var(--fg1);text-decoration:none;
@@ -428,7 +447,7 @@ a.hint-card>.title:hover,.hint-card>a.title:hover{color:var(--link)}
 .editbar.is-fixed{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
 :root:has(.editbar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--bar-h,3.6rem) + var(--safe-bottom))}
 /* A phone's .bottom-nav stands below the edit bar (talk.css): the toasts clear both */
-@media(max-width:640px){:root:has(.bottom-nav):has(.editbar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--h-l) + 1rem + var(--bar-h,3.6rem) + var(--safe-bottom))}}
+@media(max-width:640px){:root:has(.bottom-nav):has(:is(.editbar,.bulk-bar).is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--h-l) + 1rem + var(--bar-h,3.6rem) + var(--safe-bottom))}}
 /* A fixed bar above the player bar: toasts clear both. :where keeps this below [data-covers-bar], which still wins. */
 :root:has(.player-bar:not([hidden])):where(:has(:is(.bulk-bar,.editbar).is-fixed:not([hidden]))) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,var(--player-rest)) + var(--bar-h,3.6rem))}
 @media(max-width:640px){

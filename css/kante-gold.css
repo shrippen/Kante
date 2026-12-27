@@ -35,7 +35,7 @@
 /* The gilded edge: a gold line along the cut of every surface */
 :root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette,.login){--gc:var(--chamfer)}
 :root[data-kante="gold"] :is(.status,.tier-card,.hint-card,.menu,.bulk-bar,.player-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){--gc:var(--cut-m)}
-:root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette,.login,.status,.tier-card,.hint-card,.menu,.bulk-bar,.player-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){
+:root[data-kante="gold"] :is(.ch,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette:not(:where(.dialog>.palette)),.login,.status,.tier-card,.hint-card,.menu,.bulk-bar,.player-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){
   background-image:linear-gradient(to bottom left,transparent calc(50% - var(--gild) / 2),var(--yellow) calc(50% - var(--gild) / 2),var(--yellow) calc(50% + var(--gild) / 2),transparent calc(50% + var(--gild) / 2));
   background-repeat:no-repeat;background-position:top right;background-size:var(--gc) var(--gc);background-origin:border-box}
 /* The drawer's cut sits top left: its gilded edge too */

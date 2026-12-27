@@ -566,7 +566,7 @@ Web: `.dialog`, `dialog.dialog`. Platform dialog in System; in Kante card with u
 
 ##### KanteCommandPalette
 
-Web: `.palette`, `a.link-tile`. Ctrl+K search over commands.
+Web: `.palette`, `a.link-tile`. Ctrl+K search over commands. `.palette > .q` holds the query (a line, or an `.input`), `.l` the list, which scrolls where the height is limited, as in a native `<dialog class="dialog">` (elsewhere give the palette a `max-height`); rows `.r` stand in it or directly in the palette, or in groups `.g[role="group"]` under a heading `.h`. A row is its name and a `<kbd>` or `<small>`; a `<small>` without room goes below the name. Put `.palette` directly in a `.dialog`: it brings no frame of its own there. Rows are 48px high under a finger.
 
 - `commands` [{id, text, group, also (hidden search words), keys, enabled}]; every word must match; grouped by `group`.
 - `fallback` {id, text} replaces `emptyText` when nothing matches (`query` stays).

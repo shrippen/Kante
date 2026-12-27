@@ -132,6 +132,10 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .range input::-moz-range-track{height:6px;background:var(--zones)}
 .range input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-8px;background:var(--fg0);border:2px solid var(--bg-void)}
 .range input::-moz-range-thumb{width:8px;height:18px;background:var(--fg0);border:2px solid var(--bg-void);border-radius:0}
+@media(forced-colors:active){
+  .range input::-webkit-slider-runnable-track{box-sizing:border-box;border:1px solid CanvasText}
+  .range input::-moz-range-track{box-sizing:border-box;border:1px solid CanvasText}
+}
 .range-out{min-width:3.2rem;text-align:right;font-family:var(--font-mono);font-size:.95rem;color:var(--score);font-variant-numeric:tabular-nums}
 .switch{display:inline-flex;align-items:center;gap:.7rem;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;color:var(--fg2);text-align:left}
 .switch-track{position:relative;flex:0 0 2.4rem;height:1.2rem;background:var(--bg2)}
@@ -250,6 +254,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .drop:hover,.drop.is-over{border-color:var(--cyan);background:var(--cyan-tint)}
 .table tbody tr:is([aria-selected="true"],[aria-current="true"]) td{background:var(--cyan-tint)}
 .table tbody tr:is([aria-selected="true"],[aria-current="true"]) td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+@media(forced-colors:active){.table tbody tr:is([aria-selected="true"],[aria-current="true"]){outline:2px solid Highlight;outline-offset:-2px}}
 /* Running light (A21): put <span class="runner" aria-hidden="true"></span> in a positioned surface that is working */
 .runner{position:absolute;inset:0;padding:2px;pointer-events:none;
   --run-light:transparent 0 78%,var(--primary) 90%,transparent 100%;background:conic-gradient(from var(--run),var(--run-light));

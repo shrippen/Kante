@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Command palette: groups with a heading (`.g`, `.h`), a list that scrolls (`.l`) under a field (`.q > .input`), a `<small>` that goes below a long name, rows 48px under a finger, the marked row in forced colours, and no second frame in a `.dialog`. Web only.
 - Player bar: `.player-bar` holds what plays at the lower edge of an app, above the `.bottom-nav` of a phone, there in two rows; the page, other bars and toasts stay clear of it (`--player-h`). `.table tr[aria-current="true"]` is the running row, `.sr-only-sm` hides a text from the eye below 640px only, `.media-icon[data-icon]` draws play, pause, back and next. Web only.
 - Item row for a list: a `.hint-card.is-row` with a `.cover-art.is-row` holds an optional check box, the cover, name and line, a `.pill` and one button; in a row under 36rem the pill stands below the line. Web only.
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
@@ -23,6 +24,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
 
 #### Improved
+- A fixed `.bulk-bar` stands above the `.bottom-nav` of a phone, the toast above it; a fixed `.editbar` no longer covers the menu's edge.
+- In forced colours the rail of `.range` and the selected or running table row show.
 - "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
 - In the notation a dead note has a cross as head and a ghost note its head in parentheses; the sign above shows only with a result.
 - Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.
@@ -51,6 +54,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Befehlspalette: Gruppen mit Überschrift (`.g`, `.h`), eine Liste, die scrollt (`.l`), unter einem Feld (`.q > .input`), ein `<small>`, das unter einen langen Namen rutscht, 48px hohe Zeilen unter dem Finger, die markierte Zeile auch bei erzwungenen Farben und kein zweiter Rahmen in einem `.dialog`. Nur Web.
 - Abspielleiste: `.player-bar` zeigt am unteren Rand einer App, was läuft, am Telefon über der `.bottom-nav` und dort zweizeilig; Seite, andere Leisten und Toasts bleiben frei (`--player-h`). `.table tr[aria-current="true"]` ist die laufende Zeile, `.sr-only-sm` verbirgt einen Text nur unter 640px vor dem Auge, `.media-icon[data-icon]` zeichnet Abspielen, Pause, Zurück und Weiter. Nur Web.
 - Listenzeile: eine `.hint-card.is-row` mit `.cover-art.is-row` trägt wahlweise ein Kästchen, das Cover, Name und Beschreibung, ein `.pill` und einen Knopf; in Zeilen unter 36rem steht das Etikett unter der Beschreibung. Nur Web.
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
@@ -62,6 +66,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 
 #### Verbessert
+- Eine feste `.bulk-bar` steht am Telefon über der `.bottom-nav`, der Toast darüber; eine feste `.editbar` verdeckt den Rand des Menüs nicht mehr.
+- Bei erzwungenen Farben sind die Schiene von `.range` und die gewählte oder laufende Tabellenzeile zu sehen.
 - „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
 - In den Noten hat eine Dead Note ein Kreuz als Kopf und eine Ghost Note ihren Kopf in Klammern; das Zeichen darüber erscheint nur mit einem Ergebnis.
 - Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.

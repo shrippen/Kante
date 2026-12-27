@@ -60,9 +60,12 @@ def stack(page, _js):
 
 
 def without_player(page, _js):
-    """A phone with its menu: the toast stands above a fixed edit bar."""
-    boxes = laid(page, PHONE, f'{NAV}<div class="editbar is-fixed"><span>Bar</span></div>{TOAST}', measured=False)
-    return "; ".join(stacked(boxes, ["toast", "editbar"]))
+    """A phone with its menu: a fixed bar stands above it, the toast above the bar."""
+    bad = []
+    for bar in BARS:
+        boxes = laid(page, PHONE, f'{NAV}<div class="{bar} is-fixed"><span>Bar</span></div>{TOAST}', measured=False)
+        bad += stacked(boxes, ["toast", bar, "bottom-nav"])
+    return "; ".join(bad)
 
 
 def sticky_and_unmeasured(page, _js):
@@ -114,6 +117,6 @@ def gold_bar(page, _js):
     return "" if bulk == player else f"player bar {player}, bulk bar {bulk}"
 
 
-CHECKS = {"player stack": stack, "toast over edit bar": without_player, "player sticky and fallback": sticky_and_unmeasured,
+CHECKS = {"player stack": stack, "bars over phone menu": without_player, "player sticky and fallback": sticky_and_unmeasured,
           "player safe edge": safe_edge,
           "media signs forced": signs_forced, "player gold": gold_bar}
