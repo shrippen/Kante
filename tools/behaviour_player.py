@@ -19,11 +19,14 @@ MEASURE = """() => document.documentElement.style.setProperty('--player-h',
 BOXES = """() => Object.fromEntries(['.bulk-bar', '.editbar', '.player-bar', '.bottom-nav', '.toast', 'html']
   .map((s) => [s, document.querySelector(s)?.getBoundingClientRect()]).filter(([, r]) => r)
   .map(([s, r]) => [s.slice(1) || s, { top: r.top, bottom: r.bottom }]).concat([['window', innerHeight]]))"""
+SAFE = 34  # px a phone keeps free at its lower edge
 COVERED_MAX = 24  # px between a toast held down and the window's edge
 
 
-def laid(page, size, body, measured=True):
+def laid(page, size, body, measured=True, safe=0):
     own = page.context.browser.new_page(viewport=size)
+    if safe:
+        own.context.new_cdp_session(own).send("Emulation.setSafeAreaInsetsOverride", {"insets": {"bottom": safe}})
     open_page(own, "", body)
     if measured:
         own.evaluate(MEASURE)
@@ -74,6 +77,16 @@ def sticky_and_unmeasured(page, _js):
     return "; ".join(bad)
 
 
+def safe_edge(page, _js):
+    """With a safe lower edge nothing covers another either, measured or not."""
+    bad = []
+    for bar, size, nav, measured in product(BARS, (PHONE, DESKTOP), (NAV, ""), (True, False)):
+        boxes = laid(page, size, f'{nav}<div class="{bar} is-fixed"><span>Bar</span></div>{PLAYER}{TOAST}', measured, SAFE)
+        where = f"{bar} {size['width']}px{' with menu' if nav else ''}{'' if measured else ' unmeasured'}"
+        bad += [f"{where}: {fault}" for fault in stacked(boxes, ["toast", bar, "player-bar"])]
+    return "; ".join(bad)
+
+
 def signs_forced(page, _js):
     """In forced colours the signs of the buttons show, of a disabled one too; the buttons and the bar
     have an edge."""
@@ -102,4 +115,5 @@ def gold_bar(page, _js):
 
 
 CHECKS = {"player stack": stack, "toast over edit bar": without_player, "player sticky and fallback": sticky_and_unmeasured,
+          "player safe edge": safe_edge,
           "media signs forced": signs_forced, "player gold": gold_bar}

@@ -37,8 +37,8 @@
    .player-bar[role="region"] > a.player-title, .btn-row, .range, button.player-close, [role="status"]
    The app sets --player-h on :root to the bar's height (offsetHeight): the page, sticky and fixed bars
    and toasts keep that clear while the bar is not [hidden]. Before that, --player-rest is kept free. */
-:root{--player-rest:4rem}
-@media(max-width:640px){:root{--player-rest:7rem}}
+:root{--player-rest:calc(4rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){:root{--player-rest:calc(7rem + env(safe-area-inset-bottom,0px))}:root:has(.bottom-nav){--player-rest:7rem}}
 .player-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--bg1);border-top:4px solid var(--cyan);
   padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom,0px));--cut:var(--cut-m);clip-path:var(--cut-shape)}
 .player-title{flex:1 1 10rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -47,7 +47,7 @@
 :root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
 :root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
 :root:has(.player-bar:not([hidden])) .bulk-bar.is-sticky{bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
-:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,var(--player-rest))}
+:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,var(--player-rest));padding-bottom:.5rem}
 :root:has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,var(--player-rest)))}
 @media(max-width:640px){
   .player-bar>.player-title{order:-2;flex:1 1 calc(100% - 4.5rem)}
