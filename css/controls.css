@@ -248,8 +248,8 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .empty p{font-size:.86rem;color:var(--fg2)}
 .drop{border:2px dashed var(--bg2);padding:1.3rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;color:var(--fg2);font-size:.88rem}
 .drop:hover,.drop.is-over{border-color:var(--cyan);background:var(--cyan-tint)}
-.table tbody tr[aria-selected="true"] td{background:var(--cyan-tint)}
-.table tbody tr[aria-selected="true"] td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+.table tbody tr:is([aria-selected="true"],[aria-current="true"]) td{background:var(--cyan-tint)}
+.table tbody tr:is([aria-selected="true"],[aria-current="true"]) td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
 /* Running light (A21): put <span class="runner" aria-hidden="true"></span> in a positioned surface that is working */
 .runner{position:absolute;inset:0;padding:2px;pointer-events:none;
   --run-light:transparent 0 78%,var(--primary) 90%,transparent 100%;background:conic-gradient(from var(--run),var(--run-light));

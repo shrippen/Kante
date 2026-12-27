@@ -896,6 +896,10 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Board | `.board-grid` > `.board-card` (`.is-start`, `.is-off`) > `.grip`, `.plan`, `.board-body` (`.board-name`, `.board-meta`, `.board-foot`), `.board-add` | Board overview |
 | Tile editing | `.has-tools` > `.tile-tools` (`.grip`, `small`, `.gap`, buttons, `.is-danger`), `.tile-add`, `.tile-strip`, `.is-floating` | Tool band in edit mode (40 px on touch) |
 | Settings topics | `span.topic-icon[data-topic]` (`overview`, `work`, `analysis`, `homelab`, `network`, `security`, `media`, `home`, `world`, `dev`, `links`) | Line icon before a group name |
+| Player bar | `.player-bar` > `.player-title`, `.btn-row`, `.range`, `.player-close`, `[role=status]`; the app sets `--player-h` | What plays, at the lower edge, above the `.bottom-nav` (two rows on phones); page, sticky and fixed bars and toasts stay clear of it |
+| Current row | `.table tr[aria-current="true"]` | The running entry, drawn as a selected row |
+| Narrow screen-reader only | `.sr-only-sm` | As `.sr-only`, below 640px only |
+| Media signs | `span.media-icon[data-icon]` (`play`, `pause`, `back`, `next`) | Signs in a player's buttons, in the text colour |
 | Wall display | `.wall-stage` (`.is-screen`, `.is-preview`) > `.wall-set` (`.is-fit`), `.wall-progress`, `.wall-pager` (`.is-on`), `.wall-blade`, `.wall-scan`, `.wall-tiles` > `.wall-tile`, `[data-wall-off]`; `js/kante-wall.js` | Screen-sized tile sets; `Kante.wall.run(name, from, to, {easing, tiles, force})` with fade, cut, stagger, flap, shutter, scan; `Kante.wall.pick()`; easing `standard`, `linear`, `quad`, `cubic`, `expo`, `soft`, `snap` or CSS; without `force`, reduced motion switches at once |
 | Ring picker | `.ring-pick` (`--n`, `--r`) > `button[role=radio]` (`--i`), `.ring-pick-n` | Choice around a circle |
 | Field suggestion | `.field-suggest[data-suggest-for]` > `button.field-suggest-pick[data-value]`, `.field-hint` | Suggested values under a field; a click fills it (`input`, `change`), `aria-pressed` marks the taken one; use `div.field` with `label for`, not `label.field` |

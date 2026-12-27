@@ -33,6 +33,36 @@
 /* ... unless something covers the bar (a full-screen overlay, an open sheet): an element with
    data-covers-bar that is present and not [hidden] (a <dialog> only while open) keeps the toasts down */
 :root:has([data-covers-bar]:not([hidden]):not(dialog:not([open]))) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--safe-bottom))}
+/* Player bar: what plays, at the lower edge of an app; above the .bottom-nav of a phone, there in two rows.
+   .player-bar[role="region"] > a.player-title, .btn-row, .range, button.player-close, [role="status"]
+   The app sets --player-h on :root to the bar's height (offsetHeight): the page, sticky and fixed bars
+   and toasts keep that clear while the bar is not [hidden]. */
+.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--bg1);border-top:4px solid var(--cyan);
+  padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom,0px));--cut:var(--cut-m);clip-path:var(--cut-shape)}
+.player-title{flex:1 1 10rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-bar>.range{flex:3 1 14rem;min-width:0}
+.player-bar .range-out{white-space:nowrap}
+:root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,4rem) + 1rem)}
+:root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,4rem)}
+:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-sticky{bottom:calc(var(--player-h,4rem) + 1rem)}
+:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,4rem)}
+:root:has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,4rem))}
+@media(max-width:640px){
+  .player-bar>.player-title{order:-2;flex:1 1 calc(100% - 4.5rem)}
+  .player-bar>.player-close{order:-1}
+  .player-bar>.range{flex:1 1 8rem}
+  :root:has(.bottom-nav) .player-bar{bottom:calc(var(--h-l) + 2px + env(safe-area-inset-bottom,0px));padding-bottom:.5rem}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) body{padding-bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar):is(.is-fixed,.is-sticky){bottom:calc(var(--h-l) + var(--player-h,7rem) + 2px + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
+}
+/* Media signs: <span class="media-icon" data-icon="play|pause|back|next">, drawn in the text colour */
+.media-icon{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--media-icon) center/contain no-repeat;mask:var(--media-icon) center/contain no-repeat}
+.media-icon[data-icon="play"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E")}
+.media-icon[data-icon="pause"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E")}
+.media-icon[data-icon="back"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M7 5v14M19 5l-9 7 9 7z'/%3E%3C/svg%3E")}
+.media-icon[data-icon="next"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M17 5v14M5 5l9 7-9 7z'/%3E%3C/svg%3E")}
 /* Sheet: a panel from the bottom or the side, with an action row */
 .sheet{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;
   clip-path:var(--cut-shape)}
