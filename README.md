@@ -896,7 +896,7 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Board | `.board-grid` > `.board-card` (`.is-start`, `.is-off`) > `.grip`, `.plan`, `.board-body` (`.board-name`, `.board-meta`, `.board-foot`), `.board-add` | Board overview |
 | Tile editing | `.has-tools` > `.tile-tools` (`.grip`, `small`, `.gap`, buttons, `.is-danger`), `.tile-add`, `.tile-strip`, `.is-floating` | Tool band in edit mode (40 px on touch) |
 | Settings topics | `span.topic-icon[data-topic]` (`overview`, `work`, `analysis`, `homelab`, `network`, `security`, `media`, `home`, `world`, `dev`, `links`) | Line icon before a group name |
-| Player bar | `.player-bar` > `.player-title`, `.btn-row`, `.range`, `.player-close`, `[role=status]`; the app sets `--player-h` | What plays, at the lower edge, above the `.bottom-nav` (two rows on phones); page, sticky and fixed bars and toasts stay clear of it |
+| Player bar | `.player-bar` > `.player-title`, `.btn-row`, `.range`, `.player-close`, `[role=status]`; the app sets `--player-h` | What plays, at the lower edge, above the `.bottom-nav` (two rows on phones); page, sticky bulk bars, fixed bars and toasts stay clear of it. With a `[role=status]` text a phone shows three rows: the app measures `--player-h` again whenever the bar's height changes (e.g. `ResizeObserver`) |
 | Current row | `.table tr[aria-current="true"]` | The running entry, drawn as a selected row |
 | Narrow screen-reader only | `.sr-only-sm` | As `.sr-only`, below 640px only |
 | Media signs | `span.media-icon[data-icon]` (`play`, `pause`, `back`, `next`) | Signs in a player's buttons, in the text colour |

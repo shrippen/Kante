@@ -12,7 +12,7 @@
 :root[data-kante="gold"] .btn{font-weight:600}
 :root[data-kante="gold"] .feat-icon{stroke-width:1.5}
 /* Less weight: 2 px bars, gold hairlines */
-:root[data-kante="gold"] :is(.flow-node,.faq details,.feat,.callout,.band,.toast,.dialog,.sheet,.status,.palette,a.link-tile,.launch,.tier-card,.hint-card,.login,.tile,.option,.editbar,.bulk-bar,.detail-card){border-top-width:var(--bar)}
+:root[data-kante="gold"] :is(.flow-node,.faq details,.feat,.callout,.band,.toast,.dialog,.sheet,.status,.palette,a.link-tile,.launch,.tier-card,.hint-card,.login,.tile,.option,.editbar,.bulk-bar,.player-bar,.detail-card){border-top-width:var(--bar)}
 :root[data-kante="gold"] .timeline>li{border-left-width:var(--bar)}
 :root[data-kante="gold"] .option{border-color:var(--gold-line)}
 :root[data-kante="gold"] .feat::before{top:calc(-1 * var(--bar));height:var(--bar)}

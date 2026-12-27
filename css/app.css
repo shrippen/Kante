@@ -36,29 +36,37 @@
 /* Player bar: what plays, at the lower edge of an app; above the .bottom-nav of a phone, there in two rows.
    .player-bar[role="region"] > a.player-title, .btn-row, .range, button.player-close, [role="status"]
    The app sets --player-h on :root to the bar's height (offsetHeight): the page, sticky and fixed bars
-   and toasts keep that clear while the bar is not [hidden]. */
+   and toasts keep that clear while the bar is not [hidden]. Before that, --player-rest is kept free. */
+:root{--player-rest:4rem}
+@media(max-width:640px){:root{--player-rest:7rem}}
 .player-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--bg1);border-top:4px solid var(--cyan);
   padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom,0px));--cut:var(--cut-m);clip-path:var(--cut-shape)}
 .player-title{flex:1 1 10rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player-bar>.range{flex:3 1 14rem;min-width:0}
 .player-bar .range-out{white-space:nowrap}
-:root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,4rem) + 1rem)}
-:root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,4rem)}
-:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-sticky{bottom:calc(var(--player-h,4rem) + 1rem)}
-:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,4rem)}
-:root:has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,4rem))}
+:root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
+:root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
+:root:has(.player-bar:not([hidden])) .bulk-bar.is-sticky{bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
+:root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,var(--player-rest))}
+:root:has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,var(--player-rest)))}
 @media(max-width:640px){
   .player-bar>.player-title{order:-2;flex:1 1 calc(100% - 4.5rem)}
   .player-bar>.player-close{order:-1}
   .player-bar>.range{flex:1 1 8rem}
   :root:has(.bottom-nav) .player-bar{bottom:calc(var(--h-l) + 2px + env(safe-area-inset-bottom,0px));padding-bottom:.5rem}
-  :root:has(.bottom-nav):has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
-  :root:has(.bottom-nav):has(.player-bar:not([hidden])) body{padding-bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
-  :root:has(.bottom-nav):has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar):is(.is-fixed,.is-sticky){bottom:calc(var(--h-l) + var(--player-h,7rem) + 2px + env(safe-area-inset-bottom,0px))}
-  :root:has(.bottom-nav):has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--h-l) + var(--player-h,7rem) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) body{padding-bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 1rem + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) :is(.bulk-bar:is(.is-fixed,.is-sticky),.editbar.is-fixed){bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 2px + env(safe-area-inset-bottom,0px))}
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 1rem + env(safe-area-inset-bottom,0px))}
 }
 /* Media signs: <span class="media-icon" data-icon="play|pause|back|next">, drawn in the text colour */
 .media-icon{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--media-icon) center/contain no-repeat;mask:var(--media-icon) center/contain no-repeat}
+/* Forced colours would paint the mask's ground like the button: the signs take the button text's colour */
+@media(forced-colors:active){
+  .media-icon{forced-color-adjust:none;background:ButtonText}
+  :disabled>.media-icon{background:GrayText}
+  .player-bar .btn{border:1px solid}
+}
 .media-icon[data-icon="play"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E")}
 .media-icon[data-icon="pause"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E")}
 .media-icon[data-icon="back"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M7 5v14M19 5l-9 7 9 7z'/%3E%3C/svg%3E")}
@@ -419,6 +427,14 @@ a.hint-card>.title:hover,.hint-card>a.title:hover{color:var(--link)}
 .editbar.is-sticky{position:sticky;top:var(--editbar-top,0);z-index:5}
 .editbar.is-fixed{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
 :root:has(.editbar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--bar-h,3.6rem) + var(--safe-bottom))}
+/* A phone's .bottom-nav stands below the edit bar (talk.css): the toasts clear both */
+@media(max-width:640px){:root:has(.bottom-nav):has(.editbar.is-fixed:not([hidden])) .toast-stack{bottom:calc(var(--h-l) + 1rem + var(--bar-h,3.6rem) + var(--safe-bottom))}}
+/* A fixed bar above the player bar: toasts clear both. :where keeps this below [data-covers-bar], which still wins. */
+:root:has(.player-bar:not([hidden])):where(:has(:is(.bulk-bar,.editbar).is-fixed:not([hidden]))) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,var(--player-rest)) + var(--bar-h,3.6rem))}
+@media(max-width:640px){
+  :root:has(.bottom-nav):has(.player-bar:not([hidden])):where(:has(:is(.bulk-bar,.editbar).is-fixed:not([hidden]))) .toast-stack.toast-stack{
+    bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + var(--bar-h,3.6rem) + 1rem + env(safe-area-inset-bottom,0px))}
+}
 /* Share dialog: one row per subject (user or team) with a right select; a warning callout when credentials go along */
 .share{display:flex;flex-direction:column}
 .share>.row{display:grid;grid-template-columns:minmax(0,1fr) 10rem auto;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--bg1)}

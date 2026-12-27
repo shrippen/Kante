@@ -211,169 +211,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "none",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
@@ -591,169 +597,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
@@ -971,169 +983,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "none",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
@@ -1351,169 +1369,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
@@ -1731,169 +1755,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "none",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
@@ -2111,169 +2141,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
@@ -2491,169 +2527,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "none",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
@@ -2871,169 +2913,175 @@
 "none"
 ],
 [
-"35 div.sheet|sheet",
+"35 div.player-bar|player-bar",
+"polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"36 div.sheet|sheet",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"36 div.sheet is-drawer|sheet is-drawer",
+"37 div.sheet is-drawer|sheet is-drawer",
 "polygon(16px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 16px)",
 "none",
 "none"
 ],
 [
-"37 div.sheet is-side|sheet is-side",
+"38 div.sheet is-side|sheet is-side",
 "none",
 "none",
 "none"
 ],
 [
-"38 div.status|status",
+"39 div.status|status",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"39 div.palette|palette",
+"40 div.palette|palette",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"40 a.link-tile|link-tile",
+"41 a.link-tile|link-tile",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"41 div.launch|launch",
+"42 div.launch|launch",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"42 div.map-frame|map-frame",
+"43 div.map-frame|map-frame",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"43 div.tier-card|tier-card",
+"44 div.tier-card|tier-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"44 div.hint-card|hint-card",
+"45 div.hint-card|hint-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"45 div.editbar|editbar",
+"46 div.editbar|editbar",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"46 div.editbar has-menu|editbar has-menu",
+"47 div.editbar has-menu|editbar has-menu",
 "none",
 "none",
 "none"
 ],
 [
-"47 div.login|login",
+"48 div.login|login",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"48 div.board-card|board-card",
+"49 div.board-card|board-card",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"49 div.board-card|board-card open",
+"50 div.board-card|board-card open",
 "none",
 "none",
 "none"
 ],
 [
-"50 details.|",
+"51 details.|",
 "none",
 "none",
 "none"
 ],
 [
-"51 summary.|",
+"52 summary.|",
 "none",
 "none",
 "none"
 ],
 [
-"52 table.table cards-sm|cards-sm table",
+"53 table.table cards-sm|cards-sm table",
 "none",
 "none",
 "none"
 ],
 [
-"53 tbody.|",
+"54 tbody.|",
 "none",
 "none",
 "none"
 ],
 [
-"54 tr.|cards-sm tr",
+"55 tr.|cards-sm tr",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"55 td.|",
+"56 td.|",
 "none",
 "none",
 "none"
 ],
 [
-"56 div.dialog|dialog",
+"57 div.dialog|dialog",
 "polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 16px 100%, 0px calc(100% - 16px))",
 "none",
 "none"
 ],
 [
-"57 button.talk|talk",
+"58 button.talk|talk",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"58 div.path|",
+"59 div.path|",
 "none",
 "none",
 "none"
 ],
 [
-"59 a.node|path node",
+"60 a.node|path node",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"60 button.btn|btn",
+"61 button.btn|btn",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
 ],
 [
-"61 button.btn btn-primary|btn-primary",
+"62 button.btn btn-primary|btn-primary",
 "polygon(0px 0px, calc(100% - 10px) 0px, 100% 10px, 100% 100%, 10px 100%, 0px calc(100% - 10px))",
 "none",
 "none"
 ],
 [
-"62 button.btn btn-sm btn-danger|btn-danger sm",
+"63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
