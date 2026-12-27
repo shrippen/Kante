@@ -11,6 +11,8 @@
   - Covers, segments of links, compared values on a phone: behaviour_collection.py.
   - Rows of a list (.hint-card.is-row): behaviour_rows.py.
   - Player bar with toasts, bars and phone menu, its signs and Gold: behaviour_player.py.
+  - Command palette: groups, long names, touch, forced colours, in a dialog: behaviour_palette.py.
+  - Slider rail and marked table row in forced colours: behaviour_forced.py.
   - Map (kante-map.js) and wall display (kante-wall.js): one each, in behaviour_app.py.
 
 Usage: python3 tools/check-behaviour.py [--js path/to/shrippen.js]
@@ -25,7 +27,9 @@ from playwright.sync_api import Error as PlaywrightError, sync_playwright
 from behaviour_app import CHECKS as APP_CHECKS
 from behaviour_collection import CHECKS as COLLECTION_CHECKS
 from behaviour_controls import CHECKS as CONTROL_CHECKS
+from behaviour_forced import CHECKS as FORCED_CHECKS
 from behaviour_page import HOST, KANTE, WAIT_MS, Miss, serve, show
+from behaviour_palette import CHECKS as PALETTE_CHECKS
 from behaviour_player import CHECKS as PLAYER_CHECKS
 from behaviour_rows import CHECKS as ROW_CHECKS
 from behaviour_tiles import CHECKS as TILE_CHECKS
@@ -86,7 +90,7 @@ def policy(page, _js):
     return ""
 
 
-CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS, **TILE_CHECKS, **COLLECTION_CHECKS, **ROW_CHECKS, **PLAYER_CHECKS}
+CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS, **TILE_CHECKS, **COLLECTION_CHECKS, **ROW_CHECKS, **PLAYER_CHECKS, **PALETTE_CHECKS, **FORCED_CHECKS}
 
 
 def run(browser, check, js):

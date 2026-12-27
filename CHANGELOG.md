@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Command palette: groups with a heading (`.g`, `.h`), a list that scrolls (`.l`) under a field (`.q > .input`), a `<small>` that goes below a long name, rows 48px under a finger, the marked row in forced colours, and no second frame in a `.dialog`. Web only.
 - Player bar: `.player-bar` holds what plays at the lower edge of an app, above the `.bottom-nav` of a phone, there in two rows; the page, other bars and toasts stay clear of it (`--player-h`). `.table tr[aria-current="true"]` is the running row, `.sr-only-sm` hides a text from the eye below 640px only, `.media-icon[data-icon]` draws play, pause, back and next. Web only.
 - Item row for a list: a `.hint-card.is-row` with a `.cover-art.is-row` holds an optional check box, the cover, name and line, a `.pill` and one button; in a row under 36rem the pill stands below the line. Web only.
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
@@ -23,6 +24,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
 
 #### Improved
+- A fixed `.bulk-bar` stands above the `.bottom-nav` of a phone, the toast above it; a fixed `.editbar` no longer covers the menu's edge.
+- In forced colours the rail of `.range` and the selected or running table row show.
 - "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
 - In the notation a dead note has a cross as head and a ghost note its head in parentheses; the sign above shows only with a result.
 - Signs, bar numbers and string names are larger and grow with the staff or lane, readable on a projector.

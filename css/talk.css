@@ -45,7 +45,8 @@
   .bottom-nav details.dropdown>.menu{top:auto;bottom:calc(100% + 4px);left:auto;right:0}
   :root:has(.bottom-nav) body{padding-bottom:calc(var(--h-l) + 1rem + env(safe-area-inset-bottom,0px))}
   :root:has(.bottom-nav) .toast-stack{bottom:calc(var(--h-l) + 1rem + var(--safe-bottom))}
-  :root:has(.bottom-nav) .editbar.is-fixed{bottom:calc(var(--h-l) + env(safe-area-inset-bottom,0px))}
+  /* 2px: the menu's top border */
+  :root:has(.bottom-nav) :is(.editbar,.bulk-bar).is-fixed{bottom:calc(var(--h-l) + 2px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ── Help: a small "?" beside a label that opens a short explanation (term, unit, where to find a value).
