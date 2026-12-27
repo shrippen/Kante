@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Player bar: `.player-bar` holds what plays at the lower edge of an app, above the `.bottom-nav` of a phone, there in two rows; the page, other bars and toasts stay clear of it (`--player-h`). `.table tr[aria-current="true"]` is the running row, `.sr-only-sm` hides a text from the eye below 640px only, `.media-icon[data-icon]` draws play, pause, back and next. Web only.
 - Item row for a list: a `.hint-card.is-row` with a `.cover-art.is-row` holds an optional check box, the cover, name and line, a `.pill` and one button; in a row under 36rem the pill stands below the line. Web only.
 - `KanteBassStaff`: `notes[i].letter` and `alter` set line and accidental as written, double sharps and flats included; a written F♯ stood there as G♭. Without them the key decides, as before. QML only.
 - `a.link-tile`: `.figure` shows a number in the place of the icon, `.text` a sentence; a long name wraps beside the number. `.strip-covers.is-wide` has eight covers in a row above 640px. Web only.
@@ -50,6 +51,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Abspielleiste: `.player-bar` zeigt am unteren Rand einer App, was läuft, am Telefon über der `.bottom-nav` und dort zweizeilig; Seite, andere Leisten und Toasts bleiben frei (`--player-h`). `.table tr[aria-current="true"]` ist die laufende Zeile, `.sr-only-sm` verbirgt einen Text nur unter 640px vor dem Auge, `.media-icon[data-icon]` zeichnet Abspielen, Pause, Zurück und Weiter. Nur Web.
 - Listenzeile: eine `.hint-card.is-row` mit `.cover-art.is-row` trägt wahlweise ein Kästchen, das Cover, Name und Beschreibung, ein `.pill` und einen Knopf; in Zeilen unter 36rem steht das Etikett unter der Beschreibung. Nur Web.
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
 - `a.link-tile`: `.figure` zeigt eine Zahl an der Stelle des Symbols, `.text` einen Satz; ein langer Name bricht neben der Zahl um. `.strip-covers.is-wide` hat über 640px acht Cover in einer Reihe. Nur Web.
