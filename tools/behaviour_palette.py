@@ -68,6 +68,14 @@ def in_dialog(page, _js):
     return "; ".join(bad)
 
 
+def in_detail(page, _js):
+    """A detail dialog has no padding to span: the palette ends at its edges."""
+    own = opened(page, DIALOG.replace('class="dialog"', 'class="dialog detail"'))
+    over = own.evaluate("() => { const d = document.querySelector('dialog'); return d.scrollWidth - d.clientWidth }")
+    own.close()
+    return f"the palette sticks out of a detail dialog by {over} px" if over else ""
+
+
 def forced(page, _js):
     """With forced colours the marked row and the focused field still show."""
     own = opened(page, PALETTE, forced_colors="active")
@@ -80,4 +88,5 @@ def forced(page, _js):
     return ""
 
 
-CHECKS = {"palette rows": rows, "palette in a dialog": in_dialog, "palette forced": forced}
+CHECKS = {"palette rows": rows, "palette in a dialog": in_dialog, "palette in a detail dialog": in_detail,
+          "palette forced": forced}

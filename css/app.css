@@ -160,6 +160,7 @@ a.status[aria-current]:not([aria-current="false"]):focus-visible{box-shadow:inse
    and of a tall one only the list scrolls. Start.css and kante-gold.css leave its corner undrawn. */
 .dialog>.palette{min-height:0;margin-inline:-1.5rem;border-top-style:none;clip-path:none;background-color:transparent}
 .dialog>.palette :is(.q,.r,.h){padding-inline:1.5rem}
+.dialog.detail>.palette{margin-inline:0} /* has no padding to span */
 /* Link tile: icon, name, state, hints */
 /* One surface with .launch (section 11): a.link-tile is the short form, .launch the full one */
 :is(a.link-tile,.launch){background:var(--bg-panel);border-top:4px solid var(--c,var(--bg2));color:var(--fg1);text-decoration:none;

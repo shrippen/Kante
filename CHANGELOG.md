@@ -54,6 +54,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Befehlspalette: Gruppen mit Überschrift (`.g`, `.h`), eine Liste, die scrollt (`.l`), unter einem Feld (`.q > .input`), ein `<small>`, das unter einen langen Namen rutscht, 48px hohe Zeilen unter dem Finger, die markierte Zeile auch bei erzwungenen Farben und kein zweiter Rahmen in einem `.dialog`. Nur Web.
 - Abspielleiste: `.player-bar` zeigt am unteren Rand einer App, was läuft, am Telefon über der `.bottom-nav` und dort zweizeilig; Seite, andere Leisten und Toasts bleiben frei (`--player-h`). `.table tr[aria-current="true"]` ist die laufende Zeile, `.sr-only-sm` verbirgt einen Text nur unter 640px vor dem Auge, `.media-icon[data-icon]` zeichnet Abspielen, Pause, Zurück und Weiter. Nur Web.
 - Listenzeile: eine `.hint-card.is-row` mit `.cover-art.is-row` trägt wahlweise ein Kästchen, das Cover, Name und Beschreibung, ein `.pill` und einen Knopf; in Zeilen unter 36rem steht das Etikett unter der Beschreibung. Nur Web.
 - `KanteBassStaff`: `notes[i].letter` und `alter` bestimmen Linie und Vorzeichen wie geschrieben, auch Doppelkreuz und Doppel-b; ein geschriebenes Fis stand dort als Ges. Ohne sie entscheidet wie bisher die Tonart. Nur QML.
@@ -65,6 +66,8 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 
 #### Verbessert
+- Eine feste `.bulk-bar` steht am Telefon über der `.bottom-nav`, der Toast darüber; eine feste `.editbar` verdeckt den Rand des Menüs nicht mehr.
+- Bei erzwungenen Farben sind die Schiene von `.range` und die gewählte oder laufende Tabellenzeile zu sehen.
 - „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.
 - In den Noten hat eine Dead Note ein Kreuz als Kopf und eine Ghost Note ihren Kopf in Klammern; das Zeichen darüber erscheint nur mit einem Ergebnis.
 - Zeichen, Taktzahlen und Saitennamen sind größer und wachsen mit System oder Spur, lesbar am Beamer.

@@ -1419,6 +1419,7 @@ clip-path:var(--cut-shape)}
 @media(forced-colors:active){.palette .r[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}}
 .dialog>.palette{min-height:0;margin-inline:-1.5rem;border-top-style:none;clip-path:none;background-color:transparent}
 .dialog>.palette :is(.q,.r,.h){padding-inline:1.5rem}
+.dialog.detail>.palette{margin-inline:0}
 :is(a.link-tile,.launch){background:var(--bg-panel);border-top:4px solid var(--c,var(--bg2));color:var(--fg1);text-decoration:none;
 --cut:var(--cut-m);clip-path:var(--cut-shape)}
 :is(a.link-tile,.launch):hover{background-color:color-mix(in srgb,var(--fg1) 8%,var(--bg-panel));color:var(--fg1);text-decoration:none}
