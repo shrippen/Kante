@@ -68,6 +68,10 @@ Item {
     /** Least width of a step with its label (1.81); a smaller value fits more steps before
      *  the bar turns compact, e.g. 8 steps in 848 px. */
     property real minStepWidth: KanteStyle.unit(110)
+    /** Room a named step keeps beside its label, both sides together; `unit(10)` of it is
+     *  on the left, so `unit(18)` is the least that looks right. Counts only where label and
+     *  room are wider than `minStepWidth`, so lower that too. Not for vertical. */
+    property real labelRoom: KanteStyle.unit(24)
     /** How long the text of `celebrate` stays, in ms. */
     property int cheerTime: 4000
     /** The text of `celebrate` while it shows; empty otherwise. */
@@ -165,10 +169,12 @@ Item {
                 readonly property string stateKey: failed ? "error" : (skippedStep ? "skipped" : (done ? "done" : (now ? "current" : "upcoming")))
                 readonly property real signSize: Math.max(KanteStyle.unit(20), number.implicitHeight + KanteStyle.unit(4))
                 readonly property bool named: !steps.compact || now
+                /** Width of a step that shows only its sign, the least of any step. */
+                readonly property real signWidth: signSize + KanteStyle.unit(20)
                 /** Width with the label shown; vertical: sign, gap and label side by side. */
                 readonly property real namedWidth: steps._vertical
                     ? labelLeft + Math.ceil(label.implicitWidth) + KanteStyle.unit(10)
-                    : Math.max(steps.minStepWidth, label.implicitWidth + KanteStyle.unit(24))
+                    : Math.max(steps.minStepWidth, signWidth, label.implicitWidth + steps.labelRoom)
                 // Vertical: the sign leaves room for the bar; the label's first line is centred
                 // to the sign (either may be the taller one with large fonts).
                 readonly property real signLeft: KanteStyle.unit(steps._vertical ? 14 : 10)
@@ -182,7 +188,7 @@ Item {
                 // Horizontal: the label under the sign. Not read from the label, whose y depends on
                 // the height when vertical: turning the steps would loop.
                 readonly property real rowLabelTop: KanteStyle.unit(12) + signSize + KanteStyle.unit(2)
-                width: !steps._vertical ? (named ? namedWidth : signSize + KanteStyle.unit(20))
+                width: !steps._vertical ? (named ? namedWidth : signWidth)
                      : (steps.width > 0 ? steps.width : steps.fullWidth)
                 height: !steps._vertical
                     ? Math.max(KanteStyle.unit(60), rowLabelTop + label.implicitHeight + KanteStyle.unit(8))
