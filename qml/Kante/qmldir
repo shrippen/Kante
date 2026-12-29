@@ -125,6 +125,7 @@ KanteRehearsalMark 1.0 KanteRehearsalMark.qml
 KanteReveal 1.0 KanteReveal.qml
 KanteRubyText 1.0 KanteRubyText.qml
 KanteRunner 1.0 KanteRunner.qml
+KanteRunningText 1.0 KanteRunningText.qml
 KanteScaleBar 1.0 KanteScaleBar.qml
 KanteScatterChart 1.0 KanteScatterChart.qml
 KanteScope 1.0 KanteScope.qml

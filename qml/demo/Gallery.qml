@@ -243,6 +243,7 @@ Rectangle {
                     KanteDropZone { Layout.preferredWidth: KanteStyle.unit(100); Layout.preferredHeight: KanteStyle.unit(70) }
                     KanteDropZone { kind: KanteDropZone.Kind.Cell; Layout.preferredWidth: KanteStyle.unit(100); Layout.preferredHeight: KanteStyle.unit(70) }
                     KanteLiveText { text: "1 687" }
+                    KanteRunningText { Layout.preferredWidth: KanteStyle.unit(200); text: "Lieder eines fahrenden Gesellen für Kammerorchester" }
                 }
                 KanteScrollMeter { Layout.fillWidth: true; flickable: flick }
             }

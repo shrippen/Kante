@@ -14,6 +14,7 @@ import "."
  *                weight. 40 px high like a text field; a box made higher (48 for a finger) has
  *                rows as high, up to max(48, unit(48)).
  *   Kante Light  the platform's combo box, as every control there.
+ * The wheel scrolls the page past it (`wheelEnabled: true` turns it again).
  * Same API as QQC2.ComboBox (model, textRole, currentIndex, activated()). Set your own
  * `delegate` and the rows are yours (the box and the card stay Kante).
  *
@@ -26,6 +27,9 @@ QQC2.ComboBox {
 
     /** Kante: mark the value as invalid (red bottom edge). */
     property bool invalid: false
+
+    // The wheel belongs to the page; the desktop's style would change the value on the way past.
+    wheelEnabled: false
 
     // Qt asks the Shortcuts before Keys.onPressed: claim what the box itself does with a key,
     // plain letters and digits (pick by first letter) and its navigation ("l" would pick the

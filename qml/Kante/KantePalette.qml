@@ -193,6 +193,9 @@ QtObject {
     readonly property int motionBase: 200
     readonly property int motionSlow: 450
     readonly property real motionOvershoot: 1.5
+    // A running line (KanteRunningText): ms at either end, ms a pixel.
+    readonly property int runPause: 2500
+    readonly property int runPace: 32
 
     // Type
     readonly property string headingFamily: "Rajdhani"
