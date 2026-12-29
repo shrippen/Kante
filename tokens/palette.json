@@ -435,7 +435,9 @@
     "easeOut": "cubic-bezier(.2,.8,.2,1)",
     "easeSnap": "cubic-bezier(.3,1.5,.5,1)",
     "overshoot": 1.5,
-    "note": "ms; easeSnap is the web's snap, overshoot the same in the apps (Easing.OutBack); warm and mechanical, never glitch; all motion only under prefers-reduced-motion: no-preference"
+    "runPause": 2500,
+    "runPace": 32,
+    "note": "ms; runPause and runPace (ms a pixel): a running line, KanteRunningText; easeSnap is the web's snap, overshoot the same in the apps (Easing.OutBack); warm and mechanical, never glitch; all motion only under prefers-reduced-motion: no-preference"
   },
   "data": [
     "cyan",

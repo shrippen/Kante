@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- `KanteRunningText`: a line too long for its place runs to and fro, soft at its edges; without motion it is cut with "…". QML only.
 - `KanteSteps.labelRoom` (default `KanteStyle.unit(24)`, as before): the room a named step keeps beside its label; `unit(18)` with a smaller `minStepWidth` lets more steps keep their names. QML only.
 - Apps: an own palette in the Kante style. `KanteStyle.makePalette(brightness, accent, tone)` and `KanteStyle.ownPalette`: any accent stays readable, the tone tints the surfaces. Without one the palette stays as it is. QML only.
 - Apps: `KanteStyle.stageAccentColor`, `stageFocusColor` and `stagePrimary…`, colours that read on the dark stage; in Leinen the focus ring there is now 4.5:1 instead of 2.3:1. QML only.
@@ -28,6 +29,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `.bulk-bar.is-wrapped`: on a phone the buttons go into further rows, none is hidden at the side. Without the class the bar scrolls as before. Web only.
 
 #### Improved
+- `KanteComboBox` and `KanteSpinBox`: the wheel scrolls the page and leaves their value; under the desktop's style it changed it on the way past. `wheelEnabled: true` brings it back. QML only.
 - A fixed `.bulk-bar` stands above the `.bottom-nav` of a phone, the toast above it; a fixed `.editbar` no longer covers the menu's edge.
 - In forced colours the rail of `.range` and the selected or running table row show.
 - "h" and "p" stand between the two notes they link; after the target note "2 p 0" read "2 0 p". The notation draws a slur.
@@ -58,6 +60,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- `KanteRunningText`: eine Zeile, die nicht passt, läuft hin und her, mit weichen Rändern; ohne Bewegung steht sie mit „…“ gekürzt. Nur QML.
 - `KanteSteps.labelRoom` (Vorgabe `KanteStyle.unit(24)`, wie bisher): der Platz eines Schritts neben seinem Namen; mit `unit(18)` und kleinerem `minStepWidth` behalten mehr Schritte ihre Namen. Nur QML.
 - Apps: eine eigene Palette im Stil Kante. `KanteStyle.makePalette(Helligkeit, Akzent, Grundton)` und `KanteStyle.ownPalette`: jeder Akzent bleibt lesbar, der Grundton tönt die Flächen. Ohne sie bleibt die Palette, wie sie ist. Nur QML.
 - Apps: `KanteStyle.stageAccentColor`, `stageFocusColor` und `stagePrimary…`, Farben, die auf der dunklen Bühne lesbar sind; in Leinen hat der Fokusring dort jetzt 4,5:1 statt 2,3:1. Nur QML.
@@ -74,6 +77,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `.bulk-bar.is-wrapped`: Am Telefon brechen die Knöpfe in weitere Zeilen um, keiner ist seitlich versteckt. Ohne die Klasse scrollt die Leiste wie bisher. Nur Web.
 
 #### Verbessert
+- `KanteComboBox` und `KanteSpinBox`: das Mausrad scrollt die Seite und lässt ihren Wert; im Stil des Desktops änderte es ihn im Vorbeiscrollen. `wheelEnabled: true` holt es zurück. Nur QML.
 - Eine feste `.bulk-bar` steht am Telefon über der `.bottom-nav`, der Toast darüber; eine feste `.editbar` verdeckt den Rand des Menüs nicht mehr.
 - Bei erzwungenen Farben sind die Schiene von `.range` und die gewählte oder laufende Tabellenzeile zu sehen.
 - „h“ und „p“ stehen zwischen den beiden Noten, die sie verbinden; hinter der Zielnote las sich „2 p 0“ als „2 0 p“. Die Noten zeigen einen Bogen.

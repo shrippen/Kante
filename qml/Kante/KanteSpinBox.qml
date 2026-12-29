@@ -11,6 +11,7 @@ import "."
  *                (muted, the accent while pressed, faded at a limit).
  *                40 px high like a text field.
  *   Kante Light  the platform's spin box, as every control there.
+ * The wheel scrolls the page past it (`wheelEnabled: true` turns it again).
  * Same API as QQC2.SpinBox: from, to, stepSize, value, editable, textFromValue,
  * valueFromText, validator, valueModified(); keys Up / Down (and Page Up / Down where the
  * style has them); set Accessible.name, e.g. "Tempo".
@@ -27,6 +28,9 @@ QQC2.SpinBox {
 
     /** Kante: mark the value as invalid (red bottom edge). */
     property bool invalid: false
+
+    // The wheel belongs to the page; the desktop's style would step the number on the way past.
+    wheelEnabled: false
 
     KanteFieldSkin {
         control: spin

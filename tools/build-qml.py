@@ -139,6 +139,9 @@ QtObject {{
     readonly property int motionBase: {motion['base']}
     readonly property int motionSlow: {motion['slow']}
     readonly property real motionOvershoot: {motion['overshoot']}
+    // A running line (KanteRunningText): ms at either end, ms a pixel.
+    readonly property int runPause: {motion['runPause']}
+    readonly property int runPace: {motion['runPace']}
 
     // Type
     readonly property string headingFamily: "{typo['heading']}"

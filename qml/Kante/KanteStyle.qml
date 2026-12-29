@@ -630,6 +630,9 @@ QtObject {
     readonly property int durationSlow: animate ? KantePalette.motionSlow : 0
     /** Overshoot of the snap easing (Easing.OutBack), a small mechanical settle. */
     readonly property real snapOvershoot: KantePalette.motionOvershoot
+    // A running line: the wait at either end and the ms a pixel takes.
+    readonly property int runPause: KantePalette.runPause
+    readonly property int runPace: KantePalette.runPace
 
     /** Axis step of the charts (`KanteAxisMath.niceStep`), kept here for the apps. */
     function niceStep(raw) {
