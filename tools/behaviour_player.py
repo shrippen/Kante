@@ -127,6 +127,11 @@ def wrapped_bulk(page, _js):
         wide = page.locator(".bulk-bar").evaluate("(e) => e.scrollWidth > e.clientWidth")
         if wide != scrolls:
             bad.append(f"{name}: {'scrolls' if wide else 'does not scroll'}")
+    # An app that wraps its bar by a class of its own still does.
+    open_page(page, "", '<style>.own{flex-wrap:wrap}</style><div class="bulk-bar own">x</div>')
+    page.set_viewport_size(PHONE)
+    if page.locator(".own").evaluate("(e) => getComputedStyle(e).flexWrap") != "wrap":
+        bad.append("a class of the app no longer wraps the bar")
     return "; ".join(bad)
 
 

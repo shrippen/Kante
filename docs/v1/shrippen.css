@@ -2187,8 +2187,8 @@ font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform
 .setting{grid-template-columns:minmax(0,1fr)}
 .setting>.ctl{grid-column:1;grid-row:auto;flex-wrap:wrap}
 .bulk-bar{gap:.5rem}
-.bulk-bar:not(.is-wrapped){flex-wrap:nowrap;overflow-x:auto}
-.bulk-bar:not(.is-wrapped)>*{flex:none}
+.bulk-bar:where(:not(.is-wrapped)){flex-wrap:nowrap;overflow-x:auto}
+.bulk-bar:where(:not(.is-wrapped))>*{flex:none}
 .editbar>.mode{flex:1 0 100%}
 .editbar>.btn{flex:1 1 0;padding-inline:.3rem}
 .editbar>.grow{display:none}
