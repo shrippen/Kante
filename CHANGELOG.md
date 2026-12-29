@@ -12,7 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
-- `KanteSteps.labelRoom` (default `KanteStyle.unit(24)`, as before): the room a named step keeps beside its label; `unit(18)` lets more steps keep their names. QML only.
+- `KanteSteps.labelRoom` (default `KanteStyle.unit(24)`, as before): the room a named step keeps beside its label; `unit(18)` with a smaller `minStepWidth` lets more steps keep their names. QML only.
 - Apps: an own palette in the Kante style. `KanteStyle.makePalette(brightness, accent, tone)` and `KanteStyle.ownPalette`: any accent stays readable, the tone tints the surfaces. Without one the palette stays as it is. QML only.
 - Apps: `KanteStyle.stageAccentColor`, `stageFocusColor` and `stagePrimary…`, colours that read on the dark stage; in Leinen the focus ring there is now 4.5:1 instead of 2.3:1. QML only.
 - Command palette: groups with a heading (`.g`, `.h`), a list that scrolls (`.l`) under a field (`.q > .input`), a `<small>` that goes below a long name, rows 48px under a finger, the marked row in forced colours, and no second frame in a `.dialog`. Web only.
@@ -57,7 +57,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
-- `KanteSteps.labelRoom` (Vorgabe `KanteStyle.unit(24)`, wie bisher): der Platz eines Schritts neben seinem Namen; mit `unit(18)` behalten mehr Schritte ihre Namen. Nur QML.
+- `KanteSteps.labelRoom` (Vorgabe `KanteStyle.unit(24)`, wie bisher): der Platz eines Schritts neben seinem Namen; mit `unit(18)` und kleinerem `minStepWidth` behalten mehr Schritte ihre Namen. Nur QML.
 - Apps: eine eigene Palette im Stil Kante. `KanteStyle.makePalette(Helligkeit, Akzent, Grundton)` und `KanteStyle.ownPalette`: jeder Akzent bleibt lesbar, der Grundton tönt die Flächen. Ohne sie bleibt die Palette, wie sie ist. Nur QML.
 - Apps: `KanteStyle.stageAccentColor`, `stageFocusColor` und `stagePrimary…`, Farben, die auf der dunklen Bühne lesbar sind; in Leinen hat der Fokusring dort jetzt 4,5:1 statt 2,3:1. Nur QML.
 - Befehlspalette: Gruppen mit Überschrift (`.g`, `.h`), eine Liste, die scrollt (`.l`), unter einem Feld (`.q > .input`), ein `<small>`, das unter einen langen Namen rutscht, 48px hohe Zeilen unter dem Finger, die markierte Zeile auch bei erzwungenen Farben und kein zweiter Rahmen in einem `.dialog`. Nur Web.

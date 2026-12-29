@@ -22,4 +22,11 @@ TestCase {
         s.labelRoom = KanteStyle.unit(18)
         fuzzyCompare(s.fullWidth, wide - 4 * KanteStyle.unit(6), 0.5)
     }
+
+    // "A" with little room: the sign stays inside its step.
+    function test_neverNarrowerThanTheSign() {
+        const s = createTemporaryObject(stepsComponent, this, { model: ["A", "Ja"], labelRoom: KanteStyle.unit(18) })
+        const sign = findChild(findChild(s, "step0"), "stepSign")
+        verify(findChild(s, "step0").width >= sign.x + sign.width + KanteStyle.unit(10))
+    }
 }
