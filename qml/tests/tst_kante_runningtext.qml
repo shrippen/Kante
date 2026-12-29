@@ -116,6 +116,43 @@ Item {
             tryVerify(() => t.offset !== at, 2000, "stayed stopped")
         }
 
+        // The next song comes while the pointer rests on the title.
+        function test_underThePointerAChangeWaitsAtTheStart_data() {
+            return [{ tag: "text, under way", under: true, name: "text", to: root.long_ + " again" },
+                    { tag: "width, under way", under: true, name: "width", to: 180 },
+                    { tag: "text, waiting", under: false, name: "text", to: root.long_ + " again" }]
+        }
+        function test_underThePointerAChangeWaitsAtTheStart(data) {
+            const t = open(root.long_)
+            if (data.under) {
+                tryVerify(() => t.offset > 0)
+            }
+            mouseMove(t, t.width / 2, t.height / 2)
+            wait(100)
+            t[data.name] = data.to
+            for (let i = 0; i < 20; i++) {
+                compare(t.offset, 0)
+                wait(40)
+            }
+            mouseMove(root, root.width - 1, root.height - 1)
+            tryVerify(() => t.offset > 0, 2000, "never ran")
+        }
+
+        // A layout with a greedy neighbour leaves it no width: nothing may lie over that one.
+        function test_atNoWidthNothingIsDrawn() {
+            const t = open(root.long_, { width: 0, color: "#ff0000" })
+            const picture = grabImage(root)
+            let red = 0
+            for (let x = 0; x < picture.width; x++) {
+                for (let y = 0; y < Math.ceil(t.implicitHeight); y++) {
+                    if (picture.red(x, y) > 150 && picture.green(x, y) < 80) {
+                        red++
+                    }
+                }
+            }
+            compare(red, 0)
+        }
+
         function test_outOfSightItStands_data() {
             return [{ tag: "scrolled away", name: "inSight" }, { tag: "another's turn", name: "allowed" },
                     { tag: "hidden", name: "visible" }]

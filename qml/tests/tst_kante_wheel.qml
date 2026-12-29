@@ -3,7 +3,7 @@ import QtTest
 import Kante
 
 /**
- * The wheel over a combo or spin box belongs to the page; the keyboard still steps them.
+ * The wheel over a combo or spin box scrolls the page; the keyboard still steps them.
  * The desktop's style turns both by the wheel unless told: tools/check-qml.sh runs this under it.
  */
 Item {
@@ -19,31 +19,42 @@ Item {
         id: spin
         KanteSpinBox { width: 200; from: 0; to: 10; value: 5; editable: true }
     }
+    // A page higher than its view, with the box at its top.
+    Component {
+        id: page
+        KanteScrollArea {
+            width: 300
+            height: 200
+            Item { objectName: "content"; width: 200; height: 2000 }
+        }
+    }
 
     TestCase {
         name: "KanteWheel"
         when: windowShown
 
-        function make(component) {
+        function make(component, parent) {
             KanteStyle.kind = KanteStyle.Kind.Kante
-            const item = createTemporaryObject(component, root)
+            const item = createTemporaryObject(component, parent || root)
             verify(item)
             waitForRendering(item)
             return item
         }
-        function wheel(item) {
-            for (const step of [-120, -120, 120, 120, 120]) {
-                mouseWheel(item, item.width / 2, item.height / 2, 0, step)
-                compare(item.currentIndex !== undefined ? item.currentIndex : item.value,
-                        item.currentIndex !== undefined ? 1 : 5)
-            }
+        // One notch down over the box: the page goes on, the box keeps its value.
+        function wheel(component, name, value) {
+            const area = createTemporaryObject(page, root)
+            const item = make(component, findChild(area, "content"))
+            tryVerify(() => area.scrollable)
+            mouseWheel(item, item.width / 2, item.height / 2, 0, -120)
+            tryVerify(() => area.contentY > 0, 2000, "the page stayed")
+            compare(item[name], value)
         }
 
         function test_theWheelLeavesTheComboBox() {
-            wheel(make(combo))
+            wheel(combo, "currentIndex", 1)
         }
         function test_theWheelLeavesTheSpinBox() {
-            wheel(make(spin))
+            wheel(spin, "value", 5)
         }
 
         function test_theKeysStillStepTheComboBox() {

@@ -48,6 +48,7 @@ Item {
     property real offset: 0
     readonly property real overflow: Math.max(0, Math.ceil(label.implicitWidth - width))
     readonly property bool cut: width > 0 && overflow > 0
+    // Not `KanteStyle.animate`: that is false in System, where a cut name has to run too.
     readonly property bool moves: KanteStyle.motion && Kirigami.Units.longDuration > 0
     readonly property bool shown: Window.visibility !== Window.Hidden && Window.visibility !== Window.Minimized
     readonly property bool running: cut && moves && allowed && inSight && visible && shown
@@ -70,12 +71,25 @@ Item {
     QQC2.ToolTip.text: KanteStyle.tipText(text)
     QQC2.ToolTip.visible: hint
 
+    // Back to the start; from there it goes once nothing holds it.
     function rewind() {
         way.stop()
         offset = 0
-        if (running) {
+        go()
+    }
+    // Under the pointer or a finger it is not even started: a `paused` set before `start()`
+    // did not hold it.
+    function go() {
+        if (running && !touched) {
             way.start()
         }
+    }
+    onTouchedChanged: {
+        if (!way.running) {
+            go()
+            return
+        }
+        way.paused = touched
     }
     onRunningChanged: rewind()
     onOverflowChanged: rewind()
@@ -93,8 +107,6 @@ Item {
             line.rested()
             line.rewind()
         }
-        paused: running && line.touched
-
         PauseAnimation { duration: line.pauseMs }
         NumberAnimation {
             target: line
@@ -120,7 +132,7 @@ Item {
 
     Item {
         anchors.fill: parent
-        clip: line.cut
+        clip: line.overflow > 0
         layer.enabled: line.soft
         layer.effect: MultiEffect {
             maskEnabled: true
