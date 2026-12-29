@@ -316,7 +316,7 @@ Binding {
 
 - Text, muted text, accent text, the ink on the accent, focus and selection read at 4.5:1 with any accent. Where a colour would not, its lightness moves (hue kept).
 - The accent's fill stands at 3:1 on dark grounds. On light ones it follows Kante, whose yellow on Leinen has about 1.3:1 and dark ink on it: a yellow stays yellow, a fainter colour is darkened that far.
-- Hover and pressed are seen against the fill, with a very bright accent too.
+- Hover and pressed are seen against the fill, with a very bright accent too; only a few light pure yellows on dark grounds hardly change.
 - On the stage, which stays dark, use `stageAccentColor`, `stageFocusColor` and `stagePrimaryColor` (with `…HoverColor`, `…PressedColor`, `…TextColor`): a navy accent is lifted there. Kante's stage components do.
 - Signal colours, chart series, revision and strip colours, the stage and the text colours are Kante's. An unknown accent or tone keeps Kante's.
 - Only Kante reads `ownPalette`; System and Kante Light take the platform's colours.

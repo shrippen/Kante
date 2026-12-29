@@ -287,7 +287,7 @@ TestCase {
                                   [Qt.rgba(1, 0, 0, 0), ""]]) {
                 const p = KanteStyle.makePalette(brightness, choice[0], choice[1])
                 for (const role in p) {
-                    if (role !== "light" && role !== "onStage") {
+                    if (role !== "light") {
                         compare(String(p[role]), String(base[role]), role)
                     }
                 }
