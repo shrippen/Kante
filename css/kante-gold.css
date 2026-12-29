@@ -38,6 +38,8 @@
 :root[data-kante="gold"] :is(.ch,.plain-card,.feat:not(a),.callout,.codeblock,.table-wrap,.flow-node,.faq details,.dialog,.sheet,.palette:not(:where(.dialog>.palette)),.login,.status,.tier-card,.hint-card,.menu,.bulk-bar,.player-bar,.launch,a.link-tile,.option,.editbar:not(.has-menu),.toast){
   background-image:linear-gradient(to bottom left,transparent calc(50% - var(--gild) / 2),var(--yellow) calc(50% - var(--gild) / 2),var(--yellow) calc(50% + var(--gild) / 2),transparent calc(50% + var(--gild) / 2));
   background-repeat:no-repeat;background-position:top right;background-size:var(--gc) var(--gc);background-origin:border-box}
+/* An open help lifts the cut of a plain card: no gilded edge then */
+:root[data-kante="gold"] .plain-card:has(:is(details.help,details.dropdown)[open]){background-image:none}
 /* The drawer's cut sits top left: its gilded edge too */
 :root[data-kante="gold"] .sheet.is-drawer{
   background-image:linear-gradient(to bottom right,transparent calc(50% - var(--gild) / 2),var(--yellow) calc(50% - var(--gild) / 2),var(--yellow) calc(50% + var(--gild) / 2),transparent calc(50% + var(--gild) / 2));

@@ -76,7 +76,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `.cover-title` in `.cover-art`: Ohne Bild steht der Titel auf der Fläche. `.cover-art.is-row` ist klein, für eine Tabellenzeile. `.cover-wall.has-two-lines` gibt Titeln eine zweite Zeile. Nur Web.
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 - `.bulk-bar.is-wrapped`: Am Telefon brechen die Knöpfe in weitere Zeilen um, keiner ist seitlich versteckt. Ohne die Klasse scrollt die Leiste wie bisher. Nur Web.
-- `.range.is-vertical`: ein senkrechter Regler als Kanalzug, `--range-h` seine Länge. `a.help`: das „?“ als Link in eine Anleitung. `.card`: eine schlichte Karte mit Titel und Schnittecke. `.status-line[data-state]`: eine Zeile dazu, was eine Einstellung gerade tut. Nur Web.
+- `.range.is-vertical`: ein senkrechter Regler als Kanalzug, `--range-h` seine Länge. `a.help`: das „?“ als Link in eine Anleitung. `.plain-card`: eine schlichte Karte mit Titel und Schnittecke. `.status-line[data-state]`: eine Zeile dazu, was eine Einstellung gerade tut. Nur Web.
 
 #### Verbessert
 - `KanteComboBox` und `KanteSpinBox`: das Mausrad scrollt die Seite und lässt ihren Wert; im Stil des Desktops änderte es ihn im Vorbeiscrollen. `wheelEnabled: true` holt es zurück. Nur QML.

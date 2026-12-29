@@ -930,7 +930,7 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Media signs | `span.media-icon[data-icon]` (`play`, `pause`, `back`, `next`) | Signs in a player's buttons, in the text colour |
 | Wall display | `.wall-stage` (`.is-screen`, `.is-preview`) > `.wall-set` (`.is-fit`), `.wall-progress`, `.wall-pager` (`.is-on`), `.wall-blade`, `.wall-scan`, `.wall-tiles` > `.wall-tile`, `[data-wall-off]`; `js/kante-wall.js` | Screen-sized tile sets; `Kante.wall.run(name, from, to, {easing, tiles, force})` with fade, cut, stagger, flap, shutter, scan; `Kante.wall.pick()`; easing `standard`, `linear`, `quad`, `cubic`, `expo`, `soft`, `snap` or CSS; without `force`, reduced motion switches at once |
 | Upright slider | `.range.is-vertical` > `input[type=range]`, `.range-out`; `--range-h` (8rem) | One channel strip, low end at the bottom; set several side by side. Wrap the slider alone: `.range` styles every `input` inside |
-| Status line | `.status-line[data-state]` (`ok`, `warn`, `off`) | One line on what a setting does right now, with a mark before the text; keeps its height while empty. A field's explanation is `.field-hint` |
+| Status line | `.status-line[data-state]` (`ok`, `warn`, `off`) | One line on what a setting does right now, `ok` and `warn` with a mark before the text; keeps its height while empty. A field's explanation is `.field-hint` |
 | Help link | `a.help` with `aria-label` | The "?" of `details.help`, leading to a manual instead of unfolding |
 | Plain card | `.plain-card` > `h2` / `h3` | Titled surface with the cut corner, no bar: a group of settings. A card with a state is `.tier-card` |
 | Ring picker | `.ring-pick` (`--n`, `--r`) > `button[role=radio]` (`--i`), `.ring-pick-n` | Choice around a circle |
