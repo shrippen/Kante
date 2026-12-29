@@ -26,6 +26,10 @@ import "."
  * `look` (Underline): no notched tabs, only text and a 2 px accent line under the selected one,
  * for a bar in a page header (KanteStickyHeader); the line and the accent text colour carry
  * the selection, not colour alone.
+ * A binding of `currentIndex` stays: a choice shows while `activated(index)` runs, then the
+ * bound value again, so the app takes the choice there. Without a binding the choice stays.
+ * A Manual arrow move leaves the binding in place and shows until it is activated or the
+ * bound value changes.
  *
  *   Notched:    [ Alle ]  Prüfen   Fertig         Underline:  Alle   Prüfen   Fertig
  *   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━                      ▔▔▔▔▔
@@ -91,7 +95,8 @@ FocusScope {
 
     /** Moves the selection without activating it (Manual arrows): no `activated`, nothing opens. */
     function move(i) {
-        currentIndex = i
+        nudge.value = i
+        nudge.restart()
         moved(i)
     }
 
@@ -99,16 +104,29 @@ FocusScope {
         selection (tapping the already-active tab twice does nothing the second time). */
     function select(i) {
         if (i !== currentIndex) {
-            currentIndex = i
-            activated(i)
+            activate(i)
         }
     }
 
     /** Activates `i` unconditionally (Return, Enter, Space): the key press itself is the
         request to act, even when the arrows already left the selection there. */
     function activate(i) {
-        currentIndex = i
+        choice.hold(i)
         activated(i)
+        choice.when = false
+    }
+
+    // Writes `currentIndex` and, unlike `=`, leaves the caller's binding alive: its next
+    // change overrides the moved selection.
+    PropertyAction {
+        id: nudge
+        target: tabs
+        property: "currentIndex"
+    }
+
+    KanteChoiceHold {
+        id: choice
+        target: tabs
     }
 
     /** The tab item at `i` (for tests and layouts that place things by a tab). */

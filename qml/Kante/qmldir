@@ -28,6 +28,7 @@ KanteCanvas 1.0 KanteCanvas.qml
 KanteCard 1.0 KanteCard.qml
 KanteCheckSkin 1.0 KanteCheckSkin.qml
 KanteChip 1.0 KanteChip.qml
+KanteChoiceHold 1.0 KanteChoiceHold.qml
 KanteChoiceText 1.0 KanteChoiceText.qml
 KanteClock 1.0 KanteClock.qml
 KanteComboBox 1.0 KanteComboBox.qml

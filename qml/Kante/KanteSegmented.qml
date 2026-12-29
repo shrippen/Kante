@@ -16,6 +16,8 @@ import "."
  * When the segments do not fit they scroll sideways like the tabs of KanteTabBar (Kante 1.88):
  * an arrow (‹ ›) marks each side with hidden segments, a tap on it scrolls that way, and the
  * chosen segment is kept in view.
+ * A binding of `currentIndex` stays: a choice shows while `activated(index)` runs, then the
+ * bound value again, so the app takes the choice there. Without a binding the choice stays.
  */
 FocusScope {
     id: seg
@@ -55,9 +57,15 @@ FocusScope {
             return
         }
         if (i !== currentIndex) {
-            currentIndex = i
+            choice.hold(i)
             activated(i)
+            choice.when = false
         }
+    }
+
+    KanteChoiceHold {
+        id: choice
+        target: seg
     }
 
     // Brings the chosen segment into view; once the segments exist.

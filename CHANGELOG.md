@@ -39,6 +39,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
+- `KanteSegmented`, `KanteTabBar`: a choice no longer destroys the app's binding of `currentIndex`; the bar showed the wrong entry after the value changed elsewhere. An app that does not take the choice in `activated` (or takes it later) now sees the bound value again. QML only.
 - `KanteSegmented`: without room for all segments it scrolls like `KanteTabBar`, with an arrow at each side that hides some; the last ones could not be reached with the mouse. `edgeColor` is the colour behind it. QML only.
 - `KanteTabBar`: made wider while it slides to a new tab, it shows the first tabs again; they stayed hidden although all had room. QML only.
 - `KanteTrackTimeline`: without an eye in the icon theme, the button's words stay in the name column, shortened; they ran over the track and pushed the name out. QML only.
@@ -85,6 +86,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
+- `KanteSegmented`, `KanteTabBar`: Eine Wahl zerstört die Bindung der App an `currentIndex` nicht mehr; die Leiste zeigte den falschen Eintrag, nachdem sich der Wert anderswo geändert hatte. Übernimmt eine App die Wahl nicht in `activated` (oder erst später), steht wieder der gebundene Wert da. Nur QML.
 - `KanteSegmented`: Reicht der Platz nicht für alle Segmente, scrollt es wie `KanteTabBar`, mit einem Pfeil an jeder Seite, die welche verbirgt; die letzten waren mit der Maus nicht zu erreichen. `edgeColor` ist die Farbe dahinter. Nur QML.
 - `KanteTabBar`: Wird sie breiter, während sie zu einem neuen Tab gleitet, zeigt sie die ersten Tabs wieder; sie blieben verborgen, obwohl alle Platz hatten. Nur QML.
 - `KanteTrackTimeline`: Fehlt dem Icon-Thema das Auge, bleiben die Wörter des Knopfs gekürzt in der Namensspalte; sie liefen über die Spur und verdrängten den Namen. Nur QML.
