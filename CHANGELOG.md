@@ -22,6 +22,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteTrackTimeline.rowToggle`: `false` leaves out the eye button of the rows, where there is nothing to hide. QML only.
 - `.cover-title` in `.cover-art`: without a picture the title stands on the area. `.cover-art.is-row` is small, for a table row. `.cover-wall.has-two-lines` gives titles a second line. Web only.
 - `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
+- `.bulk-bar.is-wrapped`: on a phone the buttons go into further rows, none is hidden at the side. Without the class the bar scrolls as before. Web only.
 
 #### Improved
 - A fixed `.bulk-bar` stands above the `.bottom-nav` of a phone, the toast above it; a fixed `.editbar` no longer covers the menu's edge.
@@ -64,6 +65,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteTrackTimeline.rowToggle`: `false` lässt den Augen-Knopf der Zeilen weg, wo es nichts auszublenden gibt. Nur QML.
 - `.cover-title` in `.cover-art`: Ohne Bild steht der Titel auf der Fläche. `.cover-art.is-row` ist klein, für eine Tabellenzeile. `.cover-wall.has-two-lines` gibt Titeln eine zweite Zeile. Nur Web.
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
+- `.bulk-bar.is-wrapped`: Am Telefon brechen die Knöpfe in weitere Zeilen um, keiner ist seitlich versteckt. Ohne die Klasse scrollt die Leiste wie bisher. Nur Web.
 
 #### Verbessert
 - Eine feste `.bulk-bar` steht am Telefon über der `.bottom-nav`, der Toast darüber; eine feste `.editbar` verdeckt den Rand des Menüs nicht mehr.

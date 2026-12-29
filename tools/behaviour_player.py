@@ -117,6 +117,19 @@ def gold_bar(page, _js):
     return "" if bulk == player else f"player bar {player}, bulk bar {bulk}"
 
 
-CHECKS = {"player stack": stack, "bars over phone menu": without_player, "player sticky and fallback": sticky_and_unmeasured,
+def wrapped_bulk(page, _js):
+    """On a phone every button of a wrapped bulk bar lies inside it; without the class the bar scrolls."""
+    buttons = "".join(f'<button class="btn btn-sm">Action number {n}</button>' for n in range(5))
+    bad = []
+    for name, scrolls in (("bulk-bar is-fixed is-wrapped", False), ("bulk-bar is-fixed", True)):
+        open_page(page, "", f'<div class="{name}"><span class="n">3</span>{buttons}</div>')
+        page.set_viewport_size(PHONE)
+        wide = page.locator(".bulk-bar").evaluate("(e) => e.scrollWidth > e.clientWidth")
+        if wide != scrolls:
+            bad.append(f"{name}: {'scrolls' if wide else 'does not scroll'}")
+    return "; ".join(bad)
+
+
+CHECKS = {"bulk bar wrapped": wrapped_bulk, "player stack": stack, "bars over phone menu": without_player, "player sticky and fallback": sticky_and_unmeasured,
           "player safe edge": safe_edge,
           "media signs forced": signs_forced, "player gold": gold_bar}
