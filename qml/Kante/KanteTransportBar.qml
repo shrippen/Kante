@@ -336,12 +336,7 @@ FocusScope {
                 visible: bar.speedSteps.length > 0
                 model: bar.speedSteps.map(function (s) { return bar.speedLabel(s) })
                 currentIndex: bar.speedSteps.indexOf(bar.speed)
-                // A click sets currentIndex and breaks the binding: bind again, so the row keeps
-                // showing the app's tempo (it may refuse the request or change it later).
-                onActivated: function (index) {
-                    currentIndex = Qt.binding(function () { return bar.speedSteps.indexOf(bar.speed) })
-                    bar.speedChangeRequested(bar.speedSteps[index])
-                }
+                onActivated: function (index) { bar.speedChangeRequested(bar.speedSteps[index]) }
                 Accessible.name: bar.speedText
             }
             QQC2.SpinBox {

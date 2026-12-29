@@ -231,6 +231,7 @@ Item {
             // The side arrows fade into the glass, not the page ground.
             edgeColor: glass.blurred ? KanteStyle.glassColor : KanteStyle.glassDenseColor
             model: header.model
+            currentIndex: header.currentIndex
             x: header.sideMargin
             y: parent.height - height
             width: parent.width - 2 * header.sideMargin
@@ -249,7 +250,4 @@ Item {
             onCurrentIndexChanged: header.currentIndex = currentIndex
         }
     }
-
-    // The tab bar assigns currentIndex when a tab is chosen; the page's binding would break.
-    Binding { target: bar; property: "currentIndex"; value: header.currentIndex; restoreMode: Binding.RestoreNone }
 }
