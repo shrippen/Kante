@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kante: Kanalzüge, Hilfe-Link, Karte</title>
+<link rel="stylesheet" href="../../docs/v1/fonts.css">
+<link rel="stylesheet" href="../../docs/v1/shrippen.css">
+<style>main{max-width:34rem;margin:0 auto;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:.75rem}.desk{display:flex;gap:2px}.desk>.range{flex:1}</style>
+</head>
+<body>
+<main>
+<h1 class="page-title">VU-Meter</h1>
+<p class="hud"><span>esp32vum.local</span><span>192.0.2.10</span><span>WLAN -50 dBm</span><span>Live <span class="led" style="--c:var(--aqua)" aria-hidden="true"></span> verbunden</span></p>
+<section class="plain-card"><h2>Verstärkung je Röhre <a class="help" href="#anleitung" aria-label="Anleitung: Verstärkung">?</a></h2>
+<div class="desk">
+<div class="range is-vertical"><input type="range" min="0" max="100" value="50" aria-label="Verstärkung Röhre 6"><span class="range-out">1,0</span><span class="field-hint">6</span></div>
+<div class="range is-vertical"><input type="range" min="0" max="100" value="30" aria-label="Verstärkung Röhre 5"><span class="range-out">0,6</span><span class="field-hint">5</span></div>
+<div class="range is-vertical"><input type="range" min="0" max="100" value="50" aria-label="Verstärkung Röhre 4"><span class="range-out">1,0</span><span class="field-hint">4</span></div>
+<div class="range is-vertical"><input type="range" min="0" max="100" value="68" aria-label="Verstärkung Röhre 3"><span class="range-out">1,8</span><span class="field-hint">3</span></div>
+<div class="range is-vertical"><input type="range" min="0" max="100" value="50" aria-label="Verstärkung Röhre 2"><span class="range-out">1,0</span><span class="field-hint">2</span></div>
+<div class="range is-vertical"><input type="range" min="0" max="100" value="50" aria-label="Verstärkung Röhre 1"><span class="range-out">1,0</span><span class="field-hint">1</span></div>
+</div>
+</section>
+<section class="plain-card" id="anleitung"><h2>Karte</h2><p>Eine schlichte Karte mit Titel und Schnittecke: <code>.plain-card</code>. Das „?“ oben ist <code>a.help</code> und führt hierher.</p><p class="status-line" data-state="ok">Daten kommen an</p><p class="status-line" data-state="warn">Keine Daten seit 3 s</p><p class="status-line" data-state="off">Nicht aktiv</p></section>
+</main>
+</body>
+</html>

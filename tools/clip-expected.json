@@ -383,6 +383,30 @@
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
+"none",
+"none"
 ]
 ],
 "dark-390": [
@@ -767,6 +791,30 @@
 [
 "63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
+"none",
+"none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
 "none",
 "none"
 ]
@@ -1155,6 +1203,30 @@
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
+"none",
+"none"
 ]
 ],
 "leinen-390": [
@@ -1539,6 +1611,30 @@
 [
 "63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
+"none",
+"none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
 "none",
 "none"
 ]
@@ -1927,6 +2023,30 @@
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
 "none",
 "none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
+"none",
+"none"
 ]
 ],
 "kante-light-390": [
@@ -2311,6 +2431,30 @@
 [
 "63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, 100% 0px, 100% 0px, 100% 100%, 0px 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
 "none",
 "none"
 ]
@@ -2699,6 +2843,30 @@
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
 "none",
 "none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
+"none",
+"none"
 ]
 ],
 "gold-390": [
@@ -3083,6 +3251,30 @@
 [
 "63 button.btn btn-sm btn-danger|btn-danger sm",
 "polygon(0px 0px, calc(100% - 6px) 0px, 100% 6px, 100% 100%, 6px 100%, 0px calc(100% - 6px))",
+"none",
+"none"
+],
+[
+"64 div.plain-card|plain card",
+"polygon(0px 0px, calc(100% - 16px) 0px, 100% 16px, 100% 100%, 0px 100%)",
+"none",
+"none"
+],
+[
+"65 div.plain-card|plain card help open",
+"none",
+"none",
+"none"
+],
+[
+"66 details.help|",
+"none",
+"none",
+"none"
+],
+[
+"67 summary.|",
+"none",
 "none",
 "none"
 ]

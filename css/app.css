@@ -403,6 +403,12 @@ button.list-row{width:100%;border:0;border-bottom:1px solid var(--bg1);backgroun
   --cut:var(--cut-m);clip-path:var(--cut-shape)}
 .tier-card>h3,.tier-card>b{font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0)}
 .tier-card>small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--fg3)}
+/* Plain card: a titled surface with the cut corner and no bar, e.g. one group of settings:
+   <section class="plain-card"><h2>Title</h2>…</section> */
+.plain-card{min-width:0;display:flex;flex-direction:column;gap:.75rem;padding:1rem;background:var(--bg-panel);clip-path:var(--cut-shape)}
+.plain-card>:is(h2,h3){font-family:var(--font-heading);font-weight:700;font-size:var(--title-s);letter-spacing:var(--title-track);text-transform:uppercase;color:var(--fg0);line-height:1.1}
+/* An open help popover or menu reaches past the card: the cut would clip it */
+.plain-card:has(:is(details.help,details.dropdown)[open]){clip-path:none}
 /* Hint card: tier as icon shape + text + colour (never colour alone), source, expandable "why", actions.
    Icon: red = triangle, yellow = diamond, blue = square, green = check */
 .hint-card{display:flex;flex-direction:column;gap:.35rem;padding:.6rem .8rem .7rem;background:var(--bg-panel);border-top:4px solid var(--tier);
