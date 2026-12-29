@@ -68,6 +68,9 @@ Item {
     /** Least width of a step with its label (1.81); a smaller value fits more steps before
      *  the bar turns compact, e.g. 8 steps in 848 px. */
     property real minStepWidth: KanteStyle.unit(110)
+    /** Room a named step keeps beside its label, both sides together; `unit(10)` of it is
+     *  on the left, so `unit(18)` is the least that looks right. Not for vertical. */
+    property real labelRoom: KanteStyle.unit(24)
     /** How long the text of `celebrate` stays, in ms. */
     property int cheerTime: 4000
     /** The text of `celebrate` while it shows; empty otherwise. */
@@ -168,7 +171,7 @@ Item {
                 /** Width with the label shown; vertical: sign, gap and label side by side. */
                 readonly property real namedWidth: steps._vertical
                     ? labelLeft + Math.ceil(label.implicitWidth) + KanteStyle.unit(10)
-                    : Math.max(steps.minStepWidth, label.implicitWidth + KanteStyle.unit(24))
+                    : Math.max(steps.minStepWidth, label.implicitWidth + steps.labelRoom)
                 // Vertical: the sign leaves room for the bar; the label's first line is centred
                 // to the sign (either may be the taller one with large fonts).
                 readonly property real signLeft: KanteStyle.unit(steps._vertical ? 14 : 10)
