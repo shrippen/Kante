@@ -39,6 +39,7 @@ QtObject {
     }
 
     enum Corners { Cut, Stepped }
+    enum Brightness { Dark, Light }
 
     property int kind: KanteStyle.Kind.System
     /** Kante shapes, type and layouts (Kante and Kante Light). */
@@ -80,9 +81,35 @@ QtObject {
         }
     }
 
+    /**
+     * An app's own palette (from makePalette), used in Kante only; null: Kante's. Its brightness
+     * holds, whatever preferDark, preferLight and the platform say.
+     *
+     *   Binding {
+     *       target: KanteStyle
+     *       property: "ownPalette"
+     *       value: KanteStyle.makePalette(KanteStyle.Brightness.Dark, cover.accent, "cool")
+     *   }
+     */
+    property var ownPalette: null
+    /**
+     * A palette from a brightness (KanteStyle.Brightness), an accent (a name of accentNames,
+     * "#rrggbb" or any colour) and a tone (a name of toneNames; it tints the surfaces, their
+     * luminance stays). Text, muted text, accent text, ink on the accent, focus and selection
+     * read at 4.5:1, the accent stands at 3:1 on dark grounds and on light ones as far as
+     * Kante's yellow on Leinen does; signal colours stay. An unknown accent or tone keeps Kante's. `.accent` of the result is a choice's swatch.
+     */
+    function makePalette(brightness, accent, tone) {
+        return KanteOwnTheme.make(brightness, accent, tone)
+    }
+    readonly property var accentNames: Object.keys(KantePalette.ownAccents)
+    readonly property var toneNames: Object.keys(KantePalette.ownTones)
+    readonly property bool _own: themed && ownPalette !== null
+
     /** Leinen when the platform theme is light or preferLight, unless preferDark. */
-    readonly property bool light: !preferDark && (preferLight || Kirigami.Theme.backgroundColor.hslLightness > 0.5)
-    readonly property QtObject palette: light ? KantePalette.light : KantePalette.dark
+    readonly property bool light: _own ? ownPalette.light
+        : !preferDark && (preferLight || Kirigami.Theme.backgroundColor.hslLightness > 0.5)
+    readonly property var palette: _own ? ownPalette : light ? KantePalette.light : KantePalette.dark
 
     // ── Theme roles (palette only in Kante; Kante Light keeps the theme) ──
     readonly property color textColor: themed ? palette.text : Kirigami.Theme.textColor
@@ -279,8 +306,10 @@ QtObject {
     function dataColor(i) {
         // Second series: the text-safe yellow (Leinen: ochre); off Kante the highlight is
         // the first colour, so yellow would repeat it.
+        // Kante's own series also with an app's accent, which would make two of them alike.
+        const series = light ? KantePalette.light : KantePalette.dark
         var colors = themed
-            ? [focusColor, accentTextColor, tagColor, positiveTextColor, warningColor, disabledTextColor]
+            ? [series.focus, series.accentText, tagColor, positiveTextColor, warningColor, disabledTextColor]
             : [focusColor, warningColor, tagColor, positiveTextColor, disabledTextColor, accentTextColor]
         return colors[((i % colors.length) + colors.length) % colors.length]
     }

@@ -14,7 +14,7 @@ Item {
     // Cream paper takes dark ink: off Kante the platform's highlighted text is white on a
     // dark scheme, so the Leinen text colour.
     readonly property color ink: KanteStyle.light ? KanteStyle.backgroundColor
-                               : (KanteStyle.themed ? KanteStyle.accentForegroundColor : KantePalette.light.text)
+                               : (KanteStyle.themed ? KantePalette.dark.accentForeground : KantePalette.light.text)
 
     implicitHeight: KanteStyle.unit(28)
     implicitWidth: row.implicitWidth + KanteStyle.unit(24)

@@ -296,6 +296,31 @@ QQC2.CheckBox { KanteCheckSkin { control: parent } }
 QQC2.RadioButton { KanteCheckSkin { control: parent; shape: KanteCheckSkin.Shape.Radio } }
 ```
 
+### An app's own palette
+
+In Kante an app may bring its own colours: brightness, accent and tone. `KanteStyle.makePalette` derives every role from them; the components need no change.
+
+```qml
+Binding {
+    target: KanteStyle
+    property: "ownPalette"
+    value: KanteStyle.makePalette(KanteStyle.Brightness.Dark, root.accent, "cool")   // null: Kante's own
+}
+```
+
+| Input | Values |
+|---|---|
+| brightness | `KanteStyle.Brightness.Dark`, `.Light`; holds also against `preferDark` and `preferLight` |
+| accent | a name of `KanteStyle.accentNames` (yellow, orange, red, violet, blue, turquoise, green), `"#rrggbb"` or any colour, e.g. a record cover's |
+| tone | a name of `KanteStyle.toneNames` (warm, neutral, cool, green): the surfaces take its hue and keep Kante's luminance |
+
+- Text, muted text, accent text, the ink on the accent, focus and selection read at 4.5:1 with any accent. Where a colour would not, its lightness moves (hue kept).
+- The accent's fill stands at 3:1 on dark grounds. On light ones it follows Kante, whose yellow on Leinen has about 1.3:1 and dark ink on it: a yellow stays yellow, a fainter colour is darkened that far.
+- Signal colours, chart series, revision and strip colours, the stage and the text colours are Kante's. An unknown accent or tone keeps Kante's.
+- Only Kante reads `ownPalette`; System and Kante Light take the platform's colours.
+- A fade runs one derivation per frame (about 0.1 ms, `qml/perf/tst_owntheme_perf.qml`): animate the colour and bind `ownPalette` to it. Repainting what shows the accent costs more.
+- A choice's swatch: `KanteStyle.makePalette(brightness, name, tone).accent`. For a surface that stays dark, take `Brightness.Dark`.
+
 ### Words and translations
 
 Kante's built-in texts (labels, placeholders, what screen readers hear) are English, all in `qsTr()`.
