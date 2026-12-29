@@ -22,6 +22,8 @@ QtObject {
     readonly property real markRatio: 3.05
     // Below Kante's own light fill by the rounding of a tinted ground, so that its yellow stays.
     readonly property real ownRounding: 0.995
+    // Above the least seen difference of two states by what rounding to 8 bit takes away.
+    readonly property real seenRounding: 0.005
     // A selected row is a quiet ground: the accent's hue, never more saturated than this.
     readonly property real selectionSaturation: 0.35
     // Halvings of the lightness until a tinted surface has its old luminance (finer than 8 bit).
@@ -72,26 +74,23 @@ QtObject {
         out.accentForeground = ink
 
         // One and two steps away from the label; on a light ground never fainter than Kante's.
-        if (!out.light) {
-            out.accentHover = KanteStyle.awayFrom(fill, ink, 0.05)
-            out.accentPressed = KanteStyle.awayFrom(fill, ink, 0.1)
-            return
-        }
-        out.accentHover = _lightState(ink, [fill], 0.05, under, _lightFloor("accentHover"))
-        out.accentPressed = _lightState(ink, [fill, out.accentHover], 0.1, under, _lightFloor("accentPressed"))
+        const hoverFloor = out.light ? _lightFloor("accentHover") : markRatio
+        const pressedFloor = out.light ? _lightFloor("accentPressed") : markRatio
+        out.accentHover = _state(ink, [fill], 0.05, under, hoverFloor)
+        out.accentPressed = _state(ink, [fill, out.accentHover], 0.1, under, pressedFloor)
     }
 
     // A state is one or two `step`s from the label, seen against `others` (the fill first, for
     // pressed also hover). Where one step is not (the floor takes it back, white or black ends
     // it, a saturated red hardly changes), one towards the label as far as it still reads, else
     // twice as far.
-    function _lightState(ink, others, step, grounds, floor) {
+    function _state(ink, others, step, grounds, floor) {
         // Seen: half of what Kante's own hover differs from its fill, or more.
         const kante = KantePalette.light
-        const seen = (1 + KanteStyle.contrastOf(kante.accentHover, kante.accent)) / 2
+        const seen = (1 + KanteStyle.contrastOf(kante.accentHover, kante.accent)) / 2 + seenRounding
 
         let state = others[0]
-        for (const move of [step, -step, 2 * step, -2 * step]) {
+        for (const move of [step, -step, 2 * step, -2 * step, 3 * step, -3 * step]) {
             state = _standOut(KanteStyle.awayFrom(others[0], ink, move), grounds, floor)
             state = KanteStyle.readable(state, ink, textRatio)
             if (others.every(other => KanteStyle.contrastOf(state, other) >= seen)) {

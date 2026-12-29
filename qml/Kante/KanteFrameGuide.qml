@@ -88,7 +88,7 @@ Item {
         height: guide.frame.height
         color: "transparent"
         border.width: KanteStyle.lineWidth
-        border.color: KanteStyle.accentColor
+        border.color: KanteStyle.stageAccentColor
     }
     KanteText {
         objectName: "kanteFrameGuideLabel"
@@ -96,7 +96,7 @@ Item {
         x: guide.frame.x + guide.frame.width - width - KanteStyle.unit(6)
         y: guide.frame.y + KanteStyle.unit(4)
         text: guide.label
-        color: KanteStyle.accentColor
+        color: KanteStyle.stageAccentColor
         font: KanteStyle.monoFont(KanteStyle.smallFont.pointSize, true)
     }
 
@@ -107,7 +107,7 @@ Item {
         y: guide.frame.y + (guide.frame.height - height) / 2
         width: guide._markSize * 2
         height: KanteStyle.borderWidth
-        color: KanteStyle.accentColor
+        color: KanteStyle.stageAccentColor
     }
     Rectangle {
         visible: guide._shown
@@ -115,6 +115,6 @@ Item {
         y: guide.frame.y + (guide.frame.height - guide._markSize * 2) / 2
         width: KanteStyle.borderWidth
         height: guide._markSize * 2
-        color: KanteStyle.accentColor
+        color: KanteStyle.stageAccentColor
     }
 }

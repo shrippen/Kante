@@ -202,24 +202,24 @@ TestCase {
         const ground = Parts.firstNamed(wheel, "kanteWheelGround")
         mouseClick(wheel, 40, 100)
         verify(wheel.activeFocus)
-        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor))
         keyClick(Qt.Key_Down)
-        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor))
         mouseClick(wheel, 40, 100)
-        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor))
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor))
 
         // Another key, and the focus gone and back (another app, a popup): still none.
         keyClick(Qt.Key_VolumeUp)
-        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "a key that does not turn it")
+        verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor), "a key that does not turn it")
         for (const reason of [Qt.ActiveWindowFocusReason, Qt.PopupFocusReason, Qt.OtherFocusReason]) {
             wheel.focus = false
             wheel.forceActiveFocus(reason)
             verify(wheel.activeFocus)
-            verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "reason " + reason)
+            verify(!Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor), "reason " + reason)
         }
         wheel.focus = false
         wheel.forceActiveFocus(Qt.TabFocusReason)
-        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.focusColor), "reached by Tab")
+        verify(Qt.colorEqual(ground.strokeColor, KanteStyle.stageFocusColor), "reached by Tab")
     }
 
     // An app looks its option up in the list (indexOf): -1 while that is empty.

@@ -100,14 +100,17 @@ TestCase {
                 smallest.lightMark = Math.min(smallest.lightMark, r)
             }
         }
-        if (light) {
-            for (const fill of ["accentHover", "accentPressed"]) {
-                // A state is seen: half of what Kante's hover differs from its fill, or more.
-                const seen = 1 + (ratio(KantePalette.light.accentHover, KantePalette.light.accent) - 1) / 2
-                need(fill + " against accent", p[fill], p.accent, seen)
+        // A state is seen: half of what Kante's hover differs from its fill, or more.
+        const seen = 1 + (ratio(KantePalette.light.accentHover, KantePalette.light.accent) - 1) / 2
+        for (const fill of ["accentHover", "accentPressed"]) {
+            need(fill + " against accent", p[fill], p.accent, seen)
+        }
+        need("pressed against hover", p.accentPressed, p.accentHover, seen)
+        if (!light) {
+            for (const name of fillGrounds) {
+                need("accentHover on " + name, p.accentHover, own[name], markRatio)
+                need("accentPressed on " + name, p.accentPressed, own[name], markRatio)
             }
-            const kanteSeen = 1 + (ratio(KantePalette.light.accentHover, KantePalette.light.accent) - 1) / 2
-            need("pressed against hover", p.accentPressed, p.accentHover, kanteSeen)
         }
         return found
     }
@@ -161,6 +164,117 @@ TestCase {
         }
     }
 
+    // The stage (a picture area) is dark in every theme: what stands on it reads there.
+    function test_onTheStage() {
+        const accents = KanteStyle.accentNames.concat(["", "#000080", "#5a1010", "#000000", "#ffffff", "#ffff00", "#0000ff"])
+        const found = []
+        for (const brightness of brightnesses) {
+            for (const accent of accents) {
+                KanteStyle.ownPalette = KanteStyle.makePalette(brightness, accent, "warm")
+                missesOnStage(brightness + " " + accent, found)
+            }
+        }
+        KanteStyle.ownPalette = null
+        KanteStyle.preferDark = false
+        KanteStyle.preferLight = true
+        missesOnStage("Leinen", found)
+        KanteStyle.preferLight = false
+        compare(found.slice(0, 20).join("\n"), "")
+    }
+    function missesOnStage(what, found) {
+        const stage = KanteStyle.stageColor
+        const need = (role, a, b, min) => {
+            const r = ratio(a, b)
+            if (r < min) {
+                found.push(what + " " + role + " " + r.toFixed(2) + " < " + min)
+            }
+        }
+        need("accent on stage", KanteStyle.stageAccentColor, stage, textRatio)
+        need("focus on stage", KanteStyle.stageFocusColor, stage, textRatio)
+        for (const fill of ["stagePrimaryColor", "stagePrimaryHoverColor", "stagePrimaryPressedColor"]) {
+            need(fill + " on stage", KanteStyle[fill], stage, markRatio)
+            need("ink on " + fill, KanteStyle.stagePrimaryTextColor, KanteStyle[fill], textRatio)
+        }
+    }
+
+    // Dark themes and the other styles keep the colours the stage had.
+    function test_theStageWithoutOwnPalette() {
+        for (const role of [["stageAccentColor", "accentColor"], ["stageFocusColor", "focusColor"],
+                            ["stagePrimaryColor", "primaryColor"], ["stagePrimaryHoverColor", "primaryHoverColor"],
+                            ["stagePrimaryPressedColor", "primaryPressedColor"],
+                            ["stagePrimaryTextColor", "primaryTextColor"]]) {
+            for (const kind of [KanteStyle.Kind.Kante, KanteStyle.Kind.KanteLight, KanteStyle.Kind.System]) {
+                KanteStyle.kind = kind
+                compare(String(KanteStyle[role[0]]), String(KanteStyle[role[1]]), role[0] + " " + kind)
+            }
+        }
+    }
+
+    Component { id: guide; KanteFrameGuide { width: 300; height: 200; label: "16:9"; ratio: 16 / 9 } }
+    Component { id: shutter; KanteShutterButton { text: "Go" } }
+    Component { id: overlay; KanteOverlayButton { text: "Go" } }
+    Component { id: wheel; KanteWheelGround { width: 100; height: 100; focused: true } }
+
+    function test_componentsOnTheStage() {
+        KanteStyle.ownPalette = KanteStyle.makePalette(KanteStyle.Brightness.Light, "#000080", "cool")
+        const lines = createTemporaryObject(guide, tc)
+        compare(String(findChild(lines, "kanteFrameGuideLabel").color), String(KanteStyle.stageAccentColor))
+        compare(String(findChild(lines, "kanteFrameGuideBorder").border.color), String(KanteStyle.stageAccentColor))
+        for (const maker of [shutter, overlay]) {
+            const button = createTemporaryObject(maker, tc)
+            button.forceActiveFocus(Qt.TabFocusReason)
+            tryCompare(button, "visualFocus", true)
+            const ring = button.background.strokeColor !== undefined ? button.background.strokeColor
+                                                                     : button.background.border.color
+            compare(String(ring), String(KanteStyle.stageFocusColor))
+        }
+        const checked = createTemporaryObject(overlay, tc, { checkable: true, checked: true })
+        compare(String(checked.background.fillColor), String(KanteStyle.stagePrimaryColor))
+        compare(String(checked.ink), String(KanteStyle.stagePrimaryTextColor))
+        compare(String(createTemporaryObject(wheel, tc).strokeColor), String(KanteStyle.stageFocusColor))
+    }
+
+    Component {
+        id: fretboard
+        KanteFretboard { width: 600; height: 200; markers: [{ string: 0, fret: 3, role: "current", label: "Gx" }] }
+    }
+
+    function findText(item, text) {
+        if (item.text === text && item.font !== undefined) {
+            return item
+        }
+        for (const child of item.children) {
+            const found = findText(child, text)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    function test_inkOnTheAccentMark() {
+        const found = []
+        for (const brightness of brightnesses) {
+            for (const accent of KanteStyle.accentNames.concat(["#777777", "#ff0000", "#0000ff", "#5a1010"])) {
+                KanteStyle.ownPalette = KanteStyle.makePalette(brightness, accent, "warm")
+                const r = ratio(KanteStyle.inkOn(KanteStyle.accentColor), KanteStyle.accentColor)
+                if (r < textRatio) {
+                    found.push(brightness + " " + accent + " " + r.toFixed(2))
+                }
+            }
+        }
+        compare(found.join("\n"), "")
+        const board = createTemporaryObject(fretboard, tc)
+        compare(String(findText(board, "Gx").color), String(KanteStyle.accentForegroundColor))
+    }
+
+    function test_undefinedPaletteIsNone() {
+        failOnWarning(/TypeError/)
+        KanteStyle.ownPalette = undefined
+        compare(KanteStyle.palette, KantePalette.dark)
+        compare(String(KanteStyle.accentColor), String(KantePalette.dark.accent))
+    }
+
     function test_colourValueAsAccent() {
         compare(String(KanteStyle.makePalette(KanteStyle.Brightness.Dark, Qt.color("#ff0000"), "cool").accent),
                 String(KanteStyle.makePalette(KanteStyle.Brightness.Dark, "#ff0000", "cool").accent))
@@ -173,7 +287,7 @@ TestCase {
                                   [Qt.rgba(1, 0, 0, 0), ""]]) {
                 const p = KanteStyle.makePalette(brightness, choice[0], choice[1])
                 for (const role in p) {
-                    if (role !== "light") {
+                    if (role !== "light" && role !== "onStage") {
                         compare(String(p[role]), String(base[role]), role)
                     }
                 }

@@ -104,7 +104,7 @@ QtObject {
     }
     readonly property var accentNames: Object.keys(KantePalette.ownAccents)
     readonly property var toneNames: Object.keys(KantePalette.ownTones)
-    readonly property bool _own: themed && ownPalette !== null
+    readonly property bool _own: themed && ownPalette != null
 
     /** Leinen when the platform theme is light or preferLight, unless preferDark. */
     readonly property bool light: _own ? ownPalette.light
@@ -465,6 +465,10 @@ QtObject {
     }
     /** Text colour for a label on a filled `fill`: the ground or the strong text, whichever reads better. */
     function inkOn(fill) {
+        // An own palette names the ink on its accent; the two below may both be too faint.
+        if (_own && Qt.colorEqual(fill, accentColor)) {
+            return accentForegroundColor
+        }
         var a = Qt.rgba(backgroundColor.r, backgroundColor.g, backgroundColor.b, 1)
         var b = Qt.rgba(strongTextColor.r, strongTextColor.g, strongTextColor.b, 1)
         var f = Qt.rgba(fill.r, fill.g, fill.b, 1)
@@ -500,6 +504,28 @@ QtObject {
     readonly property color stageColor: palette.stage
     /** Text and marks on stageColor (a "No signal" label, a safe-area frame). */
     readonly property color stageTextColor: palette.stageText
+    /**
+     * Accent, focus and primary action on stageColor. In the Kante style a colour may sink into
+     * the dark stage (Leinen's focus ring at 2.3:1, an app's navy accent): accent and focus are
+     * lifted to 4.5:1, the primary fill once it is below 3:1. What reads stays as it is.
+     */
+    readonly property color stageAccentColor: _onStage(accentColor)
+    readonly property color stageFocusColor: _onStage(focusColor)
+    readonly property bool _stageLifted: themed
+        && [primaryColor, primaryHoverColor, primaryPressedColor].some(c => contrastOf(c, stageColor) < 3)
+    readonly property color stagePrimaryTextColor: _stageLifted ? KantePalette.dark.accentForeground : primaryTextColor
+    readonly property color stagePrimaryColor: _stageLifted ? _onStage(primaryColor) : primaryColor
+    readonly property color stagePrimaryHoverColor: _stageLifted
+        ? awayFrom(stagePrimaryColor, stagePrimaryTextColor, 0.05) : primaryHoverColor
+    readonly property color stagePrimaryPressedColor: _stageLifted
+        ? awayFrom(stagePrimaryColor, stagePrimaryTextColor, 0.1) : primaryPressedColor
+    function _onStage(c) {
+        if (!themed || contrastOf(c, stageColor) >= 4.5) {
+            return c
+        }
+        // A bit above, for what rounding to 8 bit takes away.
+        return readable(c, stageColor, 4.55)
+    }
 
     /** How cut surfaces end: the slanted `Cut`, or `Stepped`, a pixel stair on all corners (KanteOutline). */
     property int corners: KanteStyle.Corners.Cut
