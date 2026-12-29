@@ -517,7 +517,7 @@ Web: –. The talk button as a disc over one line of words (read to screen reade
 | Component | Web | What it does |
 |---|---|---|
 | `KantePolygon` | – | Cut shape: `fillColor`, `strokeColor`, `strokeWidth`, `cutTopRight`, `cutBottomLeft`, `steppedSides` |
-| `KanteCard` | `.card`, `.panel`, `.feat`, `.tier-card[data-tier]`, `.ch` | Cut corner and accent bar that runs down the cut: `barColor`, `barHeight`, `chamfer`, `chamferBottom` (double cut), `mirrored`, `borderColor`, `color`, `interactive` (lifts and opens its cut on hover, `hovered`) |
+| `KanteCard` | `.plain-card`, `.panel`, `.feat`, `.tier-card[data-tier]`, `.ch` | Cut corner and accent bar that runs down the cut: `barColor`, `barHeight`, `chamfer`, `chamferBottom` (double cut), `mirrored`, `borderColor`, `color`, `interactive` (lifts and opens its cut on hover, `hovered`) |
 | `KanteBrackets` | – | Four cyan corners that lock onto a target: `active` |
 | `KanteTile` | `.tile`, `.tile-badges` | Image tile with tier bar (`tier` Good, Check = warning, Bad, None), `name`, `figure` (both empty: no caption), `source`, `sourceSize`, `placeholder`, `stageAspect` (1.5), `content`, `selected`, `stale`, `staleText`, `fresh()`, `editing`, `editIndex`, `picked`, `clicked` (Enter too), `captioned`; focus brackets; a button to screen readers |
 | `KantePictureTile` | – | Framed picture with words below, to pick by picture: `media`, `aspect`, `tone`, `title`, `meta`, `metaColor`, `badge`, `badgeState`, `dimmed` (say why in `meta`), `selected` (app sets it), `reading`, `clicked`, `doubleClicked` |
@@ -930,8 +930,9 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Media signs | `span.media-icon[data-icon]` (`play`, `pause`, `back`, `next`) | Signs in a player's buttons, in the text colour |
 | Wall display | `.wall-stage` (`.is-screen`, `.is-preview`) > `.wall-set` (`.is-fit`), `.wall-progress`, `.wall-pager` (`.is-on`), `.wall-blade`, `.wall-scan`, `.wall-tiles` > `.wall-tile`, `[data-wall-off]`; `js/kante-wall.js` | Screen-sized tile sets; `Kante.wall.run(name, from, to, {easing, tiles, force})` with fade, cut, stagger, flap, shutter, scan; `Kante.wall.pick()`; easing `standard`, `linear`, `quad`, `cubic`, `expo`, `soft`, `snap` or CSS; without `force`, reduced motion switches at once |
 | Upright slider | `.range.is-vertical` > `input[type=range]`, `.range-out`; `--range-h` (8rem) | One channel strip, low end at the bottom; set several side by side. Wrap the slider alone: `.range` styles every `input` inside |
+| Status line | `.status-line[data-state]` (`ok`, `warn`, `off`) | One line on what a setting does right now, with a mark before the text; keeps its height while empty. A field's explanation is `.field-hint` |
 | Help link | `a.help` with `aria-label` | The "?" of `details.help`, leading to a manual instead of unfolding |
-| Plain card | `.card` > `h2` / `h3` | Titled surface with the cut corner, no bar: a group of settings. A card with a state is `.tier-card` |
+| Plain card | `.plain-card` > `h2` / `h3` | Titled surface with the cut corner, no bar: a group of settings. A card with a state is `.tier-card` |
 | Ring picker | `.ring-pick` (`--n`, `--r`) > `button[role=radio]` (`--i`), `.ring-pick-n` | Choice around a circle |
 | Field suggestion | `.field-suggest[data-suggest-for]` > `button.field-suggest-pick[data-value]`, `.field-hint` | Suggested values under a field; a click fills it (`input`, `change`), `aria-pressed` marks the taken one; use `div.field` with `label for`, not `label.field` |
 | Workbench | `.bench` (`.is-wide`) > `.bench-list` (`.bench-entry`, `aria-current`) + `.bench-desk` > `.bench-top`, `.bench-cols` > `.bench-col`, `.bench-pair` | List beside a sticky desk, stacked below 60rem |

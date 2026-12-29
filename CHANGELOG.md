@@ -27,7 +27,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `.cover-title` in `.cover-art`: without a picture the title stands on the area. `.cover-art.is-row` is small, for a table row. `.cover-wall.has-two-lines` gives titles a second line. Web only.
 - `.seg` takes links too: `a[aria-current="true"]` is the choice shown. Web only.
 - `.bulk-bar.is-wrapped`: on a phone the buttons go into further rows, none is hidden at the side. Without the class the bar scrolls as before. Web only.
-- `.range.is-vertical`: an upright slider as a channel strip, `--range-h` its length. `a.help`: the "?" as a link into a manual. `.card`: a plain titled card with the cut corner. Web only.
+- `.range.is-vertical`: an upright slider as a channel strip, `--range-h` its length. `a.help`: the "?" as a link into a manual. `.plain-card`: a plain titled card with the cut corner. `.status-line[data-state]`: one line on what a setting does right now. Web only.
 
 #### Improved
 - `KanteComboBox` and `KanteSpinBox`: the wheel scrolls the page and leaves their value; under the desktop's style it changed it on the way past. `wheelEnabled: true` brings it back. QML only.
@@ -76,7 +76,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `.cover-title` in `.cover-art`: Ohne Bild steht der Titel auf der Fläche. `.cover-art.is-row` ist klein, für eine Tabellenzeile. `.cover-wall.has-two-lines` gibt Titeln eine zweite Zeile. Nur Web.
 - `.seg` nimmt auch Links: `a[aria-current="true"]` ist die gezeigte Wahl. Nur Web.
 - `.bulk-bar.is-wrapped`: Am Telefon brechen die Knöpfe in weitere Zeilen um, keiner ist seitlich versteckt. Ohne die Klasse scrollt die Leiste wie bisher. Nur Web.
-- `.range.is-vertical`: ein senkrechter Regler als Kanalzug, `--range-h` seine Länge. `a.help`: das „?“ als Link in eine Anleitung. `.card`: eine schlichte Karte mit Titel und Schnittecke. Nur Web.
+- `.range.is-vertical`: ein senkrechter Regler als Kanalzug, `--range-h` seine Länge. `a.help`: das „?“ als Link in eine Anleitung. `.card`: eine schlichte Karte mit Titel und Schnittecke. `.status-line[data-state]`: eine Zeile dazu, was eine Einstellung gerade tut. Nur Web.
 
 #### Verbessert
 - `KanteComboBox` und `KanteSpinBox`: das Mausrad scrollt die Seite und lässt ihren Wert; im Stil des Desktops änderte es ihn im Vorbeiscrollen. `wheelEnabled: true` holt es zurück. Nur QML.

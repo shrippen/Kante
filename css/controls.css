@@ -99,6 +99,14 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .input[aria-invalid="true"]{border-bottom-color:var(--danger)}
 .input:disabled,.select:disabled{opacity:.55;cursor:not-allowed}
 .field-hint.is-error{color:var(--danger)}
+/* Status line: what a setting does right now, as mark + text + colour:
+   <p class="status-line" data-state="ok">Values arrive from desk</p>. Keeps its height while empty. */
+.status-line{min-height:1.5em;font-family:var(--font-mono);font-size:.78rem;line-height:1.5;color:var(--fg2)}
+.status-line[data-state="ok"]{color:var(--aqua)}
+.status-line[data-state="warn"]{color:var(--warn)}
+.status-line[data-state="off"]{color:var(--fg3)}
+.status-line[data-state="ok"]:not(:empty)::before{content:"✓ "}
+.status-line[data-state="warn"]:not(:empty)::before{content:"! "}
 /* Suggestion under a field (1.72): an app's guess, never filled in; a click on a value puts it into the field (shrippen.js).
    <p class="field-suggest" data-suggest-for="cat-1"><span>Vorschlag:</span> <button type="button" class="field-suggest-pick" data-value="c2">Hosting</button>, <button …>…</button></p> */
 .field-suggest{margin:0;font-size:.78rem;color:var(--fg3);overflow-wrap:anywhere}
