@@ -247,6 +247,36 @@
     "dim": 0.5,
     "note": "Tint levels of a colour that is data (a project's, a calendar's) over the ground: wash (a tray), fill (free time, a draft), strongFill (a planned block), edge (the border of such an area); opacity of something done and of something out of range or minor. Web: --level-wash, --level-fill, --level-strong, --level-edge (color-mix percentages), --level-done, --level-dim. Apps: KanteStyle.washLevel, fillLevel, strongFillLevel, edgeLevel, doneOpacity, dimOpacity."
   },
+  "own": {
+    "usage": "An app's own palette in the Kante style (KanteStyle.makePalette): the accents and tones offered for choice. An accent is moved in lightness where it would not read; a tone gives hue and saturation to the surfaces, which keep Kante's luminance (the value here is such a ground, dark and light).",
+    "accents": {
+      "yellow": "#fabd2f",
+      "orange": "#fe8019",
+      "red": "#fb4934",
+      "violet": "#a98ae0",
+      "blue": "#6e9df0",
+      "turquoise": "#5ccfc4",
+      "green": "#b8bb26"
+    },
+    "tones": {
+      "warm": {
+        "dark": "#2e251f",
+        "light": "#f4e6d9"
+      },
+      "neutral": {
+        "dark": "#262626",
+        "light": "#e9e9e9"
+      },
+      "cool": {
+        "dark": "#1f2630",
+        "light": "#dfe7f0"
+      },
+      "green": {
+        "dark": "#1f2b22",
+        "light": "#e1ecdd"
+      }
+    }
+  },
   "app": {
     "usage": "Qt Quick / Kirigami apps and Plasma widgets (qml/Kante). Surfaces are tints with alpha so a blurred or translucent platform ground shows through; colour only in small opaque areas.",
     "dark": {

@@ -157,6 +157,10 @@ QtObject {
     readonly property var strips: ["int-day", "ext-day", "int-night", "ext-night"]
     readonly property var exposures: ["purple", "blue", "teal", "green", "darkGrey", "lightGrey", "pink", "straw", "yellow", "orange", "red"]
 
+    // What an app's own palette offers (KanteOwnTheme), by name.
+    readonly property var ownAccents: ({"yellow": "#fabd2f", "orange": "#fe8019", "red": "#fb4934", "violet": "#a98ae0", "blue": "#6e9df0", "turquoise": "#5ccfc4", "green": "#b8bb26"})
+    readonly property var ownTones: ({"warm": {"dark": "#2e251f", "light": "#f4e6d9"}, "neutral": {"dark": "#262626", "light": "#e9e9e9"}, "cool": {"dark": "#1f2630", "light": "#dfe7f0"}, "green": {"dark": "#1f2b22", "light": "#e1ecdd"}})
+
     // Brand mark fill (icon, badges); not for controls.
     readonly property color brand: "#e8dcc4"
 

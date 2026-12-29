@@ -231,7 +231,7 @@ Rectangle {
         y: KanteStyle.unit(6)
         visible: scope.gain >= 2
         text: "2×"
-        color: KanteStyle.accentColor
+        color: KanteStyle.stageAccentColor
         font: KanteStyle.monoFont(KanteStyle.smallFont.pointSize, true)
     }
 }

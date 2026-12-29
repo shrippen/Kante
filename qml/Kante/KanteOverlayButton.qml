@@ -20,7 +20,7 @@ T.AbstractButton {
 
     property real minHeight: Math.max(44, KanteStyle.unit(44))
     property Component sign: null
-    readonly property color ink: checked ? KanteStyle.primaryTextColor : KanteStyle.stageTextColor
+    readonly property color ink: checked ? KanteStyle.stagePrimaryTextColor : KanteStyle.stageTextColor
 
     implicitWidth: sign ? minHeight : Math.max(minHeight, label.implicitWidth + 2 * KanteStyle.unit(12))
     implicitHeight: minHeight
@@ -33,9 +33,9 @@ T.AbstractButton {
     Keys.onEnterPressed: function (event) { KanteStyle.pressByKey(control, event) }
 
     background: KantePolygon {
-        fillColor: control.checked ? (control.down ? KanteStyle.primaryPressedColor : (control.hovered ? KanteStyle.primaryHoverColor : KanteStyle.primaryColor))
+        fillColor: control.checked ? (control.down ? KanteStyle.stagePrimaryPressedColor : (control.hovered ? KanteStyle.stagePrimaryHoverColor : KanteStyle.stagePrimaryColor))
                                    : Qt.alpha(KanteStyle.stageColor, control.down || control.hovered ? 0.8 : 0.55)
-        strokeColor: control.visualFocus ? KanteStyle.focusColor : (control.checked ? "transparent" : Qt.alpha(KanteStyle.stageTextColor, 0.4))
+        strokeColor: control.visualFocus ? KanteStyle.stageFocusColor : (control.checked ? "transparent" : Qt.alpha(KanteStyle.stageTextColor, 0.4))
         strokeWidth: control.visualFocus ? 2 : (control.checked ? 0 : KanteStyle.borderWidth)
         cutTopRight: KanteStyle.cutSmall
     }
