@@ -296,6 +296,33 @@ QQC2.CheckBox { KanteCheckSkin { control: parent } }
 QQC2.RadioButton { KanteCheckSkin { control: parent; shape: KanteCheckSkin.Shape.Radio } }
 ```
 
+### An app's own palette
+
+In Kante an app may bring its own colours: brightness, accent and tone. `KanteStyle.makePalette` derives every role from them; the components need no change.
+
+```qml
+Binding {
+    target: KanteStyle
+    property: "ownPalette"
+    value: KanteStyle.makePalette(KanteStyle.Brightness.Dark, root.accent, "cool")   // null: Kante's own
+}
+```
+
+| Input | Values |
+|---|---|
+| brightness | `KanteStyle.Brightness.Dark`, `.Light`; holds also against `preferDark` and `preferLight` |
+| accent | a name of `KanteStyle.accentNames` (yellow, orange, red, violet, blue, turquoise, green), `"#rrggbb"` or any colour, e.g. a record cover's |
+| tone | a name of `KanteStyle.toneNames` (warm, neutral, cool, green): the surfaces take its hue and keep Kante's luminance |
+
+- Text, muted text, accent text, the ink on the accent, focus and selection read at 4.5:1 with any accent. Where a colour would not, its lightness moves (hue kept).
+- The accent's fill stands at 3:1 on dark grounds. On light ones it follows Kante, whose yellow on Leinen has about 1.3:1 and dark ink on it: a yellow stays yellow, a fainter colour is darkened that far.
+- Hover and pressed are seen against the fill, with a very bright accent too; only a few light pure yellows on dark grounds hardly change.
+- On the stage, which stays dark, use `stageAccentColor`, `stageFocusColor` and `stagePrimaryColor` (with `…HoverColor`, `…PressedColor`, `…TextColor`): a navy accent is lifted there. Kante's stage components do.
+- Signal colours, chart series, revision and strip colours, the stage and the text colours are Kante's. An unknown accent or tone keeps Kante's.
+- Only Kante reads `ownPalette`; System and Kante Light take the platform's colours.
+- A fade runs one derivation per frame (about 0.1 ms, `qml/perf/tst_owntheme_perf.qml`): animate the colour and bind `ownPalette` to it. Repainting what shows the accent costs more.
+- A choice's swatch: `KanteStyle.makePalette(brightness, name, tone).accent`. For a surface that stays dark, take `Brightness.Dark`.
+
 ### Words and translations
 
 Kante's built-in texts (labels, placeholders, what screen readers hear) are English, all in `qsTr()`.
@@ -396,7 +423,7 @@ One entry per component: what it does today. Version history: [`CHANGELOG.md`](C
 | Revision colours | `revisions` (order of screenplay revision pages), `revisionColor(name)`; web `data-revision="white\|blue\|pink\|yellow\|green\|goldenrod\|buff\|salmon\|cherry"`, `--rev-<name>`. 3:1 or more on app grounds and web backgrounds except `bg2`; `.stage` and `.strip button` use the dark values. Name the revision beside the colour |
 | Stripboard colours | `strips`, `stripColor(name)`, `stripInk`, `stripInkDim`; web `data-strip="int-day\|ext-day\|int-night\|ext-night"`, `--strip-<name>`, `--strip-ink`, `--strip-ink-dim`. Write INT/EXT and day/night on every strip and part strips by a line or gap: white has no edge on a light ground |
 | String colours | `stringPalettes` ("kante", "mono", "bright"), `stringPalette` (set once), `stringColor(s, preset)` (0 = lowest string, repeats after six), `stringColors(count, preset)`, `kanteStrings`. "kante" comes from the palette (`string0`..`string5`), 4.5:1 on light grounds |
-| Stage | `stageColor` (`#282828`) and `stageTextColor`: monitors, previews, image stages; dark and opaque in every kind and scheme, because colour is judged there (web `.stage`) |
+| Stage | `stageColor` (`#282828`) and `stageTextColor`: monitors, previews, image stages; dark and opaque in every kind and scheme, because colour is judged there (web `.stage`). Accent, focus and primary action on it: `stageAccentColor`, `stageFocusColor`, `stagePrimary…` (QML; in Kante lifted where the theme's colour would sink, e.g. Leinen's focus ring) |
 | False colour and exposure | `falseColor(level)` 0..4 with `falseColorInk`; `exposureColor(name)` (`purple`, `blue`, `teal`, `green`, `darkGrey`, `lightGrey`, `pink`, `straw`, `yellow`, `orange`, `red`; else `stageTextColor`), `exposureInk(name)`, `pictureInk(ground)`; `scopeColor(name)`; the same in every theme |
 | Glass | `glassColor`, `glassDenseColor`, `glassBlur` 48 for `KanteGlassPanel` |
 | Opaque surfaces | `opaqueSurfaces: true` gives `dialogColor` alpha 1 (dialogs, toasts, popups, sheets, floating cards), for phones in daylight; set once at start. Glass stays translucent |

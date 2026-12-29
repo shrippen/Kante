@@ -103,6 +103,10 @@ QtObject {{
     readonly property var strips: {json.dumps(strips(PALETTE))}
     readonly property var exposures: {json.dumps(list(exposure(PALETTE)))}
 
+    // What an app's own palette offers (KanteOwnTheme), by name.
+    readonly property var ownAccents: ({json.dumps(PALETTE['own']['accents'])})
+    readonly property var ownTones: ({json.dumps(PALETTE['own']['tones'])})
+
     // Brand mark fill (icon, badges); not for controls.
     readonly property color brand: "{PALETTE['accent']}"
 
@@ -186,7 +190,8 @@ def write_plasma_button():
 
 
 # The components that exist once, in the order qmldir lists them.
-SINGLETONS = ("KanteStyle", "KantePalette", "KanteOutline", "KanteAxisMath", "KanteTimeMath")
+SINGLETONS = ("KanteStyle", "KantePalette", "KanteOutline", "KanteAxisMath", "KanteTimeMath",
+              "KanteOwnTheme")
 
 
 def write_qmldir():

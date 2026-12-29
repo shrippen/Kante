@@ -28,7 +28,7 @@ T.AbstractButton {
         radius: width / 2
         color: Qt.alpha(KanteStyle.stageColor, 0.55)
         border.width: KanteStyle.unit(3)
-        border.color: control.visualFocus ? KanteStyle.focusColor : control.tone
+        border.color: control.visualFocus ? KanteStyle.stageFocusColor : control.tone
     }
     contentItem: Item {
         Rectangle {

@@ -9,7 +9,7 @@ KantePolygon {
     property bool focused: false
 
     fillColor: Qt.alpha(KanteStyle.stageColor, 0.75)
-    strokeColor: focused ? KanteStyle.focusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
+    strokeColor: focused ? KanteStyle.stageFocusColor : Qt.alpha(KanteStyle.stageTextColor, 0.4)
     strokeWidth: focused ? 2 : KanteStyle.borderWidth
     cutTopRight: KanteStyle.cutSmall
 }

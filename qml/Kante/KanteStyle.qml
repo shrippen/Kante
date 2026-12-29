@@ -39,6 +39,7 @@ QtObject {
     }
 
     enum Corners { Cut, Stepped }
+    enum Brightness { Dark, Light }
 
     property int kind: KanteStyle.Kind.System
     /** Kante shapes, type and layouts (Kante and Kante Light). */
@@ -80,9 +81,35 @@ QtObject {
         }
     }
 
+    /**
+     * An app's own palette (from makePalette), used in Kante only; null: Kante's. Its brightness
+     * holds, whatever preferDark, preferLight and the platform say.
+     *
+     *   Binding {
+     *       target: KanteStyle
+     *       property: "ownPalette"
+     *       value: KanteStyle.makePalette(KanteStyle.Brightness.Dark, cover.accent, "cool")
+     *   }
+     */
+    property var ownPalette: null
+    /**
+     * A palette from a brightness (KanteStyle.Brightness), an accent (a name of accentNames,
+     * "#rrggbb" or any colour) and a tone (a name of toneNames; it tints the surfaces, their
+     * luminance stays). Text, muted text, accent text, ink on the accent, focus and selection
+     * read at 4.5:1, the accent stands at 3:1 on dark grounds and on light ones as far as
+     * Kante's yellow on Leinen does; signal colours stay. An unknown accent or tone keeps Kante's. `.accent` of the result is a choice's swatch.
+     */
+    function makePalette(brightness, accent, tone) {
+        return KanteOwnTheme.make(brightness, accent, tone)
+    }
+    readonly property var accentNames: Object.keys(KantePalette.ownAccents)
+    readonly property var toneNames: Object.keys(KantePalette.ownTones)
+    readonly property bool _own: themed && ownPalette != null
+
     /** Leinen when the platform theme is light or preferLight, unless preferDark. */
-    readonly property bool light: !preferDark && (preferLight || Kirigami.Theme.backgroundColor.hslLightness > 0.5)
-    readonly property QtObject palette: light ? KantePalette.light : KantePalette.dark
+    readonly property bool light: _own ? ownPalette.light
+        : !preferDark && (preferLight || Kirigami.Theme.backgroundColor.hslLightness > 0.5)
+    readonly property var palette: _own ? ownPalette : light ? KantePalette.light : KantePalette.dark
 
     // ── Theme roles (palette only in Kante; Kante Light keeps the theme) ──
     readonly property color textColor: themed ? palette.text : Kirigami.Theme.textColor
@@ -279,8 +306,10 @@ QtObject {
     function dataColor(i) {
         // Second series: the text-safe yellow (Leinen: ochre); off Kante the highlight is
         // the first colour, so yellow would repeat it.
+        // Kante's own series also with an app's accent, which would make two of them alike.
+        const series = light ? KantePalette.light : KantePalette.dark
         var colors = themed
-            ? [focusColor, accentTextColor, tagColor, positiveTextColor, warningColor, disabledTextColor]
+            ? [series.focus, series.accentText, tagColor, positiveTextColor, warningColor, disabledTextColor]
             : [focusColor, warningColor, tagColor, positiveTextColor, disabledTextColor, accentTextColor]
         return colors[((i % colors.length) + colors.length) % colors.length]
     }
@@ -436,6 +465,10 @@ QtObject {
     }
     /** Text colour for a label on a filled `fill`: the ground or the strong text, whichever reads better. */
     function inkOn(fill) {
+        // An own palette names the ink on its accent; the two below may both be too faint.
+        if (_own && Qt.colorEqual(fill, accentColor)) {
+            return accentForegroundColor
+        }
         var a = Qt.rgba(backgroundColor.r, backgroundColor.g, backgroundColor.b, 1)
         var b = Qt.rgba(strongTextColor.r, strongTextColor.g, strongTextColor.b, 1)
         var f = Qt.rgba(fill.r, fill.g, fill.b, 1)
@@ -471,6 +504,28 @@ QtObject {
     readonly property color stageColor: palette.stage
     /** Text and marks on stageColor (a "No signal" label, a safe-area frame). */
     readonly property color stageTextColor: palette.stageText
+    /**
+     * Accent, focus and primary action on stageColor. In the Kante style a colour may sink into
+     * the dark stage (Leinen's focus ring at 2.3:1, an app's navy accent): accent and focus are
+     * lifted to 4.5:1, the primary fill once it is below 3:1. What reads stays as it is.
+     */
+    readonly property color stageAccentColor: _onStage(accentColor)
+    readonly property color stageFocusColor: _onStage(focusColor)
+    readonly property bool _stageLifted: themed
+        && [primaryColor, primaryHoverColor, primaryPressedColor].some(c => contrastOf(c, stageColor) < 3)
+    readonly property color stagePrimaryTextColor: _stageLifted ? KantePalette.dark.accentForeground : primaryTextColor
+    readonly property color stagePrimaryColor: _stageLifted ? _onStage(primaryColor) : primaryColor
+    readonly property color stagePrimaryHoverColor: _stageLifted
+        ? awayFrom(stagePrimaryColor, stagePrimaryTextColor, 0.05) : primaryHoverColor
+    readonly property color stagePrimaryPressedColor: _stageLifted
+        ? awayFrom(stagePrimaryColor, stagePrimaryTextColor, 0.1) : primaryPressedColor
+    function _onStage(c) {
+        if (!themed || contrastOf(c, stageColor) >= 4.5) {
+            return c
+        }
+        // A bit above, for what rounding to 8 bit takes away.
+        return readable(c, stageColor, 4.55)
+    }
 
     /** How cut surfaces end: the slanted `Cut`, or `Stepped`, a pixel stair on all corners (KanteOutline). */
     property int corners: KanteStyle.Corners.Cut

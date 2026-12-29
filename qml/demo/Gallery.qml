@@ -1803,7 +1803,7 @@ Rectangle {
                     KanteScaleBar { pixelsPerUnit: 400; locale: Qt.locale("de_DE") }
                 }
             }
-            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} GalleryBubble {} GalleryPictureTile {} GalleryPixelSprite {} GalleryCorners {} } }
+            Section { title: "1.86 · bento, daumenleiste, falschfarbe, waveform, kamera-monitor"; Column { spacing: KanteStyle.unit(24); GalleryBento {} GalleryFalseColor {} GalleryAnalyse {} GalleryMonitor {} GalleryTalk {} GalleryBubble {} GalleryPictureTile {} GalleryPixelSprite {} GalleryCorners {} GalleryOwnTheme { width: col.width } } }
             GalleryKlang { }
             GalleryPageMotion { page: flick }
         }
