@@ -465,7 +465,7 @@ One entry per component: what it does today. Version history: [`CHANGELOG.md`](C
 | `KanteCounter` | `.count` | Small count badge: `text`, `kind` |
 | `KanteKeycap` | `kbd` | A key or shortcut as a cap: `text` as given |
 | `KanteCommandBox` | `.cmd-row.is-plain` | Command line with a copy button: `text`, `copyText`, `copiedText`, `copy()`, `copiedToClipboard` |
-| `KanteBulkBar` | `.bulk-bar` (`.is-fixed`) | Bar over a selection: `count`, `countLabel`, `clearText`, `actions`, `clearRequested` |
+| `KanteBulkBar` | `.bulk-bar` (`.is-fixed`, `.is-wrapped`) | Bar over a selection: `count`, `countLabel`, `clearText`, `actions`, `clearRequested`. On a phone the bar scrolls sideways; with `.is-wrapped` (web only) its buttons go into further rows instead; a fixed one then needs a matching `--bar-h`, so toasts stay clear of it |
 | `KanteThumbBar` | – | Up to three main actions fixed at the bottom: `startAction`, `mainAction` (yellow), `endAction` (`Action`s; null hides), at least 56 px high; `bottomInset` for a gesture area |
 | `KanteDropZone` | `.drop-gap`, `.drop-cell` | Placeholder of a tile dragged inside the app: `kind` (gap, cell) |
 | `KanteFileDrop` | `.drop` | Files and folders from the file manager: `hint`, `chooseText`, `dropped(urls)`, `chooseRequested()` (Return, Enter, Space too), `dragOver`; refuses drags without urls |
