@@ -102,11 +102,13 @@ PARTS = """() => [...document.querySelector('.player-bar').children].map((e) => 
   .map((r) => [r.left, r.top, r.right, r.bottom])"""
 ROW_WIDTHS = (641, 800, 900, 1280)
 PHONE_MAX = 640
+SLIDER_MIN = 901  # below it the room goes to the time, the button stays
+TIME_MIN = 90
 
 
 def cover_and_volume(page, _js):
     """With cover and volume the bar is one row from 641px, nothing on another, as high as the cover
-    asks; a phone has no volume slider."""
+    asks; a phone has no volume, a narrow window only its button."""
     bad = []
     for width in (390, *ROW_WIDTHS):
         open_page(page, "", FULL)
@@ -116,8 +118,12 @@ def cover_and_volume(page, _js):
             for b in boxes[i + 1:]:
                 if a[0] < b[2] - .5 and b[0] < a[2] - .5 and a[1] < b[3] - .5 and b[1] < a[3] - .5:
                     bad.append(f"{width}px: parts overlap")
-        if page.locator(".player-volume>.range").is_visible() != (width > PHONE_MAX):
+        if page.locator(".player-volume>.range").is_visible() != (width >= SLIDER_MIN):
             bad.append(f"{width}px: volume slider")
+        if page.locator(".player-volume").is_visible() != (width > PHONE_MAX):
+            bad.append(f"{width}px: mute button")
+        if page.locator(".player-bar>.range input").bounding_box()["width"] < TIME_MIN:
+            bad.append(f"{width}px: the time slider is too short to use")
         if width <= PHONE_MAX:
             now = page.locator(".player-now").bounding_box()["height"]
             close = page.locator(".player-close").bounding_box()["height"]

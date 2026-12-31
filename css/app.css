@@ -50,10 +50,10 @@
 .player-now b{font-weight:inherit}
 .player-now small{font-size:.8rem;color:var(--fg2)}
 .player-bar>.range{flex:3 1 14rem;min-width:0}
-/* Loudness: a button that mutes, and a slider the device replaces on a phone */
+/* Loudness: a button that mutes, and a slider where there is room; on a phone the device does both */
 .player-volume{display:flex;align-items:center;gap:.4rem}
 .player-volume>.range{width:6rem}
-@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{width:3.5rem}}
+@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}}
 .player-bar .range-out{white-space:nowrap}
 :root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
 :root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
@@ -67,7 +67,7 @@
   .player-now>span:last-child{line-height:1.15}
   .player-now b{font-size:.9rem}
   .player-now small{font-size:.75rem}
-  .player-volume>.range{display:none}
+  .player-bar>.player-volume{display:none}
   .player-bar>.player-close{order:-1}
   .player-bar>.range{flex:1 1 8rem}
   :root:has(.bottom-nav) .player-bar{bottom:calc(var(--h-l) + 2px + env(safe-area-inset-bottom,0px));padding-bottom:.5rem}
