@@ -1,6 +1,7 @@
 """The player bar with the other things at the lower edge: toasts, fixed and sticky bars, the phone
 menu; its signs in forced colours and its bar in Gold. Part of check-behaviour.py. Each check takes
 (page, js) and returns what it missed, empty when all is well; the bar needs no script of Kante's."""
+import re
 from itertools import product
 
 from behaviour_page import DESKTOP, PHONE, open_page
@@ -90,6 +91,64 @@ def safe_edge(page, _js):
     return "; ".join(bad)
 
 
+NOW = ('<a class="player-now" href="#a"><span class="cover-art is-row"></span>'
+       '<span><b>A title far too long for the room there is</b><small>Artist</small></span></a>')
+FULL = ('<div class="player-bar">' + NOW + '<div class="btn-row">' + BUTTON.format("", "back")
+        + BUTTON.format("", "play") + BUTTON.format("", "next")
+        + '</div><div class="range"><div class="range-row"><input type="range"><output class="range-out">'
+        '1:23:45 / 10:00:00</output></div></div><div class="player-volume">' + BUTTON.format("", "volume")
+        + '<div class="range"><input type="range" max="100"></div></div>'
+        '<button type="button" class="btn btn-quiet btn-sm btn-icon player-close">x</button></div>')
+PARTS = """() => [...document.querySelector('.player-bar').children].map((e) => e.getBoundingClientRect())
+  .map((r) => [r.left, r.top, r.right, r.bottom])"""
+ROW_WIDTHS = (641, 800, 900, 1280)
+PHONE_MAX = 640
+SLIDER_MIN = 901  # below it the room goes to the time, the button stays
+TIME_MIN = 90
+
+
+def cover_and_volume(page, _js):
+    """With cover and volume the bar is one row from 641px, nothing on another, as high as the cover
+    asks; a phone has no volume, a narrow window only its button."""
+    bad = []
+    for width in (390, *ROW_WIDTHS):
+        open_page(page, "", FULL)
+        page.set_viewport_size({"width": width, "height": 700})
+        boxes = page.evaluate(PARTS)
+        for i, a in enumerate(boxes):
+            for b in boxes[i + 1:]:
+                if a[0] < b[2] - .5 and b[0] < a[2] - .5 and a[1] < b[3] - .5 and b[1] < a[3] - .5:
+                    bad.append(f"{width}px: parts overlap")
+        if page.locator(".player-volume>.range").is_visible() != (width >= SLIDER_MIN):
+            bad.append(f"{width}px: volume slider")
+        if page.locator(".player-volume").is_visible() != (width > PHONE_MAX):
+            bad.append(f"{width}px: mute button")
+        if page.locator(".player-bar>.range input").bounding_box()["width"] < TIME_MIN:
+            bad.append(f"{width}px: the time slider is too short to use")
+        if width <= PHONE_MAX:
+            now = page.locator(".player-now").bounding_box()["height"]
+            close = page.locator(".player-close").bounding_box()["height"]
+            if now > close + .5:
+                bad.append(f"{width}px: the title row is {now:.0f}px, the close button {close:.0f}px")
+            continue
+        over = page.evaluate("""() => { const h = (s) => document.querySelector(s).getBoundingClientRect().height;
+          return h('.player-bar') - h('.player-now>.cover-art') }""")
+        if over > 24:
+            bad.append(f"{width}px: the bar is {over:.0f}px higher than the cover")
+    return "; ".join(bad)
+
+
+def title_alone(page, _js):
+    """A bar without volume keeps the size of its time in a narrow window."""
+    size = "() => { const s = getComputedStyle(document.querySelector('.range-out')); return s.fontSize }"
+    open_page(page, "", re.sub('<div class="player-volume">.*?</div></div>', "", FULL))
+    sizes = set()
+    for width in (390, *ROW_WIDTHS):
+        page.set_viewport_size({"width": width, "height": 700})
+        sizes.add(page.evaluate(size))
+    return "" if len(sizes) == 1 else f"the time is {sorted(sizes)} high"
+
+
 def signs_forced(page, _js):
     """In forced colours the signs of the buttons show, of a disabled one too; the buttons and the bar
     have an edge."""
@@ -136,5 +195,5 @@ def wrapped_bulk(page, _js):
 
 
 CHECKS = {"bulk bar wrapped": wrapped_bulk, "player stack": stack, "bars over phone menu": without_player, "player sticky and fallback": sticky_and_unmeasured,
-          "player safe edge": safe_edge,
+          "player safe edge": safe_edge, "player cover and volume": cover_and_volume, "player title alone": title_alone,
           "media signs forced": signs_forced, "player gold": gold_bar}

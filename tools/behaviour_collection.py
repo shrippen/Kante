@@ -360,5 +360,39 @@ def diff_cards(page, js):
     return "; ".join(sorted(bad))
 
 
-CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "cover selection": selection, "cover buttons": buttons,
+SPINES = 400
+SHELF = '<div class="shelf is-wrapping">' + "".join(
+    f'<div class="shelf-board"><a href="#">{group}</a><div class="spines" style="--n:{count}">'
+    + f'<a href="#" style="--c:#c33;--h:.8{width}"></a>' * count + f'</div><span class="num">{count}</span></div>'
+    for group, count, width in (("1970", 7, ";--w:14.285%"), ("1980", SPINES, ""))) + "</div>"
+# The boards: lines of spines, the narrowest, and whether a click reaches the tip of one under the mouse
+SHELF_FAULTS = """(count) => { const bad = [], [few, many] = document.querySelectorAll('.spines');
+  const lines = (board) => new Set([...board.children].map((a) => Math.round(a.getBoundingClientRect().bottom))).size;
+  if (lines(few) !== 1) bad.push(`few spines stand in ${lines(few)} lines`);
+  if (lines(many) < count * 5 / many.clientWidth - .01) bad.push('spines run over the board');
+  const width = Math.min(...[...many.children].map((a) => a.getBoundingClientRect().width)); if (width < 5) bad.push(`a spine is ${width}px wide`);
+  const head = many.parentElement.children[0].getBoundingClientRect(); if (innerWidth < 640 && head.height > 40) bad.push(`the group takes ${head.height}px above its boards`);
+  if (getComputedStyle(many).backgroundImage === 'none') bad.push('no floor');
+  if (getComputedStyle(many.children[0]).backgroundColor !== 'rgb(204, 51, 51)') bad.push('a spine lost its colour');
+  const spine = many.children[3]; spine.style.transform = 'translateY(-9px)'; const box = spine.getBoundingClientRect();
+  if (document.elementFromPoint(box.x + 2, box.y + 2) !== spine) bad.push('a raised spine is cut off');
+  spine.style.transform = '';
+  // The ring has the system's text colour, strong on its ground
+  if (matchMedia('(forced-colors: active)').matches) { spine.focus({ focusVisible: true });
+    if (getComputedStyle(spine).outlineColor !== getComputedStyle(document.body).color) bad.push(`the ring is ${getComputedStyle(spine).outlineColor}`); }
+  return bad }"""
+
+
+def shelf_boards(page, js):
+    """A large shelf goes on to further boards."""
+    bad = set()
+    for forced, width in product(("none", "active"), (390, 1280)):
+        open_page(page, js, SHELF)
+        page.emulate_media(forced_colors=forced, reduced_motion="reduce")
+        page.set_viewport_size({"width": width, "height": 900})
+        bad |= {f"{width}px, forced colours {forced}: {fault}" for fault in page.evaluate(SHELF_FAULTS, SPINES)}
+    return "; ".join(sorted(bad))
+
+
+CHECKS = {"shelf boards": shelf_boards, "segment links": segment_links, "cover titles": cover_titles, "cover selection": selection, "cover buttons": buttons,
           "diff cards": diff_cards}

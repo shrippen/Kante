@@ -34,7 +34,9 @@
    data-covers-bar that is present and not [hidden] (a <dialog> only while open) keeps the toasts down */
 :root:has([data-covers-bar]:not([hidden]):not(dialog:not([open]))) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--safe-bottom))}
 /* Player bar: what plays, at the lower edge of an app; above the .bottom-nav of a phone, there in two rows.
-   .player-bar[role="region"] > a.player-title, .btn-row, .range, button.player-close, [role="status"]
+   .player-bar[role="region"] > a.player-title, .btn-row, .range, .player-volume, button.player-close, [role="status"]
+   With a cover or a second line, a.player-now takes the place of a.player-title:
+   a.player-now > .cover-art.is-row (optional), span > b, small
    The app sets --player-h on :root to the bar's height (offsetHeight): the page, sticky and fixed bars
    and toasts keep that clear while the bar is not [hidden]. Before that, --player-rest is kept free. */
 :root{--player-rest:calc(4rem + env(safe-area-inset-bottom,0px))}
@@ -42,7 +44,16 @@
 .player-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--bg1);border-top:4px solid var(--cyan);
   padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom,0px));--cut:var(--cut-m);clip-path:var(--cut-shape)}
 .player-title{flex:1 1 10rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-now{display:flex;align-items:center;gap:.6rem;flex:1 1 10rem;min-width:0;text-decoration:none}
+.player-now>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.player-now :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-now b{font-weight:inherit}
+.player-now small{font-size:.8rem;color:var(--fg2)}
 .player-bar>.range{flex:3 1 14rem;min-width:0}
+/* Loudness: a button that mutes, and a slider where there is room; on a phone the device does both */
+.player-volume{display:flex;align-items:center;gap:.4rem}
+.player-volume>.range{width:6rem}
+@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}.player-bar:has(>.player-volume) .range-row{gap:.5rem}.player-bar:has(>.player-volume) .range-out{font-size:.8rem}}
 .player-bar .range-out{white-space:nowrap}
 :root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
 :root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
@@ -50,7 +61,13 @@
 :root:has(.player-bar:not([hidden])) :is(.bulk-bar,.editbar).is-fixed{bottom:var(--player-h,var(--player-rest));padding-bottom:.5rem}
 :root:has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--toast-offset,1rem) + var(--player-h,var(--player-rest)))}
 @media(max-width:640px){
-  .player-bar>.player-title{order:-2;flex:1 1 calc(100% - 4.5rem)}
+  .player-bar>:is(.player-title,.player-now){order:-2;flex:1 1 calc(100% - 4.5rem)}
+  /* Two rows of text and the cover in the height of the title row */
+  .player-now>.cover-art.is-row{width:2rem;height:2rem}
+  .player-now>span:last-child{line-height:1.15}
+  .player-now b{font-size:.9rem}
+  .player-now small{font-size:.75rem}
+  .player-bar>.player-volume{display:none}
   .player-bar>.player-close{order:-1}
   .player-bar>.range{flex:1 1 8rem}
   :root:has(.bottom-nav) .player-bar{bottom:calc(var(--h-l) + 2px + env(safe-area-inset-bottom,0px));padding-bottom:.5rem}
@@ -59,7 +76,7 @@
   :root:has(.bottom-nav):has(.player-bar:not([hidden])) :is(.bulk-bar:is(.is-fixed,.is-sticky),.editbar.is-fixed){bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 2px + env(safe-area-inset-bottom,0px))}
   :root:has(.bottom-nav):has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 1rem + env(safe-area-inset-bottom,0px))}
 }
-/* Media signs: <span class="media-icon" data-icon="play|pause|back|next">, drawn in the text colour */
+/* Media signs: <span class="media-icon" data-icon="play|pause|back|next|volume|muted">, drawn in the text colour */
 .media-icon{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--media-icon) center/contain no-repeat;mask:var(--media-icon) center/contain no-repeat}
 /* Forced colours would paint the mask's ground like the button: the signs take the button text's colour */
 @media(forced-colors:active){
@@ -71,6 +88,8 @@
 .media-icon[data-icon="pause"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E")}
 .media-icon[data-icon="back"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M7 5v14M19 5l-9 7 9 7z'/%3E%3C/svg%3E")}
 .media-icon[data-icon="next"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M17 5v14M5 5l9 7-9 7z'/%3E%3C/svg%3E")}
+.media-icon[data-icon="volume"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11'/%3E%3C/svg%3E")}
+.media-icon[data-icon="muted"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
 /* Sheet: a panel from the bottom or the side, with an action row */
 .sheet{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;
   clip-path:var(--cut-shape)}

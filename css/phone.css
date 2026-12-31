@@ -185,6 +185,11 @@
   .hero::after{bottom:auto;height:8rem} /* beside the title only, never behind the text below it */
 }
 @media(max-width:640px){
+  /* A shelf that goes on to further boards: the group and its count above, the boards on the whole width */
+  .shelf.is-wrapping>.shelf-board{grid-template-columns:1fr auto;row-gap:.3rem}
+  .shelf.is-wrapping>.shelf-board>:is(a,button,.num){height:auto}
+  .shelf.is-wrapping>.shelf-board>.spines{grid-area:2/1/auto/-1;contain-intrinsic-height:auto max(3.5rem,calc(var(--n,0) * .8px))}
+  .shelf.is-wrapping>.shelf-board+.shelf-board{margin-top:1.1rem}
   .bands{grid-template-columns:minmax(0,1fr)}
   .setting{grid-template-columns:minmax(0,1fr)}
   .setting>.ctl{grid-column:1;grid-row:auto;flex-wrap:wrap}

@@ -11,16 +11,17 @@
 <body>
 <main>
 <h1 class="page-title">Abspielleiste</h1>
-<p>Für Kontor: <code>.player-bar</code>, die laufende Zeile <code>tr[aria-current="true"]</code>, <code>.sr-only-sm</code> und <code>.media-icon</code>. Unter 640px wird die Leiste zweizeilig, die Nummer weicht dem Knopf.</p>
+<p>Für Kontor: <code>.player-bar</code> mit <code>.player-now</code> (ohne Cover genügt <code>.player-title</code>) und <code>.player-volume</code>, die laufende Zeile <code>tr[aria-current="true"]</code>, <code>.sr-only-sm</code> und <code>.media-icon</code>. Unter 640px wird die Leiste zweizeilig, die Nummer weicht dem Knopf.</p>
 <div class="table-wrap"><table class="table"><thead><tr><th class="num">Nr.</th><th>Titel</th><th class="num">Länge</th></tr></thead><tbody>
 <tr><td class="num"><span class="sr-only-sm">1</span> <button type="button" class="btn btn-quiet btn-sm btn-icon" aria-label="Abspielen"><span class="media-icon" data-icon="play"></span></button></td><td>Ruhig</td><td class="num">3:12</td></tr>
 <tr aria-current="true"><td class="num"><span class="sr-only-sm">2</span> <button type="button" class="btn btn-accent btn-sm btn-icon" aria-label="Pause"><span class="media-icon" data-icon="pause"></span></button></td><td>Läuft gerade</td><td class="num">4:00</td></tr>
 </tbody></table></div>
 </main>
 <div class="player-bar" role="region" aria-label="Wiedergabe">
-<a class="player-title" href="#">Läuft gerade</a>
+<a class="player-now" href="#"><span class="cover-art is-row" style="--c:var(--cyan)"></span><span><b>Läuft gerade</b><small>Künstler</small></span></a>
 <div class="btn-row"><button type="button" class="btn btn-sm btn-icon" aria-label="Zurück"><span class="media-icon" data-icon="back"></span></button><button type="button" class="btn btn-accent btn-sm btn-icon" aria-label="Pause"><span class="media-icon" data-icon="pause"></span></button><button type="button" class="btn btn-sm btn-icon" aria-label="Weiter"><span class="media-icon" data-icon="next"></span></button></div>
 <div class="range"><div class="range-row"><input type="range" min="0" max="240" value="83" aria-label="Stelle"><output class="range-out">1:23 / 4:00</output></div></div>
+<div class="player-volume"><button type="button" class="btn btn-quiet btn-sm btn-icon" aria-label="Stumm" aria-pressed="false"><span class="media-icon" data-icon="volume"></span></button><div class="range"><input type="range" min="0" max="100" value="70" aria-label="Lautstärke"></div></div>
 <button type="button" class="btn btn-quiet btn-sm btn-icon player-close" aria-label="Schließen">×</button>
 </div>
 </body>

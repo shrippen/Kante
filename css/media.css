@@ -2,7 +2,7 @@
 
 /* ── Kontor parts (1.86): shelf, cover wall, album hero, lyrics, finds, versus, path blocks, tree ──
    Cover colours are data: the app sets --c (a spine, a path block) or the background of .cover-art.
-   .shelf > .shelf-tools, .shelf-board (button = decade, .spines > a|button[--c,--w,--h][.is-lean], .num), .legend
+   .shelf[.is-wrapping] > .shelf-tools, .shelf-board (button = decade, .spines > a|button[--c,--w,--h][.is-lean], .num), .legend
    .shelf-tip (the app positions it, fixed): .cover-art, text
    .cover-wall > .cover (a, or button[aria-pressed] with .check-box) > .cover-art, b, small, em[.is-missing on .cover]; .cover-cell > label.check + .cover
    .hero-album > .hero-glow > .cover-art, .hero-body > .cover-art, div > h1, p, .btn-row
@@ -34,6 +34,25 @@
   box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointer}
 .spines>:is(a,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px;position:relative;z-index:1}
 .spines>.is-lean{transform:rotate(5deg);transform-origin:0 100%;margin-right:3px}
+/* A large shelf: what does not fit on a board goes on to further ones below, each line on a floor of its
+   own, so every spine stays wide enough to hit. On a phone the group stands above its boards.
+     1970  ▌▌▐▌▌▌▐▌▌▌ 915
+           ▔▔▔▔▔▔▔▔▔▔▔
+           ▌▐▌▌▌
+           ▔▔▔▔▔▔▔▔▔▔▔
+   .shelf.is-wrapping > .shelf-board > a, .spines[--n: its entries, guesses the height while it is far off] > a[--w,--h: .72], .num
+   --h is a share of 1 here, not a percentage. Without --w a spine is as narrow as may be. */
+.is-wrapping>.shelf-board{align-items:start}
+.is-wrapping>.shelf-board>:is(a,button,.num){display:flex;align-items:flex-end;height:3.5rem}
+.is-wrapping>.shelf-board>.num{justify-content:flex-end}
+.is-wrapping .spines{--floor:5px;--row:calc(3.5rem - var(--floor));--pitch:calc(var(--row) + 8px);flex-wrap:wrap;align-content:flex-start;row-gap:8px;height:auto;padding-bottom:var(--floor);border:0;
+  background:repeating-linear-gradient(transparent 0 var(--row),var(--bg2) 0 calc(var(--row) + var(--floor)),transparent 0 var(--pitch));
+  content-visibility:auto;overflow-clip-margin:12px;contain-intrinsic-height:auto max(3.5rem,calc(var(--n,0) * .32px))}
+.is-wrapping .spines>:is(a,button){width:var(--w,5px);min-width:5px;height:calc(var(--row) * var(--h,1));max-height:none;margin-top:calc(var(--row) * (1 - var(--h,1)))}
+/* The two inner shadows would darken a narrow spine all over: one edge parts it */
+.is-wrapping .spines>:is(a,button):not([style*="--w"]){box-shadow:inset -1px 0 0 var(--scrim)}
+/* The colours are the content */
+@media(forced-colors:active){.spines{forced-color-adjust:none}.spines>:is(a,button):focus-visible{outline-color:CanvasText}}
 .shelf>.legend{margin-top:.9rem}
 .shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
 .shelf-tip[hidden]{display:none}
