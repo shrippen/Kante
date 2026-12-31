@@ -9,7 +9,7 @@ TABLE = """<div style="width:900px"><table class="table"><thead><tr><th class="n
 <button type="button" class="btn btn-quiet btn-sm btn-icon">x</button></td><td>Tide</td>
 <td class="num">4:12</td></tr></tbody></table></div><input type="radio" checked><progress></progress>"""
 CARD, ONE_LINE = 200, 40  # px: a cell of a card has the width of the card and one line
-CARDS = """<table class="table cards-sm"><tbody><tr><td class="num is-tight">1234</td>
+CARDS = """<table class="table cards-sm"><tbody><tr class="group-row"><td colspan="2">Disc 1</td></tr><tr><td class="num is-tight">1234</td>
 <td class="num is-tight" data-label="Length">4:12</td></tr></tbody></table>"""
 SEEN = """() => {
   const style = (at, what) => getComputedStyle(document.querySelector(at))[what];
@@ -47,10 +47,13 @@ def cards(page, js):
     page.set_viewport_size(PHONE)
     try:
         open_page(page, js, CARDS)
+        bar = page.evaluate("getComputedStyle(document.querySelector('.group-row td')).boxShadow")
         widths = page.evaluate("[...document.querySelectorAll('td')].map(td => td.offsetWidth)")
         lines = page.evaluate("[...document.querySelectorAll('td')].map(td => td.offsetHeight)")
     finally:
         page.set_viewport_size(DESKTOP)
+    if bar != "none":
+        return "the bar of a group row lies on its text"
     if min(widths) < CARD or max(lines) > ONE_LINE:
         return f"cells {widths} px wide, {lines} px high"
     return ""
