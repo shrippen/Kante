@@ -334,6 +334,7 @@ Oxygen, Ubuntu, Cantarell, sans-serif;
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg-void);color:var(--fg1);font-family:var(--font-sans);line-height:1.6;
 -webkit-font-smoothing:antialiased}
+:root{accent-color:var(--primary)}
 body{overflow-x:clip}
 :is(p,li,dd){overflow-wrap:break-word}
 a{color:var(--link);text-decoration:none}
@@ -471,7 +472,7 @@ background-size:var(--c1) var(--c1);background-image:linear-gradient(to bottom l
 .btn-group .btn+.btn{margin-left:-2px}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .btn-row>form{display:contents}
-.table tr:has(>td>.btn-row)>td{vertical-align:middle}
+.table tr:has(>td>:is(.btn,.btn-row))>td{vertical-align:middle}
 .press{display:inline-flex;filter:drop-shadow(4px 4px 0 var(--bg2))}
 .press .btn:active{transform:translate(4px,4px)}
 .press:has(.btn:active){filter:drop-shadow(0 0 0 var(--bg2))}
@@ -1154,7 +1155,9 @@ label.field{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;t
 .swatch[data-src="generated"]{outline:2px dotted var(--ring);outline-offset:2px}
 .swatch[aria-selected="true"]{outline:2px solid var(--fg0);outline-offset:2px}
 .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,26px);gap:8px}
-.table .num,.table th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.table .num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.table th.num{font-family:var(--font-heading)}
+.table .is-tight{width:1%;white-space:nowrap}
 .table .group-row td{background:var(--bg1);box-shadow:inset 3px 0 0 var(--yellow);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
 .table tfoot td{border-top:2px solid var(--yellow);font-family:var(--font-heading);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg0)}
 .table tfoot td.num{color:var(--yellow)}

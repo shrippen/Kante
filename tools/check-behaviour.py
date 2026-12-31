@@ -10,6 +10,7 @@
   - Link tiles: their layout in every theme, behaviour_tiles.py.
   - Covers, segments of links, compared values on a phone: behaviour_collection.py.
   - Rows of a list (.hint-card.is-row): behaviour_rows.py.
+  - Tables: number columns, a button in a row, a narrow column: behaviour_table.py.
   - Player bar with toasts, bars and phone menu, its signs and Gold: behaviour_player.py.
   - Command palette: groups, long names, touch, forced colours, in a dialog: behaviour_palette.py.
   - Slider rail and marked table row in forced colours: behaviour_forced.py.
@@ -32,6 +33,7 @@ from behaviour_page import HOST, KANTE, WAIT_MS, Miss, serve, show
 from behaviour_palette import CHECKS as PALETTE_CHECKS
 from behaviour_player import CHECKS as PLAYER_CHECKS
 from behaviour_rows import CHECKS as ROW_CHECKS
+from behaviour_table import CHECKS as TABLE_CHECKS
 from behaviour_tiles import CHECKS as TILE_CHECKS
 
 DEFAULT_JS = "docs/v1/shrippen.js"
@@ -90,7 +92,7 @@ def policy(page, _js):
     return ""
 
 
-CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS, **TILE_CHECKS, **COLLECTION_CHECKS, **ROW_CHECKS, **PLAYER_CHECKS, **PALETTE_CHECKS, **FORCED_CHECKS}
+CHECKS = {"read-out": readout, "content policy": policy, **CONTROL_CHECKS, **APP_CHECKS, **TILE_CHECKS, **COLLECTION_CHECKS, **ROW_CHECKS, **TABLE_CHECKS, **PLAYER_CHECKS, **PALETTE_CHECKS, **FORCED_CHECKS}
 
 
 def run(browser, check, js):
