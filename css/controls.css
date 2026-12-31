@@ -222,7 +222,7 @@ textarea.input{min-height:5.5rem;line-height:1.5;resize:vertical}
 .check input{position:absolute;opacity:0;width:1px;height:1px}
 .check-box,.check-dia{position:relative;flex:none;width:20px;height:20px;display:grid;place-items:center}
 .check-box{border:2px solid var(--fg3);background:var(--field)}
-.check-box svg{width:14px;height:14px;fill:none;stroke:var(--bg-void);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20}
+.check-box svg{width:14px;height:14px;fill:none;stroke:var(--bg-void);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
 .check-dia::before{content:"";width:14px;height:14px;transform:rotate(45deg);border:2px solid var(--fg3);background:var(--field)}
 .check-dia::after{content:"";position:absolute;width:6px;height:6px;transform:rotate(45deg) scale(0);background:var(--bg-void)}
 .check:hover .check-box,.check:hover .check-dia::before{border-color:var(--fg1)}
