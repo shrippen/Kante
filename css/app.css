@@ -53,7 +53,7 @@
 /* Loudness: a button that mutes, and a slider where there is room; on a phone the device does both */
 .player-volume{display:flex;align-items:center;gap:.4rem}
 .player-volume>.range{width:6rem}
-@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}}
+@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}.player-bar .range-row{gap:.5rem}.player-bar .range-out{font-size:.8rem}}
 .player-bar .range-out{white-space:nowrap}
 :root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
 :root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
