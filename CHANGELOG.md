@@ -43,7 +43,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
-- Web: the head of a number column in a `.table` has the letters of the other heads; it looked larger. A row with a button centres its cells, as one with a `.btn-row` does.
+- Web: the head of a number column in a `.table` has the letters of the other heads; it looked larger. A row with a button centres its cells, as one with a `.btn-row` does. A `.group-row` right below the head has a line of its own.
 - Web: a check box or radio without `.check` takes Kante's colour instead of the browser's blue.
 - `KanteSegmented`: without room for all segments it scrolls like `KanteTabBar`, with an arrow at each side that hides some; the last ones could not be reached with the mouse. `edgeColor` is the colour behind it. QML only.
 - `KanteTabBar`: made wider while it slides to a new tab, it shows the first tabs again; they stayed hidden although all had room. QML only.
@@ -95,7 +95,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
-- Web: Der Kopf einer Zahlenspalte in einer `.table` hat die Schrift der anderen Köpfe; er wirkte größer. Eine Zeile mit einem Knopf zentriert ihre Zellen wie eine mit `.btn-row`.
+- Web: Der Kopf einer Zahlenspalte in einer `.table` hat die Schrift der anderen Köpfe; er wirkte größer. Eine Zeile mit einem Knopf zentriert ihre Zellen wie eine mit `.btn-row`. Eine `.group-row` direkt unter dem Kopf hat eine eigene Linie.
 - Web: Ein Kontrollkästchen oder Radioknopf ohne `.check` nimmt die Farbe von Kante statt das Blau des Browsers.
 - `KanteSegmented`: Reicht der Platz nicht für alle Segmente, scrollt es wie `KanteTabBar`, mit einem Pfeil an jeder Seite, die welche verbirgt; die letzten waren mit der Maus nicht zu erreichen. `edgeColor` ist die Farbe dahinter. Nur QML.
 - `KanteTabBar`: Wird sie breiter, während sie zu einem neuen Tab gleitet, zeigt sie die ersten Tabs wieder; sie blieben verborgen, obwohl alle Platz hatten. Nur QML.
