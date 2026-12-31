@@ -184,6 +184,10 @@ HOVERED = ".cover-wall:first-of-type .cover:has(.cover-title):has(em)"
 SELECTED = "".join(
     f'<div class="cover-cell" style="width:10rem">{CHECK.format(" checked")}<a class="{kind}" href="#">{art}<b>x</b></a></div>'
     for kind, art in (("cover", PICTURE), ("cover is-missing", PICTURE),
+                      ("cover is-missing", ART.format(row="", title=SHORT)))) + "".join(
+    # The same three as buttons
+    f'<div class="cover-cell" style="width:10rem"><button class="{kind}" aria-pressed="true">{art}<span class="check-box"></span><b>x</b></button></div>'
+    for kind, art in (("cover", PICTURE), ("cover is-missing", PICTURE),
                       ("cover is-missing", ART.format(row="", title=SHORT))))
 FRAME_OUT = 2  # px outside the area, in the middle of the frame of --line-edge
 
@@ -215,17 +219,18 @@ def selection(page, js):
             if motion == "no-preference":
                 bad |= set(page.evaluate(APART))
             seen = []
-            for at in (1, 2, 3):
+            for at in range(1, 7):
                 if motion == "no-preference":
                     page.hover(cover.format(at))
                     page.wait_for_timeout(LIFT_MS)
                 seen.append(frame(page, cover.format(at)))
                 page.mouse.move(0, 0)
                 page.wait_for_timeout(LIFT_MS if motion == "no-preference" else 0)
-            for at, what in ((1, "a picture"), (2, "a title")):
+            for at, what in ((1, "with a picture"), (2, "with a title"), (3, "that is a button"), (4, "as a button with a picture"),
+                             (5, "as a button with a title")):
                 if seen[at] != seen[0]:
                     bad.add(f"{theme.split()[0]}{' under the mouse' if motion == 'no-preference' else ''}: "
-                            f"a selected missing album with {what} lacks the frame")
+                            f"a selected album {what} lacks the frame")
     return "; ".join(sorted(bad))
 
 
@@ -233,7 +238,11 @@ TICK = '<span class="check-box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6
 BUTTONS = '<div class="cover-wall" style="width:44rem">' + "".join(
     f'<div class="cover-cell"><{tag} class="cover"{more}>{ART.format(row="", title=LONG)}{tick}{label}<b>{LONG}</b><small>Nora Feldkamp</small></{tag}></div>'
     for tag, more, tick, label in (("a", ' href="#"', "", ""), ("button", ' aria-pressed="false"', TICK, ""),
-                                   ("button", ' aria-pressed="true"', TICK, ""), ("button", ' aria-pressed="false"', TICK, LABELS[4]))) + "</div>"
+                                   ("button", ' aria-pressed="true"', TICK, ""), ("button", ' aria-pressed="false"', TICK, LABELS[4]))) + "</div>" + (
+    # Straight in the wall, beside one with a longer name; and a word that fits beside the box of a 320px phone
+    f'<div class="cover-wall has-two-lines" id="uneven" style="width:24rem"><button class="cover" aria-pressed="false">{PICTURE}{TICK}<b>x</b></button>'
+    f'<button class="cover" aria-pressed="false">{PICTURE}{TICK}<b>{LONG}</b></button></div>'
+    f'<div style="width:134px"><button class="cover" id="narrow" aria-pressed="false">{ART.format(row="", title=SHORT)}{TICK}{LABELS[3]}<b>x</b></button></div>')
 # A cover that is a button looks like one that is a link, with a box at its corner
 BUTTON_FAULTS = """() => { const bad = [], [link, off, on, label] = document.querySelectorAll('.cover'), box = e => e.getBoundingClientRect();
   const css = (e, what) => getComputedStyle(e)[what];
@@ -248,6 +257,10 @@ BUTTON_FAULTS = """() => { const bad = [], [link, off, on, label] = document.que
     if (tick.left < art.left || tick.top < art.top || tick.bottom > art.bottom) bad.push('the box is not on the picture');
     if (box(one.querySelector('.cover-title')).top < tick.bottom) bad.push('the box covers the title');
     const word = one.querySelector('em'); if (word && box(word).left < tick.right) bad.push('the box covers the label'); }
+  const [short, tall] = document.querySelectorAll('#uneven .cover-art');
+  if (Math.abs(box(short).top - box(tall).top) > .5) bad.push('a short name moves the cover down');
+  const word = document.querySelector('#narrow em'); if (box(word).height > parseFloat(css(word, 'lineHeight')) * 1.6) bad.push('a word is broken beside the box');
+  const tick = off.querySelector('path'); if (tick.getTotalLength() > parseFloat(css(off.querySelector('svg'), 'strokeDasharray'))) bad.push('a rest of the tick shows');
   return bad }"""
 
 

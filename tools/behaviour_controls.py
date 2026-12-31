@@ -14,7 +14,8 @@ FILTER = """<div class="filter-layout"><aside class="filter-side" id="f"><input 
 
 # The button in the head of the page, away from the panel
 FILTER_AWAY = """<div class="page-head"><button class="btn filter-toggle" aria-controls="f" aria-expanded="false">Filter</button></div>
-<div class="filter-layout"><aside class="filter-side" id="f"><input class="input" id="q"></aside><div class="filter-main"></div></div>"""
+<div class="filter-layout"><aside class="filter-side" id="f"><input class="input" id="q"></aside><div class="filter-main"></div></div>
+<div class="filter-layout"><aside class="filter-side" id="other">x</aside><div class="filter-main"></div></div>"""
 
 FIELDS = """<input class="input" id="sup"><p class="field-suggest" data-suggest-for="sup">
 <button type="button" class="field-suggest-pick">Kabelwerk</button>
@@ -99,6 +100,12 @@ def filters(page, js):
     open_page(page, js, FILTER_AWAY)
     page.click(".filter-toggle")
     panel(page, True, "a filter button away from the panel did not show it")
+    expect(page, "() => !document.getElementById('other').offsetWidth", "it showed another panel too")
+    page.keyboard.press("Escape")
+    panel(page, False, "Escape did not close the panel of a button away from it")
+    page.click(".filter-toggle")
+    page.click(".filter-toggle")
+    panel(page, False, "a second click did not close the panel of a button away from it")
 
     open_page(page, js, FILTER)
     panel(page, False, "the panel shows before a click")

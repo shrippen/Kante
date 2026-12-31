@@ -68,13 +68,13 @@
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
 /* A missing picture fades with its outline: draw the selection's once more, over the area, unfaded */
-.cover-cell:has(input:checked) .cover.is-missing::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
+.cover-cell:has(input:checked) .cover.is-missing::after,.cover.is-missing[aria-pressed="true"]::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
 /* A cover that is picked by a click on it: the button is the cover, with the box as its sign
    <button class="cover" aria-pressed="false"><span class="cover-art">…</span><span class="check-box"><svg>…</svg></span><b>…</b><small>…</small></button> */
-button.cover{width:100%;padding:0;border:0;background:none;font:inherit;text-align:start;cursor:pointer;user-select:none}
+button.cover{align-self:start;width:100%;padding:0;border:0;background:none;font:inherit;text-align:start;cursor:pointer;user-select:none}
 .cover>.check-box{position:absolute;left:.7rem;top:.7rem;z-index:2;box-shadow:0 0 0 .2rem var(--bg-void)}
 .cover:has(>.check-box) .cover-title{margin-top:max(10cqi,2.4rem)}
-.cover:has(>.check-box)>em{max-width:calc(100% - 2.4rem)}
+.cover:has(>.check-box)>em{max-width:calc(100% - 2.4rem);padding-inline:clamp(.1rem,50% - 4.35rem,.45rem)}
 .cover:hover>.check-box{border-color:var(--fg1)}
 .cover[aria-pressed="true"]>.check-box{background:var(--primary);border-color:var(--primary)}
 .cover[aria-pressed="true"]>.check-box svg{stroke-dashoffset:0}

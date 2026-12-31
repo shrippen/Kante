@@ -142,8 +142,10 @@
     // ── Nav drawer and filter side (Kante 1.19) ──────────────────────────
     // .nav-burger[aria-controls] opens its <dialog class="nav-drawer"> as a modal (focus moves in);
     // Esc, a click on the scrim or on [data-drawer-close] closes it, focus returns to the button.
-    // .filter-toggle[aria-controls] flips aria-expanded; CSS shows the .filter-side below 640px.
+    // .filter-toggle[aria-controls] flips aria-expanded and data-open of its .filter-side; CSS shows that below 640px.
     // Delegated, so a nav swapped in later (hx-boost) works without a mount call.
+    function sideOf(button) { return d.getElementById(button.getAttribute('aria-controls')); }
+    function turnSide(button, on) { button.setAttribute('aria-expanded', String(on)); var side = sideOf(button); if (side) side.toggleAttribute('data-open', on); return side; }
     function burgerOf(drawer) { return drawer.id ? d.querySelector('.nav-burger[aria-controls="' + drawer.id + '"]') : null; }
     d.addEventListener('click', function (e) {
       var t = e.target;
@@ -164,10 +166,8 @@
       }
       var ft = t.closest('.filter-toggle[aria-controls]');
       if (ft) {
-        var on = ft.getAttribute('aria-expanded') !== 'true';
-        ft.setAttribute('aria-expanded', String(on));
-        var side = d.getElementById(ft.getAttribute('aria-controls'));
-        var first = on && side && side.querySelector('input,a,button,summary');
+        var side = turnSide(ft, ft.getAttribute('aria-expanded') !== 'true');
+        var first = side && side.hasAttribute('data-open') && side.querySelector('input,a,button,summary');
         if (first) first.focus();
       }
     });
@@ -186,7 +186,7 @@
       var side = e.target.closest('.filter-side[id]');
       var ft = side && d.querySelector('.filter-toggle[aria-controls="' + side.id + '"][aria-expanded="true"]');
       if (!ft) return;
-      ft.setAttribute('aria-expanded', 'false');
+      turnSide(ft, false);
       ft.focus();
     });
     // A drawer left open while the window grows past the phone width closes.
