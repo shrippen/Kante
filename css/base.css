@@ -3,7 +3,7 @@
 body{background:var(--bg-void);color:var(--fg1);font-family:var(--font-sans);line-height:1.6;
   -webkit-font-smoothing:antialiased}
 /* A check box or radio without .check keeps its own shape, in Kante's colour */
-:root{accent-color:var(--primary)}
+input:is([type="checkbox"],[type="radio"]){accent-color:var(--primary)}
 body{overflow-x:clip}
 /* A long path or address wraps instead of being cut at the edge of a phone; titles stay whole */
 :is(p,li,dd){overflow-wrap:break-word}
