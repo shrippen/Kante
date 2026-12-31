@@ -2224,6 +2224,10 @@ font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform
 .hero::after{bottom:auto;height:8rem}
 }
 @media(max-width:640px){
+.is-wrapping>.shelf-board{grid-template-columns:1fr auto;row-gap:.3rem}
+.is-wrapping>.shelf-board>:is(a,button,.num){height:auto}
+.is-wrapping>.shelf-board>.spines{grid-area:2/1/auto/-1;contain-intrinsic-height:auto max(3.5rem,calc(var(--n,0) * .8px))}
+.is-wrapping>.shelf-board+.shelf-board{margin-top:1.1rem}
 .bands{grid-template-columns:minmax(0,1fr)}
 .setting{grid-template-columns:minmax(0,1fr)}
 .setting>.ctl{grid-column:1;grid-row:auto;flex-wrap:wrap}
@@ -2388,6 +2392,15 @@ letter-spacing:var(--title-track);text-transform:uppercase;text-align:left;curso
 box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointer}
 .spines>:is(a,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px;position:relative;z-index:1}
 .spines>.is-lean{transform:rotate(5deg);transform-origin:0 100%;margin-right:3px}
+.is-wrapping>.shelf-board{align-items:start}
+.is-wrapping>.shelf-board>:is(a,button,.num){display:flex;align-items:flex-end;height:3.5rem}
+.is-wrapping>.shelf-board>.num{justify-content:flex-end}
+.is-wrapping .spines{--floor:5px;--row:calc(3.5rem - var(--floor));--pitch:calc(var(--row) + 8px);flex-wrap:wrap;align-content:flex-start;row-gap:8px;height:auto;padding-bottom:var(--floor);border:0;
+background:repeating-linear-gradient(transparent 0 var(--row),var(--bg2) 0 calc(var(--row) + var(--floor)),transparent 0 var(--pitch));
+content-visibility:auto;overflow-clip-margin:12px;contain-intrinsic-height:auto max(3.5rem,calc(var(--n,0) * .32px))}
+.is-wrapping .spines>:is(a,button){width:var(--w,5px);min-width:5px;height:calc(var(--row) * var(--h,1));max-height:none;margin-top:calc(var(--row) * (1 - var(--h,1)))}
+.is-wrapping .spines>:is(a,button):not([style*="--w"]){box-shadow:inset -1px 0 0 var(--scrim)}
+@media(forced-colors:active){.spines{forced-color-adjust:none}}
 .shelf>.legend{margin-top:.9rem}
 .shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
 .shelf-tip[hidden]{display:none}
