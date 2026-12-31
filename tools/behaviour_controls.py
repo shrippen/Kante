@@ -12,6 +12,10 @@ FILTER = """<div class="filter-layout"><aside class="filter-side" id="f"><input 
 <div class="filter-main"><div class="filter-head">
 <button class="btn filter-toggle" aria-controls="f" aria-expanded="false">Filter</button></div></div></div>"""
 
+# The button in the head of the page, away from the panel
+FILTER_AWAY = """<div class="page-head"><button class="btn filter-toggle" aria-controls="f" aria-expanded="false">Filter</button></div>
+<div class="filter-layout"><aside class="filter-side" id="f"><input class="input" id="q"></aside><div class="filter-main"></div></div>"""
+
 FIELDS = """<input class="input" id="sup"><p class="field-suggest" data-suggest-for="sup">
 <button type="button" class="field-suggest-pick">Kabelwerk</button>
 <button type="button" class="field-suggest-pick">Netzhafen</button></p>
@@ -92,6 +96,10 @@ def panel(page, shown, what):
 def filters(page, js):
     """The filter button shows the panel and hides it again; Escape in the panel closes it."""
     page.set_viewport_size(PHONE)
+    open_page(page, js, FILTER_AWAY)
+    page.click(".filter-toggle")
+    panel(page, True, "a filter button away from the panel did not show it")
+
     open_page(page, js, FILTER)
     panel(page, False, "the panel shows before a click")
 

@@ -2187,6 +2187,7 @@ font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform
 .filter-main>:not(.filter-head){order:1}
 .filter-side{display:none;position:static;padding:.8rem;background:var(--bg-panel);border-top:4px solid var(--cyan)}
 .filter-layout:has(.filter-toggle[aria-expanded="true"])>.filter-side{display:flex}
+body:has(.page-head .filter-toggle[aria-expanded="true"]) .filter-side{display:flex}
 .filter-toggle.filter-toggle{display:inline-flex}
 .btn{max-width:100%;white-space:normal;text-align:center}
 .nav-burger{display:inline-grid}
@@ -2400,6 +2401,14 @@ box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointe
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
 .cover-cell:has(input:checked) .cover.is-missing::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
+button.cover{width:100%;padding:0;border:0;background:none;font:inherit;text-align:start;cursor:pointer;user-select:none}
+.cover>.check-box{position:absolute;left:.7rem;top:.7rem;z-index:2;box-shadow:0 0 0 .2rem var(--bg-void)}
+.cover:has(>.check-box) .cover-title{margin-top:max(10cqi,2.4rem)}
+.cover:has(>.check-box)>em{max-width:calc(100% - 2.4rem)}
+.cover:hover>.check-box{border-color:var(--fg1)}
+.cover[aria-pressed="true"]>.check-box{background:var(--primary);border-color:var(--primary)}
+.cover[aria-pressed="true"]>.check-box svg{stroke-dashoffset:0}
+.cover[aria-pressed="true"]>.cover-art{outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 @media(min-width:641px){.strip-covers.is-wide{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .hero-album{position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}

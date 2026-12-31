@@ -229,6 +229,38 @@ def selection(page, js):
     return "; ".join(sorted(bad))
 
 
+TICK = '<span class="check-box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>'
+BUTTONS = '<div class="cover-wall" style="width:44rem">' + "".join(
+    f'<div class="cover-cell"><{tag} class="cover"{more}>{ART.format(row="", title=LONG)}{tick}{label}<b>{LONG}</b><small>Nora Feldkamp</small></{tag}></div>'
+    for tag, more, tick, label in (("a", ' href="#"', "", ""), ("button", ' aria-pressed="false"', TICK, ""),
+                                   ("button", ' aria-pressed="true"', TICK, ""), ("button", ' aria-pressed="false"', TICK, LABELS[4]))) + "</div>"
+# A cover that is a button looks like one that is a link, with a box at its corner
+BUTTON_FAULTS = """() => { const bad = [], [link, off, on, label] = document.querySelectorAll('.cover'), box = e => e.getBoundingClientRect();
+  const css = (e, what) => getComputedStyle(e)[what];
+  if (Math.abs(box(link).width - box(off).width) > .5 || Math.abs(box(link.querySelector('b')).top - box(off.querySelector('b')).top) > .5) bad.push('another size than a link');
+  for (const [part, what] of [['b', 'textAlign'], ['b', 'fontFamily'], ['b', 'color'], ['small', 'color']])
+    if (css(link.querySelector(part), what) !== css(off.querySelector(part), what)) bad.push(`${part}: another ${what}`);
+  if (css(off, 'backgroundColor') !== 'rgba(0, 0, 0, 0)') bad.push('a ground');
+  if (css(off.querySelector('.cover-art'), 'outlineStyle') !== 'none' || css(on.querySelector('.cover-art'), 'outlineStyle') !== 'solid') bad.push('the frame does not tell the picked');
+  if (css(on.querySelector('svg'), 'strokeDashoffset') !== '0px' || css(off.querySelector('svg'), 'strokeDashoffset') === '0px') bad.push('the tick does not tell the picked');
+  for (const one of [off, label]) {
+    const tick = box(one.querySelector('.check-box')), art = box(one.querySelector('.cover-art'));
+    if (tick.left < art.left || tick.top < art.top || tick.bottom > art.bottom) bad.push('the box is not on the picture');
+    if (box(one.querySelector('.cover-title')).top < tick.bottom) bad.push('the box covers the title');
+    const word = one.querySelector('em'); if (word && box(word).left < tick.right) bad.push('the box covers the label'); }
+  return bad }"""
+
+
+def buttons(page, js):
+    """A cover as a button that picks it."""
+    open_page(page, js, FONTS + BUTTONS)
+    load_fonts(page)
+    bad = set()
+    for theme in themes(page):
+        bad |= {f"{theme.split()[0]}: {fault}" for fault in page.evaluate(BUTTON_FAULTS)}
+    return "; ".join(sorted(bad))
+
+
 # Text runs wider elsewhere (another rasteriser, a fallback face): all holds with 3 % more, too.
 # A letter of the mono face is .6em wide, so .018em more
 SPACINGS = ("normal", ".018em")
@@ -315,5 +347,5 @@ def diff_cards(page, js):
     return "; ".join(sorted(bad))
 
 
-CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "cover selection": selection,
+CHECKS = {"segment links": segment_links, "cover titles": cover_titles, "cover selection": selection, "cover buttons": buttons,
           "diff cards": diff_cards}
