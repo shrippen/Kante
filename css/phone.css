@@ -133,6 +133,7 @@
     --cut:var(--cut-m);clip-path:var(--cut-shape)}
   .table.cards-sm td{display:block;grid-column:1/-1;padding:0;border:0;text-align:start;overflow-wrap:anywhere}
   .table.cards-sm td:empty{display:none}
+  .table.cards-sm td.is-tight{width:auto;white-space:normal}
   .table.cards-sm td[data-label]{position:relative;padding-left:min(42%,9rem);min-height:1.2rem}
   .table.cards-sm td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:.15em;width:calc(min(42%,9rem) - .6rem);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
@@ -147,7 +148,8 @@
   .table.cards-sm tr>td[data-card="key"][data-label]::before{content:attr(data-label);position:static;display:block;width:auto;margin-bottom:.1rem;font-family:var(--font-mono);font-size:.6rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);text-align:end}
   .table.cards-sm tr:not(:has(>[data-card="key"])):not(:has(>[data-card="title"]))>td:first-child,
   .table.cards-sm tr:not(:has(>[data-card="key"]))>td[data-card="title"]{grid-column:1/-1}
-  .table.cards-sm .group-row{grid-template-columns:minmax(0,1fr);padding:.4rem .8rem;clip-path:none}
+  .table.cards-sm .group-row{grid-template-columns:minmax(0,1fr);padding:.4rem .8rem;clip-path:none;background:var(--bg1);box-shadow:inset 3px 0 0 var(--yellow)}
+  .table.cards-sm .group-row td{background:none;box-shadow:none}
   .table.cards-sm tfoot tr{border-top:2px solid var(--yellow)}
   /* The filter side folds behind its button; the head comes first, the open panel under it */
   .filter-layout{grid-template-columns:minmax(0,1fr);gap:.8rem}

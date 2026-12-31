@@ -334,6 +334,7 @@ Oxygen, Ubuntu, Cantarell, sans-serif;
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg-void);color:var(--fg1);font-family:var(--font-sans);line-height:1.6;
 -webkit-font-smoothing:antialiased}
+input:is([type="checkbox"],[type="radio"]){accent-color:var(--primary)}
 body{overflow-x:clip}
 :is(p,li,dd){overflow-wrap:break-word}
 a{color:var(--link);text-decoration:none}
@@ -471,7 +472,7 @@ background-size:var(--c1) var(--c1);background-image:linear-gradient(to bottom l
 .btn-group .btn+.btn{margin-left:-2px}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .btn-row>form{display:contents}
-.table tr:has(>td>.btn-row)>td{vertical-align:middle}
+.table tr:has(>td>:is(.btn,.btn-row))>td{vertical-align:middle}
 .press{display:inline-flex;filter:drop-shadow(4px 4px 0 var(--bg2))}
 .press .btn:active{transform:translate(4px,4px)}
 .press:has(.btn:active){filter:drop-shadow(0 0 0 var(--bg2))}
@@ -1154,8 +1155,10 @@ label.field{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;t
 .swatch[data-src="generated"]{outline:2px dotted var(--ring);outline-offset:2px}
 .swatch[aria-selected="true"]{outline:2px solid var(--fg0);outline-offset:2px}
 .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,26px);gap:8px}
-.table .num,.table th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.table .group-row td{background:var(--bg1);box-shadow:inset 3px 0 0 var(--yellow);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.table .num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.table th.num{font-family:var(--font-heading)}
+.table .is-tight{width:1%;white-space:nowrap}
+.table .group-row td{background:var(--bg1);border-top-color:var(--bg2);box-shadow:inset 3px 0 0 var(--yellow);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
 .table tfoot td{border-top:2px solid var(--yellow);font-family:var(--font-heading);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg0)}
 .table tfoot td.num{color:var(--yellow)}
 .chart{display:block;width:100%;height:auto}
@@ -2162,6 +2165,7 @@ color:var(--fg1);font:inherit;font-size:.95rem;text-align:start;text-decoration:
 --cut:var(--cut-m);clip-path:var(--cut-shape)}
 .table.cards-sm td{display:block;grid-column:1/-1;padding:0;border:0;text-align:start;overflow-wrap:anywhere}
 .table.cards-sm td:empty{display:none}
+.table.cards-sm td.is-tight{width:auto;white-space:normal}
 .table.cards-sm td[data-label]{position:relative;padding-left:min(42%,9rem);min-height:1.2rem}
 .table.cards-sm td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:.15em;width:calc(min(42%,9rem) - .6rem);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
@@ -2174,7 +2178,8 @@ font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform
 .table.cards-sm tr>td[data-card="key"][data-label]::before{content:attr(data-label);position:static;display:block;width:auto;margin-bottom:.1rem;font-family:var(--font-mono);font-size:.6rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);text-align:end}
 .table.cards-sm tr:not(:has(>[data-card="key"])):not(:has(>[data-card="title"]))>td:first-child,
 .table.cards-sm tr:not(:has(>[data-card="key"]))>td[data-card="title"]{grid-column:1/-1}
-.table.cards-sm .group-row{grid-template-columns:minmax(0,1fr);padding:.4rem .8rem;clip-path:none}
+.table.cards-sm .group-row{grid-template-columns:minmax(0,1fr);padding:.4rem .8rem;clip-path:none;background:var(--bg1);box-shadow:inset 3px 0 0 var(--yellow)}
+.table.cards-sm .group-row td{background:none;box-shadow:none}
 .table.cards-sm tfoot tr{border-top:2px solid var(--yellow)}
 .filter-layout{grid-template-columns:minmax(0,1fr);gap:.8rem}
 .filter-main{display:contents}

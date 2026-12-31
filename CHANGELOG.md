@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Web: `.is-tight` on the cells of a `.table` column makes it as narrow as its content, such as a number or a button.
 - `KanteRunningText`: a line too long for its place runs to and fro, soft at its edges; without motion it is cut with "…". QML only.
 - `KanteSteps.labelRoom` (default `KanteStyle.unit(24)`, as before): the room a named step keeps beside its label; `unit(18)` with a smaller `minStepWidth` lets more steps keep their names. QML only.
 - Apps: an own palette in the Kante style. `KanteStyle.makePalette(brightness, accent, tone)` and `KanteStyle.ownPalette`: any accent stays readable, the tone tints the surfaces. Without one the palette stays as it is. QML only.
@@ -42,6 +43,9 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
+- Web: the head of a number column in a `.table` has the letters of the other heads; it looked larger. A row with a button centres its cells, as one with a `.btn-row` does. A `.group-row` right below the head has a line of its own.
+- `.table.cards-sm`: on a phone the yellow bar of a `.group-row` no longer lies on its text. Web only.
+- Web: a check box or radio without `.check` takes Kante's colour instead of the browser's blue.
 - `KanteSegmented`: without room for all segments it scrolls like `KanteTabBar`, with an arrow at each side that hides some; the last ones could not be reached with the mouse. `edgeColor` is the colour behind it. QML only.
 - `KanteTabBar`: made wider while it slides to a new tab, it shows the first tabs again; they stayed hidden although all had room. QML only.
 - `KanteTrackTimeline`: without an eye in the icon theme, the button's words stay in the name column, shortened; they ran over the track and pushed the name out. QML only.
@@ -61,6 +65,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Web: `.is-tight` an den Zellen einer Spalte in `.table` macht sie so schmal wie ihren Inhalt, etwa eine Nummer oder einen Knopf.
 - `KanteRunningText`: eine Zeile, die nicht passt, läuft hin und her, mit weichen Rändern; ohne Bewegung steht sie mit „…“ gekürzt. Nur QML.
 - `KanteSteps.labelRoom` (Vorgabe `KanteStyle.unit(24)`, wie bisher): der Platz eines Schritts neben seinem Namen; mit `unit(18)` und kleinerem `minStepWidth` behalten mehr Schritte ihre Namen. Nur QML.
 - Apps: eine eigene Palette im Stil Kante. `KanteStyle.makePalette(Helligkeit, Akzent, Grundton)` und `KanteStyle.ownPalette`: jeder Akzent bleibt lesbar, der Grundton tönt die Flächen. Ohne sie bleibt die Palette, wie sie ist. Nur QML.
@@ -91,6 +96,9 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
+- Web: Der Kopf einer Zahlenspalte in einer `.table` hat die Schrift der anderen Köpfe; er wirkte größer. Eine Zeile mit einem Knopf zentriert ihre Zellen wie eine mit `.btn-row`. Eine `.group-row` direkt unter dem Kopf hat eine eigene Linie.
+- `.table.cards-sm`: Am Telefon liegt der gelbe Strich einer `.group-row` nicht mehr auf ihrem Text. Nur Web.
+- Web: Ein Kontrollkästchen oder Radioknopf ohne `.check` nimmt die Farbe von Kante statt das Blau des Browsers.
 - `KanteSegmented`: Reicht der Platz nicht für alle Segmente, scrollt es wie `KanteTabBar`, mit einem Pfeil an jeder Seite, die welche verbirgt; die letzten waren mit der Maus nicht zu erreichen. `edgeColor` ist die Farbe dahinter. Nur QML.
 - `KanteTabBar`: Wird sie breiter, während sie zu einem neuen Tab gleitet, zeigt sie die ersten Tabs wieder; sie blieben verborgen, obwohl alle Platz hatten. Nur QML.
 - `KanteTrackTimeline`: Fehlt dem Icon-Thema das Auge, bleiben die Wörter des Knopfs gekürzt in der Namensspalte; sie liefen über die Spur und verdrängten den Namen. Nur QML.
