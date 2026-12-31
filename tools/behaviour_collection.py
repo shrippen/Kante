@@ -371,6 +371,7 @@ SHELF_FAULTS = """(count) => { const bad = [], [few, many] = document.querySelec
   if (lines(few) !== 1) bad.push(`few spines stand in ${lines(few)} lines`);
   if (lines(many) < count * 5 / many.clientWidth - .01) bad.push('spines run over the board');
   const width = Math.min(...[...many.children].map((a) => a.getBoundingClientRect().width)); if (width < 5) bad.push(`a spine is ${width}px wide`);
+  const head = many.parentElement.children[0].getBoundingClientRect(); if (innerWidth < 640 && head.height > 40) bad.push(`the group takes ${head.height}px above its boards`);
   if (getComputedStyle(many).backgroundImage === 'none') bad.push('no floor');
   if (getComputedStyle(many.children[0]).backgroundColor !== 'rgb(204, 51, 51)') bad.push('a spine lost its colour');
   const spine = many.children[3]; spine.style.transform = 'translateY(-9px)'; const box = spine.getBoundingClientRect();
