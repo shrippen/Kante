@@ -1,6 +1,7 @@
 """The player bar with the other things at the lower edge: toasts, fixed and sticky bars, the phone
 menu; its signs in forced colours and its bar in Gold. Part of check-behaviour.py. Each check takes
 (page, js) and returns what it missed, empty when all is well; the bar needs no script of Kante's."""
+import re
 from itertools import product
 
 from behaviour_page import DESKTOP, PHONE, open_page
@@ -137,6 +138,17 @@ def cover_and_volume(page, _js):
     return "; ".join(bad)
 
 
+def title_alone(page, _js):
+    """A bar without volume keeps the size of its time in a narrow window."""
+    size = "() => { const s = getComputedStyle(document.querySelector('.range-out')); return s.fontSize }"
+    open_page(page, "", re.sub('<div class="player-volume">.*?</div></div>', "", FULL))
+    sizes = set()
+    for width in (390, *ROW_WIDTHS):
+        page.set_viewport_size({"width": width, "height": 700})
+        sizes.add(page.evaluate(size))
+    return "" if len(sizes) == 1 else f"the time is {sorted(sizes)} high"
+
+
 def signs_forced(page, _js):
     """In forced colours the signs of the buttons show, of a disabled one too; the buttons and the bar
     have an edge."""
@@ -183,5 +195,5 @@ def wrapped_bulk(page, _js):
 
 
 CHECKS = {"bulk bar wrapped": wrapped_bulk, "player stack": stack, "bars over phone menu": without_player, "player sticky and fallback": sticky_and_unmeasured,
-          "player safe edge": safe_edge, "player cover and volume": cover_and_volume,
+          "player safe edge": safe_edge, "player cover and volume": cover_and_volume, "player title alone": title_alone,
           "media signs forced": signs_forced, "player gold": gold_bar}

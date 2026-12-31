@@ -1350,7 +1350,7 @@ padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom,0px));--cut:var(--cu
 .player-bar>.range{flex:3 1 14rem;min-width:0}
 .player-volume{display:flex;align-items:center;gap:.4rem}
 .player-volume>.range{width:6rem}
-@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}.player-bar .range-row{gap:.5rem}.player-bar .range-out{font-size:.8rem}}
+@media(max-width:900px){.player-bar>.player-now{flex-basis:7rem}.player-bar:has(>.player-volume){column-gap:.5rem}.player-bar:has(>.player-volume)>.range{flex-basis:8rem}.player-volume>.range{display:none}.player-bar:has(>.player-volume) .range-row{gap:.5rem}.player-bar:has(>.player-volume) .range-out{font-size:.8rem}}
 .player-bar .range-out{white-space:nowrap}
 :root:has(.player-bar:not([hidden])){scroll-padding-bottom:calc(var(--player-h,var(--player-rest)) + 1rem)}
 :root:has(.player-bar:not([hidden])) body{padding-bottom:var(--player-h,var(--player-rest))}
@@ -2400,7 +2400,7 @@ background:repeating-linear-gradient(transparent 0 var(--row),var(--bg2) 0 calc(
 content-visibility:auto;overflow-clip-margin:12px;contain-intrinsic-height:auto max(3.5rem,calc(var(--n,0) * .32px))}
 .is-wrapping .spines>:is(a,button){width:var(--w,5px);min-width:5px;height:calc(var(--row) * var(--h,1));max-height:none;margin-top:calc(var(--row) * (1 - var(--h,1)))}
 .is-wrapping .spines>:is(a,button):not([style*="--w"]){box-shadow:inset -1px 0 0 var(--scrim)}
-@media(forced-colors:active){.spines{forced-color-adjust:none}}
+@media(forced-colors:active){.spines{forced-color-adjust:none}.spines>:is(a,button):focus-visible{outline-color:CanvasText}}
 .shelf>.legend{margin-top:.9rem}
 .shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
 .shelf-tip[hidden]{display:none}

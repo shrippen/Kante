@@ -377,6 +377,9 @@ SHELF_FAULTS = """(count) => { const bad = [], [few, many] = document.querySelec
   const spine = many.children[3]; spine.style.transform = 'translateY(-9px)'; const box = spine.getBoundingClientRect();
   if (document.elementFromPoint(box.x + 2, box.y + 2) !== spine) bad.push('a raised spine is cut off');
   spine.style.transform = '';
+  // The ring has the system's text colour, strong on its ground
+  if (matchMedia('(forced-colors: active)').matches) { spine.focus({ focusVisible: true });
+    if (getComputedStyle(spine).outlineColor !== getComputedStyle(document.body).color) bad.push(`the ring is ${getComputedStyle(spine).outlineColor}`); }
   return bad }"""
 
 

@@ -52,7 +52,7 @@
 /* The two inner shadows would darken a narrow spine all over: one edge parts it */
 .is-wrapping .spines>:is(a,button):not([style*="--w"]){box-shadow:inset -1px 0 0 var(--scrim)}
 /* The colours are the content */
-@media(forced-colors:active){.spines{forced-color-adjust:none}}
+@media(forced-colors:active){.spines{forced-color-adjust:none}.spines>:is(a,button):focus-visible{outline-color:CanvasText}}
 .shelf>.legend{margin-top:.9rem}
 .shelf-tip{position:fixed;z-index:70;display:flex;gap:.7rem;align-items:center;width:max-content;max-width:18rem;padding:.5rem;background:var(--bg1);border-top:2px solid var(--cyan);pointer-events:none;font-size:.84rem;line-height:1.35}
 .shelf-tip[hidden]{display:none}
