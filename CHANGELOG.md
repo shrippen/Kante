@@ -12,6 +12,8 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Web: a cover can be a button that picks it: `button.cover[aria-pressed]` with a `.check-box`, for a wall to pick from.
+- Web: the `.filter-toggle` may stand in the `.page-head`, away from its filters.
 - Web: `.is-tight` on the cells of a `.table` column makes it as narrow as its content, such as a number or a button.
 - `KanteRunningText`: a line too long for its place runs to and fro, soft at its edges; without motion it is cut with "…". QML only.
 - `KanteSteps.labelRoom` (default `KanteStyle.unit(24)`, as before): the room a named step keeps beside its label; `unit(18)` with a smaller `minStepWidth` lets more steps keep their names. QML only.
@@ -65,6 +67,8 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Web: Ein Cover kann ein Knopf sein, der es auswählt: `button.cover[aria-pressed]` mit einer `.check-box`, für eine Wand zum Auswählen.
+- Web: Der `.filter-toggle` darf im `.page-head` stehen, getrennt von seinen Filtern.
 - Web: `.is-tight` an den Zellen einer Spalte in `.table` macht sie so schmal wie ihren Inhalt, etwa eine Nummer oder einen Knopf.
 - `KanteRunningText`: eine Zeile, die nicht passt, läuft hin und her, mit weichen Rändern; ohne Bewegung steht sie mit „…“ gekürzt. Nur QML.
 - `KanteSteps.labelRoom` (Vorgabe `KanteStyle.unit(24)`, wie bisher): der Platz eines Schritts neben seinem Namen; mit `unit(18)` und kleinerem `minStepWidth` behalten mehr Schritte ihre Namen. Nur QML.

@@ -847,7 +847,7 @@ font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transfor
 .check input{position:absolute;opacity:0;width:1px;height:1px}
 .check-box,.check-dia{position:relative;flex:none;width:20px;height:20px;display:grid;place-items:center}
 .check-box{border:2px solid var(--fg3);background:var(--field)}
-.check-box svg{width:14px;height:14px;fill:none;stroke:var(--bg-void);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20}
+.check-box svg{width:14px;height:14px;fill:none;stroke:var(--bg-void);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
 .check-dia::before{content:"";width:14px;height:14px;transform:rotate(45deg);border:2px solid var(--fg3);background:var(--field)}
 .check-dia::after{content:"";position:absolute;width:6px;height:6px;transform:rotate(45deg) scale(0);background:var(--bg-void)}
 .check:hover .check-box,.check:hover .check-dia::before{border-color:var(--fg1)}
@@ -2187,6 +2187,7 @@ font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform
 .filter-main>:not(.filter-head){order:1}
 .filter-side{display:none;position:static;padding:.8rem;background:var(--bg-panel);border-top:4px solid var(--cyan)}
 .filter-layout:has(.filter-toggle[aria-expanded="true"])>.filter-side{display:flex}
+.filter-side[data-open]{display:flex}
 .filter-toggle.filter-toggle{display:inline-flex}
 .btn{max-width:100%;white-space:normal;text-align:center}
 .nav-burger{display:inline-grid}
@@ -2399,7 +2400,15 @@ box-shadow:inset -1px 0 0 var(--scrim),inset 1px 0 0 var(--tint-2);cursor:pointe
 .cover-cell{position:relative;min-width:0}
 .cover-cell>.check{position:absolute;left:.5rem;top:.5rem;z-index:2;padding:.2rem;background:var(--bg-void)}
 .cover-cell:has(input:checked) .cover-art{outline:var(--line-edge) solid var(--cyan)}
-.cover-cell:has(input:checked) .cover.is-missing::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
+.cover-cell:has(input:checked) .cover.is-missing::after,.cover.is-missing[aria-pressed="true"]::after{content:"";position:absolute;top:0;width:100%;aspect-ratio:1;outline:var(--line-edge) solid var(--cyan)}
+button.cover{align-self:start;width:100%;padding:0;border:0;background:none;font:inherit;text-align:start;cursor:pointer;user-select:none}
+.cover>.check-box{position:absolute;left:.7rem;top:.7rem;z-index:2;box-shadow:0 0 0 .2rem var(--bg-void)}
+.cover:has(>.check-box) .cover-title{margin-top:max(10cqi,2.4rem)}
+.cover:has(>.check-box)>em{max-width:calc(100% - 2.4rem);padding-inline:clamp(.1rem,50% - 4.35rem,.45rem)}
+.cover:hover>.check-box{border-color:var(--fg1)}
+.cover[aria-pressed="true"]>.check-box{background:var(--primary);border-color:var(--primary)}
+.cover[aria-pressed="true"]>.check-box svg{stroke-dashoffset:0}
+.cover[aria-pressed="true"]>.cover-art{outline:var(--line-edge) solid var(--cyan)}
 .strip-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 @media(min-width:641px){.strip-covers.is-wide{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .hero-album{position:relative;isolation:isolate;overflow:hidden;padding:2.6rem 0 1.8rem;background:var(--bg-void);color:var(--fg1)}
