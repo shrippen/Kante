@@ -110,6 +110,15 @@ QtObject {
                 spacing: Kirigami.Units.smallSpacing
                 padding: 0
                 background: null
+
+                // Qt connects these only when the box itself is the dialog's footer.
+                onAccepted: skin.dialog.accept()
+                onRejected: skin.dialog.reject()
+                onApplied: skin.dialog.applied()
+                onDiscarded: skin.dialog.discarded()
+                onReset: skin.dialog.reset()
+                onHelpRequested: skin.dialog.helpRequested()
+
                 delegate: KanteButton {
                     Layout.alignment: Qt.AlignVCenter
                     emphasis: QQC2.DialogButtonBox.buttonRole === QQC2.DialogButtonBox.AcceptRole

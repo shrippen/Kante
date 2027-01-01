@@ -49,6 +49,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` and `KanteHeatGrid` do the same: "2.5" in English, "2,5" in German. A `formatter` of the app writes as before. QML only.
 
 #### Fixed
+- `KanteDialogSkin`: the standard buttons of a dialog (Save, Cancel, Apply …) act on it. In Kante they looked right and did nothing. QML only.
 - Web: the head of a number column in a `.table` has the letters of the other heads; it looked larger. A row with a button centres its cells, as one with a `.btn-row` does. A `.group-row` right below the head has a line of its own.
 - `.table.cards-sm`: on a phone the yellow bar of a `.group-row` no longer lies on its text. Web only.
 - Web: a check box or radio without `.check` takes Kante's colour instead of the browser's blue.
@@ -108,6 +109,7 @@ Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Finger
 - `KanteBarChart`, `KanteCurveEditor`, `KanteBandEditor` und `KanteHeatGrid` ebenso: auf Deutsch „2,5“, auf Englisch „2.5“. Ein eigener `formatter` der App schreibt wie bisher. Nur QML.
 
 #### Behoben
+- `KanteDialogSkin`: Die Standardknöpfe eines Dialogs (Speichern, Abbrechen, Anwenden …) wirken auf ihn. In Kante sahen sie richtig aus und taten nichts. Nur QML.
 - Web: Der Kopf einer Zahlenspalte in einer `.table` hat die Schrift der anderen Köpfe; er wirkte größer. Eine Zeile mit einem Knopf zentriert ihre Zellen wie eine mit `.btn-row`. Eine `.group-row` direkt unter dem Kopf hat eine eigene Linie.
 - `.table.cards-sm`: Am Telefon liegt der gelbe Strich einer `.group-row` nicht mehr auf ihrem Text. Nur Web.
 - Web: Ein Kontrollkästchen oder Radioknopf ohne `.check` nimmt die Farbe von Kante statt das Blau des Browsers.
