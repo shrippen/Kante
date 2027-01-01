@@ -2474,8 +2474,10 @@ button.cover{align-self:start;width:100%;padding:0;border:0;background:none;font
 .path-blocks>button:not(.btn):hover{background:var(--tint-1);color:var(--fg0)}
 .path-blocks>button:not(.btn):is([aria-expanded="true"],[aria-pressed="true"]){background:var(--cyan-tint);color:var(--fg0);border-bottom-color:var(--cyan)}
 .path-blocks>button:not(.btn):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.path-blocks>:is(span,button)>i{font-style:normal;color:var(--fg3)}
-.path-blocks>:is(span,button)>small{color:var(--fg3)}
+.path-blocks>span{white-space:pre-wrap}
+.path-blocks>:is(span,button)>i{font-style:normal;color:var(--fg2)}
+.path-blocks>:is(span,button)>small{color:var(--fg2)}
+@media(forced-colors:active){.path-blocks>button:is([aria-expanded="true"],[aria-pressed="true"]){outline:2px solid Highlight;outline-offset:-2px}}
 @media(pointer:coarse),(max-width:640px){.path-blocks>button:not(.btn){min-width:var(--h-l);min-height:var(--h-l)}}
 .dirtree{margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-wrap:anywhere}
 .dirtree ul{margin:0 0 0 .5rem;padding:0 0 0 1.1rem;list-style:none;border-left:1px solid var(--bg2)}
