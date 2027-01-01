@@ -69,7 +69,8 @@ TestCase {
         waitForRendering(l)
         tryVerify(function () { return drawnTechniques(l).length === 1 }, 3000)
         compare(drawnTechniques(l), ["hammer"])
-        compare(Parts.all(l, function (c) { return c.text === "(3)" }).length, 1)
+        // Each note is created on its own (asynchronous): the ghost may come after the hammer.
+        tryVerify(function () { return Parts.all(l, function (c) { return c.text === "(3)" }).length === 1 }, 3000)
         checkGhostNamed(l)
         l.setTechniqueResult(0, "unheard")
         tryVerify(function () { return drawnTechniques(l).indexOf("ghost") >= 0 }, 3000)
