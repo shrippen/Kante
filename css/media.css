@@ -7,7 +7,7 @@
    .cover-wall > .cover (a, or button[aria-pressed] with .check-box) > .cover-art, b, small, em[.is-missing on .cover]; .cover-cell > label.check + .cover
    .hero-album > .hero-glow > .cover-art, .hero-body > .cover-art, div > h1, p, .btn-row
    .lyrics > button|p[aria-current] > span.num, span;  .finds > .find > b, strong, p, div
-   .versus > figure, b, figure;  .path-blocks > span[--c], i;  .dirtree li > span.dir, ul */
+   .versus > figure, b, figure;  .path-blocks > span[--c] | button[--c,aria-expanded|aria-pressed], i (inside a block: b, i, small, code);  .dirtree li > span.dir, ul */
 .cover-art{display:block;width:100%;aspect-ratio:1;background:var(--c,var(--bg-hard))}
 .cover-art>svg,.cover-art>img{display:block;width:100%;height:100%;object-fit:cover}
 /* No picture: the title stands on the area, up to four lines. .is-row: beside the name in a list or table row.
@@ -141,6 +141,19 @@ button.cover{align-self:start;width:100%;padding:0;border:0;background:none;font
 .path-blocks{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch;font-family:var(--font-mono);font-size:.84rem}
 .path-blocks>span{padding:.45rem .7rem;background:var(--bg1);color:var(--fg1);border-bottom:3px solid var(--c,var(--bg2))}
 .path-blocks>i{align-self:center;padding:0 .2rem;font-style:normal;color:var(--fg3)}
+/* A block that is a button, to edit it: open or picked in cyan. A .btn in the row (add a block) keeps its own look.
+   Inside a block <i> is text the path has literally (its spaces stay), <small> a note.
+   <button type="button" aria-expanded="false"><i> (</i><b>Year</b><i>)</i> <small>if known</small></button> */
+.path-blocks>button:not(.btn){min-width:var(--h-s);min-height:var(--h-s);padding:.45rem .7rem;background:var(--bg1);color:var(--fg1);border:0;border-bottom:3px solid var(--c,var(--bg2));font:inherit;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.path-blocks>button:not(.btn):hover{background:var(--tint-1);color:var(--fg0)}
+.path-blocks>button:not(.btn):is([aria-expanded="true"],[aria-pressed="true"]){background:var(--cyan-tint);color:var(--fg0);border-bottom-color:var(--cyan)}
+.path-blocks>button:not(.btn):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.path-blocks>span{white-space:pre-wrap}
+.path-blocks>:is(span,button)>i{font-style:normal;color:var(--fg2)}
+.path-blocks>:is(span,button)>small{color:var(--fg2)}
+/* Forced colours drop the tint: open or picked takes a frame */
+@media(forced-colors:active){.path-blocks>button:is([aria-expanded="true"],[aria-pressed="true"]){outline:2px solid Highlight;outline-offset:-2px}}
+@media(pointer:coarse),(max-width:640px){.path-blocks>button:not(.btn){min-width:var(--h-l);min-height:var(--h-l)}}
 .dirtree{margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-wrap:anywhere}
 .dirtree ul{margin:0 0 0 .5rem;padding:0 0 0 1.1rem;list-style:none;border-left:1px solid var(--bg2)}
 .dirtree .dir{color:var(--fg0)}

@@ -12,6 +12,7 @@ the landing page (`docs/index.html`). Releases before 1.27 are described in the
 The note views show a piece as it is written: names, fingerings, hammer-ons and pull-offs.
 
 #### New
+- Web: a block of `.path-blocks` can be a button, to edit a path: open or picked (`aria-expanded`, `aria-pressed`), focus ring, 44px on a phone; `i` and `small` inside a block.
 - Web: `.media-icon[data-icon="gear"]` draws a cogwheel, for the way to the settings.
 - Web: a cover can be a button that picks it: `button.cover[aria-pressed]` with a `.check-box`, for a wall to pick from.
 - Web: the `.filter-toggle` may stand in the `.page-head`, away from its filters.
@@ -70,6 +71,7 @@ The note views show a piece as it is written: names, fingerings, hammer-ons and 
 Die Notenansichten zeigen ein Stück, wie es geschrieben ist: Notennamen, Fingersätze, Hammer-ons und Pull-offs.
 
 #### Neu
+- Web: Ein Baustein von `.path-blocks` kann ein Knopf sein, um einen Pfad zu bearbeiten: offen oder gewählt (`aria-expanded`, `aria-pressed`), Fokusring, 44px auf dem Handy; `i` und `small` im Baustein.
 - Web: `.media-icon[data-icon="gear"]` zeichnet ein Zahnrad, für den Weg zu den Einstellungen.
 - Web: Ein Cover kann ein Knopf sein, der es auswählt: `button.cover[aria-pressed]` mit einer `.check-box`, für eine Wand zum Auswählen.
 - Web: Der `.filter-toggle` darf im `.page-head` stehen, getrennt von seinen Filtern.

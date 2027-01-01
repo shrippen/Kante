@@ -900,7 +900,7 @@ Every web element is on `tools/specimen.html`. Components above list their class
 | Album hero | `.hero-album` > `.hero-glow`, `.hero-body` | Dark in every theme, 4.5:1 even on a white cover; put it outside the page column |
 | Lyrics | `.lyrics` > `button` or `p` (`span.num`, `span`), `aria-current` | Timed lines |
 | Finds and comparison | `.finds` > `.find`, `.versus` | Findings with a figure; two pictures with an arrow |
-| Path and tree | `.path-blocks` > `span` (`--c`), `i`; `ul.dirtree` > `li` > `span.dir` | Breadcrumb blocks; folder tree |
+| Path and tree | `.path-blocks` > `span` (`--c`) or `button` (`aria-expanded`, `aria-pressed`), `i`; in a block `b`, `i`, `small`, `code`; `ul.dirtree` > `li` > `span.dir` | Breadcrumb blocks, as buttons to edit them (44px under a finger); folder tree |
 | Changelog | `ol.changelog` > `li.release` > `.release-head` (`b.release-version`, `time`), `.release-body` (`p.release-lead`, `.release-group[data-kind="new\|improved\|fixed\|note\|breaking"]`, `.release-shots`, `a.release-notes`), `details.changelog-more` | Releases on a landing page (`#changes`); note squares are purple; colour is only on the squares |
 | Table | `.table` (`.num`, `.is-tight` for a column as narrow as its content, `.group-row`, `tfoot`, `td[data-state]`), `.table-wrap`, `.table.diff` (`td.was`, `td.now`, `td.same`), `.table.compare` (`td.compare-to`, `.compare-state[data-state="ok\|missing\|auto"]`, `td[data-differs]`) | Numbers, totals, before / after, source comparison; `th` never wraps |
 | Table as cards | `table.cards-sm` with `td[data-label]`, `td[data-card="title\|key"]` | Rows become cards below 640px |
