@@ -2470,6 +2470,13 @@ button.cover{align-self:start;width:100%;padding:0;border:0;background:none;font
 .path-blocks{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch;font-family:var(--font-mono);font-size:.84rem}
 .path-blocks>span{padding:.45rem .7rem;background:var(--bg1);color:var(--fg1);border-bottom:3px solid var(--c,var(--bg2))}
 .path-blocks>i{align-self:center;padding:0 .2rem;font-style:normal;color:var(--fg3)}
+.path-blocks>button:not(.btn){min-width:var(--h-s);min-height:var(--h-s);padding:.45rem .7rem;background:var(--bg1);color:var(--fg1);border:0;border-bottom:3px solid var(--c,var(--bg2));font:inherit;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.path-blocks>button:not(.btn):hover{background:var(--tint-1);color:var(--fg0)}
+.path-blocks>button:not(.btn):is([aria-expanded="true"],[aria-pressed="true"]){background:var(--cyan-tint);color:var(--fg0);border-bottom-color:var(--cyan)}
+.path-blocks>button:not(.btn):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.path-blocks>:is(span,button)>i{font-style:normal;color:var(--fg3)}
+.path-blocks>:is(span,button)>small{color:var(--fg3)}
+@media(pointer:coarse),(max-width:640px){.path-blocks>button:not(.btn){min-width:var(--h-l);min-height:var(--h-l)}}
 .dirtree{margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:.82rem;line-height:1.9;overflow-wrap:anywhere}
 .dirtree ul{margin:0 0 0 .5rem;padding:0 0 0 1.1rem;list-style:none;border-left:1px solid var(--bg2)}
 .dirtree .dir{color:var(--fg0)}
