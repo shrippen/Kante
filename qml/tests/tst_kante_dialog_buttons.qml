@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtTest
+import org.kde.kirigami as Kirigami
 import "../Kante"
 
 // The standard buttons of a dialog dressed by KanteDialogSkin act on the dialog,
@@ -21,6 +22,16 @@ TestCase {
                 | QQC2.Dialog.Reset | QQC2.Dialog.Discard | QQC2.Dialog.Help
             QQC2.Label { text: "Name" }
             KanteDialogSkin { dialog: dlg }
+        }
+    }
+
+    Component {
+        id: kirigamiComponent
+        Kirigami.Dialog {
+            id: kdlg
+            standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Cancel | Kirigami.Dialog.Discard
+            QQC2.Label { text: "Name" }
+            KanteDialogSkin { dialog: kdlg }
         }
     }
 
@@ -58,12 +69,18 @@ TestCase {
             const style = kind === KanteStyle.Kind.System ? "system " : "kante "
             buttons.forEach(b => rows.push(Object.assign({}, b, { tag: style + b.tag, kind: kind })))
         }
+
+        // Kirigami leaves a discarded dialog open.
+        for (const kind of [KanteStyle.Kind.System, KanteStyle.Kind.Kante]) {
+            rows.push({ tag: "kirigami discard " + kind, role: QQC2.DialogButtonBox.DestructiveRole,
+                        signal: "discarded", closes: false, kind: kind, kirigami: true })
+        }
         return rows
     }
 
     function test_button_acts(row) {
         KanteStyle.kind = row.kind
-        const dialog = createTemporaryObject(dialogComponent, testCase)
+        const dialog = createTemporaryObject(row.kirigami ? kirigamiComponent : dialogComponent, testCase)
         spy.target = dialog
         spy.signalName = row.signal
         spy.clear()
@@ -78,6 +95,8 @@ TestCase {
         mouseClick(pressed)
         compare(spy.count, 1)
         compare(rejectedSpy.count, row.rejects ? 1 : 0)
+        // `opened` goes at once, `visible` after the exit transition.
+        compare(dialog.opened, !row.closes)
         tryCompare(dialog, "visible", !row.closes)
     }
 }

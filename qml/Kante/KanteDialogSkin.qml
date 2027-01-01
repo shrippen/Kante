@@ -117,7 +117,10 @@ QtObject {
                 onApplied: skin.dialog.applied()
                 onDiscarded: {
                     skin.dialog.discarded()
-                    skin.dialog.close()
+                    // As in the System style: Kirigami's dialogs stay open, Qt's close.
+                    if (skin.dialog.customFooterActions === undefined) {
+                        skin.dialog.close()
+                    }
                 }
                 onReset: skin.dialog.reset()
                 onHelpRequested: skin.dialog.helpRequested()
