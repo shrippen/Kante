@@ -115,7 +115,10 @@ QtObject {
                 onAccepted: skin.dialog.accept()
                 onRejected: skin.dialog.reject()
                 onApplied: skin.dialog.applied()
-                onDiscarded: skin.dialog.discarded()
+                onDiscarded: {
+                    skin.dialog.discarded()
+                    skin.dialog.close()
+                }
                 onReset: skin.dialog.reset()
                 onHelpRequested: skin.dialog.helpRequested()
 
