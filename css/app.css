@@ -76,7 +76,7 @@
   :root:has(.bottom-nav):has(.player-bar:not([hidden])) :is(.bulk-bar:is(.is-fixed,.is-sticky),.editbar.is-fixed){bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 2px + env(safe-area-inset-bottom,0px))}
   :root:has(.bottom-nav):has(.player-bar:not([hidden])) .toast-stack.toast-stack{bottom:calc(var(--h-l) + var(--player-h,var(--player-rest)) + 1rem + env(safe-area-inset-bottom,0px))}
 }
-/* Media signs: <span class="media-icon" data-icon="play|pause|back|next|volume|muted">, drawn in the text colour */
+/* Media signs: <span class="media-icon" data-icon="play|pause|back|next|volume|muted|gear">, drawn in the text colour */
 .media-icon{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--media-icon) center/contain no-repeat;mask:var(--media-icon) center/contain no-repeat}
 /* Forced colours would paint the mask's ground like the button: the signs take the button text's colour */
 @media(forced-colors:active){
@@ -90,6 +90,7 @@
 .media-icon[data-icon="next"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M17 5v14M5 5l9 7-9 7z'/%3E%3C/svg%3E")}
 .media-icon[data-icon="volume"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11'/%3E%3C/svg%3E")}
 .media-icon[data-icon="muted"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+.media-icon[data-icon="gear"]{--media-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M10 4.9L10.3 2.1L13.7 2.1L14 4.9L15.6 5.6L17.8 3.8L20.2 6.2L18.4 8.4L19.1 10L21.9 10.3L21.9 13.7L19.1 14L18.4 15.6L20.2 17.8L17.8 20.2L15.6 18.4L14 19.1L13.7 21.9L10.3 21.9L10 19.1L8.4 18.4L6.2 20.2L3.8 17.8L5.6 15.6L4.9 14L2.1 13.7L2.1 10.3L4.9 10L5.6 8.4L3.8 6.2L6.2 3.8L8.4 5.6zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'/%3E%3C/svg%3E")}
 /* Sheet: a panel from the bottom or the side, with an action row */
 .sheet{--edge:var(--yellow);background:var(--bg-panel);border-top:4px solid var(--yellow);padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;
   clip-path:var(--cut-shape)}
